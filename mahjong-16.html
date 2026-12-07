@@ -42,7 +42,7 @@
           <div>房號：<span id="roomCodeText" class="font-mono font-bold text-amber-300 text-sm"></span></div>
           <div class="flex flex-wrap gap-2">
             <button id="copyLinkBtn" class="px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white text-xs">複製邀請連結</button>
-            <button id="startMultiBtn" class="px-3 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">開始多人對局</button>
+            <button id="startMultiBtn" class="px-3 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">開始發牌（目前 1 位真人）</button>
           </div>
         </div>
       </div>
@@ -587,7 +587,12 @@
         if (!data) return;
 
         if (netMode === 'host') {
-          if (data.seats) { seats = data.seats; renderSeatsLobby(); }
+          if (data.seats) {
+            seats = data.seats;
+            renderSeatsLobby();
+            const hCnt = seats.filter(s => !s.isAI).length;
+            document.getElementById('startMultiBtn').textContent = `開始發牌（目前 ${hCnt} 位真人）`;
+          }
           if (data.actions) {
             for (const [aid, act] of Object.entries(data.actions)) {
               if (processedActions.has(aid)) continue;
@@ -605,7 +610,12 @@
             }
           }
         } else if (netMode === 'guest') {
-          if (data.seats) { seats = data.seats; renderSeatsLobby(); }
+          if (data.seats) {
+            seats = data.seats;
+            renderSeatsLobby();
+            const hCnt = seats.filter(s => !s.isAI).length;
+            document.getElementById('startMultiBtn').textContent = `開始發牌（目前 ${hCnt} 位真人）`;
+          }
           if (data.state) {
             const st = data.state;
             guestState = {
@@ -656,7 +666,10 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         document.getElementById('roomCodeText').textContent = code;
         document.getElementById('hostInfo').classList.remove('hidden');
-        document.getElementById('netStatus').textContent = '雲端麻將房已建立，可邀請牌友！';
+        document.getElementById('netStatus').textContent = '麻將房已開好！請等牌友入座後再按「開始發牌」。';
+        document.getElementById('startMultiBtn').textContent = '開始發牌（目前 1 位真人）';
+        document.getElementById('newBtn').textContent = '重新發牌';
+        hands = [[],[],[],[]]; river = []; gameOver = false; render();
         renderSeatsLobby(); startCloudSync();
       } catch (e) { document.getElementById('netStatus').textContent = '建立房間失敗，請檢查網路連線。'; }
     });
@@ -694,7 +707,7 @@
         }
         netMode = seatIdx === 0 ? 'host' : 'guest';
         mySeat = seatIdx;
-        document.getElementById('netStatus').textContent = `已入座（座位 ${mySeat + 1}），等待莊家開局`;
+        document.getElementById('netStatus').textContent = `已入座（座位 ${mySeat + 1}），等待房主按「開始發牌」…`;
         renderSeatsLobby(); startCloudSync(); fetchRoomSnapshot();
       } catch (e) { document.getElementById('netStatus').textContent = '連線失敗，請稍後重試。'; }
     }
