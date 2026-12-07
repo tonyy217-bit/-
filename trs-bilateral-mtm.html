@@ -45,7 +45,7 @@
         <div>
           <h1 class="text-lg sm:text-xl font-bold tracking-tight">&#x7d50;&#x69cb;&#x578b;&#x50b5;&#x5238; &amp; TRS &#x96d9;&#x908a; MTM &#x8a55;&#x50f9;&#x8207;&#x4e2d;&#x53f0;&#x5e73;&#x53f0;</h1>
           <p id="hdrSubtitle" class="text-xs text-slate-300 mt-0.5">
-            &#x9023;&#x7d50;&#x6a19;&#x7684;&#xff1a;&#x51f1;&#x57fa;&#x4eba;&#x58fd; 115-1 &#x671f;&#x7121;&#x64d4;&#x4fdd;&#x7d2f;&#x7a4d;&#x6b21;&#x9806;&#x4f4d;&#x50b5; (TW000B9AK072, 3.75%) &#xff5c; &#x4e0a;&#x624b;&#x5c0d;&#x6c96;&#xff1a;SCB TW Total Return Swap
+            &#x9023;&#x7d50;&#x6a19;&#x7684;&#xff1a;&#x51f1;&#x57fa;&#x4eba;&#x58fd; 115-1 &#x671f;&#x7121;&#x64d4;&#x4fdd;&#x7d2f;&#x7a4d;&#x6b21;&#x9806;&#x4f4d;&#x50b5; (TW000B9AK072, 3.75%) &#xff5c; &#x4e0a;&#x624b;&#x5c0d;&#x6c96;&#xff1a;Counterparty Total Return Swap
           </p>
         </div>
       </div>
@@ -749,7 +749,7 @@
         effectiveDate: '2026-06-10',
         maturityDate: '2036-06-10',
         trsScheduledTermDate: '2027-06-14',
-        counterparty: 'SCB TW (\u6e23\u6253\u53f0\u7063)',
+        counterparty: '\u4e0a\u624b\u9280\u884c (Counterparty Bank)',
         clientNominal: 100000000,
         participation: 500,
         couponRate: 3.75,
@@ -1013,7 +1013,7 @@
       const m1Exposure = (trsBondDirtyValue - trsNotional) - trsAccruedFloatB - trsBreakCost - trsUnwindAdj;
       const m1TotalEquity = trsInitExchange + m1Exposure;
 
-      // Model 2: SCB 3-Leg Internal Curve
+      // Model 2: Counterparty 3-Leg Internal Curve
       const intCurve = (internalCurvePct || 0) / 100;
       const df = 1 / (1 + intCurve * (remTrsDays / trsDenom));
       const m2PartA = ((Vt - S0) / 100) * trsRefAmt;
