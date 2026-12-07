@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>中國象棋 — 人機對戰／雙人對弈</title>
+  <title>中國象棋 — 進階 AI 對戰／雙人對弈</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     body { font-family: "Inter", "Noto Sans TC", system-ui, sans-serif; user-select: none; }
@@ -23,8 +23,8 @@
       </select>
       <select id="diffSelect" class="bg-stone-800 border border-amber-600/60 text-amber-200 text-xs sm:text-sm rounded-lg px-2.5 py-1.5">
         <option value="easy">難度：初級</option>
-        <option value="medium" selected>難度：中級</option>
-        <option value="hard">難度：高階</option>
+        <option value="medium">難度：中級</option>
+        <option value="hard" selected>難度：高階（強化引擎）</option>
       </select>
       <button id="undoBtn" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs sm:text-sm">悔棋</button>
       <button id="resetBtn" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-stone-950 font-semibold text-xs sm:text-sm">新局</button>
@@ -46,7 +46,59 @@
       'K': '帥', 'A': '仕', 'E': '相', 'H': '傌', 'R': '俥', 'C': '炮', 'P': '兵',
       'k': '將', 'a': '士', 'e': '象', 'h': '馬', 'r': '車', 'c': '砲', 'p': '卒'
     };
-    const VALUES = { k: 10000, r: 900, c: 450, h: 400, e: 200, a: 200, p: 100 };
+    const VALUES = { k: 10000, r: 900, c: 460, h: 410, e: 200, a: 200, p: 100 };
+
+    // Piece-Square Tables (from RED's perspective: row 0 is top/enemy, row 9 is bottom/own)
+    const PST = {
+      r: [
+        [206,208,207,213,214,213,207,208,206],
+        [206,212,209,216,233,216,209,212,206],
+        [206,208,207,214,216,214,207,208,206],
+        [206,213,213,216,216,216,213,213,206],
+        [208,211,211,214,215,214,211,211,208],
+        [208,212,212,214,215,214,212,212,208],
+        [204,209,204,212,214,212,204,209,204],
+        [198,208,204,212,212,212,204,208,198],
+        [200,208,206,212,200,212,206,208,200],
+        [194,206,204,212,200,212,204,206,194]
+      ].map(row => row.map(v => v - 204)),
+      h: [
+        [90,90,90,96,90,96,90,90,90],
+        [90,96,103,97,94,97,103,96,90],
+        [92,98,99,103,99,103,99,98,92],
+        [93,108,100,107,100,107,100,108,93],
+        [90,100,99,103,104,103,99,100,90],
+        [90,98,101,102,103,102,101,98,90],
+        [92,94,98,95,98,95,98,94,92],
+        [93,92,94,95,92,95,94,92,93],
+        [85,90,92,93,78,93,92,90,85],
+        [88,85,90,88,90,88,90,85,88]
+      ].map(row => row.map(v => v - 92)),
+      c: [
+        [100,100,96,91,90,91,96,100,100],
+        [98,98,96,92,89,92,96,98,98],
+        [97,97,96,91,92,91,96,97,97],
+        [96,99,99,98,100,98,99,99,96],
+        [96,96,96,96,100,96,96,96,96],
+        [95,96,99,96,100,96,99,96,95],
+        [96,96,96,96,96,96,96,96,96],
+        [97,96,100,99,101,99,100,96,97],
+        [96,97,98,98,98,98,98,97,96],
+        [96,96,97,99,99,99,97,96,96]
+      ].map(row => row.map(v => v - 96)),
+      p: [
+        [9,9,9,11,13,11,9,9,9],
+        [19,24,34,42,44,42,34,24,19],
+        [19,24,32,37,37,37,32,24,19],
+        [19,23,27,29,30,29,27,23,19],
+        [14,18,20,27,29,27,20,18,14],
+        [7,0,13,0,16,0,13,0,7],
+        [7,0,7,0,15,0,7,0,7],
+        [0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0]
+      ]
+    };
 
     let board = [];
     let turn = RED;
@@ -70,16 +122,12 @@
       if (muted) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.value = freq;
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = type; osc.frequency.value = freq;
         gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + dur);
       } catch (e) {}
     }
 
@@ -115,13 +163,8 @@
       return piece === piece.toUpperCase() ? RED : BLACK;
     }
 
-    function inBounds(r, c) {
-      return r >= 0 && r < ROWS && c >= 0 && c < COLS;
-    }
-
-    function cloneBoard(b) {
-      return b.map(r => r.slice());
-    }
+    function inBounds(r, c) { return r >= 0 && r < ROWS && c >= 0 && c < COLS; }
+    function cloneBoard(b) { return b.map(r => r.slice()); }
 
     function getPseudoMoves(b, r, c) {
       const p = b[r][c];
@@ -174,12 +217,8 @@
         for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
           let nr = r + dr, nc = c + dc;
           while (inBounds(nr, nc)) {
-            if (!b[nr][nc]) {
-              moves.push([nr, nc]);
-            } else {
-              if (sideOf(b[nr][nc]) !== side) moves.push([nr, nc]);
-              break;
-            }
+            if (!b[nr][nc]) moves.push([nr, nc]);
+            else { if (sideOf(b[nr][nc]) !== side) moves.push([nr, nc]); break; }
             nr += dr; nc += dc;
           }
         }
@@ -190,11 +229,9 @@
             if (!jumped) {
               if (!b[nr][nc]) moves.push([nr, nc]);
               else jumped = true;
-            } else {
-              if (b[nr][nc]) {
-                if (sideOf(b[nr][nc]) !== side) moves.push([nr, nc]);
-                break;
-              }
+            } else if (b[nr][nc]) {
+              if (sideOf(b[nr][nc]) !== side) moves.push([nr, nc]);
+              break;
             }
             nr += dr; nc += dc;
           }
@@ -202,10 +239,8 @@
       } else if (t === 'p') {
         const fwd = side === RED ? -1 : 1;
         add(r + fwd, c);
-        const crossed = side === RED ? r <= 4 : r >= 5;
-        if (crossed) {
-          add(r, c - 1);
-          add(r, c + 1);
+        if (side === RED ? r <= 4 : r >= 5) {
+          add(r, c - 1); add(r, c + 1);
         }
       }
       return moves;
@@ -214,9 +249,7 @@
     function findKing(b, side) {
       const target = side === RED ? 'K' : 'k';
       for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          if (b[r][c] === target) return [r, c];
-        }
+        for (let c = 0; c < COLS; c++) if (b[r][c] === target) return [r, c];
       }
       return null;
     }
@@ -229,7 +262,9 @@
         for (let c = 0; c < COLS; c++) {
           if (sideOf(b[r][c]) === -side) {
             const pm = getPseudoMoves(b, r, c);
-            if (pm.some(([mr, mc]) => mr === kr && mc === kc)) return true;
+            for (let i = 0; i < pm.length; i++) {
+              if (pm[i][0] === kr && pm[i][1] === kc) return true;
+            }
           }
         }
       }
@@ -241,20 +276,23 @@
       if (!side) return [];
       const pm = getPseudoMoves(b, r, c);
       return pm.filter(([nr, nc]) => {
-        const nb = cloneBoard(b);
-        nb[nr][nc] = nb[r][c];
-        nb[r][c] = null;
-        return !isInCheck(nb, side);
+        const cap = b[nr][nc];
+        b[nr][nc] = b[r][c]; b[r][c] = null;
+        const ok = !isInCheck(b, side);
+        b[r][c] = b[nr][nc]; b[nr][nc] = cap;
+        return ok;
       });
     }
 
-    function getAllLegalMoves(b, side) {
+    function getAllPseudoMoves(b, side, capturesOnly = false) {
       const all = [];
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
           if (sideOf(b[r][c]) === side) {
-            for (const [nr, nc] of getLegalMoves(b, r, c)) {
-              all.push([r, c, nr, nc]);
+            const pm = getPseudoMoves(b, r, c);
+            for (let i = 0; i < pm.length; i++) {
+              const nr = pm[i][0], nc = pm[i][1];
+              if (!capturesOnly || b[nr][nc]) all.push([r, c, nr, nc]);
             }
           }
         }
@@ -262,7 +300,20 @@
       return all;
     }
 
-    function evaluateBoard(b, level = 'medium') {
+    function getAllLegalMoves(b, side) {
+      const all = [];
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (sideOf(b[r][c]) === side) {
+            const lm = getLegalMoves(b, r, c);
+            for (let i = 0; i < lm.length; i++) all.push([r, c, lm[i][0], lm[i][1]]);
+          }
+        }
+      }
+      return all;
+    }
+
+    function evaluateBoard(b) {
       let score = 0;
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
@@ -271,43 +322,85 @@
           const s = sideOf(p);
           const t = p.toLowerCase();
           let val = VALUES[t] || 0;
-          if (t === 'p') {
-            const crossed = s === RED ? r <= 4 : r >= 5;
-            if (crossed) {
-              val += 75;
-              if (c >= 2 && c <= 6) val += 25;
-            }
-          }
-          if (level === 'hard') {
-            if (t === 'h' || t === 'c') val += (4 - Math.abs(4 - c)) * 8;
-            if (t === 'r') {
-              const advance = s === RED ? (9 - r) : r;
-              val += advance * 4;
-            }
-          }
+          const pstRow = s === RED ? r : (9 - r);
+          if (PST[t]) val += PST[t][pstRow][c];
           score += s * val;
         }
       }
       return score;
     }
 
-    function minimax(b, depth, alpha, beta, maximizingRed, level) {
-      if (depth === 0) return [evaluateBoard(b, level), null];
+    function mvvLvaScore(b, m) {
+      const cap = b[m[2]][m[3]];
+      if (!cap) return 0;
+      const att = b[m[0]][m[1]];
+      return (VALUES[cap.toLowerCase()] || 0) * 10 - (VALUES[att.toLowerCase()] || 0);
+    }
+
+    let searchDeadline = 0;
+    let searchAborted = false;
+
+    function quiescence(b, alpha, beta, maximizingRed, qDepth) {
+      if ((qDepth & 3) === 0 && performance.now() > searchDeadline) { searchAborted = true; return 0; }
+      const standPat = evaluateBoard(b);
+      if (qDepth >= 4) return standPat;
+
+      if (maximizingRed) {
+        if (standPat >= beta) return beta;
+        if (standPat > alpha) alpha = standPat;
+        const caps = getAllPseudoMoves(b, RED, true);
+        caps.sort((a, m2) => mvvLvaScore(b, m2) - mvvLvaScore(b, a));
+        for (const m of caps) {
+          const cap = b[m[2]][m[3]];
+          if (cap && cap.toLowerCase() === 'k') return 99999;
+          b[m[2]][m[3]] = b[m[0]][m[1]]; b[m[0]][m[1]] = null;
+          const sc = quiescence(b, alpha, beta, false, qDepth + 1);
+          b[m[0]][m[1]] = b[m[2]][m[3]]; b[m[2]][m[3]] = cap;
+          if (searchAborted) return 0;
+          if (sc >= beta) return beta;
+          if (sc > alpha) alpha = sc;
+        }
+        return alpha;
+      } else {
+        if (standPat <= alpha) return alpha;
+        if (standPat < beta) beta = standPat;
+        const caps = getAllPseudoMoves(b, BLACK, true);
+        caps.sort((a, m2) => mvvLvaScore(b, m2) - mvvLvaScore(b, a));
+        for (const m of caps) {
+          const cap = b[m[2]][m[3]];
+          if (cap && cap.toLowerCase() === 'k') return -99999;
+          b[m[2]][m[3]] = b[m[0]][m[1]]; b[m[0]][m[1]] = null;
+          const sc = quiescence(b, alpha, beta, true, qDepth + 1);
+          b[m[0]][m[1]] = b[m[2]][m[3]]; b[m[2]][m[3]] = cap;
+          if (searchAborted) return 0;
+          if (sc <= alpha) return alpha;
+          if (sc < beta) beta = sc;
+        }
+        return beta;
+      }
+    }
+
+    function alphaBeta(b, depth, alpha, beta, maximizingRed, useQuiesce) {
+      if (performance.now() > searchDeadline) { searchAborted = true; return [0, null]; }
+      if (depth === 0) {
+        return [useQuiesce ? quiescence(b, alpha, beta, maximizingRed, 0) : evaluateBoard(b), null];
+      }
       const side = maximizingRed ? RED : BLACK;
       const moves = getAllLegalMoves(b, side);
       if (moves.length === 0) {
         return [maximizingRed ? -99999 - depth : 99999 + depth, null];
       }
-      moves.sort((a, m2) => (b[m2[2]][m2[3]] ? 1 : 0) - (b[a[2]][a[3]] ? 1 : 0));
+      moves.sort((a, m2) => mvvLvaScore(b, m2) - mvvLvaScore(b, a));
 
       let bestMove = moves[0];
       if (maximizingRed) {
         let maxEval = -Infinity;
         for (const m of moves) {
-          const nb = cloneBoard(b);
-          nb[m[2]][m[3]] = nb[m[0]][m[1]];
-          nb[m[0]][m[1]] = null;
-          const [ev] = minimax(nb, depth - 1, alpha, beta, false, level);
+          const cap = b[m[2]][m[3]];
+          b[m[2]][m[3]] = b[m[0]][m[1]]; b[m[0]][m[1]] = null;
+          const [ev] = alphaBeta(b, depth - 1, alpha, beta, false, useQuiesce);
+          b[m[0]][m[1]] = b[m[2]][m[3]]; b[m[2]][m[3]] = cap;
+          if (searchAborted) return [0, null];
           if (ev > maxEval) { maxEval = ev; bestMove = m; }
           alpha = Math.max(alpha, ev);
           if (beta <= alpha) break;
@@ -316,10 +409,11 @@
       } else {
         let minEval = Infinity;
         for (const m of moves) {
-          const nb = cloneBoard(b);
-          nb[m[2]][m[3]] = nb[m[0]][m[1]];
-          nb[m[0]][m[1]] = null;
-          const [ev] = minimax(nb, depth - 1, alpha, beta, true, level);
+          const cap = b[m[2]][m[3]];
+          b[m[2]][m[3]] = b[m[0]][m[1]]; b[m[0]][m[1]] = null;
+          const [ev] = alphaBeta(b, depth - 1, alpha, beta, true, useQuiesce);
+          b[m[0]][m[1]] = b[m[2]][m[3]]; b[m[2]][m[3]] = cap;
+          if (searchAborted) return [0, null];
           if (ev < minEval) { minEval = ev; bestMove = m; }
           beta = Math.min(beta, ev);
           if (beta <= alpha) break;
@@ -330,20 +424,34 @@
 
     function pickAIMove() {
       const level = diffSelect.value;
+      const b = cloneBoard(board);
+      const legal = getAllLegalMoves(b, BLACK);
+      if (legal.length === 0) return null;
+
       if (level === 'easy') {
-        const moves = getAllLegalMoves(board, BLACK);
-        if (moves.length === 0) return null;
-        const scored = moves.map(m => {
-          const nb = cloneBoard(board);
-          nb[m[2]][m[3]] = nb[m[0]][m[1]];
-          nb[m[0]][m[1]] = null;
-          return { m, sc: evaluateBoard(nb, 'easy') + (Math.random() - 0.5) * 180 };
-        }).sort((a, b) => a.sc - b.sc);
-        return scored[0].m;
+        searchDeadline = performance.now() + 300;
+        searchAborted = false;
+        const [, best] = alphaBeta(b, 2, -Infinity, Infinity, false, false);
+        return best || legal[0];
       }
-      const depth = level === 'hard' ? 3 : 2;
-      const [, best] = minimax(board, depth, -Infinity, Infinity, false, level);
-      return best;
+
+      if (level === 'medium') {
+        searchDeadline = performance.now() + 600;
+        searchAborted = false;
+        const [, best] = alphaBeta(b, 3, -Infinity, Infinity, false, true);
+        return best || legal[0];
+      }
+
+      // Hard: Iterative Deepening up to depth 5 within 1.4s + Quiescence Search
+      searchDeadline = performance.now() + 1400;
+      let bestMove = legal[0];
+      for (let d = 2; d <= 5; d++) {
+        searchAborted = false;
+        const [, m] = alphaBeta(b, d, -Infinity, Infinity, false, true);
+        if (!searchAborted && m) bestMove = m;
+        if (searchAborted) break;
+      }
+      return bestMove;
     }
 
     function executeMove(r1, c1, r2, c2) {
@@ -381,18 +489,15 @@
           const best = pickAIMove();
           aiThinking = false;
           if (best) executeMove(best[0], best[1], best[2], best[3]);
-        }, 90);
+        }, 60);
       }
     }
 
     function updateStatus(inChk = false) {
-      if (gameOver) {
-        statusText.textContent = '對局結束';
-        return;
-      }
+      if (gameOver) { statusText.textContent = '對局結束'; return; }
       const who = turn === RED ? '紅方' : '黑方';
       const chk = inChk ? '（將軍！）' : '';
-      const ai = aiThinking ? ' 電腦思考中…' : '';
+      const ai = aiThinking ? ' 電腦深度計算中…' : '';
       statusText.textContent = `輪到 ${who}${chk}${ai}`;
     }
 
@@ -416,47 +521,30 @@
 
       ctx.fillStyle = '#e6c187';
       ctx.fillRect(0, 0, w, h);
-
       ctx.strokeStyle = '#5c3a16';
       ctx.lineWidth = 1.4;
 
       for (let r = 0; r < ROWS; r++) {
-        ctx.beginPath();
-        ctx.moveTo(pad, pad + r * ch);
-        ctx.lineTo(pad + 8 * cw, pad + r * ch);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pad, pad + r * ch); ctx.lineTo(pad + 8 * cw, pad + r * ch); ctx.stroke();
       }
       for (let c = 0; c < COLS; c++) {
         if (c === 0 || c === 8) {
-          ctx.beginPath();
-          ctx.moveTo(pad + c * cw, pad);
-          ctx.lineTo(pad + c * cw, pad + 9 * ch);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(pad + c * cw, pad); ctx.lineTo(pad + c * cw, pad + 9 * ch); ctx.stroke();
         } else {
-          ctx.beginPath();
-          ctx.moveTo(pad + c * cw, pad);
-          ctx.lineTo(pad + c * cw, pad + 4 * ch);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.moveTo(pad + c * cw, pad + 5 * ch);
-          ctx.lineTo(pad + c * cw, pad + 9 * ch);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(pad + c * cw, pad); ctx.lineTo(pad + c * cw, pad + 4 * ch); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(pad + c * cw, pad + 5 * ch); ctx.lineTo(pad + c * cw, pad + 9 * ch); ctx.stroke();
         }
       }
 
       const drawX = (r1, c1, r2, c2) => {
-        ctx.beginPath();
-        ctx.moveTo(pad + c1 * cw, pad + r1 * ch);
-        ctx.lineTo(pad + c2 * cw, pad + r2 * ch);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pad + c1 * cw, pad + r1 * ch); ctx.lineTo(pad + c2 * cw, pad + r2 * ch); ctx.stroke();
       };
       drawX(0, 3, 2, 5); drawX(0, 5, 2, 3);
       drawX(7, 3, 9, 5); drawX(7, 5, 9, 3);
 
       ctx.fillStyle = '#6b4218';
       ctx.font = `bold ${Math.round(cw * 0.42)}px "Noto Serif TC", serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('楚 河', pad + 2 * cw, pad + 4.5 * ch);
       ctx.fillText('漢 界', pad + 6 * cw, pad + 4.5 * ch);
 
@@ -471,14 +559,8 @@
       for (const [mr, mc] of legalMovesForSelected) {
         ctx.beginPath();
         ctx.arc(pad + mc * cw, pad + mr * ch, board[mr][mc] ? cw * 0.44 : cw * 0.14, 0, Math.PI * 2);
-        if (board[mr][mc]) {
-          ctx.strokeStyle = 'rgba(16, 185, 129, 0.9)';
-          ctx.lineWidth = 3;
-          ctx.stroke();
-        } else {
-          ctx.fillStyle = 'rgba(16, 185, 129, 0.85)';
-          ctx.fill();
-        }
+        if (board[mr][mc]) { ctx.strokeStyle = 'rgba(16, 185, 129, 0.9)'; ctx.lineWidth = 3; ctx.stroke(); }
+        else { ctx.fillStyle = 'rgba(16, 185, 129, 0.85)'; ctx.fill(); }
       }
 
       const radius = Math.min(cw, ch) * 0.42;
@@ -488,25 +570,18 @@
           if (!p) continue;
           const x = pad + c * cw, y = pad + r * ch;
           const isSel = selected && selected[0] === r && selected[1] === c;
-
-          ctx.beginPath();
-          ctx.arc(x, y, radius, 0, Math.PI * 2);
-          ctx.fillStyle = isSel ? '#fef08a' : '#f7ebd2';
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = isSel ? '#fef08a' : '#f7ebd2'; ctx.fill();
           ctx.lineWidth = isSel ? 3 : 2;
-          ctx.strokeStyle = sideOf(p) === RED ? '#b91c1c' : '#1f2937';
-          ctx.stroke();
+          ctx.strokeStyle = sideOf(p) === RED ? '#b91c1c' : '#1f2937'; ctx.stroke();
 
-          ctx.beginPath();
-          ctx.arc(x, y, radius * 0.82, 0, Math.PI * 2);
+          ctx.beginPath(); ctx.arc(x, y, radius * 0.82, 0, Math.PI * 2);
           ctx.lineWidth = 1;
-          ctx.strokeStyle = sideOf(p) === RED ? 'rgba(185,28,28,0.45)' : 'rgba(31,41,55,0.45)';
-          ctx.stroke();
+          ctx.strokeStyle = sideOf(p) === RED ? 'rgba(185,28,28,0.45)' : 'rgba(31,41,55,0.45)'; ctx.stroke();
 
           ctx.fillStyle = sideOf(p) === RED ? '#b91c1c' : '#111827';
           ctx.font = `bold ${Math.round(radius * 1.15)}px "Noto Serif TC", "DFKai-SB", serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.fillText(NAMES[p], x, y + 1);
         }
       }
@@ -516,14 +591,10 @@
       if (gameOver || aiThinking) return;
       if (modeSelect.value === 'ai' && turn === BLACK) return;
       const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const w = rect.width;
-      const pad = w * 0.065;
-      const cw = (w - pad * 2) / 8;
-      const ch = (rect.height - pad * 2) / 9;
-      const c = Math.round((x - pad) / cw);
-      const r = Math.round((y - pad) / ch);
+      const x = e.clientX - rect.left, y = e.clientY - rect.top;
+      const pad = rect.width * 0.065;
+      const cw = (rect.width - pad * 2) / 8, ch = (rect.height - pad * 2) / 9;
+      const c = Math.round((x - pad) / cw), r = Math.round((y - pad) / ch);
       if (!inBounds(r, c)) return;
 
       if (selected && legalMovesForSelected.some(([mr, mc]) => mr === r && mc === c)) {
@@ -536,9 +607,7 @@
         playTone(420, 0.04, 'sine');
         drawBoard();
       } else {
-        selected = null;
-        legalMovesForSelected = [];
-        drawBoard();
+        selected = null; legalMovesForSelected = []; drawBoard();
       }
     });
 
@@ -547,14 +616,10 @@
       let steps = modeSelect.value === 'ai' && turn === RED && history.length >= 2 ? 2 : 1;
       while (steps > 0 && history.length > 0) {
         const prev = history.pop();
-        board = prev.board;
-        turn = prev.turn;
-        lastMove = prev.lastMove;
+        board = prev.board; turn = prev.turn; lastMove = prev.lastMove;
         steps--;
       }
-      selected = null;
-      legalMovesForSelected = [];
-      gameOver = false;
+      selected = null; legalMovesForSelected = []; gameOver = false;
       banner.classList.add('hidden');
       updateStatus(isInCheck(board, turn));
       drawBoard();
@@ -562,12 +627,9 @@
 
     document.getElementById('resetBtn').addEventListener('click', initBoard);
     modeSelect.addEventListener('change', initBoard);
-    diffSelect.addEventListener('change', () => {
-      if (history.length === 0) initBoard();
-    });
+    diffSelect.addEventListener('change', () => { if (history.length === 0) initBoard(); });
     document.getElementById('muteBtn').addEventListener('click', (e) => {
-      muted = !muted;
-      e.target.textContent = `音效：${muted ? '關' : '開'}`;
+      muted = !muted; e.target.textContent = `音效：${muted ? '關' : '開'}`;
     });
 
     window.addEventListener('resize', () => { sizeCanvas(); drawBoard(); });
