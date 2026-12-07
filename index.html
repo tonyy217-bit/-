@@ -29,12 +29,12 @@
           <span class="w-2 h-2 rounded-full bg-sky-400"></span>
           每週跨市場投資決策週報專區（美日台股市 &amp; AI 專題）
         </h2>
-        <a href="weekly-stocks.html" class="text-xs sm:text-sm font-medium text-sky-400 hover:text-sky-300 transition">
+        <a id="stocks-archive-link" href="weekly-stocks.html" class="text-xs sm:text-sm font-medium text-sky-400 hover:text-sky-300 transition">
           進入完整專區（4 期）→
         </a>
       </div>
       <p class="text-xs text-rose-300/90 bg-rose-500/10 border border-rose-500/25 rounded-lg px-3 py-2 mb-4">⚠️ 警語：本專區所有報告資訊均為 AI 創造生成，AI 可能會出錯，內容僅供參考，不構成投資建議。</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div id="stocks-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <a href="weekly-stocks.html#2026-12-07" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-sky-500/60 hover:bg-slate-900 transition">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-amber-500/15 text-amber-300 border-amber-500/30">2026/12/07・逢低分批承接・嚴禁追高</span>
@@ -76,12 +76,12 @@
           <span class="w-2 h-2 rounded-full bg-violet-400"></span>
           每週外匯與選擇權策略報告專區（匯市強弱勢 &amp; 1Y 策略）
         </h2>
-        <a href="weekly-fx.html" class="text-xs sm:text-sm font-medium text-violet-400 hover:text-violet-300 transition">
+        <a id="fx-archive-link" href="weekly-fx.html" class="text-xs sm:text-sm font-medium text-violet-400 hover:text-violet-300 transition">
           進入完整專區（4 期）→
         </a>
       </div>
       <p class="text-xs text-rose-300/90 bg-rose-500/10 border border-rose-500/25 rounded-lg px-3 py-2 mb-4">⚠️ 警語：本專區所有報告資訊均為 AI 創造生成，AI 可能會出錯，內容僅供參考，不構成投資建議。</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div id="fx-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <a href="weekly-fx.html#2026-12-07" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-violet-500/60 hover:bg-slate-900 transition">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-violet-500/15 text-violet-300 border-violet-500/30">2026/12/07・超級央行週・動態調整</span>
@@ -232,5 +232,37 @@
       </div>
     </section>
   </main>
+
+  <script>
+    (async function syncHomeWeeklyReports() {
+      const esc = s => String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      function renderCards(gridId, linkId, pageHref, accentHover, items) {
+        if (!items || !items.length) return;
+        const sorted = items.filter(x => x && x.id).sort((a, b) => String(b.id).localeCompare(String(a.id)));
+        const link = document.getElementById(linkId);
+        if (link) link.textContent = `進入完整專區（${sorted.length} 期）→`;
+        const grid = document.getElementById(gridId);
+        if (!grid) return;
+        grid.innerHTML = sorted.slice(0, 4).map(r => `
+          <a href="${pageHref}#${encodeURIComponent(r.id)}" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:${accentHover} hover:bg-slate-900 transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${esc(r.badge_class || 'bg-sky-500/15 text-sky-300 border-sky-500/30')}">${esc(r.date_label || r.id)}・${esc(r.badge || '每週週報')}</span>
+              <span class="text-slate-500 text-xs transition shrink-0">閱讀 →</span>
+            </div>
+            <h3 class="mt-2.5 text-base font-bold text-white leading-snug">${esc(r.title || '')}</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">${esc(r.summary || '')}</p>
+          </a>
+        `).join("");
+      }
+      try {
+        const res = await fetch("https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app/weekly_reports.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data) return;
+        if (data.stocks) renderCards("stocks-cards-grid", "stocks-archive-link", "weekly-stocks.html", "border-sky-500/60", Object.values(data.stocks));
+        if (data.fx) renderCards("fx-cards-grid", "fx-archive-link", "weekly-fx.html", "border-violet-500/60", Object.values(data.fx));
+      } catch (_) {}
+    })();
+  </script>
 </body>
 </html>

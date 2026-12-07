@@ -49,11 +49,12 @@
 <body class="bg-slate-950 text-slate-100 min-h-screen">
   <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5 flex-wrap">
         <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition">
           ← 返回首頁
         </a>
         <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">匯市強弱勢 & 1Y 選擇權策略</span>
+        <span id="sync-badge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-800/80 text-slate-400 border border-slate-700">同步中…</span>
       </div>
       <a href="weekly-stocks.html" class="text-xs sm:text-sm text-sky-400 hover:text-sky-300 font-medium transition">
         切換至：每週跨市場投資決策週報 →
@@ -64,561 +65,153 @@
   <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
     <div class="mb-6">
       <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">每週外匯與選擇權策略報告專區</h1>
-      <p class="mt-2 text-sm text-slate-400">收錄近四期（2026/12/07、11/30、11/23、11/09）主要央行政策、五大幣別即期與波動率分析，以及動態 1Y 選擇權策略。</p>
+      <p class="mt-2 text-sm text-slate-400">自動同步每週最新主要央行政策、五大幣別即期與波動率分析，以及動態 1Y 選擇權策略。</p>
     </div>
 
-    <div class="flex gap-2.5 overflow-x-auto pb-2 mb-6" role="tablist" aria-label="週報期數切換">
-      <button type="button" class="tab-btn active" data-target="2026-12-07" onclick="selectReport('2026-12-07')">
-              <span class="block text-sm font-bold">2026/12/07</span>
-              <span class="block text-[11px] opacity-80 mt-0.5 truncate max-w-[140px]">超級央行週・動態調整</span>
-            </button><button type="button" class="tab-btn" data-target="2026-11-30" onclick="selectReport('2026-11-30')">
-              <span class="block text-sm font-bold">2026/11/30</span>
-              <span class="block text-[11px] opacity-80 mt-0.5 truncate max-w-[140px]">美國 PCE・澳日通膨</span>
-            </button><button type="button" class="tab-btn" data-target="2026-11-23" onclick="selectReport('2026-11-23')">
-              <span class="block text-sm font-bold">2026/11/23</span>
-              <span class="block text-[11px] opacity-80 mt-0.5 truncate max-w-[140px]">FOMC 鷹派・ZAR 飆波</span>
-            </button><button type="button" class="tab-btn" data-target="2026-11-09" onclick="selectReport('2026-11-09')">
-              <span class="block text-sm font-bold">2026/11/09</span>
-              <span class="block text-[11px] opacity-80 mt-0.5 truncate max-w-[140px]">美非農超預期・RBA 升息</span>
-            </button>
-    </div>
+    <div id="tabs-bar" class="flex gap-2.5 overflow-x-auto pb-2 mb-6" role="tablist" aria-label="週報期數切換"></div>
 
-    <div id="reports-container">
-      <article id="panel-2026-12-07" class="report-panel ">
-              <div class="bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-8 fx-article">
-                <div style="background-color:#fff1f2;border:1px solid #fda4af;border-left:4px solid #e11d48;border-radius:8px;padding:12px 14px;margin-bottom:18px;font-size:13px;line-height:1.6;color:#881337"><strong>⚠️ AI 生成內容警語：</strong>本報告所有資訊、數據整理與分析內容均為 AI 創造生成，AI 可能會出錯或產生偏差，內容僅供參考，不構成任何投資建議或交易依據，請務必自行查證並審慎評估風險。</div>
-                <h2>【每週外匯與選擇權策略報告】2026年12月7日</h2>
-<p>本週迎來 2026 年壓軸「超級央行與通膨週」（RBA 12/8、Fed 12/9、美國 CPI，以及下週 ECB、BOJ、CBC）。本報告結合美國 11 月非農數據、歐元區 11 月通膨、日媒披露之日本央行升息規劃，以及近 30 日年化歷史波動率（HV），針對各幣別<b>動態調整一年期（1Y）客戶賣出選擇權之履約價（Strike）、EKI 與 AKO 觸發條件</b>。</p>
-
-<h3>一、全球央行政策與總經市場焦點</h3>
-<ul>
-  <li><b>美國（非農意外負成長，仍無阻 12/9 升息預期）：</b>12 月 4 日公布之美國 11 月非農就業減少 <b>6,000 人</b>（遠低於預期 +9.0 萬人，前兩月下修 7.8 萬人），惟失業率降至 <b>4.0%</b>、時薪年增 3.0%（<a href="https://www.stephens.com/uploads/shared/documents/PCG-Docs/Employment/Employment-Report-12-04-26.pdf" target="_blank" rel="noopener noreferrer">Stephens Inc.</a>、<a href="https://rockflow.ai/blog/what-is-the-jobs-report-nonfarm-payrolls" target="_blank" rel="noopener noreferrer">RockFlow AI</a>）。利率期貨仍反映 12 月 9 日 Fed 升息 1 碼（目前利率 <b>3.75%–4.00%</b>）機率達 <b>91%</b>（<a href="https://admiralmarkets.com/education/articles/fundamental-analysys/nonfarm-payrolls-preview-4-december-2026" target="_blank" rel="noopener noreferrer">Admiral Markets</a>），支撐美元續強。</li>
-  <li><b>歐元區（11 月通膨降至 3.7%，12 月升息仍在軌道上）：</b>歐元區 11 月 CPI 年增率初值放緩至 <b>3.7%</b>（預期 3.9%、前值 4.0%）、核心 CPI 降至 <b>2.4%</b>，惟能源通膨仍高達 18.1%（<a href="https://global.morningstar.com/en-nd/economy/eurozone-inflation-slows-more-than-expected-ecb-rate-hike-remains-track" target="_blank" rel="noopener noreferrer">Morningstar</a>、<a href="https://tradingeconomics.com/euro-area/inflation-cpi/news/605935" target="_blank" rel="noopener noreferrer">Trading Economics</a>）。市場仍預期 12 月 17 日 ECB 升息 1 碼，短線強勢美元壓抑 EUR/USD 跌至 <b>1.0829</b>。</li>
-  <li><b>日本（日媒披露 BOJ 計劃 12 月升息至 1.50%，USD/JPY 站上 160）：</b>共同社與路透披露 BOJ 計劃在 12 月 17–18 日將政策利率由 <b>1.25%</b> 調升至 <b>1.50%</b>（<a href="https://www.zaobao.com.sg/en/news/world/bank-japan-plans-raise-policy-rate-1-5-japanese-media" target="_blank" rel="noopener noreferrer">聯合早報</a>、<a href="https://www.ig.com/uk/learn/trading/usd-to-jpy-holds-near-160-as-ueda-signals-a-december-bank-of-japan-rate-hike" target="_blank" rel="noopener noreferrer">IG</a>）。然在 Fed 會議前美債殖利率偏高推升 USD/JPY 突破 160 至 <b>160.80</b>，逼近 7 月 163.99 官方干預警戒帶。</li>
-  <li><b>澳洲（RBA 本週決策）與南非（SARB）：</b>澳幣（現金利率 <b>4.85%</b>）連跌五週後在 <b>0.6576</b> 測試關鍵技術支撐，日線 RSI 超賣，市場靜待 12/8 RBA 決策（<a href="https://www.forex.com/en/news-and-analysis/australian-dollar-short-term-outlook-aud-usd-bears-hammer-critical-support-rba-fed-decisions-loom-12-4-2026/" target="_blank" rel="noopener noreferrer">FOREX.com</a>、<a href="https://www.stonex.com/en-gb/news-and-analysis/australian-dollar-outlook-rba-fed-and-us-cpi-raise-the-stakes-for-aud-usd-2026-12-06/" target="_blank" rel="noopener noreferrer">StoneX</a>）；<a href="https://www.resbank.co.za/en/home/what-we-do/statistics/key-statistics/current-market-rates" target="_blank" rel="noopener noreferrer">SARB</a> 維持 <b>7.25%</b> 高利率，USD/ZAR 持穩於 <b>17.4268</b>。</li>
-  <li><b>台灣（CBC 升息半碼預期升溫，台幣站上 33.07）：</b>台灣央行重貼現率維持 <b>2.00%</b>，合庫金與富邦金首席經濟學家均預期 12 月 17 日可能預防性升息半碼（<a href="https://focustaiwan.tw/business/202612020014" target="_blank" rel="noopener noreferrer">Focus Taiwan</a>、<a href="https://finance.biggo.com/news/46cb1453-ce76-426b-8c0c-0cf8dcf61f9b" target="_blank" rel="noopener noreferrer">BigGo Finance</a>）；惟強勢美元仍推升 USD/TWD 突破 33.00 至 <b>33.0760</b>（<a href="https://wise.com/gb/currency-converter/usd-to-twd-rate/history" target="_blank" rel="noopener noreferrer">Wise</a>）。</li>
-</ul>
-
-<h3>二、主要幣別利率、即期匯率 (Spot) 與歷史波動率 (HV) 總覽</h3>
-<div class="table-wrap"><table>
-  <tr>
-    <th>貨幣對</th>
-    <th>即期匯率 (Spot)</th>
-    <th>週變動 (vs 11/30)</th>
-    <th>官方基準利率 vs 美國</th>
-    <th>近一月 / 一週年化 HV</th>
-    <th>強弱勢評估與支撐 / 壓力</th>
-  </tr>
-  <tr>
-    <td><b>EUR/USD</b></td>
-    <td>1.0829</td>
-    <td>-0.0085 (-85 pips)</td>
-    <td>ECB: 2.25%–2.40%<br>Fed: 3.75%–4.00%</td>
-    <td><span>短線收斂</span><br>1M HV: 5.30% / 1W HV: 2.91%</td>
-    <td><span>緩步下探測試 1.08</span><br>支撐: 1.0780 / 1.0680<br>壓力: 1.0920 / 1.1000</td>
-  </tr>
-  <tr>
-    <td><b>USD/JPY</b></td>
-    <td>160.80</td>
-    <td>+1.3500 (+135 pips)</td>
-    <td>BOJ: 1.25% (12/18看升)<br>Fed: 3.75%–4.00%</td>
-    <td><span>短線波動升溫</span><br>1M HV: 4.82% / 1W HV: 5.25%</td>
-    <td><span>突破 160 / 警戒干預</span><br>支撐: 159.20 / 158.00<br>壓力: 161.50 / 164.00</td>
-  </tr>
-  <tr>
-    <td><b>AUD/USD</b></td>
-    <td>0.6576</td>
-    <td>-0.0059 (-59 pips)</td>
-    <td>RBA: 4.85% (12/8決策)<br>Fed: 3.75%–4.00%</td>
-    <td><span>中高波動</span><br>1M HV: 6.49% / 1W HV: 4.77%</td>
-    <td><span>超賣區測試關鍵支撐</span><br>支撐: 0.6510 / 0.6420<br>壓力: 0.6665 / 0.6720</td>
-  </tr>
-  <tr>
-    <td><b>USD/ZAR</b></td>
-    <td>17.4268</td>
-    <td>+0.0356 (+356 pips)</td>
-    <td>SARB: 7.25%<br>Fed: 3.75%–4.00%</td>
-    <td><span>月度波動仍高</span><br>1M HV: 11.84% / 1W HV: 6.69%</td>
-    <td><span>高檔整理 / 利差護體</span><br>支撐: 17.2000 / 16.9500<br>壓力: 17.6000 / 18.0000</td>
-  </tr>
-  <tr>
-    <td><b>USD/TWD</b></td>
-    <td>33.0760</td>
-    <td>+0.1360 (+1,360 pips)</td>
-    <td>CBC: 2.00%<br>Fed: 3.75%–4.00%</td>
-    <td><span>月波略升 / 週波收斂</span><br>1M HV: 5.58% / 1W HV: 2.90%</td>
-    <td><span>站上 33.00 測試前高</span><br>支撐: 32.8500 / 32.5000<br>壓力: 33.2000 / 33.5000</td>
-  </tr>
-</table></div>
-
-<h3>三、各幣別一年期（1Y）賣出選擇權策略建議（依波動率動態調整）</h3>
-<div class="table-wrap"><table>
-  <tr>
-    <th>貨幣對</th>
-    <th>操作方向與架構</th>
-    <th>動態調整履約價 (Strike)</th>
-    <th>動態 EKI 觸發價位 (歐式到期生效)</th>
-    <th>動態 AKO 觸發價位 (美式觸及失效)</th>
-    <th>波動率與技術面設定依據</th>
-  </tr>
-  <tr>
-    <td><b>EUR/USD</b><br>(Spot: 1.0829)</td>
-    <td>結構型 (AKO+EKI)<br><b>賣出 1Y EUR Put</b><br>(Short EUR Put / USD Call)</td>
-    <td><b>1.0660</b><br>(OTM -169 pips / -1.56%)</td>
-    <td><b>1.0280</b><br>(Spot - 549 pips / -5.07%)</td>
-    <td><b>1.1010</b><br>(Spot + 181 pips / +1.67%)</td>
-    <td>1M HV 維持 5.30% 且現貨緩跌至 1.0829，同步下調 Strike 至 1.0660、EKI 退守至 1.0280 (-549 pips，約 0.95 倍 1M HV) 防範 Fed 決策衝擊；趁 1W HV 收斂至 2.91% 將 AKO 設於 1.1010 捕捉 ECB 升息反彈。</td>
-  </tr>
-  <tr>
-    <td><b>USD/JPY</b><br>(Spot: 160.80)</td>
-    <td>結構型 (AKO+EKI)<br><b>賣出 1Y USD Call</b><br>(Short USD Call / JPY Put)</td>
-    <td><b>162.80</b><br>(OTM +200 pips / +1.24%)</td>
-    <td><b>167.50</b><br>(Spot + 670 pips / +4.17%)</td>
-    <td><b>158.20</b><br>(Spot - 260 pips / -1.62%)</td>
-    <td>現貨突破 160 至 160.80 且 1W HV 升至 5.25%，將 Strike 上調至 162.80、EKI 外推至 167.50 (+670 pips，遠高於 7 月干預前高 163.99)；考量 BOJ 12/18 升息與干預風險，AKO 設於 158.20 提前鎖利。</td>
-  </tr>
-  <tr>
-    <td><b>AUD/USD</b><br>(Spot: 0.6576)</td>
-    <td>結構型 (AKO+EKI)<br><b>賣出 1Y AUD Put</b><br>(Short AUD Put / USD Call)</td>
-    <td><b>0.6420</b><br>(OTM -156 pips / -2.37%)</td>
-    <td><b>0.6080</b><br>(Spot - 496 pips / -7.54%)</td>
-    <td><b>0.6750</b><br>(Spot + 174 pips / +2.65%)</td>
-    <td>1M HV 處於 6.49% 中高水準且日線超賣，RBA 與 Fed 會議前賣 Put 權利金優渥；將 Strike 下調至 0.6420 技術支撐、EKI 設於 0.6080 (-7.54% 緩衝)，AKO 設於 0.6750 迎接超跌反彈。</td>
-  </tr>
-  <tr>
-    <td><b>USD/ZAR</b><br>(Spot: 17.4268)</td>
-    <td>結構型 (AKO+EKI)<br><b>賣出 1Y USD Call</b><br>(Short USD Call / ZAR Put)</td>
-    <td><b>17.9000</b><br>(OTM +0.4732 ZAR / +2.72%)</td>
-    <td><b>18.8000</b><br>(Spot + 1.3732 ZAR / +7.88%)</td>
-    <td><b>16.9000</b><br>(Spot - 0.5268 ZAR / -3.02%)</td>
-    <td>雖 1W HV 回落至 6.69%，但 1M HV 仍高達 11.84%；維持 +7.88% 之寬幅 EKI 防線 (18.8000) 搭配 17.9000 Strike，兼具 7.25% 利差與高波動權利金收益，回測 16.9000 即提前出場。</td>
-  </tr>
-  <tr>
-    <td><b>USD/TWD</b><br>(Spot: 33.0760)</td>
-    <td>標準香草選擇權<br><b>(1Y Vanilla Only)</b><br>1. 出口商：Short USD Call<br>2. 進口商：Short USD Put</td>
-    <td colspan="3"><b>無障礙條件（站上 33.00 關卡動態上調履約價）</b><br>
-    • <b>出口商 Short 1Y USD Call 履約價：33.90 – 34.30</b>（較上週上調 0.10 元，Spot +0.82 ~ +1.22 元 / +2.5% ~ +3.7%）<br>
-    • <b>進口商 Short 1Y USD Put 履約價：32.25 – 32.55</b>（較上週上調 0.10 元，Spot -0.53 ~ -0.83 元 / -1.6% ~ -2.5%）</td>
-    <td>隨現貨站上 33.0760 且 1M HV 達 5.58%，出口商上調 Call Strike 至 33.90 以上避開前高壓力區並鎖定優渥結匯價；進口商於近期低點 32.76 下方賣 Put 降低購匯成本。</td>
-  </tr>
-</table></div>
-
-<div class="risk-box">
-  <b>風險提醒：</b> 本週適逢澳洲（RBA）、美國（FOMC）利率決策與美國 CPI 公布，匯市短線跳空風險升高。賣出選擇權為有限收益（收取權利金）與承擔市場逆向大幅波動風險之衍生品交易，若到期匯率穿透履約價或觸發 EKI 生效，客戶須履行交割義務或承擔追繳保證金風險。請依據客戶風險承受等級審慎推介。
-</div>
-              </div>
-              <div class="mt-6 flex items-center justify-between gap-3">
-                <span></span>
-                <button type="button" onclick="selectReport('2026-11-30')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition">較舊一期 (2026/11/30) →</button>
-              </div>
-            </article><article id="panel-2026-11-30" class="report-panel hidden">
-              <div class="bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-8 fx-article">
-                <div style="background-color:#fff1f2;border:1px solid #fda4af;border-left:4px solid #e11d48;border-radius:8px;padding:12px 14px;margin-bottom:18px;font-size:13px;line-height:1.6;color:#881337"><strong>⚠️ AI 生成內容警語：</strong>本報告所有資訊、數據整理與分析內容均為 AI 創造生成，AI 可能會出錯或產生偏差，內容僅供參考，不構成任何投資建議或交易依據，請務必自行查證並審慎評估風險。</div>
-                <h2>【每週外匯與選擇權策略報告】2026年11月30日</h2>
-<p>本週報告結合美國 10 月 PCE 通膨數據、日本東京 11 月 CPI、澳洲 10 月通膨大幅跳升，以及 <a href="https://vlab.stern.nyu.edu/volatility" target="_blank" rel="noopener noreferrer">NYU Stern V-Lab</a> 最新市場波動率數據，針對各幣別<b>動態調整一年期（1Y）客戶賣出選擇權之履約價（Strike）、EKI 與 AKO 觸發條件</b>。</p>
-
-<h3>一、全球央行政策與總經市場焦點</h3>
-<ul>
-  <li><b>美國（核心 PCE 升至 3.3%，12 月升息已充分定價）：</b>11 月 25 日公布之美國 10 月 PCE 物價指數年增 <b>3.8%</b>（月增 0.32%），聯準會最關注的核心 PCE 年增率升至 <b>3.3%</b>（高於預期 3.2% 及前值 3.1%，<a href="https://www.morningstar.com/economy/october-pce-report-pce-inflation-index-up-38-line-with-expectations" target="_blank" rel="noopener noreferrer">Morningstar</a>）。搭配 Q3 GDP 年化成長 4.3%，市場已完全定價 12 月升息 1 碼（目前利率 <b>3.75%–4.00%</b>），並開始反映明年 1 月再升息之預期（<a href="https://www.stonex.com/en-gb/news-and-analysis/eur-usd-recovers-as-markets-fully-price-in-fed-hike/" target="_blank" rel="noopener noreferrer">StoneX</a>）。</li>
-  <li><b>歐元區（ECB）與日本（BOJ 干預警戒）：</b>市場靜待歐元區 11 月 CPI 初值與拉加德演說，EUR/USD 受強勢美元壓抑回測 <b>1.0914</b>；日本方面，東京 11 月核心 CPI 年增 <b>2.9%</b> 略低於預期 3.0%（<a href="https://www.mitrade.com/au/insights/news/live-news/article-1-2281050-20261127" target="_blank" rel="noopener noreferrer">Mitrade</a>），惟 BOJ 鷹派理事田村直樹釋出加速升息訊號且財務大臣片山五月警示單邊急貶，使 USD/JPY 在 <b>159.45</b> 附近徘徊於 160.00 干預警戒線前。</li>
-  <li><b>澳洲（10 月 CPI 躍升至 4.9%）與南非（SARB）：</b><a href="https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release" target="_blank" rel="noopener noreferrer">ABS</a> 於 11 月 25 日公布澳洲 10 月 CPI 年增率跳升至 <b>4.9%</b>（前值 4.3%）、截尾均值升至 <b>3.8%</b>，強化 RBA 維持 <b>4.85%</b> 高利率之立場，助 AUD/USD 止穩於 <b>0.6635</b>；南非維持 <b>7.25%</b> 高利率，隨美元漲勢喘息，USD/ZAR 自 17.54 高點回落至 <b>17.3912</b>，惟 1Y 波動率仍高達 14.61%。</li>
-  <li><b>台灣（CBC）：</b>台灣央行維持重貼現率 <b>2.00%</b>，上週三（11/25）USD/TWD 一度急升測試 <b>33.1890</b>，隨後在出口商高檔拋匯與央行調節下回落至 <b>32.9400</b>。</li>
-</ul>
-
-<h3>二、主要幣別利率、即期匯率 (Spot) 與波動率 (Volatility) 總覽</h3>
-<div class="table-wrap"><table>
-  <tr>
-    <th>貨幣對</th>
-    <th>即期匯率 (Spot)</th>
-    <th>週變動 (vs 11/23)</th>
-    <th>官方基準利率 vs 美國</th>
-    <th>市場波動率水準 (1M / 1Y)</th>
-    <th>強弱勢評估與支撐 / 壓力</th>
-  </tr>
-  <tr>
-    <td><b>EUR/USD</b></td>
-    <td>1.0914</td>
-    <td>-0.0067 (-67 pips)</td>
-    <td>ECB: 2.25%–2.40%<br>Fed: 3.75%–4.00%</td>
-    <td><span>波動溫和上揚</span><br>1M: 5.09% / 1Y: 5.76%<br>(<a href="https://vlab.stern.nyu.edu/volatility/VOL.USDEUR%3AFOREX-R.GARCH" target="_blank" rel="noopener noreferrer">V-Lab GARCH</a>)</td>
-    <td><span>緩步盤跌測試 1.09</span><br>支撐: 1.0850 / 1.0750<br>壓力: 1.1000 / 1.1100</td>
-  </tr>
-  <tr>
-    <td><b>USD/JPY</b></td>
-    <td>159.45</td>
-    <td>+0.5400 (+54 pips)</td>
-    <td>BOJ: 1.25%<br>Fed: 3.75%–4.00%</td>
-    <td><span>短線收斂 / 長期偏高</span><br>1M: 5.09% / 1Y: 7.08%<br>(<a href="https://vlab.stern.nyu.edu/volatility/VOL.USDJPY%3AFOREX-R.GARCH" target="_blank" rel="noopener noreferrer">V-Lab GARCH</a>)</td>
-    <td><span>逼近 160 干預警戒</span><br>支撐: 158.50 / 157.00<br>壓力: 160.00 / 161.50</td>
-  </tr>
-  <tr>
-    <td><b>AUD/USD</b></td>
-    <td>0.6635</td>
-    <td>-0.0010 (-10 pips)</td>
-    <td>RBA: 4.85%<br>Fed: 3.75%–4.00%</td>
-    <td><span>高波動續揚</span><br>1M: 7.77% / 1Y: 8.46%<br>(<a href="https://vlab.stern.nyu.edu/volatility/VOL.AUD%3AFOREX-R.GARCH" target="_blank" rel="noopener noreferrer">V-Lab GARCH</a>)</td>
-    <td><span>高通膨支撐低檔築底</span><br>支撐: 0.6580 / 0.6480<br>壓力: 0.6720 / 0.6830</td>
-  </tr>
-  <tr>
-    <td><b>USD/ZAR</b></td>
-    <td>17.3912</td>
-    <td>-0.1003 (-1,003 pips)</td>
-    <td>SARB: 7.25%<br>Fed: 3.75%–4.00%</td>
-    <td><span>極高波動持續</span><br>1M: 12.27% / 1Y: 14.61%<br>(<a href="https://vlab.stern.nyu.edu/volatility/VOL.USDZAR%3AFOREX-R.GARCH" target="_blank" rel="noopener noreferrer">V-Lab GARCH</a>)</td>
-    <td><span>高檔回測支撐 / ZAR反彈</span><br>支撐: 17.1000 / 16.8500<br>壓力: 17.6000 / 17.9500</td>
-  </tr>
-  <tr>
-    <td><b>USD/TWD</b></td>
-    <td>32.9400</td>
-    <td>-0.0161 (-161 pips)</td>
-    <td>CBC: 2.00%<br>Fed: 3.75%–4.00%</td>
-    <td><span>模型低波 / 現貨振幅大</span><br>1M: 4.18% / 1Y: 4.87%<br>(<a href="https://vlab.stern.nyu.edu/volatility/VOL.USDTWD%3AFOREX-R.AGARCH" target="_blank" rel="noopener noreferrer">V-Lab AGARCH</a>)</td>
-    <td><span>測試 33.19 後拉回整理</span><br>支撐: 32.7000 / 32.4000<br>壓力: 33.2000 / 33.5000</td>
-  </tr>
-</table></div>
-
-<h3>三、各幣別一年期（1Y）賣出選擇權策略建議（依波動率動態調整）</h3>
-<div class="table-wrap"><table>
-  <tr>
-    <th>貨幣對</th>
-    <th>操作方向與架構</th>
-    <th>動態調整履約價 (Strike)</th>
-    <th>動態 EKI 觸發價位 (歐式到期生效)</th>
-    <th>動態 AKO 觸發價位 (美式觸及失效)</th>
-    <th>波動率與技術面設定依據</th>
-  </tr>
-  <tr>
-    <td><b>EUR/USD</b><br>(Spot: 1.0914)</td>
-    <td>結構型 (AKO+EKI)<br><b>賣出 1Y EUR Put</b><br>(Short EUR Put / USD Call)</td>
-    <td><b>1.0740</b><br>(OTM -174 pips / -1.59%)</td>
-    <td><b>1.0360</b><br>(Spot - 554 pips / -5.08%)</td>
-    <td><b>1.1100</b><br>(Spot + 186 pips / +1.70%)</td>
-    <td>現貨緩跌至 1.0914 且 1Y Vol 升至 5.76%，同步將 Strike 下調至 1.0740、EKI 退守至 1.0360 (約 0.88 個標準差)；AKO 設於 1.1100 整數壓力位，把握 Fed 升息定價後反彈敲出鎖利。</td>
-  </tr>
-  <tr>
-    <td><b>USD/JPY</b><br>(Spot: 159.45)</td>
-    <td>結構型 (AKO+EKI)<br><b>賣出 1Y USD Call</b><br>(Short USD Call / JPY Put)</td>
-    <td><b>161.50</b><br>(OTM +205 pips / +1.29%)</td>
-    <td><b>166.20</b><br>(Spot + 675 pips / +4.23%)</td>
-    <td><b>156.90</b><br>(Spot - 255 pips / -1.60%)</td>
-    <td>現貨重返 159.45 逼近 160 干預警戒且 1Y Vol 達 7.08%，將 Strike 上調至 161.50、EKI 外推至 166.20 (+675 pips)；若官方干預或 BOJ 12 月升息使匯價回測 156.90 即提前落袋。</td>
-  </tr>
-  <tr>
-    <td><b>AUD/USD</b><br>(Spot: 0.6635)</td>
-    <td>結構型 (AKO+EKI)<br><b>賣出 1Y AUD Put</b><br>(Short AUD Put / USD Call)</td>
-    <td><b>0.6460</b><br>(OTM -175 pips / -2.64%)</td>
-    <td><b>0.6090</b><br>(Spot - 545 pips / -8.21%)</td>
-    <td><b>0.6830</b><br>(Spot + 195 pips / +2.94%)</td>
-    <td>1M/1Y 波動率升至 7.77%/8.46%，且澳洲 10 月 CPI 跳升至 4.9% 支撐 RBA 高息底部，賣 Put 權利金優渥；EKI 擴大至 -545 pips (0.6090，逾 8.2% 緩衝)，AKO 設於 0.6830。</td>
-  </tr>
-  <tr>
-    <td><b>USD/ZAR</b><br>(Spot: 17.3912)</td>
-    <td>結構型 (AKO+EKI)<br><b>賣出 1Y USD Call</b><br>(Short USD Call / ZAR Put)</td>
-    <td><b>17.9000</b><br>(OTM +0.5088 ZAR / +2.93%)</td>
-    <td><b>18.8500</b><br>(Spot + 1.4588 ZAR / +8.39%)</td>
-    <td><b>16.8500</b><br>(Spot - 0.5412 ZAR / -3.11%)</td>
-    <td>1Y 波動率仍高達 14.61% (模型持續性 1.000)，維持 +8.39% 的寬幅 EKI 防線 (18.8500) 搭配 17.9000 Strike，兼具 7.25% 高利差與高波動權利金收益；回測 16.8500 即提前出場。</td>
-  </tr>
-  <tr>
-    <td><b>USD/TWD</b><br>(Spot: 32.9400)</td>
-    <td>標準香草選擇權<br><b>(1Y Vanilla Only)</b><br>1. 出口商：Short USD Call<br>2. 進口商：Short USD Put</td>
-    <td colspan="3"><b>無障礙條件（維持高檔防禦履約價區間）</b><br>
-    • <b>出口商 Short 1Y USD Call 履約價：33.80 – 34.20</b>（Spot +0.86 ~ +1.26 元 / +2.6% ~ +3.8%）<br>
-    • <b>進口商 Short 1Y USD Put 履約價：32.15 – 32.45</b>（Spot -0.49 ~ -0.79 元 / -1.5% ~ -2.4%）</td>
-    <td>上週現貨一度測試 33.1890 後隨即湧現拋匯賣壓回穩至 32.94；出口商於 33.80 上方賣 Call 可防範短線突波並鎖定高檔結匯目標，進口商於 32.50 支撐下方賣 Put 降低購匯成本。</td>
-  </tr>
-</table></div>
-
-<div class="risk-box">
-  <b>風險提醒：</b> 賣出選擇權為有限收益（收取權利金）與承擔市場逆向大幅波動風險之衍生品交易。目前南非幣與澳幣波動率仍處高檔，雖已動態拉寬 EKI 與 Strike 防守距離，若市場發生極端事件導致到期匯率穿透履約價或觸發 EKI 生效，客戶仍須履行交割義務或承擔追繳保證金風險。請依據客戶風險承受等級審慎推介。
-</div>
-              </div>
-              <div class="mt-6 flex items-center justify-between gap-3">
-                <button type="button" onclick="selectReport('2026-12-07')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition">← 較新一期 (2026/12/07)</button>
-                <button type="button" onclick="selectReport('2026-11-23')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition">較舊一期 (2026/11/23) →</button>
-              </div>
-            </article><article id="panel-2026-11-23" class="report-panel hidden">
-              <div class="bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-8 fx-article">
-                <div style="background-color:#fff1f2;border:1px solid #fda4af;border-left:4px solid #e11d48;border-radius:8px;padding:12px 14px;margin-bottom:18px;font-size:13px;line-height:1.6;color:#881337"><strong>⚠️ AI 生成內容警語：</strong>本報告所有資訊、數據整理與分析內容均為 AI 創造生成，AI 可能會出錯或產生偏差，內容僅供參考，不構成任何投資建議或交易依據，請務必自行查證並審慎評估風險。</div>
-                <h2>【每週外匯與選擇權策略報告】2026年11月23日</h2>
-<p>本週報告結合聯準會（Fed）10 月 FOMC 會議紀要、南非央行（SARB）11 月利率決策、日本央行（BOJ）總裁植田和男最新談話，以及 <a href="https://vlab.stern.nyu.edu/volatility" target="_blank" rel="noopener noreferrer">NYU Stern V-Lab</a> 最新市場波動率數據，針對各幣別<b>動態調整一年期（1Y）客戶賣出選擇權之履約價（Strike）、EKI 與 AKO 觸發條件</b>。</p>
-
-<h3>一、全球央行政策與總經市場焦點</h3>
-<ul>
-  <li><b>美國（FOMC 紀要偏鷹，支撐美元續強）：</b>11 月 18 日公布之 10 月 27–28 日 FOMC 會議紀要（<a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm" target="_blank" rel="noopener noreferrer">Federal Reserve</a>、<a href="https://tradingeconomics.com/united-states/interest-rate" target="_blank" rel="noopener noreferrer">Trading Economics</a>）顯示，幾乎所有官員認為需進一步升息（目前利率 <b>3.75%–4.00%</b>）以確保通膨回落至 2%，部分與會者甚至不排除若通膨不利則考慮升息逾 1 碼，強化 12 月升息預期，本週焦點轉向美國 PCE 物價指數。</li>
-  <li><b>歐元區（ECB）與日本（BOJ）：</b>儘管 <a href="https://ecb-watch.eu/" target="_blank" rel="noopener noreferrer">ECB Watch Tool</a> 顯示市場定價 12 月 17 日歐央升息機率達 <b>92%</b>（拉加德總裁 11/20 發表政策演說，<a href="https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261120~e52bcc4db2.en.html" target="_blank" rel="noopener noreferrer">ECB</a>），EUR/USD 仍受強勢美元壓抑跌破 1.1000 至 <b>1.0981</b>；日本方面，植田和男於 11 月 19 日重申將持續升息（<a href="https://www.nippon.com/en/articles/-/57708" target="_blank" rel="noopener noreferrer">Nippon.com</a>、<a href="https://investinglive.com/central-banks/ueda-keeps-december-hike-in-play-as-boj-wants-inflation-anchored-around-2/" target="_blank" rel="noopener noreferrer">InvestingLive</a>），12 月升息預期升溫促 USD/JPY 自 160 關前拉回至 <b>158.91</b>（<a href="https://www.stonex.com/en-gb/news-and-analysis/usd-jpy-outlook-yen-strength-builds-as-carry-trades-come-under-threat-2026-11-20/" target="_blank" rel="noopener noreferrer">StoneX</a>）。</li>
-  <li><b>南非（SARB 4 比 3 維持利率於 7.25%）與澳洲（RBA）：</b><a href="https://www.resbank.co.za/en/home/what-we-do/monetary-policy" target="_blank" rel="noopener noreferrer">SARB</a> 於 11 月 19 日以 4 比 3 決議維持基準利率於 <b>7.25%</b> 不變（3 名委員支持升息 25 bps，<a href="https://admiralmarkets.com/analytics/traders-blog/sarb-interest-rate-decision-november-2026" target="_blank" rel="noopener noreferrer">Admiral Markets</a>），引發 USD/ZAR 週線急漲 <b>3.15%</b> 突破 17.49 且 1Y 波動率飆至 14.86%；澳洲雖維持 <b>4.85%</b> 高利率，但利率期貨轉向定價 2027 年降息至 4.25%（<a href="https://www.forex.com/ie/news-and-analysis/aud-usd-outlook-macro-forces-collide-ahead-of-us-au-inflation/" target="_blank" rel="noopener noreferrer">FOREX.com</a>），拖累 AUD/USD 續跌至 <b>0.6645</b>。</li>
-  <li><b>台灣（CBC）：</b>台灣央行維持重貼現率 <b>2.00%</b>（<a href="https://tradingeconomics.com/taiwan/interest-rate" target="_blank" rel="noopener noreferrer">Trading Economics</a>），本週 USD/TWD 盤中一度觸及 33.0263，惟 33.00 上方出口商拋匯與央行調節力道仍在，終場收在 <b>32.9561</b>。</li>
-</ul>
-
-<h3>二、主要幣別利率、即期匯率 (Spot) 與波動率 (Volatility) 總覽</h3>
-<div class="table-wrap"><table>
-  <tr>
-    <th>貨幣對</th>
-    <th>即期匯率 (Spot)</th>
-    <th>週變動 (vs 11/16)</th>
-    <th>官方基準利率 vs 美國</th>
-    <th>市場波動率水準 (1M / 1Y)</th>
-    <th>強弱勢評估與支撐 / 壓力</th>
-  </tr>
-  <tr>
-    <td><b>EUR/USD</b></td>
-    <td>1.0981</td>
-    <td>-0.0042 (-42 pips)</td>
-    <td>ECB: 2.25%–2.40%<br>Fed: 3.75%–4.00%</td>
-    <td><span>波動微降</span><br>1M: 5.00% / 1Y: 5.70%<br>(<a href="https://vlab.stern.nyu.edu/volatility/VOL.USDEUR%3AFOREX-R.GARCH" target="_blank" rel="noopener noreferrer">V-Lab GARCH</a>)</td>
-    <td><span>失守 1.10 偏弱整理</span><br>支撐: 1.0950 / 1.0850<br>壓力: 1.1050 / 1.1150</td>
-  </tr>
-  <tr>
-    <td><b>USD/JPY</b></td>
-    <td>158.91</td>
-    <td>-0.8000 (-80 pips)</td>
-    <td>BOJ: 1.25%<br>Fed: 3.75%–4.00%</td>
-    <td><span>長天期偏高</span><br>1M: 5.36% / 1Y: 7.18%<br>(<a href="https://vlab.stern.nyu.edu/volatility/VOL.USDJPY%3AFOREX-R.GARCH" target="_blank" rel="noopener noreferrer">V-Lab GARCH</a>)</td>
-    <td><span>160 關前受阻回檔</span><br>支撐: 158.00 / 156.50<br>壓力: 159.80 / 160.50</td>
-  </tr>
-  <tr>
-    <td><b>AUD/USD</b></td>
-    <td>0.6645</td>
-    <td>-0.0121 (-121 pips)</td>
-    <td>RBA: 4.85%<br>Fed: 3.75%–4.00%</td>
-    <td><span>維持高波動</span><br>1M: 7.53% / 1Y: 8.36%<br>(<a href="https://vlab.stern.nyu.edu/volatility/VOL.AUD%3AFOREX-R.GARCH" target="_blank" rel="noopener noreferrer">V-Lab GARCH</a>)</td>
-    <td><span>降息預期壓抑回測</span><br>支撐: 0.6600 / 0.6500<br>壓力: 0.6750 / 0.6850</td>
-  </tr>
-  <tr>
-    <td><b>USD/ZAR</b></td>
-    <td>17.4915</td>
-    <td>+0.5336 (+5,336 pips)</td>
-    <td>SARB: 7.25% (4-3 按兵不動)<br>Fed: 3.75%–4.00%</td>
-    <td><span>波動率急飆</span><br>1M: 12.58% / 1Y: 14.86%<br>(<a href="https://vlab.stern.nyu.edu/volatility/VOL.USDZAR%3AFOREX-R.GARCH" target="_blank" rel="noopener noreferrer">V-Lab GARCH</a>)</td>
-    <td><span>ZAR 急貶 / 極端高波</span><br>支撐: 17.2000 / 16.9500<br>壓力: 17.6500 / 18.0000</td>
-  </tr>
-  <tr>
-    <td><b>USD/TWD</b></td>
-    <td>32.9561</td>
-    <td>+0.0317 (+317 pips)</td>
-    <td>CBC: 2.00%<br>Fed: 3.75%–4.00%</td>
-    <td><span>低波動震盪</span><br>1M: 4.18% / 1Y: 4.87%<br>(<a href="https://vlab.stern.nyu.edu/volatility/VOL.USDTWD%3AFOREX-R.AGARCH" target="_blank" rel="noopener noreferrer">V-Lab AGARCH</a>)</td>
-    <td><span>33.00 關前狹幅整理</span><br>支撐: 32.7500 / 32.4000<br>壓力: 33.0500 / 33.4000</td>
-  </tr>
-</table></div>
-
-<h3>三、各幣別一年期（1Y）賣出選擇權策略建議（依波動率動態調整）</h3>
-<div class="table-wrap"><table>
-  <tr>
-    <th>貨幣對</th>
-    <th>操作方向與架構</th>
-    <th>動態調整履約價 (Strike)</th>
-    <th>動態 EKI 觸發價位 (歐式到期生效)</th>
-    <th>動態 AKO 觸發價位 (美式觸及失效)</th>
-    <th>波動率與技術面設定依據</th>
-  </tr>
-  <tr>
-    <td><b>EUR/USD</b><br>(Spot: 1.0981)</td>
-    <td>結構型 (AKO+EKI)<br><b>賣出 1Y EUR Put</b><br>(Short EUR Put / USD Call)</td>
-    <td><b>1.0800</b><br>(OTM -181 pips / -1.65%)</td>
-    <td><b>1.0420</b><br>(Spot - 561 pips / -5.11%)</td>
-    <td><b>1.1160</b><br>(Spot + 179 pips / +1.63%)</td>
-    <td>匯價失守 1.10 關卡，Strike 下移至 1.0800、EKI 設於 1.0420 (約 0.90 個標準差) 防範下探；因 1M/1Y Vol 微降至 5.00%/5.70%，AKO 收斂至 +179 pips (1.1160) 提升反彈敲出鎖利機會。</td>
-  </tr>
-  <tr>
-    <td><b>USD/JPY</b><br>(Spot: 158.91)</td>
-    <td>結構型 (AKO+EKI)<br><b>賣出 1Y USD Call</b><br>(Short USD Call / JPY Put)</td>
-    <td><b>161.00</b><br>(OTM +209 pips / +1.32%)</td>
-    <td><b>165.80</b><br>(Spot + 689 pips / +4.34%)</td>
-    <td><b>156.40</b><br>(Spot - 251 pips / -1.58%)</td>
-    <td>1Y 波動率維持 7.18% 且本週面臨美國 PCE 變數，EKI 保留 +689 pips (165.80) 寬鬆防線；隨 BOJ 12 月升息機率上升，AKO 設於 156.40 (-251 pips) 捕捉日圓轉強行情。</td>
-  </tr>
-  <tr>
-    <td><b>AUD/USD</b><br>(Spot: 0.6645)</td>
-    <td>結構型 (AKO+EKI)<br><b>賣出 1Y AUD Put</b><br>(Short AUD Put / USD Call)</td>
-    <td><b>0.6480</b><br>(OTM -165 pips / -2.48%)</td>
-    <td><b>0.6120</b><br>(Spot - 525 pips / -7.90%)</td>
-    <td><b>0.6840</b><br>(Spot + 195 pips / +2.93%)</td>
-    <td>1M 波動率維持 7.53%、1Y 達 8.36%，逢低賣 Put 權利金豐厚；隨現貨跌破 0.67 關卡，Strike 下移至 0.6480、EKI 退守至 0.6120 (近 8% 緩衝)，AKO 設於 0.6840 捕捉空頭回補。</td>
-  </tr>
-  <tr>
-    <td><b>USD/ZAR</b><br>(Spot: 17.4915)</td>
-    <td>結構型 (AKO+EKI)<br><b>賣出 1Y USD Call</b><br>(Short USD Call / ZAR Put)</td>
-    <td><b>18.0000</b><br>(OTM +0.5085 ZAR / +2.91%)</td>
-    <td><b>19.0000</b><br>(Spot + 1.5085 ZAR / +8.62%)</td>
-    <td><b>16.9500</b><br>(Spot - 0.5415 ZAR / -3.10%)</td>
-    <td>SARB 維持利率引發 USD/ZAR 急漲 3.15% 且 1Y Vol 飆至 14.86%；依極端波動比例將 Strike 上移至 18.0000、EKI 外推至 19.0000 (+15,085 pips / +8.62% 緩衝)，回測 16.9500 即提前出場鎖利。</td>
-  </tr>
-  <tr>
-    <td><b>USD/TWD</b><br>(Spot: 32.9561)</td>
-    <td>標準香草選擇權<br><b>(1Y Vanilla Only)</b><br>1. 出口商：Short USD Call<br>2. 進口商：Short USD Put</td>
-    <td colspan="3"><b>無障礙條件（貼近 33.00 關卡微幅上調履約價）</b><br>
-    • <b>出口商 Short 1Y USD Call 履約價：33.80 – 34.20</b>（較上週微調 +0.05 元，Spot +0.84 ~ +1.24 元 / +2.5% ~ +3.8%）<br>
-    • <b>進口商 Short 1Y USD Put 履約價：32.15 – 32.45</b>（較上週微調 +0.05 元，Spot -0.51 ~ -0.81 元 / -1.5% ~ -2.4%）</td>
-    <td>現貨緊貼 33.00 關卡但波動率仍低（1Y 4.87%），出口商於 33.80 上方賣 Call 可鎖定高檔結匯目標並賺取權利金；進口商於 32.50 支撐下方賣 Put 降低購匯成本。</td>
-  </tr>
-</table></div>
-
-<div class="risk-box">
-  <b>風險提醒：</b> 賣出選擇權為有限收益（收取權利金）與承擔市場逆向大幅波動風險之衍生品交易。本週南非幣與澳幣波動率仍處高檔，雖已動態拉寬 EKI 與 Strike 防守距離，若市場發生極端事件導致到期匯率穿透履約價或觸發 EKI 生效，客戶仍須履行交割義務或承擔追繳保證金風險。請依據客戶風險承受等級審慎推介。
-</div>
-              </div>
-              <div class="mt-6 flex items-center justify-between gap-3">
-                <button type="button" onclick="selectReport('2026-11-30')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition">← 較新一期 (2026/11/30)</button>
-                <button type="button" onclick="selectReport('2026-11-09')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition">較舊一期 (2026/11/09) →</button>
-              </div>
-            </article><article id="panel-2026-11-09" class="report-panel hidden">
-              <div class="bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-8 fx-article">
-                <div style="background-color:#fff1f2;border:1px solid #fda4af;border-left:4px solid #e11d48;border-radius:8px;padding:12px 14px;margin-bottom:18px;font-size:13px;line-height:1.6;color:#881337"><strong>⚠️ AI 生成內容警語：</strong>本報告所有資訊、數據整理與分析內容均為 AI 創造生成，AI 可能會出錯或產生偏差，內容僅供參考，不構成任何投資建議或交易依據，請務必自行查證並審慎評估風險。</div>
-                <h2>【每週外匯與選擇權策略報告】2026年11月9日</h2>
-<p>本週報告結合美國 10 月非農就業數據（NFP）、美國期中選舉後市場反應、澳洲央行（RBA）11 月升息決策，以及 <a href="https://vlab.stern.nyu.edu/volatility" target="_blank" rel="noopener noreferrer">NYU Stern V-Lab</a> 最新市場波動率變化，針對各幣別<b>動態調整一年期（1Y）客戶賣出選擇權之履約價（Strike）、EKI 與 AKO 觸發條件</b>。</p>
-
-<h3>一、全球央行政策與總經市場焦點</h3>
-<ul>
-  <li><b>美國（Fed 與非農就業超預期）：</b>11 月 6 日公布之美國 10 月非農就業人數（NFP）大增 <b>16.5 萬人</b>，遠超市場預期的 6.5 萬人並創 5 月以來最大增幅（<a href="https://tradingeconomics.com/united-states/non-farm-payrolls" target="_blank" rel="noopener noreferrer">Trading Economics</a>、<a href="https://forexfundamentals.com/economic-calendar/nfp/2026-11-06" target="_blank" rel="noopener noreferrer">Forex Fundamentals</a>）。配合美國期中選舉結果底定（<a href="https://www.stonex.com/en/insights/jobs-report-vs-midterms-in-the-fight-to-steer-gold-and-the-dollar/" target="_blank" rel="noopener noreferrer">StoneX</a>），強勁數據鞏固聯準會（目前基準利率 <b>3.75%–4.00%</b>，<a href="https://www.schwab.com/learn/story/fomc-meeting" target="_blank" rel="noopener noreferrer">Charles Schwab</a>）12 月鷹派立場，推升美元週五轉強。</li>
-  <li><b>澳洲央行（RBA 升息 1 碼至 4.85%）：</b><a href="https://www.rba.gov.au/statistics/cash-rate/" target="_blank" rel="noopener noreferrer">RBA</a> 於 11 月 3 日以 6 比 3 分裂投票決議升息 25 bps 至 <b>4.85%</b>，為今年第五度升息（<a href="https://www.commbank.com.au/articles/newsroom/2026/11/commbank-november-rba-cash-rate-increase-analysis.html" target="_blank" rel="noopener noreferrer">CommBank</a>、<a href="https://www.theguardian.com/australia-news/2026/nov/03/rba-interest-rates-decision-cash-rate-november-reserve-bank-australia" target="_blank" rel="noopener noreferrer">The Guardian</a>）。惟市場解讀 RBA 短期將暫停升息，引發澳幣「利多出盡」回測 0.6888，同時波動率顯著攀升。</li>
-  <li><b>歐元區（ECB）與日本（BOJ）：</b><a href="https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html" target="_blank" rel="noopener noreferrer">ECB</a> 維持存款機制利率 <b>2.25%</b>、主要再融資利率 <b>2.40%</b>，貨幣市場定價 12 月約有 65% 升息機率（<a href="https://www.fxstreet.com/analysis/week-ahead-nonfarm-payrolls-and-us-midterm-elections-take-center-stage-202610301019" target="_blank" rel="noopener noreferrer">FXStreet</a>）；<a href="https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf" target="_blank" rel="noopener noreferrer">BOJ</a> 維持短期政策利率 <b>1.25%</b>，強勁美非農帶動 USD/JPY 重返 158.22。</li>
-  <li><b>南非（SARB）與台灣（CBC）：</b><a href="https://www.resbank.co.za/en/home/publications/publication-detail-pages/statements/monetary-policy-statements/2026/september" target="_blank" rel="noopener noreferrer">SARB</a> 維持政策利率 <b>7.25%</b>，金價走揚與高息吸引買盤使 USD/ZAR 回落至 16.5001，但 1Y 波動率飆升至 12.23%；<a href="https://www.cbc.gov.tw/en/cp-448-192883-c5fa1-2.html" target="_blank" rel="noopener noreferrer">台灣央行</a> 維持重貼現率 <b>2.00%</b>，針對本週 USD/TWD 盤中衝高至 33.1093，央行放寬出口商拋匯限制以提供美元流動性（<a href="https://www.taipeitimes.com/News/front/archives/2026/11/03/2003867049" target="_blank" rel="noopener noreferrer">Taipei Times</a>），促匯價回穩至 32.7980。</li>
-</ul>
-
-<h3>二、主要幣別利率、即期匯率 (Spot) 與波動率 (Volatility) 總覽</h3>
-<div class="table-wrap"><table>
-  <tr>
-    <th>貨幣對</th>
-    <th>即期匯率 (Spot)</th>
-    <th>週變動 (vs 11/02)</th>
-    <th>官方基準利率 vs 美國</th>
-    <th>市場波動率水準 (1M / 1Y)</th>
-    <th>強弱勢評估與支撐 / 壓力</th>
-  </tr>
-  <tr>
-    <td><b>EUR/USD</b></td>
-    <td>1.1157</td>
-    <td>-0.0012 (-12 pips)</td>
-    <td>ECB: 2.25%–2.40%<br>Fed: 3.75%–4.00%</td>
-    <td><span>低波動微升</span><br>1M: 4.41% / 1Y: 5.30%<br>(<a href="https://vlab.stern.nyu.edu/volatility/VOL.USDEUR%3AFOREX-R.GARCH" target="_blank" rel="noopener noreferrer">V-Lab GARCH</a>)</td>
-    <td><span>非農壓抑偏弱震盪</span><br>支撐: 1.1100 / 1.0980<br>壓力: 1.1240 / 1.1330</td>
-  </tr>
-  <tr>
-    <td><b>USD/JPY</b></td>
-    <td>158.22</td>
-    <td>+0.4300 (+43 pips)</td>
-    <td>BOJ: 1.25%<br>Fed: 3.75%–4.00%</td>
-    <td><span>長天期偏高</span><br>1M: 5.34% / 1Y: 7.18%<br>(<a href="https://vlab.stern.nyu.edu/volatility/VOL.USDJPY%3AFOREX-R.GARCH" target="_blank" rel="noopener noreferrer">V-Lab GARCH</a>)</td>
-    <td><span>USD續強 / 逼近警戒區</span><br>支撐: 157.00 / 155.80<br>壓力: 158.80 / 160.00</td>
-  </tr>
-  <tr>
-    <td><b>AUD/USD</b></td>
-    <td>0.6888</td>
-    <td>-0.0141 (-141 pips)</td>
-    <td>RBA: <b>4.85%</b> (+25 bps)<br>Fed: 3.75%–4.00%</td>
-    <td><span>波動率跳升</span><br>1M: 6.02% / 1Y: 7.71%<br>(<a href="https://vlab.stern.nyu.edu/volatility/VOL.AUD%3AFOREX-R.GARCH" target="_blank" rel="noopener noreferrer">V-Lab GARCH</a>)</td>
-    <td><span>利多出盡回測支撐</span><br>支撐: 0.6820 / 0.6720<br>壓力: 0.6980 / 0.7060</td>
-  </tr>
-  <tr>
-    <td><b>USD/ZAR</b></td>
-    <td>16.5001</td>
-    <td>-0.2067 (-2,067 pips)</td>
-    <td>SARB: 7.25%<br>Fed: 3.75%–4.00%</td>
-    <td><span>高波動急升</span><br>1M: 9.34% / 1Y: 12.23%<br>(<a href="https://vlab.stern.nyu.edu/volatility/VOL.USDZAR%3AFOREX-R.GARCH" target="_blank" rel="noopener noreferrer">V-Lab GARCH</a>)</td>
-    <td><span>ZAR轉強但高波動</span><br>支撐: 16.3500 / 16.1000<br>壓力: 16.7500 / 17.0000</td>
-  </tr>
-  <tr>
-    <td><b>USD/TWD</b></td>
-    <td>32.7980</td>
-    <td>+0.1744 (+1,744 pips)</td>
-    <td>CBC: 2.00%<br>Fed: 3.75%–4.00%</td>
-    <td><span>基期低 / 振幅擴大</span><br>1M: 4.18% / 1Y: 4.87%<br>(<a href="https://vlab.stern.nyu.edu/volatility/VOL.USDTWD%3AFOREX-R.AGARCH" target="_blank" rel="noopener noreferrer">V-Lab AGARCH</a>)</td>
-    <td><span>衝高 33.11 後央行調節</span><br>支撐: 32.5000 / 32.1000<br>壓力: 33.1000 / 33.5000</td>
-  </tr>
-</table></div>
-
-<h3>三、各幣別一年期（1Y）賣出選擇權策略建議（依波動率動態調整）</h3>
-<div class="table-wrap"><table>
-  <tr>
-    <th>貨幣對</th>
-    <th>操作方向與架構</th>
-    <th>動態調整履約價 (Strike)</th>
-    <th>動態 EKI 觸發價位 (歐式到期生效)</th>
-    <th>動態 AKO 觸發價位 (美式觸及失效)</th>
-    <th>波動率與技術面設定依據</th>
-  </tr>
-  <tr>
-    <td><b>EUR/USD</b><br>(Spot: 1.1157)</td>
-    <td>結構型 (AKO+EKI)<br><b>賣出 1Y EUR Put</b><br>(Short EUR Put / USD Call)</td>
-    <td><b>1.0980</b><br>(OTM -177 pips)</td>
-    <td><b>1.0650</b><br>(Spot - 507 pips / -4.54%)</td>
-    <td><b>1.1330</b><br>(Spot + 173 pips / +1.55%)</td>
-    <td>隨 1M Vol 微升至 4.41% 且非農推升美元，將 Strike 下移至 1.0980、EKI 放寬至 -507 pips (1.0650，約 0.86 個標準差)；維持 +173 pips 緊湊 AKO (1.1330) 以利區間反彈提前鎖利。</td>
-  </tr>
-  <tr>
-    <td><b>USD/JPY</b><br>(Spot: 158.22)</td>
-    <td>結構型 (AKO+EKI)<br><b>賣出 1Y USD Call</b><br>(Short USD Call / JPY Put)</td>
-    <td><b>160.00</b><br>(OTM +178 pips)</td>
-    <td><b>164.50</b><br>(Spot + 628 pips / +3.97%)</td>
-    <td><b>155.80</b><br>(Spot - 242 pips / -1.53%)</td>
-    <td>現貨站上 158.22 且 1Y 波動率達 7.18%，將 Strike 上移至 160.00 大關、EKI 外推至 164.50 (+628 pips) 避開干預震盪區；因 1M Vol 微降至 5.34%，AKO 收斂至 155.80 加速落袋。</td>
-  </tr>
-  <tr>
-    <td><b>AUD/USD</b><br>(Spot: 0.6888)</td>
-    <td>結構型 (AKO+EKI)<br><b>賣出 1Y AUD Put</b><br>(Short AUD Put / USD Call)</td>
-    <td><b>0.6720</b><br>(OTM -168 pips / -2.44%)</td>
-    <td><b>0.6400</b><br>(Spot - 488 pips / -7.08%)</td>
-    <td><b>0.7060</b><br>(Spot + 172 pips / +2.50%)</td>
-    <td>RBA 升息至 4.85% 正利差擴大，急跌使 1M/1Y 波動率跳升至 6.02%/7.71%，逢低賣 Put 權利金優渥；將 EKI 距離擴大至 -488 pips (0.6400，逾 7% 緩衝)，AKO 設於前高上方 0.7060。</td>
-  </tr>
-  <tr>
-    <td><b>USD/ZAR</b><br>(Spot: 16.5001)</td>
-    <td>結構型 (AKO+EKI)<br><b>賣出 1Y USD Call</b><br>(Short USD Call / ZAR Put)</td>
-    <td><b>16.9000</b><br>(OTM +0.3999 ZAR / +2.42%)</td>
-    <td><b>17.6500</b><br>(Spot + 1.1499 ZAR / +6.97%)</td>
-    <td><b>16.1000</b><br>(Spot - 0.4001 ZAR / -2.42%)</td>
-    <td>1M 波動率由 7.36% 飆升至 9.34%、1Y 達 12.23%；趁現貨回落至 16.50，將 EKI 防守距離大幅拉寬至 +11,499 pips (17.6500，近 7% 緩衝)，兼具高息與高波動權利金收益。</td>
-  </tr>
-  <tr>
-    <td><b>USD/TWD</b><br>(Spot: 32.7980)</td>
-    <td>標準香草選擇權<br><b>(1Y Vanilla Only)</b><br>1. 出口商：Short USD Call<br>2. 進口商：Short USD Put</td>
-    <td colspan="3"><b>無障礙條件（因應現貨衝高 33.11 後回穩動態上移履約價）</b><br>
-    • <b>出口商 Short 1Y USD Call 履約價：33.60 – 34.00</b>（較上週上調 0.20 元，Spot +0.80 ~ +1.20 元 / +2.4% ~ +3.7%）<br>
-    • <b>進口商 Short 1Y USD Put 履約價：32.00 – 32.30</b>（較上週上調 0.15–0.20 元，Spot -0.50 ~ -0.80 元 / -1.5% ~ -2.4%）</td>
-    <td>考量本週一度觸及 33.1093 且美國非農強勁，出口商宜將 Call Strike 拉高至 33.60–34.00 防範穿價；進口商則隨底部墊高上移 Put Strike 至 32.00–32.30 賺取權利金補貼購匯。</td>
-  </tr>
-</table></div>
-
-<div class="risk-box">
-  <b>風險提醒：</b> 賣出選擇權為有限收益（收取權利金）與承擔市場逆向大幅波動風險之衍生品交易。本週 AUD 與 ZAR 波動率顯著跳升，雖已動態拉寬 EKI 與 Strike 防守距離，若市場發生極端事件導致到期匯率穿透履約價或觸發 EKI 生效，客戶仍須履行交割義務或承擔追繳保證金風險。請依據客戶風險承受等級審慎推介。
-</div>
-              </div>
-              <div class="mt-6 flex items-center justify-between gap-3">
-                <button type="button" onclick="selectReport('2026-11-23')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition">← 較新一期 (2026/11/23)</button>
-                <span></span>
-              </div>
-            </article>
-    </div>
+    <div id="reports-container"></div>
   </main>
 
   <script>
-    const validIds = ['2026-12-07', '2026-11-30', '2026-11-23', '2026-11-09'];
-    function selectReport(id, updateHash = true) {
-      if (!validIds.includes(id)) id = validIds[0];
-      document.querySelectorAll('.report-panel').forEach(el => el.classList.add('hidden'));
-      const panel = document.getElementById('panel-' + id);
-      if (panel) panel.classList.remove('hidden');
+    const FIREBASE_URL = "https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app/weekly_reports/fx.json";
+    const FALLBACK_REPORTS = [{"id": "2026-12-07", "date_label": "2026/12/07", "badge": "超級央行週・動態調整", "badge_class": "bg-violet-500/15 text-violet-300 border-violet-500/30", "title": "超級央行週前強弱勢分析及依波動率動態調整之 1Y 選擇權策略", "summary": "USD/JPY 站上 160.80、USD/TWD 突破 33.07，依近 30 日 HV 動態校準五大幣別 Strike / EKI / AKO。", "html": "<h2>【每週外匯與選擇權策略報告】2026年12月7日<\/h2>\n<p>本週迎來 2026 年壓軸「超級央行與通膨週」（RBA 12/8、Fed 12/9、美國 CPI，以及下週 ECB、BOJ、CBC）。本報告結合美國 11 月非農數據、歐元區 11 月通膨、日媒披露之日本央行升息規劃，以及近 30 日年化歷史波動率（HV），針對各幣別<b>動態調整一年期（1Y）客戶賣出選擇權之履約價（Strike）、EKI 與 AKO 觸發條件<\/b>。<\/p>\n\n<h3>一、全球央行政策與總經市場焦點<\/h3>\n<ul>\n  <li><b>美國（非農意外負成長，仍無阻 12/9 升息預期）：<\/b>12 月 4 日公布之美國 11 月非農就業減少 <b>6,000 人<\/b>（遠低於預期 +9.0 萬人，前兩月下修 7.8 萬人），惟失業率降至 <b>4.0%<\/b>、時薪年增 3.0%（<a href=\"https://www.stephens.com/uploads/shared/documents/PCG-Docs/Employment/Employment-Report-12-04-26.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Stephens Inc.<\/a>、<a href=\"https://rockflow.ai/blog/what-is-the-jobs-report-nonfarm-payrolls\" target=\"_blank\" rel=\"noopener noreferrer\">RockFlow AI<\/a>）。利率期貨仍反映 12 月 9 日 Fed 升息 1 碼（目前利率 <b>3.75%–4.00%<\/b>）機率達 <b>91%<\/b>（<a href=\"https://admiralmarkets.com/education/articles/fundamental-analysys/nonfarm-payrolls-preview-4-december-2026\" target=\"_blank\" rel=\"noopener noreferrer\">Admiral Markets<\/a>），支撐美元續強。<\/li>\n  <li><b>歐元區（11 月通膨降至 3.7%，12 月升息仍在軌道上）：<\/b>歐元區 11 月 CPI 年增率初值放緩至 <b>3.7%<\/b>（預期 3.9%、前值 4.0%）、核心 CPI 降至 <b>2.4%<\/b>，惟能源通膨仍高達 18.1%（<a href=\"https://global.morningstar.com/en-nd/economy/eurozone-inflation-slows-more-than-expected-ecb-rate-hike-remains-track\" target=\"_blank\" rel=\"noopener noreferrer\">Morningstar<\/a>、<a href=\"https://tradingeconomics.com/euro-area/inflation-cpi/news/605935\" target=\"_blank\" rel=\"noopener noreferrer\">Trading Economics<\/a>）。市場仍預期 12 月 17 日 ECB 升息 1 碼，短線強勢美元壓抑 EUR/USD 跌至 <b>1.0829<\/b>。<\/li>\n  <li><b>日本（日媒披露 BOJ 計劃 12 月升息至 1.50%，USD/JPY 站上 160）：<\/b>共同社與路透披露 BOJ 計劃在 12 月 17–18 日將政策利率由 <b>1.25%<\/b> 調升至 <b>1.50%<\/b>（<a href=\"https://www.zaobao.com.sg/en/news/world/bank-japan-plans-raise-policy-rate-1-5-japanese-media\" target=\"_blank\" rel=\"noopener noreferrer\">聯合早報<\/a>、<a href=\"https://www.ig.com/uk/learn/trading/usd-to-jpy-holds-near-160-as-ueda-signals-a-december-bank-of-japan-rate-hike\" target=\"_blank\" rel=\"noopener noreferrer\">IG<\/a>）。然在 Fed 會議前美債殖利率偏高推升 USD/JPY 突破 160 至 <b>160.80<\/b>，逼近 7 月 163.99 官方干預警戒帶。<\/li>\n  <li><b>澳洲（RBA 本週決策）與南非（SARB）：<\/b>澳幣（現金利率 <b>4.85%<\/b>）連跌五週後在 <b>0.6576<\/b> 測試關鍵技術支撐，日線 RSI 超賣，市場靜待 12/8 RBA 決策（<a href=\"https://www.forex.com/en/news-and-analysis/australian-dollar-short-term-outlook-aud-usd-bears-hammer-critical-support-rba-fed-decisions-loom-12-4-2026/\" target=\"_blank\" rel=\"noopener noreferrer\">FOREX.com<\/a>、<a href=\"https://www.stonex.com/en-gb/news-and-analysis/australian-dollar-outlook-rba-fed-and-us-cpi-raise-the-stakes-for-aud-usd-2026-12-06/\" target=\"_blank\" rel=\"noopener noreferrer\">StoneX<\/a>）；<a href=\"https://www.resbank.co.za/en/home/what-we-do/statistics/key-statistics/current-market-rates\" target=\"_blank\" rel=\"noopener noreferrer\">SARB<\/a> 維持 <b>7.25%<\/b> 高利率，USD/ZAR 持穩於 <b>17.4268<\/b>。<\/li>\n  <li><b>台灣（CBC 升息半碼預期升溫，台幣站上 33.07）：<\/b>台灣央行重貼現率維持 <b>2.00%<\/b>，合庫金與富邦金首席經濟學家均預期 12 月 17 日可能預防性升息半碼（<a href=\"https://focustaiwan.tw/business/202612020014\" target=\"_blank\" rel=\"noopener noreferrer\">Focus Taiwan<\/a>、<a href=\"https://finance.biggo.com/news/46cb1453-ce76-426b-8c0c-0cf8dcf61f9b\" target=\"_blank\" rel=\"noopener noreferrer\">BigGo Finance<\/a>）；惟強勢美元仍推升 USD/TWD 突破 33.00 至 <b>33.0760<\/b>（<a href=\"https://wise.com/gb/currency-converter/usd-to-twd-rate/history\" target=\"_blank\" rel=\"noopener noreferrer\">Wise<\/a>）。<\/li>\n<\/ul>\n\n<h3>二、主要幣別利率、即期匯率 (Spot) 與歷史波動率 (HV) 總覽<\/h3>\n<div class=\"table-wrap\"><table>\n  <tr>\n    <th>貨幣對<\/th>\n    <th>即期匯率 (Spot)<\/th>\n    <th>週變動 (vs 11/30)<\/th>\n    <th>官方基準利率 vs 美國<\/th>\n    <th>近一月 / 一週年化 HV<\/th>\n    <th>強弱勢評估與支撐 / 壓力<\/th>\n  <\/tr>\n  <tr>\n    <td><b>EUR/USD<\/b><\/td>\n    <td>1.0829<\/td>\n    <td>-0.0085 (-85 pips)<\/td>\n    <td>ECB: 2.25%–2.40%<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>短線收斂<\/span><br>1M HV: 5.30% / 1W HV: 2.91%<\/td>\n    <td><span>緩步下探測試 1.08<\/span><br>支撐: 1.0780 / 1.0680<br>壓力: 1.0920 / 1.1000<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/JPY<\/b><\/td>\n    <td>160.80<\/td>\n    <td>+1.3500 (+135 pips)<\/td>\n    <td>BOJ: 1.25% (12/18看升)<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>短線波動升溫<\/span><br>1M HV: 4.82% / 1W HV: 5.25%<\/td>\n    <td><span>突破 160 / 警戒干預<\/span><br>支撐: 159.20 / 158.00<br>壓力: 161.50 / 164.00<\/td>\n  <\/tr>\n  <tr>\n    <td><b>AUD/USD<\/b><\/td>\n    <td>0.6576<\/td>\n    <td>-0.0059 (-59 pips)<\/td>\n    <td>RBA: 4.85% (12/8決策)<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>中高波動<\/span><br>1M HV: 6.49% / 1W HV: 4.77%<\/td>\n    <td><span>超賣區測試關鍵支撐<\/span><br>支撐: 0.6510 / 0.6420<br>壓力: 0.6665 / 0.6720<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/ZAR<\/b><\/td>\n    <td>17.4268<\/td>\n    <td>+0.0356 (+356 pips)<\/td>\n    <td>SARB: 7.25%<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>月度波動仍高<\/span><br>1M HV: 11.84% / 1W HV: 6.69%<\/td>\n    <td><span>高檔整理 / 利差護體<\/span><br>支撐: 17.2000 / 16.9500<br>壓力: 17.6000 / 18.0000<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/TWD<\/b><\/td>\n    <td>33.0760<\/td>\n    <td>+0.1360 (+1,360 pips)<\/td>\n    <td>CBC: 2.00%<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>月波略升 / 週波收斂<\/span><br>1M HV: 5.58% / 1W HV: 2.90%<\/td>\n    <td><span>站上 33.00 測試前高<\/span><br>支撐: 32.8500 / 32.5000<br>壓力: 33.2000 / 33.5000<\/td>\n  <\/tr>\n<\/table><\/div>\n\n<h3>三、各幣別一年期（1Y）賣出選擇權策略建議（依波動率動態調整）<\/h3>\n<div class=\"table-wrap\"><table>\n  <tr>\n    <th>貨幣對<\/th>\n    <th>操作方向與架構<\/th>\n    <th>動態調整履約價 (Strike)<\/th>\n    <th>動態 EKI 觸發價位 (歐式到期生效)<\/th>\n    <th>動態 AKO 觸發價位 (美式觸及失效)<\/th>\n    <th>波動率與技術面設定依據<\/th>\n  <\/tr>\n  <tr>\n    <td><b>EUR/USD<\/b><br>(Spot: 1.0829)<\/td>\n    <td>結構型 (AKO+EKI)<br><b>賣出 1Y EUR Put<\/b><br>(Short EUR Put / USD Call)<\/td>\n    <td><b>1.0660<\/b><br>(OTM -169 pips / -1.56%)<\/td>\n    <td><b>1.0280<\/b><br>(Spot - 549 pips / -5.07%)<\/td>\n    <td><b>1.1010<\/b><br>(Spot + 181 pips / +1.67%)<\/td>\n    <td>1M HV 維持 5.30% 且現貨緩跌至 1.0829，同步下調 Strike 至 1.0660、EKI 退守至 1.0280 (-549 pips，約 0.95 倍 1M HV) 防範 Fed 決策衝擊；趁 1W HV 收斂至 2.91% 將 AKO 設於 1.1010 捕捉 ECB 升息反彈。<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/JPY<\/b><br>(Spot: 160.80)<\/td>\n    <td>結構型 (AKO+EKI)<br><b>賣出 1Y USD Call<\/b><br>(Short USD Call / JPY Put)<\/td>\n    <td><b>162.80<\/b><br>(OTM +200 pips / +1.24%)<\/td>\n    <td><b>167.50<\/b><br>(Spot + 670 pips / +4.17%)<\/td>\n    <td><b>158.20<\/b><br>(Spot - 260 pips / -1.62%)<\/td>\n    <td>現貨突破 160 至 160.80 且 1W HV 升至 5.25%，將 Strike 上調至 162.80、EKI 外推至 167.50 (+670 pips，遠高於 7 月干預前高 163.99)；考量 BOJ 12/18 升息與干預風險，AKO 設於 158.20 提前鎖利。<\/td>\n  <\/tr>\n  <tr>\n    <td><b>AUD/USD<\/b><br>(Spot: 0.6576)<\/td>\n    <td>結構型 (AKO+EKI)<br><b>賣出 1Y AUD Put<\/b><br>(Short AUD Put / USD Call)<\/td>\n    <td><b>0.6420<\/b><br>(OTM -156 pips / -2.37%)<\/td>\n    <td><b>0.6080<\/b><br>(Spot - 496 pips / -7.54%)<\/td>\n    <td><b>0.6750<\/b><br>(Spot + 174 pips / +2.65%)<\/td>\n    <td>1M HV 處於 6.49% 中高水準且日線超賣，RBA 與 Fed 會議前賣 Put 權利金優渥；將 Strike 下調至 0.6420 技術支撐、EKI 設於 0.6080 (-7.54% 緩衝)，AKO 設於 0.6750 迎接超跌反彈。<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/ZAR<\/b><br>(Spot: 17.4268)<\/td>\n    <td>結構型 (AKO+EKI)<br><b>賣出 1Y USD Call<\/b><br>(Short USD Call / ZAR Put)<\/td>\n    <td><b>17.9000<\/b><br>(OTM +0.4732 ZAR / +2.72%)<\/td>\n    <td><b>18.8000<\/b><br>(Spot + 1.3732 ZAR / +7.88%)<\/td>\n    <td><b>16.9000<\/b><br>(Spot - 0.5268 ZAR / -3.02%)<\/td>\n    <td>雖 1W HV 回落至 6.69%，但 1M HV 仍高達 11.84%；維持 +7.88% 之寬幅 EKI 防線 (18.8000) 搭配 17.9000 Strike，兼具 7.25% 利差與高波動權利金收益，回測 16.9000 即提前出場。<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/TWD<\/b><br>(Spot: 33.0760)<\/td>\n    <td>標準香草選擇權<br><b>(1Y Vanilla Only)<\/b><br>1. 出口商：Short USD Call<br>2. 進口商：Short USD Put<\/td>\n    <td colspan=\"3\"><b>無障礙條件（站上 33.00 關卡動態上調履約價）<\/b><br>\n    • <b>出口商 Short 1Y USD Call 履約價：33.90 – 34.30<\/b>（較上週上調 0.10 元，Spot +0.82 ~ +1.22 元 / +2.5% ~ +3.7%）<br>\n    • <b>進口商 Short 1Y USD Put 履約價：32.25 – 32.55<\/b>（較上週上調 0.10 元，Spot -0.53 ~ -0.83 元 / -1.6% ~ -2.5%）<\/td>\n    <td>隨現貨站上 33.0760 且 1M HV 達 5.58%，出口商上調 Call Strike 至 33.90 以上避開前高壓力區並鎖定優渥結匯價；進口商於近期低點 32.76 下方賣 Put 降低購匯成本。<\/td>\n  <\/tr>\n<\/table><\/div>\n\n<div class=\"risk-box\">\n  <b>風險提醒：<\/b> 本週適逢澳洲（RBA）、美國（FOMC）利率決策與美國 CPI 公布，匯市短線跳空風險升高。賣出選擇權為有限收益（收取權利金）與承擔市場逆向大幅波動風險之衍生品交易，若到期匯率穿透履約價或觸發 EKI 生效，客戶須履行交割義務或承擔追繳保證金風險。請依據客戶風險承受等級審慎推介。\n<\/div>"}, {"id": "2026-11-30", "date_label": "2026/11/30", "badge": "美國 PCE・澳日通膨", "badge_class": "bg-sky-500/15 text-sky-300 border-sky-500/30", "title": "美國 PCE 與澳日通膨後強弱勢分析及 1Y 選擇權策略", "summary": "美國核心 PCE 升至 3.3%、澳洲 CPI 躍升至 4.9%，結合 V-Lab GARCH 波動率調整五大幣別策略。", "html": "<h2>【每週外匯與選擇權策略報告】2026年11月30日<\/h2>\n<p>本週報告結合美國 10 月 PCE 通膨數據、日本東京 11 月 CPI、澳洲 10 月通膨大幅跳升，以及 <a href=\"https://vlab.stern.nyu.edu/volatility\" target=\"_blank\" rel=\"noopener noreferrer\">NYU Stern V-Lab<\/a> 最新市場波動率數據，針對各幣別<b>動態調整一年期（1Y）客戶賣出選擇權之履約價（Strike）、EKI 與 AKO 觸發條件<\/b>。<\/p>\n\n<h3>一、全球央行政策與總經市場焦點<\/h3>\n<ul>\n  <li><b>美國（核心 PCE 升至 3.3%，12 月升息已充分定價）：<\/b>11 月 25 日公布之美國 10 月 PCE 物價指數年增 <b>3.8%<\/b>（月增 0.32%），聯準會最關注的核心 PCE 年增率升至 <b>3.3%<\/b>（高於預期 3.2% 及前值 3.1%，<a href=\"https://www.morningstar.com/economy/october-pce-report-pce-inflation-index-up-38-line-with-expectations\" target=\"_blank\" rel=\"noopener noreferrer\">Morningstar<\/a>）。搭配 Q3 GDP 年化成長 4.3%，市場已完全定價 12 月升息 1 碼（目前利率 <b>3.75%–4.00%<\/b>），並開始反映明年 1 月再升息之預期（<a href=\"https://www.stonex.com/en-gb/news-and-analysis/eur-usd-recovers-as-markets-fully-price-in-fed-hike/\" target=\"_blank\" rel=\"noopener noreferrer\">StoneX<\/a>）。<\/li>\n  <li><b>歐元區（ECB）與日本（BOJ 干預警戒）：<\/b>市場靜待歐元區 11 月 CPI 初值與拉加德演說，EUR/USD 受強勢美元壓抑回測 <b>1.0914<\/b>；日本方面，東京 11 月核心 CPI 年增 <b>2.9%<\/b> 略低於預期 3.0%（<a href=\"https://www.mitrade.com/au/insights/news/live-news/article-1-2281050-20261127\" target=\"_blank\" rel=\"noopener noreferrer\">Mitrade<\/a>），惟 BOJ 鷹派理事田村直樹釋出加速升息訊號且財務大臣片山五月警示單邊急貶，使 USD/JPY 在 <b>159.45<\/b> 附近徘徊於 160.00 干預警戒線前。<\/li>\n  <li><b>澳洲（10 月 CPI 躍升至 4.9%）與南非（SARB）：<\/b><a href=\"https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release\" target=\"_blank\" rel=\"noopener noreferrer\">ABS<\/a> 於 11 月 25 日公布澳洲 10 月 CPI 年增率跳升至 <b>4.9%<\/b>（前值 4.3%）、截尾均值升至 <b>3.8%<\/b>，強化 RBA 維持 <b>4.85%<\/b> 高利率之立場，助 AUD/USD 止穩於 <b>0.6635<\/b>；南非維持 <b>7.25%<\/b> 高利率，隨美元漲勢喘息，USD/ZAR 自 17.54 高點回落至 <b>17.3912<\/b>，惟 1Y 波動率仍高達 14.61%。<\/li>\n  <li><b>台灣（CBC）：<\/b>台灣央行維持重貼現率 <b>2.00%<\/b>，上週三（11/25）USD/TWD 一度急升測試 <b>33.1890<\/b>，隨後在出口商高檔拋匯與央行調節下回落至 <b>32.9400<\/b>。<\/li>\n<\/ul>\n\n<h3>二、主要幣別利率、即期匯率 (Spot) 與波動率 (Volatility) 總覽<\/h3>\n<div class=\"table-wrap\"><table>\n  <tr>\n    <th>貨幣對<\/th>\n    <th>即期匯率 (Spot)<\/th>\n    <th>週變動 (vs 11/23)<\/th>\n    <th>官方基準利率 vs 美國<\/th>\n    <th>市場波動率水準 (1M / 1Y)<\/th>\n    <th>強弱勢評估與支撐 / 壓力<\/th>\n  <\/tr>\n  <tr>\n    <td><b>EUR/USD<\/b><\/td>\n    <td>1.0914<\/td>\n    <td>-0.0067 (-67 pips)<\/td>\n    <td>ECB: 2.25%–2.40%<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>波動溫和上揚<\/span><br>1M: 5.09% / 1Y: 5.76%<br>(<a href=\"https://vlab.stern.nyu.edu/volatility/VOL.USDEUR%3AFOREX-R.GARCH\" target=\"_blank\" rel=\"noopener noreferrer\">V-Lab GARCH<\/a>)<\/td>\n    <td><span>緩步盤跌測試 1.09<\/span><br>支撐: 1.0850 / 1.0750<br>壓力: 1.1000 / 1.1100<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/JPY<\/b><\/td>\n    <td>159.45<\/td>\n    <td>+0.5400 (+54 pips)<\/td>\n    <td>BOJ: 1.25%<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>短線收斂 / 長期偏高<\/span><br>1M: 5.09% / 1Y: 7.08%<br>(<a href=\"https://vlab.stern.nyu.edu/volatility/VOL.USDJPY%3AFOREX-R.GARCH\" target=\"_blank\" rel=\"noopener noreferrer\">V-Lab GARCH<\/a>)<\/td>\n    <td><span>逼近 160 干預警戒<\/span><br>支撐: 158.50 / 157.00<br>壓力: 160.00 / 161.50<\/td>\n  <\/tr>\n  <tr>\n    <td><b>AUD/USD<\/b><\/td>\n    <td>0.6635<\/td>\n    <td>-0.0010 (-10 pips)<\/td>\n    <td>RBA: 4.85%<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>高波動續揚<\/span><br>1M: 7.77% / 1Y: 8.46%<br>(<a href=\"https://vlab.stern.nyu.edu/volatility/VOL.AUD%3AFOREX-R.GARCH\" target=\"_blank\" rel=\"noopener noreferrer\">V-Lab GARCH<\/a>)<\/td>\n    <td><span>高通膨支撐低檔築底<\/span><br>支撐: 0.6580 / 0.6480<br>壓力: 0.6720 / 0.6830<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/ZAR<\/b><\/td>\n    <td>17.3912<\/td>\n    <td>-0.1003 (-1,003 pips)<\/td>\n    <td>SARB: 7.25%<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>極高波動持續<\/span><br>1M: 12.27% / 1Y: 14.61%<br>(<a href=\"https://vlab.stern.nyu.edu/volatility/VOL.USDZAR%3AFOREX-R.GARCH\" target=\"_blank\" rel=\"noopener noreferrer\">V-Lab GARCH<\/a>)<\/td>\n    <td><span>高檔回測支撐 / ZAR反彈<\/span><br>支撐: 17.1000 / 16.8500<br>壓力: 17.6000 / 17.9500<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/TWD<\/b><\/td>\n    <td>32.9400<\/td>\n    <td>-0.0161 (-161 pips)<\/td>\n    <td>CBC: 2.00%<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>模型低波 / 現貨振幅大<\/span><br>1M: 4.18% / 1Y: 4.87%<br>(<a href=\"https://vlab.stern.nyu.edu/volatility/VOL.USDTWD%3AFOREX-R.AGARCH\" target=\"_blank\" rel=\"noopener noreferrer\">V-Lab AGARCH<\/a>)<\/td>\n    <td><span>測試 33.19 後拉回整理<\/span><br>支撐: 32.7000 / 32.4000<br>壓力: 33.2000 / 33.5000<\/td>\n  <\/tr>\n<\/table><\/div>\n\n<h3>三、各幣別一年期（1Y）賣出選擇權策略建議（依波動率動態調整）<\/h3>\n<div class=\"table-wrap\"><table>\n  <tr>\n    <th>貨幣對<\/th>\n    <th>操作方向與架構<\/th>\n    <th>動態調整履約價 (Strike)<\/th>\n    <th>動態 EKI 觸發價位 (歐式到期生效)<\/th>\n    <th>動態 AKO 觸發價位 (美式觸及失效)<\/th>\n    <th>波動率與技術面設定依據<\/th>\n  <\/tr>\n  <tr>\n    <td><b>EUR/USD<\/b><br>(Spot: 1.0914)<\/td>\n    <td>結構型 (AKO+EKI)<br><b>賣出 1Y EUR Put<\/b><br>(Short EUR Put / USD Call)<\/td>\n    <td><b>1.0740<\/b><br>(OTM -174 pips / -1.59%)<\/td>\n    <td><b>1.0360<\/b><br>(Spot - 554 pips / -5.08%)<\/td>\n    <td><b>1.1100<\/b><br>(Spot + 186 pips / +1.70%)<\/td>\n    <td>現貨緩跌至 1.0914 且 1Y Vol 升至 5.76%，同步將 Strike 下調至 1.0740、EKI 退守至 1.0360 (約 0.88 個標準差)；AKO 設於 1.1100 整數壓力位，把握 Fed 升息定價後反彈敲出鎖利。<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/JPY<\/b><br>(Spot: 159.45)<\/td>\n    <td>結構型 (AKO+EKI)<br><b>賣出 1Y USD Call<\/b><br>(Short USD Call / JPY Put)<\/td>\n    <td><b>161.50<\/b><br>(OTM +205 pips / +1.29%)<\/td>\n    <td><b>166.20<\/b><br>(Spot + 675 pips / +4.23%)<\/td>\n    <td><b>156.90<\/b><br>(Spot - 255 pips / -1.60%)<\/td>\n    <td>現貨重返 159.45 逼近 160 干預警戒且 1Y Vol 達 7.08%，將 Strike 上調至 161.50、EKI 外推至 166.20 (+675 pips)；若官方干預或 BOJ 12 月升息使匯價回測 156.90 即提前落袋。<\/td>\n  <\/tr>\n  <tr>\n    <td><b>AUD/USD<\/b><br>(Spot: 0.6635)<\/td>\n    <td>結構型 (AKO+EKI)<br><b>賣出 1Y AUD Put<\/b><br>(Short AUD Put / USD Call)<\/td>\n    <td><b>0.6460<\/b><br>(OTM -175 pips / -2.64%)<\/td>\n    <td><b>0.6090<\/b><br>(Spot - 545 pips / -8.21%)<\/td>\n    <td><b>0.6830<\/b><br>(Spot + 195 pips / +2.94%)<\/td>\n    <td>1M/1Y 波動率升至 7.77%/8.46%，且澳洲 10 月 CPI 跳升至 4.9% 支撐 RBA 高息底部，賣 Put 權利金優渥；EKI 擴大至 -545 pips (0.6090，逾 8.2% 緩衝)，AKO 設於 0.6830。<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/ZAR<\/b><br>(Spot: 17.3912)<\/td>\n    <td>結構型 (AKO+EKI)<br><b>賣出 1Y USD Call<\/b><br>(Short USD Call / ZAR Put)<\/td>\n    <td><b>17.9000<\/b><br>(OTM +0.5088 ZAR / +2.93%)<\/td>\n    <td><b>18.8500<\/b><br>(Spot + 1.4588 ZAR / +8.39%)<\/td>\n    <td><b>16.8500<\/b><br>(Spot - 0.5412 ZAR / -3.11%)<\/td>\n    <td>1Y 波動率仍高達 14.61% (模型持續性 1.000)，維持 +8.39% 的寬幅 EKI 防線 (18.8500) 搭配 17.9000 Strike，兼具 7.25% 高利差與高波動權利金收益；回測 16.8500 即提前出場。<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/TWD<\/b><br>(Spot: 32.9400)<\/td>\n    <td>標準香草選擇權<br><b>(1Y Vanilla Only)<\/b><br>1. 出口商：Short USD Call<br>2. 進口商：Short USD Put<\/td>\n    <td colspan=\"3\"><b>無障礙條件（維持高檔防禦履約價區間）<\/b><br>\n    • <b>出口商 Short 1Y USD Call 履約價：33.80 – 34.20<\/b>（Spot +0.86 ~ +1.26 元 / +2.6% ~ +3.8%）<br>\n    • <b>進口商 Short 1Y USD Put 履約價：32.15 – 32.45<\/b>（Spot -0.49 ~ -0.79 元 / -1.5% ~ -2.4%）<\/td>\n    <td>上週現貨一度測試 33.1890 後隨即湧現拋匯賣壓回穩至 32.94；出口商於 33.80 上方賣 Call 可防範短線突波並鎖定高檔結匯目標，進口商於 32.50 支撐下方賣 Put 降低購匯成本。<\/td>\n  <\/tr>\n<\/table><\/div>\n\n<div class=\"risk-box\">\n  <b>風險提醒：<\/b> 賣出選擇權為有限收益（收取權利金）與承擔市場逆向大幅波動風險之衍生品交易。目前南非幣與澳幣波動率仍處高檔，雖已動態拉寬 EKI 與 Strike 防守距離，若市場發生極端事件導致到期匯率穿透履約價或觸發 EKI 生效，客戶仍須履行交割義務或承擔追繳保證金風險。請依據客戶風險承受等級審慎推介。\n<\/div>"}, {"id": "2026-11-23", "date_label": "2026/11/23", "badge": "FOMC 鷹派・ZAR 飆波", "badge_class": "bg-amber-500/15 text-amber-300 border-amber-500/30", "title": "Fed 鷹派紀要與 SARB 決策後強弱勢分析及 1Y 選擇權策略", "summary": "SARB 4 比 3 按兵不動引爆 USD/ZAR 急漲 3.15%（1Y Vol 飆至 14.86%），動態拉寬 EKI 防線。", "html": "<h2>【每週外匯與選擇權策略報告】2026年11月23日<\/h2>\n<p>本週報告結合聯準會（Fed）10 月 FOMC 會議紀要、南非央行（SARB）11 月利率決策、日本央行（BOJ）總裁植田和男最新談話，以及 <a href=\"https://vlab.stern.nyu.edu/volatility\" target=\"_blank\" rel=\"noopener noreferrer\">NYU Stern V-Lab<\/a> 最新市場波動率數據，針對各幣別<b>動態調整一年期（1Y）客戶賣出選擇權之履約價（Strike）、EKI 與 AKO 觸發條件<\/b>。<\/p>\n\n<h3>一、全球央行政策與總經市場焦點<\/h3>\n<ul>\n  <li><b>美國（FOMC 紀要偏鷹，支撐美元續強）：<\/b>11 月 18 日公布之 10 月 27–28 日 FOMC 會議紀要（<a href=\"https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm\" target=\"_blank\" rel=\"noopener noreferrer\">Federal Reserve<\/a>、<a href=\"https://tradingeconomics.com/united-states/interest-rate\" target=\"_blank\" rel=\"noopener noreferrer\">Trading Economics<\/a>）顯示，幾乎所有官員認為需進一步升息（目前利率 <b>3.75%–4.00%<\/b>）以確保通膨回落至 2%，部分與會者甚至不排除若通膨不利則考慮升息逾 1 碼，強化 12 月升息預期，本週焦點轉向美國 PCE 物價指數。<\/li>\n  <li><b>歐元區（ECB）與日本（BOJ）：<\/b>儘管 <a href=\"https://ecb-watch.eu/\" target=\"_blank\" rel=\"noopener noreferrer\">ECB Watch Tool<\/a> 顯示市場定價 12 月 17 日歐央升息機率達 <b>92%<\/b>（拉加德總裁 11/20 發表政策演說，<a href=\"https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261120~e52bcc4db2.en.html\" target=\"_blank\" rel=\"noopener noreferrer\">ECB<\/a>），EUR/USD 仍受強勢美元壓抑跌破 1.1000 至 <b>1.0981<\/b>；日本方面，植田和男於 11 月 19 日重申將持續升息（<a href=\"https://www.nippon.com/en/articles/-/57708\" target=\"_blank\" rel=\"noopener noreferrer\">Nippon.com<\/a>、<a href=\"https://investinglive.com/central-banks/ueda-keeps-december-hike-in-play-as-boj-wants-inflation-anchored-around-2/\" target=\"_blank\" rel=\"noopener noreferrer\">InvestingLive<\/a>），12 月升息預期升溫促 USD/JPY 自 160 關前拉回至 <b>158.91<\/b>（<a href=\"https://www.stonex.com/en-gb/news-and-analysis/usd-jpy-outlook-yen-strength-builds-as-carry-trades-come-under-threat-2026-11-20/\" target=\"_blank\" rel=\"noopener noreferrer\">StoneX<\/a>）。<\/li>\n  <li><b>南非（SARB 4 比 3 維持利率於 7.25%）與澳洲（RBA）：<\/b><a href=\"https://www.resbank.co.za/en/home/what-we-do/monetary-policy\" target=\"_blank\" rel=\"noopener noreferrer\">SARB<\/a> 於 11 月 19 日以 4 比 3 決議維持基準利率於 <b>7.25%<\/b> 不變（3 名委員支持升息 25 bps，<a href=\"https://admiralmarkets.com/analytics/traders-blog/sarb-interest-rate-decision-november-2026\" target=\"_blank\" rel=\"noopener noreferrer\">Admiral Markets<\/a>），引發 USD/ZAR 週線急漲 <b>3.15%<\/b> 突破 17.49 且 1Y 波動率飆至 14.86%；澳洲雖維持 <b>4.85%<\/b> 高利率，但利率期貨轉向定價 2027 年降息至 4.25%（<a href=\"https://www.forex.com/ie/news-and-analysis/aud-usd-outlook-macro-forces-collide-ahead-of-us-au-inflation/\" target=\"_blank\" rel=\"noopener noreferrer\">FOREX.com<\/a>），拖累 AUD/USD 續跌至 <b>0.6645<\/b>。<\/li>\n  <li><b>台灣（CBC）：<\/b>台灣央行維持重貼現率 <b>2.00%<\/b>（<a href=\"https://tradingeconomics.com/taiwan/interest-rate\" target=\"_blank\" rel=\"noopener noreferrer\">Trading Economics<\/a>），本週 USD/TWD 盤中一度觸及 33.0263，惟 33.00 上方出口商拋匯與央行調節力道仍在，終場收在 <b>32.9561<\/b>。<\/li>\n<\/ul>\n\n<h3>二、主要幣別利率、即期匯率 (Spot) 與波動率 (Volatility) 總覽<\/h3>\n<div class=\"table-wrap\"><table>\n  <tr>\n    <th>貨幣對<\/th>\n    <th>即期匯率 (Spot)<\/th>\n    <th>週變動 (vs 11/16)<\/th>\n    <th>官方基準利率 vs 美國<\/th>\n    <th>市場波動率水準 (1M / 1Y)<\/th>\n    <th>強弱勢評估與支撐 / 壓力<\/th>\n  <\/tr>\n  <tr>\n    <td><b>EUR/USD<\/b><\/td>\n    <td>1.0981<\/td>\n    <td>-0.0042 (-42 pips)<\/td>\n    <td>ECB: 2.25%–2.40%<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>波動微降<\/span><br>1M: 5.00% / 1Y: 5.70%<br>(<a href=\"https://vlab.stern.nyu.edu/volatility/VOL.USDEUR%3AFOREX-R.GARCH\" target=\"_blank\" rel=\"noopener noreferrer\">V-Lab GARCH<\/a>)<\/td>\n    <td><span>失守 1.10 偏弱整理<\/span><br>支撐: 1.0950 / 1.0850<br>壓力: 1.1050 / 1.1150<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/JPY<\/b><\/td>\n    <td>158.91<\/td>\n    <td>-0.8000 (-80 pips)<\/td>\n    <td>BOJ: 1.25%<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>長天期偏高<\/span><br>1M: 5.36% / 1Y: 7.18%<br>(<a href=\"https://vlab.stern.nyu.edu/volatility/VOL.USDJPY%3AFOREX-R.GARCH\" target=\"_blank\" rel=\"noopener noreferrer\">V-Lab GARCH<\/a>)<\/td>\n    <td><span>160 關前受阻回檔<\/span><br>支撐: 158.00 / 156.50<br>壓力: 159.80 / 160.50<\/td>\n  <\/tr>\n  <tr>\n    <td><b>AUD/USD<\/b><\/td>\n    <td>0.6645<\/td>\n    <td>-0.0121 (-121 pips)<\/td>\n    <td>RBA: 4.85%<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>維持高波動<\/span><br>1M: 7.53% / 1Y: 8.36%<br>(<a href=\"https://vlab.stern.nyu.edu/volatility/VOL.AUD%3AFOREX-R.GARCH\" target=\"_blank\" rel=\"noopener noreferrer\">V-Lab GARCH<\/a>)<\/td>\n    <td><span>降息預期壓抑回測<\/span><br>支撐: 0.6600 / 0.6500<br>壓力: 0.6750 / 0.6850<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/ZAR<\/b><\/td>\n    <td>17.4915<\/td>\n    <td>+0.5336 (+5,336 pips)<\/td>\n    <td>SARB: 7.25% (4-3 按兵不動)<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>波動率急飆<\/span><br>1M: 12.58% / 1Y: 14.86%<br>(<a href=\"https://vlab.stern.nyu.edu/volatility/VOL.USDZAR%3AFOREX-R.GARCH\" target=\"_blank\" rel=\"noopener noreferrer\">V-Lab GARCH<\/a>)<\/td>\n    <td><span>ZAR 急貶 / 極端高波<\/span><br>支撐: 17.2000 / 16.9500<br>壓力: 17.6500 / 18.0000<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/TWD<\/b><\/td>\n    <td>32.9561<\/td>\n    <td>+0.0317 (+317 pips)<\/td>\n    <td>CBC: 2.00%<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>低波動震盪<\/span><br>1M: 4.18% / 1Y: 4.87%<br>(<a href=\"https://vlab.stern.nyu.edu/volatility/VOL.USDTWD%3AFOREX-R.AGARCH\" target=\"_blank\" rel=\"noopener noreferrer\">V-Lab AGARCH<\/a>)<\/td>\n    <td><span>33.00 關前狹幅整理<\/span><br>支撐: 32.7500 / 32.4000<br>壓力: 33.0500 / 33.4000<\/td>\n  <\/tr>\n<\/table><\/div>\n\n<h3>三、各幣別一年期（1Y）賣出選擇權策略建議（依波動率動態調整）<\/h3>\n<div class=\"table-wrap\"><table>\n  <tr>\n    <th>貨幣對<\/th>\n    <th>操作方向與架構<\/th>\n    <th>動態調整履約價 (Strike)<\/th>\n    <th>動態 EKI 觸發價位 (歐式到期生效)<\/th>\n    <th>動態 AKO 觸發價位 (美式觸及失效)<\/th>\n    <th>波動率與技術面設定依據<\/th>\n  <\/tr>\n  <tr>\n    <td><b>EUR/USD<\/b><br>(Spot: 1.0981)<\/td>\n    <td>結構型 (AKO+EKI)<br><b>賣出 1Y EUR Put<\/b><br>(Short EUR Put / USD Call)<\/td>\n    <td><b>1.0800<\/b><br>(OTM -181 pips / -1.65%)<\/td>\n    <td><b>1.0420<\/b><br>(Spot - 561 pips / -5.11%)<\/td>\n    <td><b>1.1160<\/b><br>(Spot + 179 pips / +1.63%)<\/td>\n    <td>匯價失守 1.10 關卡，Strike 下移至 1.0800、EKI 設於 1.0420 (約 0.90 個標準差) 防範下探；因 1M/1Y Vol 微降至 5.00%/5.70%，AKO 收斂至 +179 pips (1.1160) 提升反彈敲出鎖利機會。<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/JPY<\/b><br>(Spot: 158.91)<\/td>\n    <td>結構型 (AKO+EKI)<br><b>賣出 1Y USD Call<\/b><br>(Short USD Call / JPY Put)<\/td>\n    <td><b>161.00<\/b><br>(OTM +209 pips / +1.32%)<\/td>\n    <td><b>165.80<\/b><br>(Spot + 689 pips / +4.34%)<\/td>\n    <td><b>156.40<\/b><br>(Spot - 251 pips / -1.58%)<\/td>\n    <td>1Y 波動率維持 7.18% 且本週面臨美國 PCE 變數，EKI 保留 +689 pips (165.80) 寬鬆防線；隨 BOJ 12 月升息機率上升，AKO 設於 156.40 (-251 pips) 捕捉日圓轉強行情。<\/td>\n  <\/tr>\n  <tr>\n    <td><b>AUD/USD<\/b><br>(Spot: 0.6645)<\/td>\n    <td>結構型 (AKO+EKI)<br><b>賣出 1Y AUD Put<\/b><br>(Short AUD Put / USD Call)<\/td>\n    <td><b>0.6480<\/b><br>(OTM -165 pips / -2.48%)<\/td>\n    <td><b>0.6120<\/b><br>(Spot - 525 pips / -7.90%)<\/td>\n    <td><b>0.6840<\/b><br>(Spot + 195 pips / +2.93%)<\/td>\n    <td>1M 波動率維持 7.53%、1Y 達 8.36%，逢低賣 Put 權利金豐厚；隨現貨跌破 0.67 關卡，Strike 下移至 0.6480、EKI 退守至 0.6120 (近 8% 緩衝)，AKO 設於 0.6840 捕捉空頭回補。<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/ZAR<\/b><br>(Spot: 17.4915)<\/td>\n    <td>結構型 (AKO+EKI)<br><b>賣出 1Y USD Call<\/b><br>(Short USD Call / ZAR Put)<\/td>\n    <td><b>18.0000<\/b><br>(OTM +0.5085 ZAR / +2.91%)<\/td>\n    <td><b>19.0000<\/b><br>(Spot + 1.5085 ZAR / +8.62%)<\/td>\n    <td><b>16.9500<\/b><br>(Spot - 0.5415 ZAR / -3.10%)<\/td>\n    <td>SARB 維持利率引發 USD/ZAR 急漲 3.15% 且 1Y Vol 飆至 14.86%；依極端波動比例將 Strike 上移至 18.0000、EKI 外推至 19.0000 (+15,085 pips / +8.62% 緩衝)，回測 16.9500 即提前出場鎖利。<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/TWD<\/b><br>(Spot: 32.9561)<\/td>\n    <td>標準香草選擇權<br><b>(1Y Vanilla Only)<\/b><br>1. 出口商：Short USD Call<br>2. 進口商：Short USD Put<\/td>\n    <td colspan=\"3\"><b>無障礙條件（貼近 33.00 關卡微幅上調履約價）<\/b><br>\n    • <b>出口商 Short 1Y USD Call 履約價：33.80 – 34.20<\/b>（較上週微調 +0.05 元，Spot +0.84 ~ +1.24 元 / +2.5% ~ +3.8%）<br>\n    • <b>進口商 Short 1Y USD Put 履約價：32.15 – 32.45<\/b>（較上週微調 +0.05 元，Spot -0.51 ~ -0.81 元 / -1.5% ~ -2.4%）<\/td>\n    <td>現貨緊貼 33.00 關卡但波動率仍低（1Y 4.87%），出口商於 33.80 上方賣 Call 可鎖定高檔結匯目標並賺取權利金；進口商於 32.50 支撐下方賣 Put 降低購匯成本。<\/td>\n  <\/tr>\n<\/table><\/div>\n\n<div class=\"risk-box\">\n  <b>風險提醒：<\/b> 賣出選擇權為有限收益（收取權利金）與承擔市場逆向大幅波動風險之衍生品交易。本週南非幣與澳幣波動率仍處高檔，雖已動態拉寬 EKI 與 Strike 防守距離，若市場發生極端事件導致到期匯率穿透履約價或觸發 EKI 生效，客戶仍須履行交割義務或承擔追繳保證金風險。請依據客戶風險承受等級審慎推介。\n<\/div>"}, {"id": "2026-11-09", "date_label": "2026/11/09", "badge": "美非農超預期・RBA 升息", "badge_class": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30", "title": "非農與 RBA 升息後強弱勢分析及依波動率動態調整之 1Y 選擇權策略", "summary": "美國 10 月非農大增 16.5 萬人、RBA 升息至 4.85%，AUD 與 ZAR 波動率跳升下之 1Y 選擇權佈局。", "html": "<h2>【每週外匯與選擇權策略報告】2026年11月9日<\/h2>\n<p>本週報告結合美國 10 月非農就業數據（NFP）、美國期中選舉後市場反應、澳洲央行（RBA）11 月升息決策，以及 <a href=\"https://vlab.stern.nyu.edu/volatility\" target=\"_blank\" rel=\"noopener noreferrer\">NYU Stern V-Lab<\/a> 最新市場波動率變化，針對各幣別<b>動態調整一年期（1Y）客戶賣出選擇權之履約價（Strike）、EKI 與 AKO 觸發條件<\/b>。<\/p>\n\n<h3>一、全球央行政策與總經市場焦點<\/h3>\n<ul>\n  <li><b>美國（Fed 與非農就業超預期）：<\/b>11 月 6 日公布之美國 10 月非農就業人數（NFP）大增 <b>16.5 萬人<\/b>，遠超市場預期的 6.5 萬人並創 5 月以來最大增幅（<a href=\"https://tradingeconomics.com/united-states/non-farm-payrolls\" target=\"_blank\" rel=\"noopener noreferrer\">Trading Economics<\/a>、<a href=\"https://forexfundamentals.com/economic-calendar/nfp/2026-11-06\" target=\"_blank\" rel=\"noopener noreferrer\">Forex Fundamentals<\/a>）。配合美國期中選舉結果底定（<a href=\"https://www.stonex.com/en/insights/jobs-report-vs-midterms-in-the-fight-to-steer-gold-and-the-dollar/\" target=\"_blank\" rel=\"noopener noreferrer\">StoneX<\/a>），強勁數據鞏固聯準會（目前基準利率 <b>3.75%–4.00%<\/b>，<a href=\"https://www.schwab.com/learn/story/fomc-meeting\" target=\"_blank\" rel=\"noopener noreferrer\">Charles Schwab<\/a>）12 月鷹派立場，推升美元週五轉強。<\/li>\n  <li><b>澳洲央行（RBA 升息 1 碼至 4.85%）：<\/b><a href=\"https://www.rba.gov.au/statistics/cash-rate/\" target=\"_blank\" rel=\"noopener noreferrer\">RBA<\/a> 於 11 月 3 日以 6 比 3 分裂投票決議升息 25 bps 至 <b>4.85%<\/b>，為今年第五度升息（<a href=\"https://www.commbank.com.au/articles/newsroom/2026/11/commbank-november-rba-cash-rate-increase-analysis.html\" target=\"_blank\" rel=\"noopener noreferrer\">CommBank<\/a>、<a href=\"https://www.theguardian.com/australia-news/2026/nov/03/rba-interest-rates-decision-cash-rate-november-reserve-bank-australia\" target=\"_blank\" rel=\"noopener noreferrer\">The Guardian<\/a>）。惟市場解讀 RBA 短期將暫停升息，引發澳幣「利多出盡」回測 0.6888，同時波動率顯著攀升。<\/li>\n  <li><b>歐元區（ECB）與日本（BOJ）：<\/b><a href=\"https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html\" target=\"_blank\" rel=\"noopener noreferrer\">ECB<\/a> 維持存款機制利率 <b>2.25%<\/b>、主要再融資利率 <b>2.40%<\/b>，貨幣市場定價 12 月約有 65% 升息機率（<a href=\"https://www.fxstreet.com/analysis/week-ahead-nonfarm-payrolls-and-us-midterm-elections-take-center-stage-202610301019\" target=\"_blank\" rel=\"noopener noreferrer\">FXStreet<\/a>）；<a href=\"https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">BOJ<\/a> 維持短期政策利率 <b>1.25%<\/b>，強勁美非農帶動 USD/JPY 重返 158.22。<\/li>\n  <li><b>南非（SARB）與台灣（CBC）：<\/b><a href=\"https://www.resbank.co.za/en/home/publications/publication-detail-pages/statements/monetary-policy-statements/2026/september\" target=\"_blank\" rel=\"noopener noreferrer\">SARB<\/a> 維持政策利率 <b>7.25%<\/b>，金價走揚與高息吸引買盤使 USD/ZAR 回落至 16.5001，但 1Y 波動率飆升至 12.23%；<a href=\"https://www.cbc.gov.tw/en/cp-448-192883-c5fa1-2.html\" target=\"_blank\" rel=\"noopener noreferrer\">台灣央行<\/a> 維持重貼現率 <b>2.00%<\/b>，針對本週 USD/TWD 盤中衝高至 33.1093，央行放寬出口商拋匯限制以提供美元流動性（<a href=\"https://www.taipeitimes.com/News/front/archives/2026/11/03/2003867049\" target=\"_blank\" rel=\"noopener noreferrer\">Taipei Times<\/a>），促匯價回穩至 32.7980。<\/li>\n<\/ul>\n\n<h3>二、主要幣別利率、即期匯率 (Spot) 與波動率 (Volatility) 總覽<\/h3>\n<div class=\"table-wrap\"><table>\n  <tr>\n    <th>貨幣對<\/th>\n    <th>即期匯率 (Spot)<\/th>\n    <th>週變動 (vs 11/02)<\/th>\n    <th>官方基準利率 vs 美國<\/th>\n    <th>市場波動率水準 (1M / 1Y)<\/th>\n    <th>強弱勢評估與支撐 / 壓力<\/th>\n  <\/tr>\n  <tr>\n    <td><b>EUR/USD<\/b><\/td>\n    <td>1.1157<\/td>\n    <td>-0.0012 (-12 pips)<\/td>\n    <td>ECB: 2.25%–2.40%<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>低波動微升<\/span><br>1M: 4.41% / 1Y: 5.30%<br>(<a href=\"https://vlab.stern.nyu.edu/volatility/VOL.USDEUR%3AFOREX-R.GARCH\" target=\"_blank\" rel=\"noopener noreferrer\">V-Lab GARCH<\/a>)<\/td>\n    <td><span>非農壓抑偏弱震盪<\/span><br>支撐: 1.1100 / 1.0980<br>壓力: 1.1240 / 1.1330<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/JPY<\/b><\/td>\n    <td>158.22<\/td>\n    <td>+0.4300 (+43 pips)<\/td>\n    <td>BOJ: 1.25%<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>長天期偏高<\/span><br>1M: 5.34% / 1Y: 7.18%<br>(<a href=\"https://vlab.stern.nyu.edu/volatility/VOL.USDJPY%3AFOREX-R.GARCH\" target=\"_blank\" rel=\"noopener noreferrer\">V-Lab GARCH<\/a>)<\/td>\n    <td><span>USD續強 / 逼近警戒區<\/span><br>支撐: 157.00 / 155.80<br>壓力: 158.80 / 160.00<\/td>\n  <\/tr>\n  <tr>\n    <td><b>AUD/USD<\/b><\/td>\n    <td>0.6888<\/td>\n    <td>-0.0141 (-141 pips)<\/td>\n    <td>RBA: <b>4.85%<\/b> (+25 bps)<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>波動率跳升<\/span><br>1M: 6.02% / 1Y: 7.71%<br>(<a href=\"https://vlab.stern.nyu.edu/volatility/VOL.AUD%3AFOREX-R.GARCH\" target=\"_blank\" rel=\"noopener noreferrer\">V-Lab GARCH<\/a>)<\/td>\n    <td><span>利多出盡回測支撐<\/span><br>支撐: 0.6820 / 0.6720<br>壓力: 0.6980 / 0.7060<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/ZAR<\/b><\/td>\n    <td>16.5001<\/td>\n    <td>-0.2067 (-2,067 pips)<\/td>\n    <td>SARB: 7.25%<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>高波動急升<\/span><br>1M: 9.34% / 1Y: 12.23%<br>(<a href=\"https://vlab.stern.nyu.edu/volatility/VOL.USDZAR%3AFOREX-R.GARCH\" target=\"_blank\" rel=\"noopener noreferrer\">V-Lab GARCH<\/a>)<\/td>\n    <td><span>ZAR轉強但高波動<\/span><br>支撐: 16.3500 / 16.1000<br>壓力: 16.7500 / 17.0000<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/TWD<\/b><\/td>\n    <td>32.7980<\/td>\n    <td>+0.1744 (+1,744 pips)<\/td>\n    <td>CBC: 2.00%<br>Fed: 3.75%–4.00%<\/td>\n    <td><span>基期低 / 振幅擴大<\/span><br>1M: 4.18% / 1Y: 4.87%<br>(<a href=\"https://vlab.stern.nyu.edu/volatility/VOL.USDTWD%3AFOREX-R.AGARCH\" target=\"_blank\" rel=\"noopener noreferrer\">V-Lab AGARCH<\/a>)<\/td>\n    <td><span>衝高 33.11 後央行調節<\/span><br>支撐: 32.5000 / 32.1000<br>壓力: 33.1000 / 33.5000<\/td>\n  <\/tr>\n<\/table><\/div>\n\n<h3>三、各幣別一年期（1Y）賣出選擇權策略建議（依波動率動態調整）<\/h3>\n<div class=\"table-wrap\"><table>\n  <tr>\n    <th>貨幣對<\/th>\n    <th>操作方向與架構<\/th>\n    <th>動態調整履約價 (Strike)<\/th>\n    <th>動態 EKI 觸發價位 (歐式到期生效)<\/th>\n    <th>動態 AKO 觸發價位 (美式觸及失效)<\/th>\n    <th>波動率與技術面設定依據<\/th>\n  <\/tr>\n  <tr>\n    <td><b>EUR/USD<\/b><br>(Spot: 1.1157)<\/td>\n    <td>結構型 (AKO+EKI)<br><b>賣出 1Y EUR Put<\/b><br>(Short EUR Put / USD Call)<\/td>\n    <td><b>1.0980<\/b><br>(OTM -177 pips)<\/td>\n    <td><b>1.0650<\/b><br>(Spot - 507 pips / -4.54%)<\/td>\n    <td><b>1.1330<\/b><br>(Spot + 173 pips / +1.55%)<\/td>\n    <td>隨 1M Vol 微升至 4.41% 且非農推升美元，將 Strike 下移至 1.0980、EKI 放寬至 -507 pips (1.0650，約 0.86 個標準差)；維持 +173 pips 緊湊 AKO (1.1330) 以利區間反彈提前鎖利。<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/JPY<\/b><br>(Spot: 158.22)<\/td>\n    <td>結構型 (AKO+EKI)<br><b>賣出 1Y USD Call<\/b><br>(Short USD Call / JPY Put)<\/td>\n    <td><b>160.00<\/b><br>(OTM +178 pips)<\/td>\n    <td><b>164.50<\/b><br>(Spot + 628 pips / +3.97%)<\/td>\n    <td><b>155.80<\/b><br>(Spot - 242 pips / -1.53%)<\/td>\n    <td>現貨站上 158.22 且 1Y 波動率達 7.18%，將 Strike 上移至 160.00 大關、EKI 外推至 164.50 (+628 pips) 避開干預震盪區；因 1M Vol 微降至 5.34%，AKO 收斂至 155.80 加速落袋。<\/td>\n  <\/tr>\n  <tr>\n    <td><b>AUD/USD<\/b><br>(Spot: 0.6888)<\/td>\n    <td>結構型 (AKO+EKI)<br><b>賣出 1Y AUD Put<\/b><br>(Short AUD Put / USD Call)<\/td>\n    <td><b>0.6720<\/b><br>(OTM -168 pips / -2.44%)<\/td>\n    <td><b>0.6400<\/b><br>(Spot - 488 pips / -7.08%)<\/td>\n    <td><b>0.7060<\/b><br>(Spot + 172 pips / +2.50%)<\/td>\n    <td>RBA 升息至 4.85% 正利差擴大，急跌使 1M/1Y 波動率跳升至 6.02%/7.71%，逢低賣 Put 權利金優渥；將 EKI 距離擴大至 -488 pips (0.6400，逾 7% 緩衝)，AKO 設於前高上方 0.7060。<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/ZAR<\/b><br>(Spot: 16.5001)<\/td>\n    <td>結構型 (AKO+EKI)<br><b>賣出 1Y USD Call<\/b><br>(Short USD Call / ZAR Put)<\/td>\n    <td><b>16.9000<\/b><br>(OTM +0.3999 ZAR / +2.42%)<\/td>\n    <td><b>17.6500<\/b><br>(Spot + 1.1499 ZAR / +6.97%)<\/td>\n    <td><b>16.1000<\/b><br>(Spot - 0.4001 ZAR / -2.42%)<\/td>\n    <td>1M 波動率由 7.36% 飆升至 9.34%、1Y 達 12.23%；趁現貨回落至 16.50，將 EKI 防守距離大幅拉寬至 +11,499 pips (17.6500，近 7% 緩衝)，兼具高息與高波動權利金收益。<\/td>\n  <\/tr>\n  <tr>\n    <td><b>USD/TWD<\/b><br>(Spot: 32.7980)<\/td>\n    <td>標準香草選擇權<br><b>(1Y Vanilla Only)<\/b><br>1. 出口商：Short USD Call<br>2. 進口商：Short USD Put<\/td>\n    <td colspan=\"3\"><b>無障礙條件（因應現貨衝高 33.11 後回穩動態上移履約價）<\/b><br>\n    • <b>出口商 Short 1Y USD Call 履約價：33.60 – 34.00<\/b>（較上週上調 0.20 元，Spot +0.80 ~ +1.20 元 / +2.4% ~ +3.7%）<br>\n    • <b>進口商 Short 1Y USD Put 履約價：32.00 – 32.30<\/b>（較上週上調 0.15–0.20 元，Spot -0.50 ~ -0.80 元 / -1.5% ~ -2.4%）<\/td>\n    <td>考量本週一度觸及 33.1093 且美國非農強勁，出口商宜將 Call Strike 拉高至 33.60–34.00 防範穿價；進口商則隨底部墊高上移 Put Strike 至 32.00–32.30 賺取權利金補貼購匯。<\/td>\n  <\/tr>\n<\/table><\/div>\n\n<div class=\"risk-box\">\n  <b>風險提醒：<\/b> 賣出選擇權為有限收益（收取權利金）與承擔市場逆向大幅波動風險之衍生品交易。本週 AUD 與 ZAR 波動率顯著跳升，雖已動態拉寬 EKI 與 Strike 防守距離，若市場發生極端事件導致到期匯率穿透履約價或觸發 EKI 生效，客戶仍須履行交割義務或承擔追繳保證金風險。請依據客戶風險承受等級審慎推介。\n<\/div>"}];
+    const AI_DISCLAIMER_HTML = '<div style="background-color:#fff1f2;border:1px solid #fda4af;border-left:4px solid #e11d48;border-radius:8px;padding:12px 14px;margin-bottom:18px;font-size:13px;line-height:1.6;color:#881337"><strong>⚠️ AI 生成內容警語：</strong>本報告所有資訊、數據整理與分析內容均為 AI 創造生成，AI 可能會出錯或產生偏差，內容僅供參考，不構成任何投資建議或交易依據，請務必自行查證並審慎評估風險。</div>';
 
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        if (btn.dataset.target === id) btn.classList.add('active');
-        else btn.classList.remove('active');
+    let currentReports = [...FALLBACK_REPORTS];
+    let activeId = null;
+
+    function normalizeReports(raw) {
+      const map = new Map();
+      FALLBACK_REPORTS.forEach(r => map.set(r.id, r));
+      if (raw && typeof raw === "object") {
+        const list = Array.isArray(raw) ? raw : Object.values(raw);
+        list.forEach(item => {
+          if (item && item.id && item.html) map.set(item.id, item);
+        });
+      }
+      return Array.from(map.values()).sort((a, b) => String(b.id).localeCompare(String(a.id)));
+    }
+
+    function ensureTableWrap(container) {
+      container.querySelectorAll("table").forEach(tbl => {
+        if (!tbl.parentElement || !tbl.parentElement.classList.contains("table-wrap")) {
+          const wrap = document.createElement("div");
+          wrap.className = "table-wrap";
+          tbl.parentNode.insertBefore(wrap, tbl);
+          wrap.appendChild(tbl);
+        }
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function renderAll(preferredId) {
+      const tabsBar = document.getElementById("tabs-bar");
+      const container = document.getElementById("reports-container");
+      tabsBar.innerHTML = "";
+      container.innerHTML = "";
+
+      const validIds = currentReports.map(r => r.id);
+      const hashId = (window.location.hash || "").replace(/^#/, "");
+      if (preferredId && validIds.includes(preferredId)) activeId = preferredId;
+      else if (hashId && validIds.includes(hashId)) activeId = hashId;
+      else activeId = validIds[0];
+
+      currentReports.forEach((r, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (r.id === activeId ? " active" : "");
+        btn.dataset.target = r.id;
+        btn.innerHTML = `<span class="block text-sm font-bold">${escapeHtml(r.date_label || r.id)}</span><span class="block text-[11px] opacity-80 mt-0.5 truncate max-w-[150px]">${escapeHtml(r.badge || "每週週報")}</span>`;
+        btn.addEventListener("click", () => selectReport(r.id));
+        tabsBar.appendChild(btn);
+
+        const art = document.createElement("article");
+        art.id = "panel-" + r.id;
+        art.className = "report-panel" + (r.id === activeId ? "" : " hidden");
+
+        const card = document.createElement("div");
+        card.className = "bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-8 fx-article";
+        card.innerHTML = AI_DISCLAIMER_HTML + (r.html || "");
+        ensureTableWrap(card);
+        art.appendChild(card);
+
+        const nav = document.createElement("div");
+        nav.className = "mt-6 flex items-center justify-between gap-3";
+        if (idx > 0) {
+          const prev = currentReports[idx - 1];
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition";
+          b.textContent = "← 較新一期 (" + (prev.date_label || prev.id) + ")";
+          b.addEventListener("click", () => selectReport(prev.id));
+          nav.appendChild(b);
+        } else {
+          nav.appendChild(document.createElement("span"));
+        }
+        if (idx < currentReports.length - 1) {
+          const next = currentReports[idx + 1];
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition";
+          b.textContent = "較舊一期 (" + (next.date_label || next.id) + ") →";
+          b.addEventListener("click", () => selectReport(next.id));
+          nav.appendChild(b);
+        } else {
+          nav.appendChild(document.createElement("span"));
+        }
+        art.appendChild(nav);
+        container.appendChild(art);
+      });
+    }
+
+    function selectReport(id, updateHash = true) {
+      const validIds = currentReports.map(r => r.id);
+      if (!validIds.includes(id)) id = validIds[0];
+      activeId = id;
+      document.querySelectorAll(".report-panel").forEach(el => el.classList.add("hidden"));
+      const panel = document.getElementById("panel-" + id);
+      if (panel) panel.classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        if (btn.dataset.target === id) btn.classList.add("active");
+        else btn.classList.remove("active");
       });
 
-      if (updateHash && window.location.hash !== '#' + id) {
-        history.replaceState(null, '', '#' + id);
+      if (updateHash && window.location.hash !== "#" + id) {
+        history.replaceState(null, "", "#" + id);
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function syncFromHash() {
-      const h = (window.location.hash || '').replace(/^#/, '');
-      if (validIds.includes(h)) selectReport(h, false);
+      const h = (window.location.hash || "").replace(/^#/, "");
+      if (currentReports.some(r => r.id === h)) selectReport(h, false);
     }
 
-    window.addEventListener('hashchange', syncFromHash);
-    document.addEventListener('DOMContentLoaded', syncFromHash);
+    async function loadFromFirebase() {
+      const badge = document.getElementById("sync-badge");
+      try {
+        const res = await fetch(FIREBASE_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        currentReports = normalizeReports(data);
+        renderAll(activeId);
+        badge.textContent = `雲端已同步（共 ${currentReports.length} 期）`;
+        badge.className = "text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+      } catch (e) {
+        badge.textContent = `離線快取（${currentReports.length} 期）`;
+      }
+    }
+
+    window.addEventListener("hashchange", syncFromHash);
+    document.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+      loadFromFirebase();
+    });
   </script>
 </body>
 </html>

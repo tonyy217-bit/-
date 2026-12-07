@@ -42,11 +42,12 @@
 <body class="bg-slate-950 text-slate-100 min-h-screen">
   <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5 flex-wrap">
         <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition">
           ← 返回首頁
         </a>
         <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">美日台股市 & AI 專題</span>
+        <span id="sync-badge" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-800/80 text-slate-400 border border-slate-700">同步中…</span>
       </div>
       <a href="weekly-fx.html" class="text-xs sm:text-sm text-sky-400 hover:text-sky-300 font-medium transition">
         切換至：每週外匯與選擇權策略報告 →
@@ -57,651 +58,153 @@
   <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
     <div class="mb-6">
       <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">每週跨市場投資決策週報專區</h1>
-      <p class="mt-2 text-sm text-slate-400">收錄近四週（2026/12/07、11/30、11/23、11/16）美日台總經研判、前期追蹤、AI 專題與嚴謹估值精選標的。</p>
+      <p class="mt-2 text-sm text-slate-400">自動同步每週最新美日台總經研判、前期追蹤、AI 專題與嚴謹估值精選標的。</p>
     </div>
 
-    <div class="flex gap-2.5 overflow-x-auto pb-2 mb-6" role="tablist" aria-label="週報期數切換">
-      <button type="button" class="tab-btn active" data-target="2026-12-07" onclick="selectReport('2026-12-07')">
-              <span class="block text-sm font-bold">2026/12/07</span>
-              <span class="block text-[11px] opacity-80 mt-0.5 truncate max-w-[140px]">逢低分批承接・嚴禁追高</span>
-            </button><button type="button" class="tab-btn" data-target="2026-11-30" onclick="selectReport('2026-11-30')">
-              <span class="block text-sm font-bold">2026/11/30</span>
-              <span class="block text-[11px] opacity-80 mt-0.5 truncate max-w-[140px]">脫離錯殺區・拉回承接</span>
-            </button><button type="button" class="tab-btn" data-target="2026-11-23" onclick="selectReport('2026-11-23')">
-              <span class="block text-sm font-bold">2026/11/23</span>
-              <span class="block text-[11px] opacity-80 mt-0.5 truncate max-w-[140px]">偏空警報・現金為王</span>
-            </button><button type="button" class="tab-btn" data-target="2026-11-16" onclick="selectReport('2026-11-16')">
-              <span class="block text-sm font-bold">2026/11/16</span>
-              <span class="block text-[11px] opacity-80 mt-0.5 truncate max-w-[140px]">中性偏多・結構輪動</span>
-            </button>
-    </div>
+    <div id="tabs-bar" class="flex gap-2.5 overflow-x-auto pb-2 mb-6" role="tablist" aria-label="週報期數切換"></div>
 
-    <div id="reports-container">
-      <article id="panel-2026-12-07" class="report-panel ">
-              <div class="bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-8 stock-article">
-                <div style="background-color:#fff1f2;border:1px solid #fda4af;border-left:4px solid #e11d48;border-radius:8px;padding:12px 14px;margin-bottom:18px;font-size:13px;line-height:1.6;color:#881337"><strong>⚠️ AI 生成內容警語：</strong>本報告所有資訊、數據整理與分析內容均為 AI 創造生成，AI 可能會出錯或產生偏差，內容僅供參考，不構成任何投資建議或交易依據，請務必自行查證並審慎評估風險。</div>
-                <div class="report-body">
-  <div style="border-bottom:2px solid #1a73e8;padding-bottom:14px;margin-bottom:24px">
-    <div style="display:inline-block;background-color:#fef7e0;color:#b06000;font-weight:bold;font-size:12px;padding:3px 10px;border-radius:4px;margin-bottom:8px">獨立基本面推論・嚴守估值安全邊際</div>
-    <h2 style="color:#202124;margin:4px 0 6px 0">【每週跨市場投資決策週報】美日台深度研判、AI 變現危機專題與嚴謹估值紀律</h2>
-    <p style="margin:0;color:#5f6368;font-size:14px">分析日期：2026 年 12 月 07 日（週一）｜ 核心原則：不因恐慌機械停損・不因走高盲目追價</p>
-  </div>
-
-  <h3 style="color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px">一、美、日、台總經與股匯市深度剖析</h3>
-  <div class="table-wrap"><table style="width:100%;border-collapse:collapse;margin:12px 0 18px 0;font-size:13.5px">
-    <thead>
-      <tr style="background-color:#f1f3f4;text-align:left">
-        <th style="padding:10px;border:1px solid #dadce0;width:15%">市場與排名</th>
-        <th style="padding:10px;border:1px solid #dadce0;width:32%">利率政策與匯率傳導</th>
-        <th style="padding:10px;border:1px solid #dadce0;width:53%">指數結構、企業獲利與深層成因分析</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0;font-weight:bold;color:#188038">第 1 名<br>日本市場</td>
-        <td style="padding:10px;border:1px solid #dadce0">日銀利率 <strong>1.25%</strong>（市場定價 12/17–18 升息 1 碼至 1.50%，創 31 年新高）；<strong>USD/JPY 突破 160 達 160.77–161.06</strong>（美日財長通話加強匯市警戒）。</td>
-        <td style="padding:10px;border:1px solid #dadce0">日經 225 12/4 收 <strong>59,944.73 點</strong>（週線仍漲 2.10%）、TOPIX 收 <strong>3,916.37 點</strong>（週漲 2.65%）。雖受週五 AI 賣壓終止連六紅，但弱勢日圓持續護航出口獲利，銀行金融股直接受惠升息循環，結構最為均衡。</td>
-      </tr>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0;font-weight:bold;color:#1a73e8">第 2 名<br>台灣市場</td>
-        <td style="padding:10px;border:1px solid #dadce0">央行利率 <strong>2.00%</strong>（12/17 理監事會登場，機構對升息半碼或按兵不動看法分歧）；<strong>USD/TWD 12/4 收 32.981 元</strong>（盤中貶破 33 後央行調節）。</td>
-        <td style="padding:10px;border:1px solid #dadce0">加權指數 12/4 收 <strong>40,963.46 點</strong>（週線仍大漲 4.21%，櫃買守住 5 日與月線）。自低點 35,442 反彈近 20% 期間，融資餘額僅微增 68 億元至 4,369 億元，籌碼成功由散戶換手至投信（12/4 買超 49.92 億）與長線機構；惟外資 12/4 單日賣超 412.18 億且期貨空單達 <strong>103,586 口</strong>，須待本週消化。</td>
-      </tr>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0;font-weight:bold;color:#e37400">第 3 名<br>美國市場</td>
-        <td style="padding:10px;border:1px solid #dadce0">聯準會利率 <strong>3.75%–4.00%</strong>，12/9 會議升息 1 碼機率高達 <strong>92.5%+</strong>；10 年債殖利率 <strong>5.01%</strong>、2 年債 <strong>4.79%–4.81%</strong>（利差縮至 0.21%）；<strong>DXY 創 21 個月新高 105.04–105.28</strong>。</td>
-        <td style="padding:10px;border:1px solid #dadce0">11 月非農意外減少 6,000 人，但初領失業金僅 18.1 萬人創 57 年新低。週五 S&amp;P 500 收 <strong>7,297.07</strong> (-1.47%，週線持平)、Nasdaq 收 <strong>24,186.78</strong> (-2.37%，週線 +0.24%)、道瓊收 <strong>50,760.79</strong> (-0.77%)、費半收 <strong>9,362.48</strong> (-6.40%)，VIX 升至 <strong>21.67</strong>。亮點在於 S&amp;P 500 週五上漲家數多於下跌家數，醫療 (+1.57%)、必需消費與不動產逆勢走強，呈現健康輪動。</td>
-      </tr>
-    </tbody>
-  </table></div>
-
-  <div style="background-color:#fef7e0;border:1px solid #f6d578;border-radius:8px;padding:14px 16px;margin-bottom:18px">
-    <p style="margin:0;font-weight:bold;color:#9a5300">⚖️ 本週進場時機獨立推論：重大事件週前「逢低分批承接錯殺龍頭、嚴禁追高」</p>
-    <p style="margin:6px 0 0 0;font-size:13.5px;color:#444">本週將迎來 <strong>12/9 聯準會利率決議、12/9 博通財報、12/9 輝達 10-Q 補交大限與 12/10 美國 CPI</strong> 四大考驗。短線科技股因 OpenAI 營收不如預期而急殺，已使部分基本面強健、自由現金流充沛的龍頭出現合理安全邊際。建議維持 <strong>55%–60% 持股、40%–45% 現金</strong>，針對估值壓縮後的優質標的逢低分批承接。</p>
-  </div>
-
-  <h3 style="color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px">二、前期追蹤與基本面檢視（區分恐慌殺盤 vs. 基本面實質惡化）</h3>
-  <div class="table-wrap"><table style="width:100%;border-collapse:collapse;margin:12px 0 16px 0;font-size:13px">
-    <thead>
-      <tr style="background-color:#f1f3f4;text-align:left">
-        <th style="padding:9px;border:1px solid #dadce0">標的名稱</th>
-        <th style="padding:9px;border:1px solid #dadce0">11/30 基準</th>
-        <th style="padding:9px;border:1px solid #dadce0">最新即時股價 (12/4–12/7)</th>
-        <th style="padding:9px;border:1px solid #dadce0">單週漲跌</th>
-        <th style="padding:9px;border:1px solid #dadce0">獨立基本面推論與操作建議</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>台積電 (2330 / TSM)</strong></td>
-        <td style="padding:9px;border:1px solid #dadce0">NT$2,180<br>($353.34)</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>NT$2,260.00</strong><br>(ADR <strong>$358.41</strong>)</td>
-        <td style="padding:9px;border:1px solid #dadce0;color:#188038;font-weight:bold">+3.67%<br>(+1.44%)</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>堅定續抱 / 逢回承接：</strong>週五受 ADR 回檔影響，今早開盤回測屬正常震盪。PEG 僅 0.38 且通吃 GPU 與 ASIC 訂單，競爭力無損。</td>
-      </tr>
-      <tr>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>微軟 (MSFT)</strong></td>
-        <td style="padding:9px;border:1px solid #dadce0">$492.85</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>$450.00</strong><br><span style="color:#5f6368;font-size:11.5px">預估 P/E 22.38x</span></td>
-        <td style="padding:9px;border:1px solid #dadce0;color:#d93025;font-weight:bold">-8.70%</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>不恐慌停損、分批低接：</strong>因 Outlook 當機一次性損失約 $5 億與 OpenAI 雜音回檔，但正自由現金流 (+$18.6B) 與 $677B 積壓訂單穩固，估值已具吸引力。</td>
-      </tr>
-      <tr>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>三菱日聯 (8306)</strong></td>
-        <td style="padding:9px;border:1px solid #dadce0">3,240 JPY</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>3,313 JPY</strong><br><span style="color:#5f6368;font-size:11.5px">(12/7 09:07 JST)</span></td>
-        <td style="padding:9px;border:1px solid #dadce0;color:#188038;font-weight:bold">+2.25%</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>續抱（不追高）：</strong>今早開盤勁揚 2.54%，持續受惠日銀 12 月升息預期，P/E 13.62 倍、殖利率近 3%。</td>
-      </tr>
-      <tr>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>摩根大通 (JPM)</strong></td>
-        <td style="padding:9px;border:1px solid #dadce0">$322.96</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>$317.76</strong><br><span style="color:#5f6368;font-size:11.5px">P/E 14.52x</span></td>
-        <td style="padding:9px;border:1px solid #dadce0;color:#d93025">-1.61%</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>續抱：</strong>高利率延續與美國經濟韌性支撐大型銀行獲利，抗震度遠優於科技指數。</td>
-      </tr>
-      <tr>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>輝達 (NVDA)</strong></td>
-        <td style="padding:9px;border:1px solid #dadce0">$150.49</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>$138.81</strong><br><span style="color:#d93025;font-size:11.5px">12/4 跌 7.81%</span></td>
-        <td style="padding:9px;border:1px solid #dadce0;color:#d93025;font-weight:bold">-7.76%</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>維持觀望／避開：</strong>非單純情緒殺盤！公司提交 Form 12b-25 延後季報並撤回今年內控有效聲明，涉出口管制與治理實質風險，須待 12/9 10-Q 與調查明朗。</td>
-      </tr>
-    </tbody>
-  </table></div>
-
-  <h3 style="color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:26px">三、專題深度研究：OpenAI 營收警訊、AI 巨頭現金流與治理風險</h3>
-  <p style="font-size:13.5px">本週 AI 產業出現兩大結構性分水嶺，印證我們上週「嚴格篩選現金流與 ROIC」的獨立判斷：</p>
-
-  <ul style="font-size:13.5px">
-    <li><strong>下游模型變現瓶頸浮現（OpenAI 警訊）：</strong>《華爾街日報》披露 OpenAI 因 GPT-6.2 表現平淡，11 月底年化營收停滯在 500 億美元（較 Q4 內部目標低約 20%）。這直接動搖其高達 7,500 億美元的遠期算力承諾——其中與 Oracle (ORCL) 簽訂的 3,000 億美元雲端合約佔 Oracle 積壓訂單 45%，使負債擴張建廠的二線雲端與純概念股面臨嚴峻的違約與減值風險。對比之下，競爭對手 Anthropic 完成 810 億美元 IPO（市值 1.76 兆美元）並預期 2028 年損益兩平，模型商正進入殘酷淘汰賽。</li>
-    <li><strong>雲端巨頭現金流與資安新戰場：</strong>在四大雲端巨頭中，Amazon、Alphabet 與 Meta 自由現金流均因鉅額 CapEx 轉負，<strong>唯獨 Microsoft 維持正 FCF (+$18.6B)</strong>。同時，美國國家安全局 (NSA) 上週警告 AI 加速加密系統破解風險，帶動資安股 (PANW +14.2%、CRWD +13.5%) 逆勢大漲，顯示 AI 投資正從「盲目堆算力」轉向「企業應用與資安剛需」。</li>
-    <li><strong>晶片與代工環節的分化（AVGO 迎考驗 vs. NVDA 治理危機）：</strong>市場焦點轉向 12/9 盤後公布財報的 <strong>Broadcom (AVGO)</strong>（預期 Q4 營收 348.9 億美元、年增 99.5%，AI 晶片達 217 億美元、年增 236%，上季 FCF 利潤率達 46%）。而 <strong>NVIDIA (NVDA)</strong> 雖上季 FCF 強勁，但 12/3 黃仁勳國會聽證後隨即申請延後提交 10-Q（Form 12b-25）並撤回前三份財報之內控有效性背書（與 PwC 審查出口管制及高管利益衝突），<strong>屬實質公司治理警訊</strong>；相較之下，蘋果公開招募矽光子與 CPO 專家組建自研 AI 伺服器團隊，<strong>台積電 (TSMC)</strong> 與組裝龍頭皆為客製化晶片浪潮下的確定贏家。</li>
-  </ul>
-
-  <div style="background-color:#f1f8e9;border:1px solid #c5e1a5;border-radius:8px;padding:14px 16px;margin-bottom:18px">
-    <p style="margin:0;font-weight:bold;color:#2e7d32">💡 AI 產業投資價值獨立結論：值得投資，但堅決「棄模型燒錢與治理風險、守晶圓壟斷與正現金流軟體」</p>
-    <p style="margin:6px 0 0 0;font-size:13.5px;color:#333">OpenAI 營收放緩證明下游應用變現仍具波動性，依賴單一大客戶承諾舉債擴廠的業者（如部分二線雲端）存在估值陷阱；同時必須避開面臨內控與出口合規調查的標的。長期最具確定性的價值仍集中於 <strong>(1) 通吃 GPU 與所有雲端自研 ASIC 的先進製程壟斷者 (TSMC)</strong> 與 <strong>(2) 自有現金流完全覆蓋 CapEx 的企業級 AI 變現巨頭 (Microsoft)</strong>。</p>
-  </div>
-
-  <h3 style="color:#202124;border-left:4px solid #188038;padding-left:10px;margin-top:24px">四、嚴謹估值紀律下之精選標的（不追高・逢低分批承接）</h3>
-
-  <div style="background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:14px">
-    <h4 style="margin:0 0 8px 0;color:#202124">1. 台積電 (TWSE: 2330 / NYSE: TSM) — 通吃 GPU、ASIC 與蘋果矽光子浪潮之核心</h4>
-    <ul style="margin:0;padding-left:20px;font-size:13.5px">
-      <li><strong>核實最新股價：</strong>台股 12/4 收盤 <strong>NT$2,260.00</strong>（本益比 23 倍、PEG 0.38） / 美股 ADR 收盤 <strong>$358.41</strong>（-4.69%）</li>
-      <li><strong>估值與安全邊際：</strong>無論 OpenAI、Anthropic 或 Google/Apple 自研晶片誰勝出，先進製程與 CoWoS／CPO 封裝訂單全數流向台積電。PEG 僅 0.38，具備極佳長期安全邊際。</li>
-      <li><strong>紀律進場區間（不追高）：</strong>受美股 ADR 週五回檔影響，建議於 <strong>NT$2,150–NT$2,240（ADR $340–$355）</strong> 拉回區間分批承接。</li>
-      <li><strong>基本面失效檢視條件：</strong>北美四大雲端巨頭集體下修 2027 年資本支出逾 15%，或公司整體毛利率實質跌破 58%。</li>
-    </ul>
-  </div>
-
-  <div style="background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:14px">
-    <h4 style="margin:0 0 8px 0;color:#202124">2. 微軟 Microsoft (NASDAQ: MSFT) — 錯殺回檔至 22.4 倍預估本益比的正現金流堡壘</h4>
-    <ul style="margin:0;padding-left:20px;font-size:13.5px">
-      <li><strong>核實最新股價：</strong>美股 12/4 收盤 <strong>$450.00</strong>（單週 -8.70%，預估前瞻 P/E 降至 <strong>22.38 倍</strong>，分析師平均目標價 $630.70）</li>
-      <li><strong>估值與安全邊際：</strong>上週因 Outlook 系統中斷一次性影響（約 5 億美元）及 OpenAI 傳聞回檔，將前瞻本益比壓縮至近兩年低位；然而其 Q1 FY27 營收達 922.8 億美元且是唯一正 FCF 雲端巨頭，急殺反而是長線價值買點。</li>
-      <li><strong>紀律進場區間（不追高）：</strong>建議於 <strong>$440–$452</strong> 區間分批承接（若反彈突破 $475 則暫停追價）。</li>
-      <li><strong>基本面失效檢視條件：</strong>Azure 雲端年增率跌破 30% 且單季自由現金流轉為負值。</li>
-    </ul>
-  </div>
-
-  <div style="background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:14px">
-    <h4 style="margin:0 0 8px 0;color:#202124">3. 三菱日聯金融集團 MUFG (TYO: 8306) — 對沖 AI 波動與日銀升息循環的價值配置</h4>
-    <ul style="margin:0;padding-left:20px;font-size:13.5px">
-      <li><strong>核實最新股價：</strong>12/7 09:07 JST 早盤報 <strong>3,313 JPY</strong>（12/4 收 3,271 JPY，P/E 13.62 倍，預期殖利率約 2.99%–3.18%）</li>
-      <li><strong>估值與安全邊際：</strong>日本位居本週三大市場強弱第一，市場高度預期日銀 12/17–18 升息至 1.50%，直接擴大銀行存放利差；13.6 倍本益比與近 3% 股息可有效對沖美國科技股波動。</li>
-      <li><strong>紀律進場區間（不追高）：</strong>今早早盤漲逾 2.5% 切忌追高，建議待回測 <strong>3,180–3,260 JPY</strong> 區間分批承接。</li>
-      <li><strong>基本面失效檢視條件：</strong>日本央行貨幣政策意外轉向降息，或日本國內景氣衰退導致企業壞帳率顯著攀升。</li>
-    </ul>
-  </div>
-
-  <div style="margin-top:24px;padding-top:12px;border-top:1px solid #dadce0;font-size:12.5px;color:#70757a">
-    <p style="margin:0">※ 本報告建立在獨立基本面、現金流與估值推論之上，僅供投資決策參考。本週緊盯 12/9 聯準會會議、博通財報、輝達 10-Q 提交及 12/10 美國 CPI，請嚴守「不追高、逢回承接」紀律。</p>
-  </div>
-</div>
-              </div>
-              <div class="mt-6 flex items-center justify-between gap-3">
-                <span></span>
-                <button type="button" onclick="selectReport('2026-11-30')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition">較舊一期 (2026/11/30) →</button>
-              </div>
-            </article><article id="panel-2026-11-30" class="report-panel hidden">
-              <div class="bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-8 stock-article">
-                <div style="background-color:#fff1f2;border:1px solid #fda4af;border-left:4px solid #e11d48;border-radius:8px;padding:12px 14px;margin-bottom:18px;font-size:13px;line-height:1.6;color:#881337"><strong>⚠️ AI 生成內容警語：</strong>本報告所有資訊、數據整理與分析內容均為 AI 創造生成，AI 可能會出錯或產生偏差，內容僅供參考，不構成任何投資建議或交易依據，請務必自行查證並審慎評估風險。</div>
-                <div class="report-body">
-  <div style="border-bottom:2px solid #1a73e8;padding-bottom:14px;margin-bottom:24px">
-    <div style="display:inline-block;background-color:#e8f0fe;color:#1967d2;font-weight:bold;font-size:12px;padding:3px 10px;border-radius:4px;margin-bottom:8px">獨立基本面推論・嚴守估值安全邊際</div>
-    <h2 style="color:#202124;margin:4px 0 6px 0">【每週跨市場投資決策週報】美日台深度研判、AI 巨頭現金流專題與嚴謹估值紀律</h2>
-    <p style="margin:0;color:#5f6368;font-size:14px">分析日期：2026 年 11 月 30 日（週一）｜ 核心原則：不因恐慌機械停損・不因反彈盲目追價</p>
-  </div>
-
-  <h3 style="color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px">一、美、日、台總經與股匯市深度剖析</h3>
-  <div class="table-wrap"><table style="width:100%;border-collapse:collapse;margin:12px 0 18px 0;font-size:13.5px">
-    <thead>
-      <tr style="background-color:#f1f3f4;text-align:left">
-        <th style="padding:10px;border:1px solid #dadce0;width:15%">市場與排名</th>
-        <th style="padding:10px;border:1px solid #dadce0;width:32%">利率政策與匯率傳導</th>
-        <th style="padding:10px;border:1px solid #dadce0;width:53%">指數結構、企業獲利與深層成因分析</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0;font-weight:bold;color:#188038">第 1 名<br>日本市場</td>
-        <td style="padding:10px;border:1px solid #dadce0">日銀利率 <strong>1.25%</strong>（東京核心 CPI 2.9%，12/17-18 會議具升息預期）；<strong>USD/JPY 報 159.62</strong>。</td>
-        <td style="padding:10px;border:1px solid #dadce0">日經 225 收 <strong>58,711 點</strong> (+2.11%)、TOPIX 收 <strong>3,815.20 點</strong> (+1.73%)。LSEG 預估日經成分股本財年有 180 家 EPS 成長（中位數 +17.7%），弱勢日圓與企業治理改革雙重支撐，獲利與估值結構最為均衡。</td>
-      </tr>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0;font-weight:bold;color:#1a73e8">第 2 名<br>美國市場</td>
-        <td style="padding:10px;border:1px solid #dadce0">聯準會利率 <strong>3.75%–4.00%</strong>，12/9 升息一碼機率高達 <strong>94%–98%</strong>；10 年債殖利率 <strong>4.89%–4.94%</strong>、2 年債 <strong>4.70%–4.72%</strong>；<strong>DXY 104.01</strong>。</td>
-        <td style="padding:10px;border:1px solid #dadce0">感恩節週強彈：S&amp;P 500 收 <strong>7,297.49</strong> (+5.60%)、Nasdaq 收 <strong>24,129.50</strong> (+6.68%)、道瓊收 <strong>50,774.94</strong> (+5.46%)、費半收 <strong>9,186.71</strong> (週五 +4.69%)。費半先前自高點修正 40% 將倍數壓回 2018 年以來低位，本次反彈屬恐慌後估值修復，但高利率仍是中期上檔壓抑因子。</td>
-      </tr>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0;font-weight:bold;color:#e37400">第 3 名<br>台灣市場</td>
-        <td style="padding:10px;border:1px solid #dadce0">台灣央行利率 <strong>2.00%</strong>；<strong>USD/TWD 報 32.935–33.00</strong>，央行減發存單穩匯使台幣終止連三黑。</td>
-        <td style="padding:10px;border:1px solid #dadce0">加權指數收 <strong>39,308.08 點</strong>（單週 +9.09% / +3,274 點），站穩 5 日及 10 日線；櫃買收 <strong>285.77 點</strong> (-1.40%)。台股整體本益比已降至 13–14 倍，國安基金與投信積極承接；惟外資今年賣超近 3.5 兆元且期貨空單高達 <strong>107,503 口</strong>，4 萬點以上套牢區與今日盤後 MSCI 調整仍須時間沉澱。</td>
-      </tr>
-    </tbody>
-  </table></div>
-
-  <div style="background-color:#fef7e0;border:1px solid #f6d578;border-radius:8px;padding:14px 16px;margin-bottom:18px">
-    <p style="margin:0;font-weight:bold;color:#9a5300">⚖️ 本週進場時機獨立推論：已脫離「極度恐慌錯殺區」，切忌開盤追高</p>
-    <p style="margin:6px 0 0 0;font-size:13.5px;color:#444">上週三地股市大漲後（台股 +9.09%、那指 +6.68%），短線乖離已迅速收斂。依循「不因市場走高而盲目追價」紀律，本週建議維持 <strong>55%–60% 持股、40%–45% 現金</strong>，只針對具備明確現金流護城河的標的設定安全邊際價位，<strong>靜待拉回才分批承接</strong>。</p>
-  </div>
-
-  <h3 style="color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px">二、前期追蹤與基本面檢視（區分恐慌殺盤 vs. 基本面實質）</h3>
-  <div class="table-wrap"><table style="width:100%;border-collapse:collapse;margin:12px 0 16px 0;font-size:13px">
-    <thead>
-      <tr style="background-color:#f1f3f4;text-align:left">
-        <th style="padding:9px;border:1px solid #dadce0">標的名稱</th>
-        <th style="padding:9px;border:1px solid #dadce0">11/20 收盤</th>
-        <th style="padding:9px;border:1px solid #dadce0">最新即時股價 (11/27–30)</th>
-        <th style="padding:9px;border:1px solid #dadce0">單週漲跌</th>
-        <th style="padding:9px;border:1px solid #dadce0">獨立基本面推論與操作建議</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>台積電 (2330 / TSM)</strong></td>
-        <td style="padding:9px;border:1px solid #dadce0">NT$2,000<br>($318.71)</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>NT$2,180.00</strong><br>(ADR <strong>$353.34</strong>)</td>
-        <td style="padding:9px;border:1px solid #dadce0;color:#188038;font-weight:bold">+9.00%<br>(+10.87%)</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>堅定續抱（不追高）：</strong>Q3 毛利率 66.4% 驗證競爭力無損，上週殺盤純屬去槓桿；已強彈近一成，待回測 NT$2,080–2,140 再承接。</td>
-      </tr>
-      <tr>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>微軟 (MSFT)</strong></td>
-        <td style="padding:9px;border:1px solid #dadce0">$484.52</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>$492.85</strong><br><span style="color:#5f6368;font-size:11.5px">盤後 $496.49</span></td>
-        <td style="padding:9px;border:1px solid #dadce0;color:#188038;font-weight:bold">+1.72%</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>續抱：</strong>四大雲端巨頭中唯一維持強勁正自由現金流 ($18.6B)，基本面穩健，回測 $480–490 具安全邊際。</td>
-      </tr>
-      <tr>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>摩根大通 (JPM)</strong></td>
-        <td style="padding:9px;border:1px solid #dadce0">$310.53</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>$322.96</strong><br><span style="color:#5f6368;font-size:11.5px">盤後 $324.70</span></td>
-        <td style="padding:9px;border:1px solid #dadce0;color:#188038;font-weight:bold">+4.00%</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>續抱：</strong>高利率環境延續有利淨利息收入，P/E 僅 13.55 倍、殖利率 2.04%，估值合理。</td>
-      </tr>
-      <tr>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>輝達 (NVDA)</strong></td>
-        <td style="padding:9px;border:1px solid #dadce0">$125.53</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>$150.49</strong><br><span style="color:#5f6368;font-size:11.5px">P/E 16.17x</span></td>
-        <td style="padding:9px;border:1px solid #dadce0;color:#188038;font-weight:bold">+19.88%</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>觀察追蹤：</strong>黃仁勳已回任 CEO，Q3 FCF 高達 $43.78B；惟 12/1 赴國會作證與董事會調查變數猶存，待風險落地且守穩 $145 再評估。</td>
-      </tr>
-      <tr>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>三菱日聯 (8306)</strong></td>
-        <td style="padding:9px;border:1px solid #dadce0">3,024 JPY</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>3,240 JPY</strong><br><span style="color:#5f6368;font-size:11.5px">(11/30 早盤)</span></td>
-        <td style="padding:9px;border:1px solid #dadce0;color:#188038;font-weight:bold">+7.14%</td>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>續抱：</strong>受惠日銀升息趨勢，P/E 13.28 倍、殖利率 3.07%，基本面持續向上。</td>
-      </tr>
-    </tbody>
-  </table></div>
-
-  <h3 style="color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:26px">三、專題深度研究：AI 各大巨頭財報、未來現金流與策略研判</h3>
-  <p style="font-size:13.5px">為獨立回答「現階段 AI 產業是否仍值得投資」，我們全面檢視 2026 年 Q3 最新財報之資本支出 (CapEx)、營業現金流 (OCF) 與自由現金流 (FCF) 結構：</p>
-
-  <div class="table-wrap"><table style="width:100%;border-collapse:collapse;margin:10px 0 16px 0;font-size:13px">
-    <thead>
-      <tr style="background-color:#f1f3f4;text-align:left">
-        <th style="padding:9px;border:1px solid #dadce0">AI 核心企業</th>
-        <th style="padding:9px;border:1px solid #dadce0">最新季報獲利與成長</th>
-        <th style="padding:9px;border:1px solid #dadce0">現金流健康度 (CapEx vs. FCF)</th>
-        <th style="padding:9px;border:1px solid #dadce0">未來策略與競爭護城河評估</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>Microsoft (MSFT)</strong></td>
-        <td style="padding:9px;border:1px solid #dadce0">Azure 年增 <strong>48.2%</strong>；商業剩餘履約義務 RPO 達 $677B (+73%)。</td>
-        <td style="padding:9px;border:1px solid #dadce0;color:#188038">CapEx 僅佔 OCF <strong>68%</strong>；單季 FCF 維持正數 <strong>+$18.6B</strong>（四大雲端中唯一正 FCF）。</td>
-        <td style="padding:9px;border:1px solid #dadce0">企業軟體生態與 Copilot 訂閱變現最穩健，能完全以自有現金流支應算力擴張，ROIC 表現最佳。</td>
-      </tr>
-      <tr>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>Amazon (AMZN)</strong></td>
-        <td style="padding:9px;border:1px solid #dadce0">AWS 年增 <strong>39.3%</strong>（營業利益 $17.8B）；整體營業利益率創高 13.9%。</td>
-        <td style="padding:9px;border:1px solid #dadce0;color:#d93025">Q3 CapEx $75.9B–$77.3B（佔 OCF 182%）；單季 FCF <strong>-$34.8B</strong>，TTM FCF <strong>-$42.4B</strong>。</td>
-        <td style="padding:9px;border:1px solid #dadce0">長期債務自去年底 $65.6B 暴增至 $173.1B；雖握有 Trainium 自研晶片與 6.9 億 MWh 電力合約，但短期舉債壓力極大。</td>
-      </tr>
-      <tr>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>Alphabet (GOOGL)</strong></td>
-        <td style="padding:9px;border:1px solid #dadce0">Google Cloud 年增 <strong>102.6%</strong>；積壓訂單達 $560.8B。</td>
-        <td style="padding:9px;border:1px solid #dadce0;color:#d93025">CapEx 佔 OCF <strong>121%</strong>；Q3 FCF <strong>-$9.1B</strong>（連續兩季負值，含 TPU 備貨與罰款）。</td>
-        <td style="padding:9px;border:1px solid #dadce0">Q2 起對外銷售自研 TPU 系統並獲 Anthropic 龐大算力承諾，現價 P/E 14.35 倍已反映現金流壓力，靜待 CapEx 峰頂。</td>
-      </tr>
-      <tr>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>Meta (META)</strong></td>
-        <td style="padding:9px;border:1px solid #dadce0">Q3 營收 $64.6B (+26.1%)，廣告變現動能強勁。</td>
-        <td style="padding:9px;border:1px solid #dadce0;color:#d93025">CapEx $34.9B（佔 OCF <strong>104%</strong>）；FCF 首度轉為負數。</td>
-        <td style="padding:9px;border:1px solid #dadce0">缺乏公有雲租賃業務直接回收算力成本，高 CapEx 須完全依賴廣告精準度提升來回本，資本回報週期較長。</td>
-      </tr>
-      <tr>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>TSMC (2330 / TSM)</strong></td>
-        <td style="padding:9px;border:1px solid #dadce0">Q3 營收 NT$1.494 兆 (+50.9%)；毛利率 <strong>66.4%</strong>、EPS NT$29.43 (+68.7%)。</td>
-        <td style="padding:9px;border:1px solid #dadce0;color:#188038">Q3 OCF NT$919.8B、CapEx NT$443.2B；FCF 躍升至 <strong>NT$476.6B</strong>（約 $150 億）。</td>
-        <td style="padding:9px;border:1px solid #dadce0">2nm 已佔營收 8%、3nm 佔 33%。無論戰場轉向 GPU 或客製化 ASIC，皆須台積電先進製程代工，具備絕對定價權。</td>
-      </tr>
-      <tr>
-        <td style="padding:9px;border:1px solid #dadce0"><strong>NVIDIA &amp; Broadcom</strong></td>
-        <td style="padding:9px;border:1px solid #dadce0">NVDA Q3 營收 $115.8B (+103%)；AVGO Q3 AI 半導體 $16.7B (+221%)。</td>
-        <td style="padding:9px;border:1px solid #dadce0;color:#188038">NVDA 單季 FCF <strong>$43.78B</strong>；AVGO 單季 FCF <strong>$13.7B</strong>（FCF 利潤率高達 <strong>46%</strong>）。</td>
-        <td style="padding:9px;border:1px solid #dadce0">晶片賣鏟子仍是現金流最豐厚環節；但 Broadcom 的客製化 XPU 出貨年增 3.5 倍，正加速分食純 GPU 的成長空間。</td>
-      </tr>
-    </tbody>
-  </table></div>
-
-  <div style="background-color:#f1f8e9;border:1px solid #c5e1a5;border-radius:8px;padding:14px 16px;margin-bottom:18px">
-    <p style="margin:0;font-weight:bold;color:#2e7d32">💡 AI 產業投資價值獨立結論：值得投資，但進入「現金流與 ROIC 嚴格篩選期」</p>
-    <p style="margin:6px 0 0 0;font-size:13.5px;color:#333">四大雲端巨頭 Q3 合計燒掉 2,019 億美元 CapEx，使合計自由現金流首度轉負（<strong>-$26.4B</strong>，去年同期為 +$61.7B），AI 基礎設施已進入「舉債擴張」階段。未來 12 個月最具投資價值的僅限於：<strong>(1) 通吃 GPU 與自研 ASIC 雙軌且 FCF 強勁的晶圓壟斷者（如台積電）</strong>，以及 <strong>(2) 唯一能以自有 OCF 覆蓋資本支出的企業級 AI 變現者（如微軟）</strong>；應避開過度舉債擴張的新興雲端與缺乏變現渠道的高估值燒錢股。</p>
-  </div>
-
-  <h3 style="color:#202124;border-left:4px solid #188038;padding-left:10px;margin-top:24px">四、嚴謹估值紀律下之精選標的（不追高・設好安全邊際才買）</h3>
-
-  <div style="background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:14px">
-    <h4 style="margin:0 0 8px 0;color:#202124">1. 台積電 (TWSE: 2330 / NYSE: TSM) — 通吃 GPU/ASIC 雙軌的自由現金流巨獸</h4>
-    <ul style="margin:0;padding-left:20px;font-size:13.5px">
-      <li><strong>核實最新股價：</strong>台股 11/27 收盤 <strong>NT$2,180.00</strong>（P/E 22.19x） / 美股 ADR 收盤 <strong>$353.34</strong>（P/E 23.72x）</li>
-      <li><strong>估值與安全邊際：</strong>Q3 自由現金流達 NT$4,765.6 億元且 Q4 營收指引續創新高，22 倍本益比對比其 50%+ 獲利增速具高安全邊際。</li>
-      <li><strong>紀律進場區間（不追高）：</strong>上週已漲 9%，週一開盤不追價，建議於 <strong>NT$2,080–NT$2,140（ADR $335–$345）</strong> 拉回時分批承接。</li>
-      <li><strong>基本面失效檢視條件：</strong>北美四大 CSP 集體宣布下修 2027 年資本支出逾 15%，或公司整體毛利率實質跌破 58%（非短期匯率波動）。</li>
-    </ul>
-  </div>
-
-  <div style="background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:14px">
-    <h4 style="margin:0 0 8px 0;color:#202124">2. 微軟 Microsoft (NASDAQ: MSFT) — 四大雲端唯一正 FCF 之軟體防禦核心</h4>
-    <ul style="margin:0;padding-left:20px;font-size:13.5px">
-      <li><strong>核實最新股價：</strong>美股 11/27 收盤 <strong>$492.85</strong>（盤後 $496.49，P/E 25.74x，52 週高點 $559.15）</li>
-      <li><strong>估值與安全邊際：</strong>手握 $677B 商業履約義務且單季 FCF 維持正數 +$18.6B，25.7 倍本益比已消化先前高利率壓抑，完全免於晶片陣營洗牌風險。</li>
-      <li><strong>紀律進場區間（不追高）：</strong>建議於 <strong>$480–$490</strong> 區間分批布局；若短線突破 $505 則靜待回測不追價。</li>
-      <li><strong>基本面失效檢視條件：</strong>Azure 雲端成長率跌破 30% 且資本支出失控導致單季自由現金流轉為負值。</li>
-    </ul>
-  </div>
-
-  <div style="background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:14px">
-    <h4 style="margin:0 0 8px 0;color:#202124">3. 三菱日聯金融集團 MUFG (TYO: 8306) — 跨市場升息紅利與 13.3 倍低估值配置</h4>
-    <ul style="margin:0;padding-left:20px;font-size:13.5px">
-      <li><strong>核實最新股價：</strong>11/30 09:10 JST 報 <strong>3,240 JPY</strong>（11/27 收 3,192 JPY，P/E 13.28x，殖利率 3.07%）</li>
-      <li><strong>估值與安全邊際：</strong>日本市場位居本週強弱排名第一，日銀 12 月升息預期直接推升存放款利差，13.3 倍本益比與逾 3% 股息提供與 AI 科技股低度相關的防禦價值。</li>
-      <li><strong>紀律進場區間（不追高）：</strong>今早開盤跳漲逾 3% 切忌追高，建議待回測 <strong>3,120–3,180 JPY</strong> 區間分批承接。</li>
-      <li><strong>基本面失效檢視條件：</strong>日本央行貨幣政策意外轉向降息，或日本國內經濟陷入衰退導致企業壞帳率顯著攀升。</li>
-    </ul>
-  </div>
-
-  <div style="margin-top:24px;padding-top:12px;border-top:1px solid #dadce0;font-size:12.5px;color:#70757a">
-    <p style="margin:0">※ 本報告建立在獨立基本面、現金流與估值推論之上，僅供投資決策參考。本週留意 12/1 黃仁勳國會聽證會、聯準會 12/9 會議前數據及台灣外資期貨空單變化，請嚴守「不追高、逢回承接」紀律。</p>
-  </div>
-</div>
-              </div>
-              <div class="mt-6 flex items-center justify-between gap-3">
-                <button type="button" onclick="selectReport('2026-12-07')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition">← 較新一期 (2026/12/07)</button>
-                <button type="button" onclick="selectReport('2026-11-23')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition">較舊一期 (2026/11/23) →</button>
-              </div>
-            </article><article id="panel-2026-11-23" class="report-panel hidden">
-              <div class="bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-8 stock-article">
-                <div style="background-color:#fff1f2;border:1px solid #fda4af;border-left:4px solid #e11d48;border-radius:8px;padding:12px 14px;margin-bottom:18px;font-size:13px;line-height:1.6;color:#881337"><strong>⚠️ AI 生成內容警語：</strong>本報告所有資訊、數據整理與分析內容均為 AI 創造生成，AI 可能會出錯或產生偏差，內容僅供參考，不構成任何投資建議或交易依據，請務必自行查證並審慎評估風險。</div>
-                <div class="report-body">
-  <div style="border-bottom:2px solid #d93025;padding-bottom:12px;margin-bottom:24px">
-    <div style="display:inline-block;background-color:#fce8e6;color:#c5221f;font-weight:bold;font-size:12px;padding:3px 8px;border-radius:4px;margin-bottom:6px">市場警報：偏空修正・避險觀望 (Risk-Off)</div>
-    <h2 style="color:#202124;margin:4px 0 6px 0">【每週跨市場投資決策週報】全球 AI 殺盤與市場偏空警報！前期追蹤與避險指引</h2>
-    <p style="margin:0;color:#5f6368;font-size:14px">分析日期：2026 年 11 月 23 日（週一）｜ 核心方針：市場明確偏空，本週不推薦新買進個股，現金為王</p>
-  </div>
-
-  <h3 style="color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px">一、上一週（11/16）推薦股票績效追蹤與操作建議</h3>
-  <div class="table-wrap"><table style="width:100%;border-collapse:collapse;margin:12px 0 16px 0;font-size:13.5px">
-    <thead>
-      <tr style="background-color:#f1f3f4;text-align:left">
-        <th style="padding:10px;border:1px solid #dadce0">股票標的</th>
-        <th style="padding:10px;border:1px solid #dadce0">11/16 基準價</th>
-        <th style="padding:10px;border:1px solid #dadce0">最新即時股價 (11/20 收盤)</th>
-        <th style="padding:10px;border:1px solid #dadce0">單週漲跌幅與盤後動態</th>
-        <th style="padding:10px;border:1px solid #dadce0">後續嚴格操作建議</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0"><strong>台積電 (2330 / TSM)</strong></td>
-        <td style="padding:10px;border:1px solid #dadce0">NT$2,350.00<br><span style="color:#5f6368">(停損 NT$2,150)<br>ADR $398.73</span></td>
-        <td style="padding:10px;border:1px solid #dadce0"><strong style="color:#d93025">NT$2,000.00</strong><br><span style="color:#d93025;font-weight:bold">ADR $318.71</span></td>
-        <td style="padding:10px;border:1px solid #dadce0">台股：<strong style="color:#d93025">-14.89%</strong>（低 NT$1,975）<br>ADR：<strong style="color:#d93025">-20.07%</strong>（盤後彈 +3.10% 至 $328.60）</td>
-        <td style="padding:10px;border:1px solid #dadce0;color:#d93025;font-weight:bold">觸及停損 / 暫不加碼<br><span style="font-size:12px;font-weight:normal;color:#444">受美對中晶片禁令與系統性殺盤衝擊，待站穩 NT$2,000 後再評估。</span></td>
-      </tr>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0"><strong>微軟 Microsoft (MSFT)</strong></td>
-        <td style="padding:10px;border:1px solid #dadce0">$523.88<br><span style="color:#5f6368">(停損 $495)</span></td>
-        <td style="padding:10px;border:1px solid #dadce0"><strong style="color:#d93025">$484.52</strong><br><span style="color:#5f6368;font-size:12px">盤後 $489.50 (+1.03%)</span></td>
-        <td style="padding:10px;border:1px solid #dadce0"><strong style="color:#d93025">-7.51%</strong>（週五 -2.77%，區間 $481.03–$503.80）</td>
-        <td style="padding:10px;border:1px solid #dadce0;color:#b06000;font-weight:bold">跌破停損 / 減碼避險<br><span style="font-size:12px;font-weight:normal;color:#444">雖抗跌度優於那指，但技術面失守 $495 應嚴守紀律，觀察 $480 支撐。</span></td>
-      </tr>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0"><strong>摩根大通 JPM (JPM)</strong></td>
-        <td style="padding:10px;border:1px solid #dadce0">$346.19<br><span style="color:#5f6368">(停損 $325)</span></td>
-        <td style="padding:10px;border:1px solid #dadce0"><strong style="color:#d93025">$310.53</strong><br><span style="color:#5f6368;font-size:12px">盤後 $312.80 (+0.73%)</span></td>
-        <td style="padding:10px;border:1px solid #dadce0"><strong style="color:#d93025">-10.30%</strong>（週五 -3.08%，區間 $309.18–$320.88）</td>
-        <td style="padding:10px;border:1px solid #dadce0;color:#d93025;font-weight:bold">觸及停損 / 暫時觀望<br><span style="font-size:12px;font-weight:normal;color:#444">避險資金湧入美債壓低長債殖利率至 4.92%，拖累金融股同步回檔。</span></td>
-      </tr>
-    </tbody>
-  </table></div>
-  <p style="font-size:13px;color:#5f6368">※ 追蹤備註：上週已提示執行停損觀望之輝達 (NVDA) 上週續崩 22.92% 收 $125.53；三菱日聯 (8306) 週五收 3,024 JPY。</p>
-
-  <h3 style="color:#202124;border-left:4px solid #d93025;padding-left:10px;margin-top:24px">二、市場多空定調與買進時機評估：明確偏空修正，暫不買進</h3>
-  <div style="background-color:#fdf2f2;border:1px solid #f9d8d6;border-radius:8px;padding:14px;margin-bottom:16px">
-    <p style="margin:0;font-weight:bold;color:#a51d24">⚠️ 決策結論：全球股市正處於「AI 估值修正、高利率預期與融資斷頭」交織的偏空去槓桿階段。本週強烈建議「不買進新股票、嚴禁融資接刀、提高現金部位至 60%–70%」。</p>
-  </div>
-  <ul>
-    <li><strong>美股全面步入修正與熊市警戒：</strong>上週標普 500 重挫 8.61%、道瓊跌 8.02%（收 48,147.33 點）、那斯達克暴跌 10.02% 並抹去 2026 年全年漲幅（那指 100 自高點回撤 20% 落入熊市）；費半週五單日崩跌 10.73% 收 8,408.56 點，VIX 恐慌指數飆至 <strong>35.89</strong>，Put/Call Ratio 升至 <strong>1.14</strong>。</li>
-    <li><strong>聯準會鷹派訊號與政策雙重夾擊：</strong>10 月 FOMC 紀要偏鷹加上官員釋出緊縮談話，CME FedWatch 顯示 12 月 9 日升息一碼機率高達 <strong>93.9%</strong>（目前基準利率 3.75%–4.00%），美元指數 (DXY) 強升至 <strong>103.88</strong>；同時 Anthropic IPO 未能提振信心，美國亦傳出研擬對海外建置資料中心課徵重稅並收緊對中 AI 晶片出口。</li>
-    <li><strong>台股出現罕見融資斷頭潮：</strong>加權指數單週暴跌 17.5%（-7,642 點）收 36,033.29 點，創 1991 年以來最慘單週，櫃買指數週跌 23.1%；全市場融資追繳戶數暴增至 <strong>6,462 戶</strong>，外資期貨空單仍高達 <strong>97,863 口</strong>。</li>
-    <li><strong>謹慎看待週一早盤反彈：</strong>雖週一早盤美股期指強彈、台灣金管會祭出「禁空令 2.0」（平盤下禁空與融券保證金升至 150%）且政院召開穩市座談，但歷史經驗顯示在融資斷頭籌碼未清洗完畢前，早盤急彈常遭遇解套賣壓反覆測試，切忌誤判為全面反轉。</li>
-  </ul>
-
-  <h3 style="color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px">三、美、日、台三大市場相對強弱排名</h3>
-  <div class="table-wrap"><table style="width:100%;border-collapse:collapse;margin-top:12px;margin-bottom:16px">
-    <thead>
-      <tr style="background-color:#f1f3f4;text-align:left">
-        <th style="padding:10px;border:1px solid #dadce0">排名</th>
-        <th style="padding:10px;border:1px solid #dadce0">市場</th>
-        <th style="padding:10px;border:1px solid #dadce0">利率與匯市動向</th>
-        <th style="padding:10px;border:1px solid #dadce0">指數結構與強弱評析</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0;font-weight:bold;color:#188038">第 1 名（相對抗跌）</td>
-        <td style="padding:10px;border:1px solid #dadce0"><strong>日本市場 (Japan)</strong></td>
-        <td style="padding:10px;border:1px solid #dadce0">日銀利率 1.25%；USD/JPY 報 158.89。</td>
-        <td style="padding:10px;border:1px solid #dadce0">日經 225 週五跌 5.06% 收 56,436.65 點，週線跌幅約 7.69% 小於美台兩地；且今日（11/23 勤勞感謝日）日股休市，暫時避開亞股早盤震盪。</td>
-      </tr>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0;font-weight:bold;color:#e37400">第 2 名（劇烈修正）</td>
-        <td style="padding:10px;border:1px solid #dadce0"><strong>美國市場 (United States)</strong></td>
-        <td style="padding:10px;border:1px solid #dadce0">10 年債殖利率因避險回落至 4.92%（2 年債 4.63%）；DXY 103.88。</td>
-        <td style="padding:10px;border:1px solid #dadce0">標普 (-8.61%)、那指 (-10.02%) 全面修正，但美債發揮避險吸金功能，且週一早盤道瓊與那指期指率先強彈。</td>
-      </tr>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0;font-weight:bold;color:#d93025">第 3 名（最弱重災區）</td>
-        <td style="padding:10px;border:1px solid #dadce0"><strong>台灣市場 (Taiwan)</strong></td>
-        <td style="padding:10px;border:1px solid #dadce0">央行利率 2.00%；USD/TWD 貶至 32.97。</td>
-        <td style="padding:10px;border:1px solid #dadce0">加權指數週跌 17.5%、櫃買週跌 23.1%，創 1991 年來最慘紀錄。融資追繳達 6,462 戶且外資期貨空單逾 9.7 萬口，籌碼結構最脆弱。</td>
-      </tr>
-    </tbody>
-  </table></div>
-
-  <h3 style="color:#202124;border-left:4px solid #5f6368;padding-left:10px;margin-top:24px">四、個股推薦決策：市場偏空，本週不推薦新買進個股</h3>
-  <div style="background-color:#f8f9fa;border:1px solid #dadce0;border-radius:8px;padding:16px;margin-bottom:16px">
-    <h4 style="margin:0 0 10px 0;color:#202124">🛡️ 遵循風控紀律：現金避險配置與四大止跌觀察指標</h4>
-    <p style="margin:0 0 12px 0">考量市場仍處於高波動偏空修正期，<strong>本週依循風控原則不推薦任何新買進個股</strong>，建議採取以下防禦配置：</p>
-
-    <div style="background-color:#ffffff;border-left:3px solid #1a73e8;padding:10px 14px;margin-bottom:12px">
-      <strong>1. 避險資產配置建議：</strong>
-      <ul style="margin:6px 0 0 0;padding-left:20px">
-        <li><strong>大幅提高現金與類現金水位：</strong>將美元/台幣定存、貨幣市場基金及短天期美債比例提高至 <strong>60%–70%</strong>。</li>
-        <li><strong>壓低股票總風險敞口：</strong>股票持股比例降至 <strong>30%–40% 以下</strong>，嚴禁融資或槓桿接刀。</li>
-      </ul>
-    </div>
-
-    <div style="background-color:#ffffff;border-left:3px solid #e37400;padding:10px 14px">
-      <strong>2. 四大關鍵止跌築底觀察指標（滿足前保持耐心）：</strong>
-      <ul style="margin:6px 0 0 0;padding-left:20px">
-        <li><strong>指標一（台股籌碼清洗）：</strong>融資餘額有效減肥且追繳潮退散，外資台指期空單顯著回補至 6 萬口以下。</li>
-        <li><strong>指標二（恐慌與量價訊號）：</strong>VIX 恐慌指數由 35.89 回落至 25 以下，且美股連續 3 個交易日不再跌破 11/20 低點。</li>
-        <li><strong>指標三（利率預期落地）：</strong>市場充分消化 12/9 聯準會升息預期，10 年期美債殖利率與 DXY（103.88）停止上衝。</li>
-        <li><strong>指標四（核心龍頭站穩）：</strong>費城半導體指數（8,408.56）與台積電 ADR（$318.71）帶量收復並站穩 5 日均線之上。</li>
-      </ul>
-    </div>
-  </div>
-
-  <div style="margin-top:24px;padding-top:12px;border-top:1px solid #dadce0;font-size:13px;color:#70757a">
-    <p style="margin:0">※ 本報告落實偏空防禦紀律，以保護本金為最高原則。市場存在劇烈波動與匯率風險，請嚴守停損與部位控管。</p>
-  </div>
-</div>
-              </div>
-              <div class="mt-6 flex items-center justify-between gap-3">
-                <button type="button" onclick="selectReport('2026-11-30')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition">← 較新一期 (2026/11/30)</button>
-                <button type="button" onclick="selectReport('2026-11-16')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition">較舊一期 (2026/11/16) →</button>
-              </div>
-            </article><article id="panel-2026-11-16" class="report-panel hidden">
-              <div class="bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-8 stock-article">
-                <div style="background-color:#fff1f2;border:1px solid #fda4af;border-left:4px solid #e11d48;border-radius:8px;padding:12px 14px;margin-bottom:18px;font-size:13px;line-height:1.6;color:#881337"><strong>⚠️ AI 生成內容警語：</strong>本報告所有資訊、數據整理與分析內容均為 AI 創造生成，AI 可能會出錯或產生偏差，內容僅供參考，不構成任何投資建議或交易依據，請務必自行查證並審慎評估風險。</div>
-                <div class="report-body">
-  <div style="border-bottom:2px solid #1a73e8;padding-bottom:12px;margin-bottom:24px">
-    <div style="display:inline-block;background-color:#fef7e0;color:#b06000;font-weight:bold;font-size:12px;padding:3px 8px;border-radius:4px;margin-bottom:6px">市場定調：中性偏多・高檔結構輪動</div>
-    <h2 style="color:#202124;margin:4px 0 6px 0">【每週跨市場投資決策週報】美日台市場分析、前期追蹤與結構輪動精選個股</h2>
-    <p style="margin:0;color:#5f6368;font-size:14px">分析日期：2026 年 11 月 16 日（週一）｜ 核心方針：三地反彈遇高利率與輝達換帥考驗，汰弱留強、聚焦抗震龍頭</p>
-  </div>
-
-  <h3 style="color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px">一、上一週（11/09）推薦股票績效追蹤與操作建議</h3>
-  <div class="table-wrap"><table style="width:100%;border-collapse:collapse;margin:12px 0 16px 0;font-size:13.5px">
-    <thead>
-      <tr style="background-color:#f1f3f4;text-align:left">
-        <th style="padding:10px;border:1px solid #dadce0">股票標的</th>
-        <th style="padding:10px;border:1px solid #dadce0">11/09 基準價</th>
-        <th style="padding:10px;border:1px solid #dadce0">最新即時股價 (11/16)</th>
-        <th style="padding:10px;border:1px solid #dadce0">單週漲跌幅與區間</th>
-        <th style="padding:10px;border:1px solid #dadce0">後續操作建議</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0"><strong>台積電 (2330 / TSM)</strong></td>
-        <td style="padding:10px;border:1px solid #dadce0">NT$2,135.00<br><span style="color:#5f6368">ADR $375.44</span></td>
-        <td style="padding:10px;border:1px solid #dadce0"><strong style="color:#188038">NT$2,350.00</strong><br><span style="color:#188038;font-weight:bold">ADR $398.73</span></td>
-        <td style="padding:10px;border:1px solid #dadce0">台股：<strong style="color:#188038">+10.07%</strong>（高 NT$2,390）<br>ADR：<strong style="color:#188038">+6.20%</strong>（區間 $391.50–$408.09）</td>
-        <td style="padding:10px;border:1px solid #dadce0;color:#188038;font-weight:bold">堅定續抱 / 逢回佈局<br><span style="font-size:12px;font-weight:normal;color:#444">10月營收創歷史新高且通吃 GPU 與 ASIC 訂單，結構最穩。</span></td>
-      </tr>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0"><strong>微軟 Microsoft (MSFT)</strong></td>
-        <td style="padding:10px;border:1px solid #dadce0">$530.61</td>
-        <td style="padding:10px;border:1px solid #dadce0"><strong>$523.88</strong><br><span style="color:#5f6368;font-size:12px">盤後 $522.46</span></td>
-        <td style="padding:10px;border:1px solid #dadce0">-1.27%（週五逆勢 +0.17%，區間 $513.82–$526.42）</td>
-        <td style="padding:10px;border:1px solid #dadce0;color:#188038;font-weight:bold">堅定續抱<br><span style="font-size:12px;font-weight:normal;color:#444">科技震盪中展現絕佳抗跌性，守穩 $510 防線。</span></td>
-      </tr>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0"><strong>輝達 NVIDIA (NVDA)</strong></td>
-        <td style="padding:10px;border:1px solid #dadce0">$186.64<br><span style="color:#5f6368;font-size:12px">(原停損 $172)</span></td>
-        <td style="padding:10px;border:1px solid #dadce0"><strong style="color:#d93025">$162.85</strong><br><span style="color:#5f6368;font-size:12px">盤後 $161.01</span></td>
-        <td style="padding:10px;border:1px solid #dadce0"><strong style="color:#d93025">-12.75%</strong>（週五 -2.01%，低見 $158.39）</td>
-        <td style="padding:10px;border:1px solid #dadce0;color:#d93025;font-weight:bold">執行停損 / 暫時觀望<br><span style="font-size:12px;font-weight:normal;color:#444">創辦人黃仁勳 11/12 閃辭 CEO 跌破 $172 停損，待交接與財報明朗。</span></td>
-      </tr>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0"><strong>三菱日聯 MUFG (8306)</strong></td>
-        <td style="padding:10px;border:1px solid #dadce0">3,384 JPY</td>
-        <td style="padding:10px;border:1px solid #dadce0"><strong>3,374 JPY</strong><br><span style="color:#5f6368;font-size:12px">週五收 3,475 JPY</span></td>
-        <td style="padding:10px;border:1px solid #dadce0">-0.30%（11/16 早盤 -2.91%）</td>
-        <td style="padding:10px;border:1px solid #dadce0;color:#188038;font-weight:bold">續抱防禦<br><span style="font-size:12px;font-weight:normal;color:#444">受惠日銀升息趨勢與 2.55% 殖利率支撐。</span></td>
-      </tr>
-    </tbody>
-  </table></div>
-
-  <h3 style="color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px">二、市場多空定調與買進時機評估：中性偏多、結構輪動</h3>
-  <div style="background-color:#fef7e0;border:1px solid #f6d578;border-radius:8px;padding:14px;margin-bottom:16px">
-    <p style="margin:0;font-weight:bold;color:#9a5300">⚖️ 決策結論：三大市場上週全面終止連四黑並展開強彈，但面臨美國 10 年債殖利率重返 5.15% 與輝達換帥衝擊。本週操作定調為「選股不選市、汰弱留強、逢低分批承接」，建議維持 60%–65% 持股、35%–40% 現金。</p>
-  </div>
-  <ul>
-    <li><strong>總經與利率逆風再起：</strong>美國 10 月 CPI 月增 0.4%、核心 CPI 連三個月月增 0.3%（年化 3.7%），推升 10 年期美債殖利率回升至 <strong>5.15%</strong>（2 年期 <strong>4.88%</strong>），美元指數 (DXY) 衝上 <strong>103.41</strong>（2025 年 4 月以來新高），市場已高度定價聯準會（目前利率 3.75%–4.00%）12 月再升息一碼。本週須密切關注週一聯準會主席 Kevin Warsh 談話與週三 FOMC 會議紀要。</li>
-    <li><strong>盤面廣度擴散而非全面轉空：</strong>儘管週五科技權值股回檔，但標普 500 成分股仍有 314 檔收漲（僅 185 檔下跌），道瓊指數逆勢收紅於 52,347.55 點，顯示資金正健康輪動至價值股、金融股與客製化 ASIC 晶片族群。</li>
-    <li><strong>AI 硬體權力洗牌：</strong>黃仁勳閃辭輝達執行長（CFO Colette Kress 暫代）引發單週市值蒸發近 1 兆美元，資金正加速由單一 GPU 題材轉向雲端自研晶片（如聯發科、創意、世芯）及不依賴單一硬體的高現金流巨頭。</li>
-  </ul>
-
-  <h3 style="color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px">三、美、日、台三大市場相對強弱排名</h3>
-  <div class="table-wrap"><table style="width:100%;border-collapse:collapse;margin-top:12px;margin-bottom:16px">
-    <thead>
-      <tr style="background-color:#f1f3f4;text-align:left">
-        <th style="padding:10px;border:1px solid #dadce0">排名</th>
-        <th style="padding:10px;border:1px solid #dadce0">市場</th>
-        <th style="padding:10px;border:1px solid #dadce0">利率與匯市動向</th>
-        <th style="padding:10px;border:1px solid #dadce0">指數結構與強弱評析</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0;font-weight:bold;color:#188038">第 1 名（最強）</td>
-        <td style="padding:10px;border:1px solid #dadce0"><strong>台灣市場 (Taiwan)</strong></td>
-        <td style="padding:10px;border:1px solid #dadce0">央行政策利率 2.00%；USD/TWD 報 32.887，受強美元影響微貶。</td>
-        <td style="padding:10px;border:1px solid #dadce0">加權指數單週狂飆 <strong>+10.01%</strong> 收 43,675.12 點，櫃買指數收 342.41 點（+1.99%）。國安基金護盤加上 10 月出口創 967.6 億美元新高，ASIC 設計股強勢領漲；惟須留意 11/16 盤前外資期貨空單逾 10 萬口。</td>
-      </tr>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0;font-weight:bold;color:#1a73e8">第 2 名（穩健）</td>
-        <td style="padding:10px;border:1px solid #dadce0"><strong>日本市場 (Japan)</strong></td>
-        <td style="padding:10px;border:1px solid #dadce0">日銀利率 1.25%（12 月升息機率高）；USD/JPY 報 159.713。</td>
-        <td style="padding:10px;border:1px solid #dadce0">日經 225 上週強彈約 6.45% 收 61,142.35 點，TOPIX 收 3,941.57 點。弱勢日圓近 160 支撐出口企業獲利，金融股則受惠升息預期，結構相對平衡。</td>
-      </tr>
-      <tr>
-        <td style="padding:10px;border:1px solid #dadce0;font-weight:bold;color:#e37400">第 3 名（分化）</td>
-        <td style="padding:10px;border:1px solid #dadce0"><strong>美國市場 (United States)</strong></td>
-        <td style="padding:10px;border:1px solid #dadce0">10 年債殖利率 5.15%、2 年債 4.88%；DXY 強升至 103.41。</td>
-        <td style="padding:10px;border:1px solid #dadce0">標普 500 單週漲 2.51%（7,561.67）、那指漲 2.27%（25,136.27），但費半週五重挫逾 3.4% 壓抑科技表現，資金明顯轉往道瓊（52,347.55）與金融價值股。</td>
-      </tr>
-    </tbody>
-  </table></div>
-
-  <h3 style="color:#202124;border-left:4px solid #188038;padding-left:10px;margin-top:24px">四、精選當週最具投資價值 3 檔股票（已核實最新即時價格）</h3>
-
-  <div style="background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:16px">
-    <h4 style="margin:0 0 8px 0;color:#202124">1. 台積電 (TWSE: 2330 / NYSE: TSM) — 通吃 GPU 與客製化 ASIC 的晶圓霸主</h4>
-    <ul style="margin:0;padding-left:20px">
-      <li><strong>最新核實股價：</strong>台股收盤價 <strong>NT$2,350.00</strong>（本益比 23.92 倍） / 美股 ADR 收盤價 <strong>$398.73</strong>（盤後 $394.50）</li>
-      <li><strong>核心投資利多：</strong>10 月營收達 5,868.9 億新台幣（年增 59.7%）再創歷史新高，董事會並宣布調升股利及授權投資 Anthropic 與 OpenAI 各最高 5 億美元。即使市場資金從輝達 GPU 分流至自研 ASIC 晶片，台積電先進製程依然是唯一軍火商，不受單一客戶人事震盪影響。</li>
-      <li><strong>操作策略：</strong>建議於 NT$2,280–NT$2,350（ADR $388–$398）區間逢回分批承接，中線目標價 NT$2,600 / ADR $440，停損防守位設於 NT$2,150。</li>
-    </ul>
-  </div>
-
-  <div style="background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:16px">
-    <h4 style="margin:0 0 8px 0;color:#202124">2. 微軟 Microsoft (NASDAQ: MSFT) — 抗高利率與震盪市況的 AI 軟體防禦首選</h4>
-    <ul style="margin:0;padding-left:20px">
-      <li><strong>最新核實股價：</strong>美股收盤價 <strong>$523.88</strong>（週五逆勢上漲 +0.17%，本益比 27.36 倍，52 週區間 $349.20–$559.15）</li>
-      <li><strong>核心投資利多：</strong>擁有 3.89 兆美元市值與極低負債比的頂級資產負債表，在高殖利率（5.15%）時期具備最強抗跌能力；Azure AI 企業級訂閱變現持續加速，完全免疫硬體供應鏈人事變動風險。</li>
-      <li><strong>操作策略：</strong>建議於 $515–$525 區間分批佈局，中線目標價看好 $570–$580，停損防守點設於 $495。</li>
-    </ul>
-  </div>
-
-  <div style="background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:16px">
-    <h4 style="margin:0 0 8px 0;color:#202124">3. 摩根大通 JPMorgan Chase (NYSE: JPM) — 高利率延續與道瓊輪動最大受惠者</h4>
-    <ul style="margin:0;padding-left:20px">
-      <li><strong>最新核實股價：</strong>美股收盤價 <strong>$346.19</strong>（週五上漲 +0.98%，本益比 14.52 倍，預期殖利率 1.91%，52 週高點 $366.50）</li>
-      <li><strong>核心投資利多：</strong>美國通膨黏性推升 10 年債殖利率站上 5.15% 且 12 月升息預期升溫，直接支撐大型銀行淨利息收入；同時美股資金正從高估值晶片股輪動至道瓊與金融價值板塊，JPM 技術面強勢逼近波段高點，為本週對沖利率風險的關鍵配置。</li>
-      <li><strong>操作策略：</strong>建議於 $340–$346 區間分批買進，目標價看好 $375，停損防守位設於 $325。</li>
-    </ul>
-  </div>
-
-  <div style="margin-top:24px;padding-top:12px;border-top:1px solid #dadce0;font-size:13px;color:#70757a">
-    <p style="margin:0">※ 本報告僅供投資決策參考，不構成直接買賣建議。本週須留意週一聯準會主席 Warsh 談話、週三 FOMC 紀要及外資台指期空單動向，請嚴守停損與部位控管。</p>
-  </div>
-</div>
-              </div>
-              <div class="mt-6 flex items-center justify-between gap-3">
-                <button type="button" onclick="selectReport('2026-11-23')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition">← 較新一期 (2026/11/23)</button>
-                <span></span>
-              </div>
-            </article>
-    </div>
+    <div id="reports-container"></div>
   </main>
 
   <script>
-    const validIds = ['2026-12-07', '2026-11-30', '2026-11-23', '2026-11-16'];
-    function selectReport(id, updateHash = true) {
-      if (!validIds.includes(id)) id = validIds[0];
-      document.querySelectorAll('.report-panel').forEach(el => el.classList.add('hidden'));
-      const panel = document.getElementById('panel-' + id);
-      if (panel) panel.classList.remove('hidden');
+    const FIREBASE_URL = "https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app/weekly_reports/stocks.json";
+    const FALLBACK_REPORTS = [{"id": "2026-12-07", "date_label": "2026/12/07", "badge": "逢低分批承接・嚴禁追高", "badge_class": "bg-amber-500/15 text-amber-300 border-amber-500/30", "title": "美日台深度研判、AI 變現危機專題與嚴謹估值紀律", "summary": "日台美強弱排序、OpenAI 營收警訊與 NVDA 治理風險剖析，聚焦台積電、微軟、三菱日聯。", "html": "<div class=\"report-body\">\n  <div style=\"border-bottom:2px solid #1a73e8;padding-bottom:14px;margin-bottom:24px\">\n    <div style=\"display:inline-block;background-color:#fef7e0;color:#b06000;font-weight:bold;font-size:12px;padding:3px 10px;border-radius:4px;margin-bottom:8px\">獨立基本面推論・嚴守估值安全邊際<\/div>\n    <h2 style=\"color:#202124;margin:4px 0 6px 0\">【每週跨市場投資決策週報】美日台深度研判、AI 變現危機專題與嚴謹估值紀律<\/h2>\n    <p style=\"margin:0;color:#5f6368;font-size:14px\">分析日期：2026 年 12 月 07 日（週一）｜ 核心原則：不因恐慌機械停損・不因走高盲目追價<\/p>\n  <\/div>\n\n  <h3 style=\"color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px\">一、美、日、台總經與股匯市深度剖析<\/h3>\n  <div class=\"table-wrap\"><table style=\"width:100%;border-collapse:collapse;margin:12px 0 18px 0;font-size:13.5px\">\n    <thead>\n      <tr style=\"background-color:#f1f3f4;text-align:left\">\n        <th style=\"padding:10px;border:1px solid #dadce0;width:15%\">市場與排名<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0;width:32%\">利率政策與匯率傳導<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0;width:53%\">指數結構、企業獲利與深層成因分析<\/th>\n      <\/tr>\n    <\/thead>\n    <tbody>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0;font-weight:bold;color:#188038\">第 1 名<br>日本市場<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">日銀利率 <strong>1.25%<\/strong>（市場定價 12/17–18 升息 1 碼至 1.50%，創 31 年新高）；<strong>USD/JPY 突破 160 達 160.77–161.06<\/strong>（美日財長通話加強匯市警戒）。<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">日經 225 12/4 收 <strong>59,944.73 點<\/strong>（週線仍漲 2.10%）、TOPIX 收 <strong>3,916.37 點<\/strong>（週漲 2.65%）。雖受週五 AI 賣壓終止連六紅，但弱勢日圓持續護航出口獲利，銀行金融股直接受惠升息循環，結構最為均衡。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0;font-weight:bold;color:#1a73e8\">第 2 名<br>台灣市場<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">央行利率 <strong>2.00%<\/strong>（12/17 理監事會登場，機構對升息半碼或按兵不動看法分歧）；<strong>USD/TWD 12/4 收 32.981 元<\/strong>（盤中貶破 33 後央行調節）。<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">加權指數 12/4 收 <strong>40,963.46 點<\/strong>（週線仍大漲 4.21%，櫃買守住 5 日與月線）。自低點 35,442 反彈近 20% 期間，融資餘額僅微增 68 億元至 4,369 億元，籌碼成功由散戶換手至投信（12/4 買超 49.92 億）與長線機構；惟外資 12/4 單日賣超 412.18 億且期貨空單達 <strong>103,586 口<\/strong>，須待本週消化。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0;font-weight:bold;color:#e37400\">第 3 名<br>美國市場<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">聯準會利率 <strong>3.75%–4.00%<\/strong>，12/9 會議升息 1 碼機率高達 <strong>92.5%+<\/strong>；10 年債殖利率 <strong>5.01%<\/strong>、2 年債 <strong>4.79%–4.81%<\/strong>（利差縮至 0.21%）；<strong>DXY 創 21 個月新高 105.04–105.28<\/strong>。<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">11 月非農意外減少 6,000 人，但初領失業金僅 18.1 萬人創 57 年新低。週五 S&amp;P 500 收 <strong>7,297.07<\/strong> (-1.47%，週線持平)、Nasdaq 收 <strong>24,186.78<\/strong> (-2.37%，週線 +0.24%)、道瓊收 <strong>50,760.79<\/strong> (-0.77%)、費半收 <strong>9,362.48<\/strong> (-6.40%)，VIX 升至 <strong>21.67<\/strong>。亮點在於 S&amp;P 500 週五上漲家數多於下跌家數，醫療 (+1.57%)、必需消費與不動產逆勢走強，呈現健康輪動。<\/td>\n      <\/tr>\n    <\/tbody>\n  <\/table><\/div>\n\n  <div style=\"background-color:#fef7e0;border:1px solid #f6d578;border-radius:8px;padding:14px 16px;margin-bottom:18px\">\n    <p style=\"margin:0;font-weight:bold;color:#9a5300\">⚖️ 本週進場時機獨立推論：重大事件週前「逢低分批承接錯殺龍頭、嚴禁追高」<\/p>\n    <p style=\"margin:6px 0 0 0;font-size:13.5px;color:#444\">本週將迎來 <strong>12/9 聯準會利率決議、12/9 博通財報、12/9 輝達 10-Q 補交大限與 12/10 美國 CPI<\/strong> 四大考驗。短線科技股因 OpenAI 營收不如預期而急殺，已使部分基本面強健、自由現金流充沛的龍頭出現合理安全邊際。建議維持 <strong>55%–60% 持股、40%–45% 現金<\/strong>，針對估值壓縮後的優質標的逢低分批承接。<\/p>\n  <\/div>\n\n  <h3 style=\"color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px\">二、前期追蹤與基本面檢視（區分恐慌殺盤 vs. 基本面實質惡化）<\/h3>\n  <div class=\"table-wrap\"><table style=\"width:100%;border-collapse:collapse;margin:12px 0 16px 0;font-size:13px\">\n    <thead>\n      <tr style=\"background-color:#f1f3f4;text-align:left\">\n        <th style=\"padding:9px;border:1px solid #dadce0\">標的名稱<\/th>\n        <th style=\"padding:9px;border:1px solid #dadce0\">11/30 基準<\/th>\n        <th style=\"padding:9px;border:1px solid #dadce0\">最新即時股價 (12/4–12/7)<\/th>\n        <th style=\"padding:9px;border:1px solid #dadce0\">單週漲跌<\/th>\n        <th style=\"padding:9px;border:1px solid #dadce0\">獨立基本面推論與操作建議<\/th>\n      <\/tr>\n    <\/thead>\n    <tbody>\n      <tr>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>台積電 (2330 / TSM)<\/strong><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">NT$2,180<br>($353.34)<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>NT$2,260.00<\/strong><br>(ADR <strong>$358.41<\/strong>)<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0;color:#188038;font-weight:bold\">+3.67%<br>(+1.44%)<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>堅定續抱 / 逢回承接：<\/strong>週五受 ADR 回檔影響，今早開盤回測屬正常震盪。PEG 僅 0.38 且通吃 GPU 與 ASIC 訂單，競爭力無損。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>微軟 (MSFT)<\/strong><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">$492.85<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>$450.00<\/strong><br><span style=\"color:#5f6368;font-size:11.5px\">預估 P/E 22.38x<\/span><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0;color:#d93025;font-weight:bold\">-8.70%<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>不恐慌停損、分批低接：<\/strong>因 Outlook 當機一次性損失約 $5 億與 OpenAI 雜音回檔，但正自由現金流 (+$18.6B) 與 $677B 積壓訂單穩固，估值已具吸引力。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>三菱日聯 (8306)<\/strong><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">3,240 JPY<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>3,313 JPY<\/strong><br><span style=\"color:#5f6368;font-size:11.5px\">(12/7 09:07 JST)<\/span><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0;color:#188038;font-weight:bold\">+2.25%<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>續抱（不追高）：<\/strong>今早開盤勁揚 2.54%，持續受惠日銀 12 月升息預期，P/E 13.62 倍、殖利率近 3%。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>摩根大通 (JPM)<\/strong><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">$322.96<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>$317.76<\/strong><br><span style=\"color:#5f6368;font-size:11.5px\">P/E 14.52x<\/span><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0;color:#d93025\">-1.61%<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>續抱：<\/strong>高利率延續與美國經濟韌性支撐大型銀行獲利，抗震度遠優於科技指數。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>輝達 (NVDA)<\/strong><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">$150.49<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>$138.81<\/strong><br><span style=\"color:#d93025;font-size:11.5px\">12/4 跌 7.81%<\/span><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0;color:#d93025;font-weight:bold\">-7.76%<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>維持觀望／避開：<\/strong>非單純情緒殺盤！公司提交 Form 12b-25 延後季報並撤回今年內控有效聲明，涉出口管制與治理實質風險，須待 12/9 10-Q 與調查明朗。<\/td>\n      <\/tr>\n    <\/tbody>\n  <\/table><\/div>\n\n  <h3 style=\"color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:26px\">三、專題深度研究：OpenAI 營收警訊、AI 巨頭現金流與治理風險<\/h3>\n  <p style=\"font-size:13.5px\">本週 AI 產業出現兩大結構性分水嶺，印證我們上週「嚴格篩選現金流與 ROIC」的獨立判斷：<\/p>\n\n  <ul style=\"font-size:13.5px\">\n    <li><strong>下游模型變現瓶頸浮現（OpenAI 警訊）：<\/strong>《華爾街日報》披露 OpenAI 因 GPT-6.2 表現平淡，11 月底年化營收停滯在 500 億美元（較 Q4 內部目標低約 20%）。這直接動搖其高達 7,500 億美元的遠期算力承諾——其中與 Oracle (ORCL) 簽訂的 3,000 億美元雲端合約佔 Oracle 積壓訂單 45%，使負債擴張建廠的二線雲端與純概念股面臨嚴峻的違約與減值風險。對比之下，競爭對手 Anthropic 完成 810 億美元 IPO（市值 1.76 兆美元）並預期 2028 年損益兩平，模型商正進入殘酷淘汰賽。<\/li>\n    <li><strong>雲端巨頭現金流與資安新戰場：<\/strong>在四大雲端巨頭中，Amazon、Alphabet 與 Meta 自由現金流均因鉅額 CapEx 轉負，<strong>唯獨 Microsoft 維持正 FCF (+$18.6B)<\/strong>。同時，美國國家安全局 (NSA) 上週警告 AI 加速加密系統破解風險，帶動資安股 (PANW +14.2%、CRWD +13.5%) 逆勢大漲，顯示 AI 投資正從「盲目堆算力」轉向「企業應用與資安剛需」。<\/li>\n    <li><strong>晶片與代工環節的分化（AVGO 迎考驗 vs. NVDA 治理危機）：<\/strong>市場焦點轉向 12/9 盤後公布財報的 <strong>Broadcom (AVGO)<\/strong>（預期 Q4 營收 348.9 億美元、年增 99.5%，AI 晶片達 217 億美元、年增 236%，上季 FCF 利潤率達 46%）。而 <strong>NVIDIA (NVDA)<\/strong> 雖上季 FCF 強勁，但 12/3 黃仁勳國會聽證後隨即申請延後提交 10-Q（Form 12b-25）並撤回前三份財報之內控有效性背書（與 PwC 審查出口管制及高管利益衝突），<strong>屬實質公司治理警訊<\/strong>；相較之下，蘋果公開招募矽光子與 CPO 專家組建自研 AI 伺服器團隊，<strong>台積電 (TSMC)<\/strong> 與組裝龍頭皆為客製化晶片浪潮下的確定贏家。<\/li>\n  <\/ul>\n\n  <div style=\"background-color:#f1f8e9;border:1px solid #c5e1a5;border-radius:8px;padding:14px 16px;margin-bottom:18px\">\n    <p style=\"margin:0;font-weight:bold;color:#2e7d32\">💡 AI 產業投資價值獨立結論：值得投資，但堅決「棄模型燒錢與治理風險、守晶圓壟斷與正現金流軟體」<\/p>\n    <p style=\"margin:6px 0 0 0;font-size:13.5px;color:#333\">OpenAI 營收放緩證明下游應用變現仍具波動性，依賴單一大客戶承諾舉債擴廠的業者（如部分二線雲端）存在估值陷阱；同時必須避開面臨內控與出口合規調查的標的。長期最具確定性的價值仍集中於 <strong>(1) 通吃 GPU 與所有雲端自研 ASIC 的先進製程壟斷者 (TSMC)<\/strong> 與 <strong>(2) 自有現金流完全覆蓋 CapEx 的企業級 AI 變現巨頭 (Microsoft)<\/strong>。<\/p>\n  <\/div>\n\n  <h3 style=\"color:#202124;border-left:4px solid #188038;padding-left:10px;margin-top:24px\">四、嚴謹估值紀律下之精選標的（不追高・逢低分批承接）<\/h3>\n\n  <div style=\"background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:14px\">\n    <h4 style=\"margin:0 0 8px 0;color:#202124\">1. 台積電 (TWSE: 2330 / NYSE: TSM) — 通吃 GPU、ASIC 與蘋果矽光子浪潮之核心<\/h4>\n    <ul style=\"margin:0;padding-left:20px;font-size:13.5px\">\n      <li><strong>核實最新股價：<\/strong>台股 12/4 收盤 <strong>NT$2,260.00<\/strong>（本益比 23 倍、PEG 0.38） / 美股 ADR 收盤 <strong>$358.41<\/strong>（-4.69%）<\/li>\n      <li><strong>估值與安全邊際：<\/strong>無論 OpenAI、Anthropic 或 Google/Apple 自研晶片誰勝出，先進製程與 CoWoS／CPO 封裝訂單全數流向台積電。PEG 僅 0.38，具備極佳長期安全邊際。<\/li>\n      <li><strong>紀律進場區間（不追高）：<\/strong>受美股 ADR 週五回檔影響，建議於 <strong>NT$2,150–NT$2,240（ADR $340–$355）<\/strong> 拉回區間分批承接。<\/li>\n      <li><strong>基本面失效檢視條件：<\/strong>北美四大雲端巨頭集體下修 2027 年資本支出逾 15%，或公司整體毛利率實質跌破 58%。<\/li>\n    <\/ul>\n  <\/div>\n\n  <div style=\"background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:14px\">\n    <h4 style=\"margin:0 0 8px 0;color:#202124\">2. 微軟 Microsoft (NASDAQ: MSFT) — 錯殺回檔至 22.4 倍預估本益比的正現金流堡壘<\/h4>\n    <ul style=\"margin:0;padding-left:20px;font-size:13.5px\">\n      <li><strong>核實最新股價：<\/strong>美股 12/4 收盤 <strong>$450.00<\/strong>（單週 -8.70%，預估前瞻 P/E 降至 <strong>22.38 倍<\/strong>，分析師平均目標價 $630.70）<\/li>\n      <li><strong>估值與安全邊際：<\/strong>上週因 Outlook 系統中斷一次性影響（約 5 億美元）及 OpenAI 傳聞回檔，將前瞻本益比壓縮至近兩年低位；然而其 Q1 FY27 營收達 922.8 億美元且是唯一正 FCF 雲端巨頭，急殺反而是長線價值買點。<\/li>\n      <li><strong>紀律進場區間（不追高）：<\/strong>建議於 <strong>$440–$452<\/strong> 區間分批承接（若反彈突破 $475 則暫停追價）。<\/li>\n      <li><strong>基本面失效檢視條件：<\/strong>Azure 雲端年增率跌破 30% 且單季自由現金流轉為負值。<\/li>\n    <\/ul>\n  <\/div>\n\n  <div style=\"background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:14px\">\n    <h4 style=\"margin:0 0 8px 0;color:#202124\">3. 三菱日聯金融集團 MUFG (TYO: 8306) — 對沖 AI 波動與日銀升息循環的價值配置<\/h4>\n    <ul style=\"margin:0;padding-left:20px;font-size:13.5px\">\n      <li><strong>核實最新股價：<\/strong>12/7 09:07 JST 早盤報 <strong>3,313 JPY<\/strong>（12/4 收 3,271 JPY，P/E 13.62 倍，預期殖利率約 2.99%–3.18%）<\/li>\n      <li><strong>估值與安全邊際：<\/strong>日本位居本週三大市場強弱第一，市場高度預期日銀 12/17–18 升息至 1.50%，直接擴大銀行存放利差；13.6 倍本益比與近 3% 股息可有效對沖美國科技股波動。<\/li>\n      <li><strong>紀律進場區間（不追高）：<\/strong>今早早盤漲逾 2.5% 切忌追高，建議待回測 <strong>3,180–3,260 JPY<\/strong> 區間分批承接。<\/li>\n      <li><strong>基本面失效檢視條件：<\/strong>日本央行貨幣政策意外轉向降息，或日本國內景氣衰退導致企業壞帳率顯著攀升。<\/li>\n    <\/ul>\n  <\/div>\n\n  <div style=\"margin-top:24px;padding-top:12px;border-top:1px solid #dadce0;font-size:12.5px;color:#70757a\">\n    <p style=\"margin:0\">※ 本報告建立在獨立基本面、現金流與估值推論之上，僅供投資決策參考。本週緊盯 12/9 聯準會會議、博通財報、輝達 10-Q 提交及 12/10 美國 CPI，請嚴守「不追高、逢回承接」紀律。<\/p>\n  <\/div>\n<\/div>"}, {"id": "2026-11-30", "date_label": "2026/11/30", "badge": "脫離錯殺區・拉回承接", "badge_class": "bg-sky-500/15 text-sky-300 border-sky-500/30", "title": "美日台深度研判、AI 巨頭現金流專題與嚴謹估值紀律", "summary": "四大雲端巨頭 FCF 首度轉負深度體檢，三地強彈後嚴守安全邊際價位，追蹤台積電、微軟與三菱日聯。", "html": "<div class=\"report-body\">\n  <div style=\"border-bottom:2px solid #1a73e8;padding-bottom:14px;margin-bottom:24px\">\n    <div style=\"display:inline-block;background-color:#e8f0fe;color:#1967d2;font-weight:bold;font-size:12px;padding:3px 10px;border-radius:4px;margin-bottom:8px\">獨立基本面推論・嚴守估值安全邊際<\/div>\n    <h2 style=\"color:#202124;margin:4px 0 6px 0\">【每週跨市場投資決策週報】美日台深度研判、AI 巨頭現金流專題與嚴謹估值紀律<\/h2>\n    <p style=\"margin:0;color:#5f6368;font-size:14px\">分析日期：2026 年 11 月 30 日（週一）｜ 核心原則：不因恐慌機械停損・不因反彈盲目追價<\/p>\n  <\/div>\n\n  <h3 style=\"color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px\">一、美、日、台總經與股匯市深度剖析<\/h3>\n  <div class=\"table-wrap\"><table style=\"width:100%;border-collapse:collapse;margin:12px 0 18px 0;font-size:13.5px\">\n    <thead>\n      <tr style=\"background-color:#f1f3f4;text-align:left\">\n        <th style=\"padding:10px;border:1px solid #dadce0;width:15%\">市場與排名<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0;width:32%\">利率政策與匯率傳導<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0;width:53%\">指數結構、企業獲利與深層成因分析<\/th>\n      <\/tr>\n    <\/thead>\n    <tbody>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0;font-weight:bold;color:#188038\">第 1 名<br>日本市場<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">日銀利率 <strong>1.25%<\/strong>（東京核心 CPI 2.9%，12/17-18 會議具升息預期）；<strong>USD/JPY 報 159.62<\/strong>。<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">日經 225 收 <strong>58,711 點<\/strong> (+2.11%)、TOPIX 收 <strong>3,815.20 點<\/strong> (+1.73%)。LSEG 預估日經成分股本財年有 180 家 EPS 成長（中位數 +17.7%），弱勢日圓與企業治理改革雙重支撐，獲利與估值結構最為均衡。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0;font-weight:bold;color:#1a73e8\">第 2 名<br>美國市場<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">聯準會利率 <strong>3.75%–4.00%<\/strong>，12/9 升息一碼機率高達 <strong>94%–98%<\/strong>；10 年債殖利率 <strong>4.89%–4.94%<\/strong>、2 年債 <strong>4.70%–4.72%<\/strong>；<strong>DXY 104.01<\/strong>。<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">感恩節週強彈：S&amp;P 500 收 <strong>7,297.49<\/strong> (+5.60%)、Nasdaq 收 <strong>24,129.50<\/strong> (+6.68%)、道瓊收 <strong>50,774.94<\/strong> (+5.46%)、費半收 <strong>9,186.71<\/strong> (週五 +4.69%)。費半先前自高點修正 40% 將倍數壓回 2018 年以來低位，本次反彈屬恐慌後估值修復，但高利率仍是中期上檔壓抑因子。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0;font-weight:bold;color:#e37400\">第 3 名<br>台灣市場<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">台灣央行利率 <strong>2.00%<\/strong>；<strong>USD/TWD 報 32.935–33.00<\/strong>，央行減發存單穩匯使台幣終止連三黑。<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">加權指數收 <strong>39,308.08 點<\/strong>（單週 +9.09% / +3,274 點），站穩 5 日及 10 日線；櫃買收 <strong>285.77 點<\/strong> (-1.40%)。台股整體本益比已降至 13–14 倍，國安基金與投信積極承接；惟外資今年賣超近 3.5 兆元且期貨空單高達 <strong>107,503 口<\/strong>，4 萬點以上套牢區與今日盤後 MSCI 調整仍須時間沉澱。<\/td>\n      <\/tr>\n    <\/tbody>\n  <\/table><\/div>\n\n  <div style=\"background-color:#fef7e0;border:1px solid #f6d578;border-radius:8px;padding:14px 16px;margin-bottom:18px\">\n    <p style=\"margin:0;font-weight:bold;color:#9a5300\">⚖️ 本週進場時機獨立推論：已脫離「極度恐慌錯殺區」，切忌開盤追高<\/p>\n    <p style=\"margin:6px 0 0 0;font-size:13.5px;color:#444\">上週三地股市大漲後（台股 +9.09%、那指 +6.68%），短線乖離已迅速收斂。依循「不因市場走高而盲目追價」紀律，本週建議維持 <strong>55%–60% 持股、40%–45% 現金<\/strong>，只針對具備明確現金流護城河的標的設定安全邊際價位，<strong>靜待拉回才分批承接<\/strong>。<\/p>\n  <\/div>\n\n  <h3 style=\"color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px\">二、前期追蹤與基本面檢視（區分恐慌殺盤 vs. 基本面實質）<\/h3>\n  <div class=\"table-wrap\"><table style=\"width:100%;border-collapse:collapse;margin:12px 0 16px 0;font-size:13px\">\n    <thead>\n      <tr style=\"background-color:#f1f3f4;text-align:left\">\n        <th style=\"padding:9px;border:1px solid #dadce0\">標的名稱<\/th>\n        <th style=\"padding:9px;border:1px solid #dadce0\">11/20 收盤<\/th>\n        <th style=\"padding:9px;border:1px solid #dadce0\">最新即時股價 (11/27–30)<\/th>\n        <th style=\"padding:9px;border:1px solid #dadce0\">單週漲跌<\/th>\n        <th style=\"padding:9px;border:1px solid #dadce0\">獨立基本面推論與操作建議<\/th>\n      <\/tr>\n    <\/thead>\n    <tbody>\n      <tr>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>台積電 (2330 / TSM)<\/strong><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">NT$2,000<br>($318.71)<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>NT$2,180.00<\/strong><br>(ADR <strong>$353.34<\/strong>)<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0;color:#188038;font-weight:bold\">+9.00%<br>(+10.87%)<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>堅定續抱（不追高）：<\/strong>Q3 毛利率 66.4% 驗證競爭力無損，上週殺盤純屬去槓桿；已強彈近一成，待回測 NT$2,080–2,140 再承接。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>微軟 (MSFT)<\/strong><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">$484.52<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>$492.85<\/strong><br><span style=\"color:#5f6368;font-size:11.5px\">盤後 $496.49<\/span><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0;color:#188038;font-weight:bold\">+1.72%<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>續抱：<\/strong>四大雲端巨頭中唯一維持強勁正自由現金流 ($18.6B)，基本面穩健，回測 $480–490 具安全邊際。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>摩根大通 (JPM)<\/strong><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">$310.53<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>$322.96<\/strong><br><span style=\"color:#5f6368;font-size:11.5px\">盤後 $324.70<\/span><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0;color:#188038;font-weight:bold\">+4.00%<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>續抱：<\/strong>高利率環境延續有利淨利息收入，P/E 僅 13.55 倍、殖利率 2.04%，估值合理。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>輝達 (NVDA)<\/strong><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">$125.53<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>$150.49<\/strong><br><span style=\"color:#5f6368;font-size:11.5px\">P/E 16.17x<\/span><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0;color:#188038;font-weight:bold\">+19.88%<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>觀察追蹤：<\/strong>黃仁勳已回任 CEO，Q3 FCF 高達 $43.78B；惟 12/1 赴國會作證與董事會調查變數猶存，待風險落地且守穩 $145 再評估。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>三菱日聯 (8306)<\/strong><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">3,024 JPY<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>3,240 JPY<\/strong><br><span style=\"color:#5f6368;font-size:11.5px\">(11/30 早盤)<\/span><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0;color:#188038;font-weight:bold\">+7.14%<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>續抱：<\/strong>受惠日銀升息趨勢，P/E 13.28 倍、殖利率 3.07%，基本面持續向上。<\/td>\n      <\/tr>\n    <\/tbody>\n  <\/table><\/div>\n\n  <h3 style=\"color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:26px\">三、專題深度研究：AI 各大巨頭財報、未來現金流與策略研判<\/h3>\n  <p style=\"font-size:13.5px\">為獨立回答「現階段 AI 產業是否仍值得投資」，我們全面檢視 2026 年 Q3 最新財報之資本支出 (CapEx)、營業現金流 (OCF) 與自由現金流 (FCF) 結構：<\/p>\n\n  <div class=\"table-wrap\"><table style=\"width:100%;border-collapse:collapse;margin:10px 0 16px 0;font-size:13px\">\n    <thead>\n      <tr style=\"background-color:#f1f3f4;text-align:left\">\n        <th style=\"padding:9px;border:1px solid #dadce0\">AI 核心企業<\/th>\n        <th style=\"padding:9px;border:1px solid #dadce0\">最新季報獲利與成長<\/th>\n        <th style=\"padding:9px;border:1px solid #dadce0\">現金流健康度 (CapEx vs. FCF)<\/th>\n        <th style=\"padding:9px;border:1px solid #dadce0\">未來策略與競爭護城河評估<\/th>\n      <\/tr>\n    <\/thead>\n    <tbody>\n      <tr>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>Microsoft (MSFT)<\/strong><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">Azure 年增 <strong>48.2%<\/strong>；商業剩餘履約義務 RPO 達 $677B (+73%)。<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0;color:#188038\">CapEx 僅佔 OCF <strong>68%<\/strong>；單季 FCF 維持正數 <strong>+$18.6B<\/strong>（四大雲端中唯一正 FCF）。<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">企業軟體生態與 Copilot 訂閱變現最穩健，能完全以自有現金流支應算力擴張，ROIC 表現最佳。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>Amazon (AMZN)<\/strong><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">AWS 年增 <strong>39.3%<\/strong>（營業利益 $17.8B）；整體營業利益率創高 13.9%。<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0;color:#d93025\">Q3 CapEx $75.9B–$77.3B（佔 OCF 182%）；單季 FCF <strong>-$34.8B<\/strong>，TTM FCF <strong>-$42.4B<\/strong>。<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">長期債務自去年底 $65.6B 暴增至 $173.1B；雖握有 Trainium 自研晶片與 6.9 億 MWh 電力合約，但短期舉債壓力極大。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>Alphabet (GOOGL)<\/strong><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">Google Cloud 年增 <strong>102.6%<\/strong>；積壓訂單達 $560.8B。<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0;color:#d93025\">CapEx 佔 OCF <strong>121%<\/strong>；Q3 FCF <strong>-$9.1B<\/strong>（連續兩季負值，含 TPU 備貨與罰款）。<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">Q2 起對外銷售自研 TPU 系統並獲 Anthropic 龐大算力承諾，現價 P/E 14.35 倍已反映現金流壓力，靜待 CapEx 峰頂。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>Meta (META)<\/strong><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">Q3 營收 $64.6B (+26.1%)，廣告變現動能強勁。<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0;color:#d93025\">CapEx $34.9B（佔 OCF <strong>104%<\/strong>）；FCF 首度轉為負數。<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">缺乏公有雲租賃業務直接回收算力成本，高 CapEx 須完全依賴廣告精準度提升來回本，資本回報週期較長。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>TSMC (2330 / TSM)<\/strong><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">Q3 營收 NT$1.494 兆 (+50.9%)；毛利率 <strong>66.4%<\/strong>、EPS NT$29.43 (+68.7%)。<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0;color:#188038\">Q3 OCF NT$919.8B、CapEx NT$443.2B；FCF 躍升至 <strong>NT$476.6B<\/strong>（約 $150 億）。<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">2nm 已佔營收 8%、3nm 佔 33%。無論戰場轉向 GPU 或客製化 ASIC，皆須台積電先進製程代工，具備絕對定價權。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:9px;border:1px solid #dadce0\"><strong>NVIDIA &amp; Broadcom<\/strong><\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">NVDA Q3 營收 $115.8B (+103%)；AVGO Q3 AI 半導體 $16.7B (+221%)。<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0;color:#188038\">NVDA 單季 FCF <strong>$43.78B<\/strong>；AVGO 單季 FCF <strong>$13.7B<\/strong>（FCF 利潤率高達 <strong>46%<\/strong>）。<\/td>\n        <td style=\"padding:9px;border:1px solid #dadce0\">晶片賣鏟子仍是現金流最豐厚環節；但 Broadcom 的客製化 XPU 出貨年增 3.5 倍，正加速分食純 GPU 的成長空間。<\/td>\n      <\/tr>\n    <\/tbody>\n  <\/table><\/div>\n\n  <div style=\"background-color:#f1f8e9;border:1px solid #c5e1a5;border-radius:8px;padding:14px 16px;margin-bottom:18px\">\n    <p style=\"margin:0;font-weight:bold;color:#2e7d32\">💡 AI 產業投資價值獨立結論：值得投資，但進入「現金流與 ROIC 嚴格篩選期」<\/p>\n    <p style=\"margin:6px 0 0 0;font-size:13.5px;color:#333\">四大雲端巨頭 Q3 合計燒掉 2,019 億美元 CapEx，使合計自由現金流首度轉負（<strong>-$26.4B<\/strong>，去年同期為 +$61.7B），AI 基礎設施已進入「舉債擴張」階段。未來 12 個月最具投資價值的僅限於：<strong>(1) 通吃 GPU 與自研 ASIC 雙軌且 FCF 強勁的晶圓壟斷者（如台積電）<\/strong>，以及 <strong>(2) 唯一能以自有 OCF 覆蓋資本支出的企業級 AI 變現者（如微軟）<\/strong>；應避開過度舉債擴張的新興雲端與缺乏變現渠道的高估值燒錢股。<\/p>\n  <\/div>\n\n  <h3 style=\"color:#202124;border-left:4px solid #188038;padding-left:10px;margin-top:24px\">四、嚴謹估值紀律下之精選標的（不追高・設好安全邊際才買）<\/h3>\n\n  <div style=\"background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:14px\">\n    <h4 style=\"margin:0 0 8px 0;color:#202124\">1. 台積電 (TWSE: 2330 / NYSE: TSM) — 通吃 GPU/ASIC 雙軌的自由現金流巨獸<\/h4>\n    <ul style=\"margin:0;padding-left:20px;font-size:13.5px\">\n      <li><strong>核實最新股價：<\/strong>台股 11/27 收盤 <strong>NT$2,180.00<\/strong>（P/E 22.19x） / 美股 ADR 收盤 <strong>$353.34<\/strong>（P/E 23.72x）<\/li>\n      <li><strong>估值與安全邊際：<\/strong>Q3 自由現金流達 NT$4,765.6 億元且 Q4 營收指引續創新高，22 倍本益比對比其 50%+ 獲利增速具高安全邊際。<\/li>\n      <li><strong>紀律進場區間（不追高）：<\/strong>上週已漲 9%，週一開盤不追價，建議於 <strong>NT$2,080–NT$2,140（ADR $335–$345）<\/strong> 拉回時分批承接。<\/li>\n      <li><strong>基本面失效檢視條件：<\/strong>北美四大 CSP 集體宣布下修 2027 年資本支出逾 15%，或公司整體毛利率實質跌破 58%（非短期匯率波動）。<\/li>\n    <\/ul>\n  <\/div>\n\n  <div style=\"background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:14px\">\n    <h4 style=\"margin:0 0 8px 0;color:#202124\">2. 微軟 Microsoft (NASDAQ: MSFT) — 四大雲端唯一正 FCF 之軟體防禦核心<\/h4>\n    <ul style=\"margin:0;padding-left:20px;font-size:13.5px\">\n      <li><strong>核實最新股價：<\/strong>美股 11/27 收盤 <strong>$492.85<\/strong>（盤後 $496.49，P/E 25.74x，52 週高點 $559.15）<\/li>\n      <li><strong>估值與安全邊際：<\/strong>手握 $677B 商業履約義務且單季 FCF 維持正數 +$18.6B，25.7 倍本益比已消化先前高利率壓抑，完全免於晶片陣營洗牌風險。<\/li>\n      <li><strong>紀律進場區間（不追高）：<\/strong>建議於 <strong>$480–$490<\/strong> 區間分批布局；若短線突破 $505 則靜待回測不追價。<\/li>\n      <li><strong>基本面失效檢視條件：<\/strong>Azure 雲端成長率跌破 30% 且資本支出失控導致單季自由現金流轉為負值。<\/li>\n    <\/ul>\n  <\/div>\n\n  <div style=\"background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:14px\">\n    <h4 style=\"margin:0 0 8px 0;color:#202124\">3. 三菱日聯金融集團 MUFG (TYO: 8306) — 跨市場升息紅利與 13.3 倍低估值配置<\/h4>\n    <ul style=\"margin:0;padding-left:20px;font-size:13.5px\">\n      <li><strong>核實最新股價：<\/strong>11/30 09:10 JST 報 <strong>3,240 JPY<\/strong>（11/27 收 3,192 JPY，P/E 13.28x，殖利率 3.07%）<\/li>\n      <li><strong>估值與安全邊際：<\/strong>日本市場位居本週強弱排名第一，日銀 12 月升息預期直接推升存放款利差，13.3 倍本益比與逾 3% 股息提供與 AI 科技股低度相關的防禦價值。<\/li>\n      <li><strong>紀律進場區間（不追高）：<\/strong>今早開盤跳漲逾 3% 切忌追高，建議待回測 <strong>3,120–3,180 JPY<\/strong> 區間分批承接。<\/li>\n      <li><strong>基本面失效檢視條件：<\/strong>日本央行貨幣政策意外轉向降息，或日本國內經濟陷入衰退導致企業壞帳率顯著攀升。<\/li>\n    <\/ul>\n  <\/div>\n\n  <div style=\"margin-top:24px;padding-top:12px;border-top:1px solid #dadce0;font-size:12.5px;color:#70757a\">\n    <p style=\"margin:0\">※ 本報告建立在獨立基本面、現金流與估值推論之上，僅供投資決策參考。本週留意 12/1 黃仁勳國會聽證會、聯準會 12/9 會議前數據及台灣外資期貨空單變化，請嚴守「不追高、逢回承接」紀律。<\/p>\n  <\/div>\n<\/div>"}, {"id": "2026-11-23", "date_label": "2026/11/23", "badge": "偏空警報・現金為王", "badge_class": "bg-rose-500/15 text-rose-300 border-rose-500/30", "title": "全球 AI 殺盤與市場偏空警報！前期追蹤與避險指引", "summary": "VIX 飆升至 35.89、台股融資斷頭潮，明確暫停推薦新股，提出 60%–70% 現金避險與四大止跌觀察指標。", "html": "<div class=\"report-body\">\n  <div style=\"border-bottom:2px solid #d93025;padding-bottom:12px;margin-bottom:24px\">\n    <div style=\"display:inline-block;background-color:#fce8e6;color:#c5221f;font-weight:bold;font-size:12px;padding:3px 8px;border-radius:4px;margin-bottom:6px\">市場警報：偏空修正・避險觀望 (Risk-Off)<\/div>\n    <h2 style=\"color:#202124;margin:4px 0 6px 0\">【每週跨市場投資決策週報】全球 AI 殺盤與市場偏空警報！前期追蹤與避險指引<\/h2>\n    <p style=\"margin:0;color:#5f6368;font-size:14px\">分析日期：2026 年 11 月 23 日（週一）｜ 核心方針：市場明確偏空，本週不推薦新買進個股，現金為王<\/p>\n  <\/div>\n\n  <h3 style=\"color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px\">一、上一週（11/16）推薦股票績效追蹤與操作建議<\/h3>\n  <div class=\"table-wrap\"><table style=\"width:100%;border-collapse:collapse;margin:12px 0 16px 0;font-size:13.5px\">\n    <thead>\n      <tr style=\"background-color:#f1f3f4;text-align:left\">\n        <th style=\"padding:10px;border:1px solid #dadce0\">股票標的<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0\">11/16 基準價<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0\">最新即時股價 (11/20 收盤)<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0\">單週漲跌幅與盤後動態<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0\">後續嚴格操作建議<\/th>\n      <\/tr>\n    <\/thead>\n    <tbody>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong>台積電 (2330 / TSM)<\/strong><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">NT$2,350.00<br><span style=\"color:#5f6368\">(停損 NT$2,150)<br>ADR $398.73<\/span><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong style=\"color:#d93025\">NT$2,000.00<\/strong><br><span style=\"color:#d93025;font-weight:bold\">ADR $318.71<\/span><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">台股：<strong style=\"color:#d93025\">-14.89%<\/strong>（低 NT$1,975）<br>ADR：<strong style=\"color:#d93025\">-20.07%<\/strong>（盤後彈 +3.10% 至 $328.60）<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0;color:#d93025;font-weight:bold\">觸及停損 / 暫不加碼<br><span style=\"font-size:12px;font-weight:normal;color:#444\">受美對中晶片禁令與系統性殺盤衝擊，待站穩 NT$2,000 後再評估。<\/span><\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong>微軟 Microsoft (MSFT)<\/strong><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">$523.88<br><span style=\"color:#5f6368\">(停損 $495)<\/span><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong style=\"color:#d93025\">$484.52<\/strong><br><span style=\"color:#5f6368;font-size:12px\">盤後 $489.50 (+1.03%)<\/span><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong style=\"color:#d93025\">-7.51%<\/strong>（週五 -2.77%，區間 $481.03–$503.80）<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0;color:#b06000;font-weight:bold\">跌破停損 / 減碼避險<br><span style=\"font-size:12px;font-weight:normal;color:#444\">雖抗跌度優於那指，但技術面失守 $495 應嚴守紀律，觀察 $480 支撐。<\/span><\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong>摩根大通 JPM (JPM)<\/strong><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">$346.19<br><span style=\"color:#5f6368\">(停損 $325)<\/span><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong style=\"color:#d93025\">$310.53<\/strong><br><span style=\"color:#5f6368;font-size:12px\">盤後 $312.80 (+0.73%)<\/span><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong style=\"color:#d93025\">-10.30%<\/strong>（週五 -3.08%，區間 $309.18–$320.88）<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0;color:#d93025;font-weight:bold\">觸及停損 / 暫時觀望<br><span style=\"font-size:12px;font-weight:normal;color:#444\">避險資金湧入美債壓低長債殖利率至 4.92%，拖累金融股同步回檔。<\/span><\/td>\n      <\/tr>\n    <\/tbody>\n  <\/table><\/div>\n  <p style=\"font-size:13px;color:#5f6368\">※ 追蹤備註：上週已提示執行停損觀望之輝達 (NVDA) 上週續崩 22.92% 收 $125.53；三菱日聯 (8306) 週五收 3,024 JPY。<\/p>\n\n  <h3 style=\"color:#202124;border-left:4px solid #d93025;padding-left:10px;margin-top:24px\">二、市場多空定調與買進時機評估：明確偏空修正，暫不買進<\/h3>\n  <div style=\"background-color:#fdf2f2;border:1px solid #f9d8d6;border-radius:8px;padding:14px;margin-bottom:16px\">\n    <p style=\"margin:0;font-weight:bold;color:#a51d24\">⚠️ 決策結論：全球股市正處於「AI 估值修正、高利率預期與融資斷頭」交織的偏空去槓桿階段。本週強烈建議「不買進新股票、嚴禁融資接刀、提高現金部位至 60%–70%」。<\/p>\n  <\/div>\n  <ul>\n    <li><strong>美股全面步入修正與熊市警戒：<\/strong>上週標普 500 重挫 8.61%、道瓊跌 8.02%（收 48,147.33 點）、那斯達克暴跌 10.02% 並抹去 2026 年全年漲幅（那指 100 自高點回撤 20% 落入熊市）；費半週五單日崩跌 10.73% 收 8,408.56 點，VIX 恐慌指數飆至 <strong>35.89<\/strong>，Put/Call Ratio 升至 <strong>1.14<\/strong>。<\/li>\n    <li><strong>聯準會鷹派訊號與政策雙重夾擊：<\/strong>10 月 FOMC 紀要偏鷹加上官員釋出緊縮談話，CME FedWatch 顯示 12 月 9 日升息一碼機率高達 <strong>93.9%<\/strong>（目前基準利率 3.75%–4.00%），美元指數 (DXY) 強升至 <strong>103.88<\/strong>；同時 Anthropic IPO 未能提振信心，美國亦傳出研擬對海外建置資料中心課徵重稅並收緊對中 AI 晶片出口。<\/li>\n    <li><strong>台股出現罕見融資斷頭潮：<\/strong>加權指數單週暴跌 17.5%（-7,642 點）收 36,033.29 點，創 1991 年以來最慘單週，櫃買指數週跌 23.1%；全市場融資追繳戶數暴增至 <strong>6,462 戶<\/strong>，外資期貨空單仍高達 <strong>97,863 口<\/strong>。<\/li>\n    <li><strong>謹慎看待週一早盤反彈：<\/strong>雖週一早盤美股期指強彈、台灣金管會祭出「禁空令 2.0」（平盤下禁空與融券保證金升至 150%）且政院召開穩市座談，但歷史經驗顯示在融資斷頭籌碼未清洗完畢前，早盤急彈常遭遇解套賣壓反覆測試，切忌誤判為全面反轉。<\/li>\n  <\/ul>\n\n  <h3 style=\"color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px\">三、美、日、台三大市場相對強弱排名<\/h3>\n  <div class=\"table-wrap\"><table style=\"width:100%;border-collapse:collapse;margin-top:12px;margin-bottom:16px\">\n    <thead>\n      <tr style=\"background-color:#f1f3f4;text-align:left\">\n        <th style=\"padding:10px;border:1px solid #dadce0\">排名<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0\">市場<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0\">利率與匯市動向<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0\">指數結構與強弱評析<\/th>\n      <\/tr>\n    <\/thead>\n    <tbody>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0;font-weight:bold;color:#188038\">第 1 名（相對抗跌）<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong>日本市場 (Japan)<\/strong><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">日銀利率 1.25%；USD/JPY 報 158.89。<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">日經 225 週五跌 5.06% 收 56,436.65 點，週線跌幅約 7.69% 小於美台兩地；且今日（11/23 勤勞感謝日）日股休市，暫時避開亞股早盤震盪。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0;font-weight:bold;color:#e37400\">第 2 名（劇烈修正）<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong>美國市場 (United States)<\/strong><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">10 年債殖利率因避險回落至 4.92%（2 年債 4.63%）；DXY 103.88。<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">標普 (-8.61%)、那指 (-10.02%) 全面修正，但美債發揮避險吸金功能，且週一早盤道瓊與那指期指率先強彈。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0;font-weight:bold;color:#d93025\">第 3 名（最弱重災區）<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong>台灣市場 (Taiwan)<\/strong><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">央行利率 2.00%；USD/TWD 貶至 32.97。<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">加權指數週跌 17.5%、櫃買週跌 23.1%，創 1991 年來最慘紀錄。融資追繳達 6,462 戶且外資期貨空單逾 9.7 萬口，籌碼結構最脆弱。<\/td>\n      <\/tr>\n    <\/tbody>\n  <\/table><\/div>\n\n  <h3 style=\"color:#202124;border-left:4px solid #5f6368;padding-left:10px;margin-top:24px\">四、個股推薦決策：市場偏空，本週不推薦新買進個股<\/h3>\n  <div style=\"background-color:#f8f9fa;border:1px solid #dadce0;border-radius:8px;padding:16px;margin-bottom:16px\">\n    <h4 style=\"margin:0 0 10px 0;color:#202124\">🛡️ 遵循風控紀律：現金避險配置與四大止跌觀察指標<\/h4>\n    <p style=\"margin:0 0 12px 0\">考量市場仍處於高波動偏空修正期，<strong>本週依循風控原則不推薦任何新買進個股<\/strong>，建議採取以下防禦配置：<\/p>\n\n    <div style=\"background-color:#ffffff;border-left:3px solid #1a73e8;padding:10px 14px;margin-bottom:12px\">\n      <strong>1. 避險資產配置建議：<\/strong>\n      <ul style=\"margin:6px 0 0 0;padding-left:20px\">\n        <li><strong>大幅提高現金與類現金水位：<\/strong>將美元/台幣定存、貨幣市場基金及短天期美債比例提高至 <strong>60%–70%<\/strong>。<\/li>\n        <li><strong>壓低股票總風險敞口：<\/strong>股票持股比例降至 <strong>30%–40% 以下<\/strong>，嚴禁融資或槓桿接刀。<\/li>\n      <\/ul>\n    <\/div>\n\n    <div style=\"background-color:#ffffff;border-left:3px solid #e37400;padding:10px 14px\">\n      <strong>2. 四大關鍵止跌築底觀察指標（滿足前保持耐心）：<\/strong>\n      <ul style=\"margin:6px 0 0 0;padding-left:20px\">\n        <li><strong>指標一（台股籌碼清洗）：<\/strong>融資餘額有效減肥且追繳潮退散，外資台指期空單顯著回補至 6 萬口以下。<\/li>\n        <li><strong>指標二（恐慌與量價訊號）：<\/strong>VIX 恐慌指數由 35.89 回落至 25 以下，且美股連續 3 個交易日不再跌破 11/20 低點。<\/li>\n        <li><strong>指標三（利率預期落地）：<\/strong>市場充分消化 12/9 聯準會升息預期，10 年期美債殖利率與 DXY（103.88）停止上衝。<\/li>\n        <li><strong>指標四（核心龍頭站穩）：<\/strong>費城半導體指數（8,408.56）與台積電 ADR（$318.71）帶量收復並站穩 5 日均線之上。<\/li>\n      <\/ul>\n    <\/div>\n  <\/div>\n\n  <div style=\"margin-top:24px;padding-top:12px;border-top:1px solid #dadce0;font-size:13px;color:#70757a\">\n    <p style=\"margin:0\">※ 本報告落實偏空防禦紀律，以保護本金為最高原則。市場存在劇烈波動與匯率風險，請嚴守停損與部位控管。<\/p>\n  <\/div>\n<\/div>"}, {"id": "2026-11-16", "date_label": "2026/11/16", "badge": "中性偏多・結構輪動", "badge_class": "bg-emerald-500/15 text-emerald-300 border-emerald-500/30", "title": "美日台市場分析、前期追蹤與結構輪動精選個股", "summary": "三地反彈遇美債 5.15% 與輝達換帥衝擊，汰弱留強精選台積電、微軟、摩根大通。", "html": "<div class=\"report-body\">\n  <div style=\"border-bottom:2px solid #1a73e8;padding-bottom:12px;margin-bottom:24px\">\n    <div style=\"display:inline-block;background-color:#fef7e0;color:#b06000;font-weight:bold;font-size:12px;padding:3px 8px;border-radius:4px;margin-bottom:6px\">市場定調：中性偏多・高檔結構輪動<\/div>\n    <h2 style=\"color:#202124;margin:4px 0 6px 0\">【每週跨市場投資決策週報】美日台市場分析、前期追蹤與結構輪動精選個股<\/h2>\n    <p style=\"margin:0;color:#5f6368;font-size:14px\">分析日期：2026 年 11 月 16 日（週一）｜ 核心方針：三地反彈遇高利率與輝達換帥考驗，汰弱留強、聚焦抗震龍頭<\/p>\n  <\/div>\n\n  <h3 style=\"color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px\">一、上一週（11/09）推薦股票績效追蹤與操作建議<\/h3>\n  <div class=\"table-wrap\"><table style=\"width:100%;border-collapse:collapse;margin:12px 0 16px 0;font-size:13.5px\">\n    <thead>\n      <tr style=\"background-color:#f1f3f4;text-align:left\">\n        <th style=\"padding:10px;border:1px solid #dadce0\">股票標的<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0\">11/09 基準價<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0\">最新即時股價 (11/16)<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0\">單週漲跌幅與區間<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0\">後續操作建議<\/th>\n      <\/tr>\n    <\/thead>\n    <tbody>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong>台積電 (2330 / TSM)<\/strong><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">NT$2,135.00<br><span style=\"color:#5f6368\">ADR $375.44<\/span><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong style=\"color:#188038\">NT$2,350.00<\/strong><br><span style=\"color:#188038;font-weight:bold\">ADR $398.73<\/span><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">台股：<strong style=\"color:#188038\">+10.07%<\/strong>（高 NT$2,390）<br>ADR：<strong style=\"color:#188038\">+6.20%<\/strong>（區間 $391.50–$408.09）<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0;color:#188038;font-weight:bold\">堅定續抱 / 逢回佈局<br><span style=\"font-size:12px;font-weight:normal;color:#444\">10月營收創歷史新高且通吃 GPU 與 ASIC 訂單，結構最穩。<\/span><\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong>微軟 Microsoft (MSFT)<\/strong><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">$530.61<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong>$523.88<\/strong><br><span style=\"color:#5f6368;font-size:12px\">盤後 $522.46<\/span><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">-1.27%（週五逆勢 +0.17%，區間 $513.82–$526.42）<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0;color:#188038;font-weight:bold\">堅定續抱<br><span style=\"font-size:12px;font-weight:normal;color:#444\">科技震盪中展現絕佳抗跌性，守穩 $510 防線。<\/span><\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong>輝達 NVIDIA (NVDA)<\/strong><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">$186.64<br><span style=\"color:#5f6368;font-size:12px\">(原停損 $172)<\/span><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong style=\"color:#d93025\">$162.85<\/strong><br><span style=\"color:#5f6368;font-size:12px\">盤後 $161.01<\/span><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong style=\"color:#d93025\">-12.75%<\/strong>（週五 -2.01%，低見 $158.39）<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0;color:#d93025;font-weight:bold\">執行停損 / 暫時觀望<br><span style=\"font-size:12px;font-weight:normal;color:#444\">創辦人黃仁勳 11/12 閃辭 CEO 跌破 $172 停損，待交接與財報明朗。<\/span><\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong>三菱日聯 MUFG (8306)<\/strong><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">3,384 JPY<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong>3,374 JPY<\/strong><br><span style=\"color:#5f6368;font-size:12px\">週五收 3,475 JPY<\/span><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">-0.30%（11/16 早盤 -2.91%）<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0;color:#188038;font-weight:bold\">續抱防禦<br><span style=\"font-size:12px;font-weight:normal;color:#444\">受惠日銀升息趨勢與 2.55% 殖利率支撐。<\/span><\/td>\n      <\/tr>\n    <\/tbody>\n  <\/table><\/div>\n\n  <h3 style=\"color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px\">二、市場多空定調與買進時機評估：中性偏多、結構輪動<\/h3>\n  <div style=\"background-color:#fef7e0;border:1px solid #f6d578;border-radius:8px;padding:14px;margin-bottom:16px\">\n    <p style=\"margin:0;font-weight:bold;color:#9a5300\">⚖️ 決策結論：三大市場上週全面終止連四黑並展開強彈，但面臨美國 10 年債殖利率重返 5.15% 與輝達換帥衝擊。本週操作定調為「選股不選市、汰弱留強、逢低分批承接」，建議維持 60%–65% 持股、35%–40% 現金。<\/p>\n  <\/div>\n  <ul>\n    <li><strong>總經與利率逆風再起：<\/strong>美國 10 月 CPI 月增 0.4%、核心 CPI 連三個月月增 0.3%（年化 3.7%），推升 10 年期美債殖利率回升至 <strong>5.15%<\/strong>（2 年期 <strong>4.88%<\/strong>），美元指數 (DXY) 衝上 <strong>103.41<\/strong>（2025 年 4 月以來新高），市場已高度定價聯準會（目前利率 3.75%–4.00%）12 月再升息一碼。本週須密切關注週一聯準會主席 Kevin Warsh 談話與週三 FOMC 會議紀要。<\/li>\n    <li><strong>盤面廣度擴散而非全面轉空：<\/strong>儘管週五科技權值股回檔，但標普 500 成分股仍有 314 檔收漲（僅 185 檔下跌），道瓊指數逆勢收紅於 52,347.55 點，顯示資金正健康輪動至價值股、金融股與客製化 ASIC 晶片族群。<\/li>\n    <li><strong>AI 硬體權力洗牌：<\/strong>黃仁勳閃辭輝達執行長（CFO Colette Kress 暫代）引發單週市值蒸發近 1 兆美元，資金正加速由單一 GPU 題材轉向雲端自研晶片（如聯發科、創意、世芯）及不依賴單一硬體的高現金流巨頭。<\/li>\n  <\/ul>\n\n  <h3 style=\"color:#202124;border-left:4px solid #1a73e8;padding-left:10px;margin-top:24px\">三、美、日、台三大市場相對強弱排名<\/h3>\n  <div class=\"table-wrap\"><table style=\"width:100%;border-collapse:collapse;margin-top:12px;margin-bottom:16px\">\n    <thead>\n      <tr style=\"background-color:#f1f3f4;text-align:left\">\n        <th style=\"padding:10px;border:1px solid #dadce0\">排名<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0\">市場<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0\">利率與匯市動向<\/th>\n        <th style=\"padding:10px;border:1px solid #dadce0\">指數結構與強弱評析<\/th>\n      <\/tr>\n    <\/thead>\n    <tbody>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0;font-weight:bold;color:#188038\">第 1 名（最強）<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong>台灣市場 (Taiwan)<\/strong><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">央行政策利率 2.00%；USD/TWD 報 32.887，受強美元影響微貶。<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">加權指數單週狂飆 <strong>+10.01%<\/strong> 收 43,675.12 點，櫃買指數收 342.41 點（+1.99%）。國安基金護盤加上 10 月出口創 967.6 億美元新高，ASIC 設計股強勢領漲；惟須留意 11/16 盤前外資期貨空單逾 10 萬口。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0;font-weight:bold;color:#1a73e8\">第 2 名（穩健）<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong>日本市場 (Japan)<\/strong><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">日銀利率 1.25%（12 月升息機率高）；USD/JPY 報 159.713。<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">日經 225 上週強彈約 6.45% 收 61,142.35 點，TOPIX 收 3,941.57 點。弱勢日圓近 160 支撐出口企業獲利，金融股則受惠升息預期，結構相對平衡。<\/td>\n      <\/tr>\n      <tr>\n        <td style=\"padding:10px;border:1px solid #dadce0;font-weight:bold;color:#e37400\">第 3 名（分化）<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\"><strong>美國市場 (United States)<\/strong><\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">10 年債殖利率 5.15%、2 年債 4.88%；DXY 強升至 103.41。<\/td>\n        <td style=\"padding:10px;border:1px solid #dadce0\">標普 500 單週漲 2.51%（7,561.67）、那指漲 2.27%（25,136.27），但費半週五重挫逾 3.4% 壓抑科技表現，資金明顯轉往道瓊（52,347.55）與金融價值股。<\/td>\n      <\/tr>\n    <\/tbody>\n  <\/table><\/div>\n\n  <h3 style=\"color:#202124;border-left:4px solid #188038;padding-left:10px;margin-top:24px\">四、精選當週最具投資價值 3 檔股票（已核實最新即時價格）<\/h3>\n\n  <div style=\"background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:16px\">\n    <h4 style=\"margin:0 0 8px 0;color:#202124\">1. 台積電 (TWSE: 2330 / NYSE: TSM) — 通吃 GPU 與客製化 ASIC 的晶圓霸主<\/h4>\n    <ul style=\"margin:0;padding-left:20px\">\n      <li><strong>最新核實股價：<\/strong>台股收盤價 <strong>NT$2,350.00<\/strong>（本益比 23.92 倍） / 美股 ADR 收盤價 <strong>$398.73<\/strong>（盤後 $394.50）<\/li>\n      <li><strong>核心投資利多：<\/strong>10 月營收達 5,868.9 億新台幣（年增 59.7%）再創歷史新高，董事會並宣布調升股利及授權投資 Anthropic 與 OpenAI 各最高 5 億美元。即使市場資金從輝達 GPU 分流至自研 ASIC 晶片，台積電先進製程依然是唯一軍火商，不受單一客戶人事震盪影響。<\/li>\n      <li><strong>操作策略：<\/strong>建議於 NT$2,280–NT$2,350（ADR $388–$398）區間逢回分批承接，中線目標價 NT$2,600 / ADR $440，停損防守位設於 NT$2,150。<\/li>\n    <\/ul>\n  <\/div>\n\n  <div style=\"background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:16px\">\n    <h4 style=\"margin:0 0 8px 0;color:#202124\">2. 微軟 Microsoft (NASDAQ: MSFT) — 抗高利率與震盪市況的 AI 軟體防禦首選<\/h4>\n    <ul style=\"margin:0;padding-left:20px\">\n      <li><strong>最新核實股價：<\/strong>美股收盤價 <strong>$523.88<\/strong>（週五逆勢上漲 +0.17%，本益比 27.36 倍，52 週區間 $349.20–$559.15）<\/li>\n      <li><strong>核心投資利多：<\/strong>擁有 3.89 兆美元市值與極低負債比的頂級資產負債表，在高殖利率（5.15%）時期具備最強抗跌能力；Azure AI 企業級訂閱變現持續加速，完全免疫硬體供應鏈人事變動風險。<\/li>\n      <li><strong>操作策略：<\/strong>建議於 $515–$525 區間分批佈局，中線目標價看好 $570–$580，停損防守點設於 $495。<\/li>\n    <\/ul>\n  <\/div>\n\n  <div style=\"background-color:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px;margin-bottom:16px\">\n    <h4 style=\"margin:0 0 8px 0;color:#202124\">3. 摩根大通 JPMorgan Chase (NYSE: JPM) — 高利率延續與道瓊輪動最大受惠者<\/h4>\n    <ul style=\"margin:0;padding-left:20px\">\n      <li><strong>最新核實股價：<\/strong>美股收盤價 <strong>$346.19<\/strong>（週五上漲 +0.98%，本益比 14.52 倍，預期殖利率 1.91%，52 週高點 $366.50）<\/li>\n      <li><strong>核心投資利多：<\/strong>美國通膨黏性推升 10 年債殖利率站上 5.15% 且 12 月升息預期升溫，直接支撐大型銀行淨利息收入；同時美股資金正從高估值晶片股輪動至道瓊與金融價值板塊，JPM 技術面強勢逼近波段高點，為本週對沖利率風險的關鍵配置。<\/li>\n      <li><strong>操作策略：<\/strong>建議於 $340–$346 區間分批買進，目標價看好 $375，停損防守位設於 $325。<\/li>\n    <\/ul>\n  <\/div>\n\n  <div style=\"margin-top:24px;padding-top:12px;border-top:1px solid #dadce0;font-size:13px;color:#70757a\">\n    <p style=\"margin:0\">※ 本報告僅供投資決策參考，不構成直接買賣建議。本週須留意週一聯準會主席 Warsh 談話、週三 FOMC 紀要及外資台指期空單動向，請嚴守停損與部位控管。<\/p>\n  <\/div>\n<\/div>"}];
+    const AI_DISCLAIMER_HTML = '<div style="background-color:#fff1f2;border:1px solid #fda4af;border-left:4px solid #e11d48;border-radius:8px;padding:12px 14px;margin-bottom:18px;font-size:13px;line-height:1.6;color:#881337"><strong>⚠️ AI 生成內容警語：</strong>本報告所有資訊、數據整理與分析內容均為 AI 創造生成，AI 可能會出錯或產生偏差，內容僅供參考，不構成任何投資建議或交易依據，請務必自行查證並審慎評估風險。</div>';
 
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        if (btn.dataset.target === id) btn.classList.add('active');
-        else btn.classList.remove('active');
+    let currentReports = [...FALLBACK_REPORTS];
+    let activeId = null;
+
+    function normalizeReports(raw) {
+      const map = new Map();
+      FALLBACK_REPORTS.forEach(r => map.set(r.id, r));
+      if (raw && typeof raw === "object") {
+        const list = Array.isArray(raw) ? raw : Object.values(raw);
+        list.forEach(item => {
+          if (item && item.id && item.html) map.set(item.id, item);
+        });
+      }
+      return Array.from(map.values()).sort((a, b) => String(b.id).localeCompare(String(a.id)));
+    }
+
+    function ensureTableWrap(container) {
+      container.querySelectorAll("table").forEach(tbl => {
+        if (!tbl.parentElement || !tbl.parentElement.classList.contains("table-wrap")) {
+          const wrap = document.createElement("div");
+          wrap.className = "table-wrap";
+          tbl.parentNode.insertBefore(wrap, tbl);
+          wrap.appendChild(tbl);
+        }
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function renderAll(preferredId) {
+      const tabsBar = document.getElementById("tabs-bar");
+      const container = document.getElementById("reports-container");
+      tabsBar.innerHTML = "";
+      container.innerHTML = "";
+
+      const validIds = currentReports.map(r => r.id);
+      const hashId = (window.location.hash || "").replace(/^#/, "");
+      if (preferredId && validIds.includes(preferredId)) activeId = preferredId;
+      else if (hashId && validIds.includes(hashId)) activeId = hashId;
+      else activeId = validIds[0];
+
+      currentReports.forEach((r, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (r.id === activeId ? " active" : "");
+        btn.dataset.target = r.id;
+        btn.innerHTML = `<span class="block text-sm font-bold">${escapeHtml(r.date_label || r.id)}</span><span class="block text-[11px] opacity-80 mt-0.5 truncate max-w-[150px]">${escapeHtml(r.badge || "每週週報")}</span>`;
+        btn.addEventListener("click", () => selectReport(r.id));
+        tabsBar.appendChild(btn);
+
+        const art = document.createElement("article");
+        art.id = "panel-" + r.id;
+        art.className = "report-panel" + (r.id === activeId ? "" : " hidden");
+
+        const card = document.createElement("div");
+        card.className = "bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-8 stock-article";
+        card.innerHTML = AI_DISCLAIMER_HTML + (r.html || "");
+        ensureTableWrap(card);
+        art.appendChild(card);
+
+        const nav = document.createElement("div");
+        nav.className = "mt-6 flex items-center justify-between gap-3";
+        if (idx > 0) {
+          const prev = currentReports[idx - 1];
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition";
+          b.textContent = "← 較新一期 (" + (prev.date_label || prev.id) + ")";
+          b.addEventListener("click", () => selectReport(prev.id));
+          nav.appendChild(b);
+        } else {
+          nav.appendChild(document.createElement("span"));
+        }
+        if (idx < currentReports.length - 1) {
+          const next = currentReports[idx + 1];
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm transition";
+          b.textContent = "較舊一期 (" + (next.date_label || next.id) + ") →";
+          b.addEventListener("click", () => selectReport(next.id));
+          nav.appendChild(b);
+        } else {
+          nav.appendChild(document.createElement("span"));
+        }
+        art.appendChild(nav);
+        container.appendChild(art);
+      });
+    }
+
+    function selectReport(id, updateHash = true) {
+      const validIds = currentReports.map(r => r.id);
+      if (!validIds.includes(id)) id = validIds[0];
+      activeId = id;
+      document.querySelectorAll(".report-panel").forEach(el => el.classList.add("hidden"));
+      const panel = document.getElementById("panel-" + id);
+      if (panel) panel.classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        if (btn.dataset.target === id) btn.classList.add("active");
+        else btn.classList.remove("active");
       });
 
-      if (updateHash && window.location.hash !== '#' + id) {
-        history.replaceState(null, '', '#' + id);
+      if (updateHash && window.location.hash !== "#" + id) {
+        history.replaceState(null, "", "#" + id);
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function syncFromHash() {
-      const h = (window.location.hash || '').replace(/^#/, '');
-      if (validIds.includes(h)) selectReport(h, false);
+      const h = (window.location.hash || "").replace(/^#/, "");
+      if (currentReports.some(r => r.id === h)) selectReport(h, false);
     }
 
-    window.addEventListener('hashchange', syncFromHash);
-    document.addEventListener('DOMContentLoaded', syncFromHash);
+    async function loadFromFirebase() {
+      const badge = document.getElementById("sync-badge");
+      try {
+        const res = await fetch(FIREBASE_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        currentReports = normalizeReports(data);
+        renderAll(activeId);
+        badge.textContent = `雲端已同步（共 ${currentReports.length} 期）`;
+        badge.className = "text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+      } catch (e) {
+        badge.textContent = `離線快取（${currentReports.length} 期）`;
+      }
+    }
+
+    window.addEventListener("hashchange", syncFromHash);
+    document.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+      loadFromFirebase();
+    });
   </script>
 </body>
 </html>
