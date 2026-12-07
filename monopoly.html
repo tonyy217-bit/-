@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣環島大富翁 — 單機／AI 對戰</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body { font-family: "Inter", "Noto Sans TC", system-ui, sans-serif; user-select: none; }
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-template-rows: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center py-3 px-2 sm:px-4">
+  <header class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-2 mb-3">
+    <div>
+      <h1 class="text-xl sm:text-2xl font-bold text-amber-300">台灣環島大富翁</h1>
+      <p id="turnBanner" class="text-xs sm:text-sm text-slate-300">準備開局</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <select id="aiCountSelect" class="bg-slate-800 border border-slate-700 text-xs sm:text-sm rounded-lg px-2 py-1.5">
+        <option value="1">1 人 vs 1 電腦</option>
+        <option value="2">1 人 vs 2 電腦</option>
+        <option value="3" selected>1 人 vs 3 電腦</option>
+      </select>
+      <button id="muteBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm">音效：開</button>
+      <button id="newBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm">新局</button>
+    </div>
+  </header>
+
+  <main class="w-full max-w-4xl flex flex-col lg:flex-row gap-4 items-start">
+    <!-- Board -->
+    <div class="w-full lg:w-[62%] aspect-square bg-emerald-950/80 p-1.5 sm:p-2 rounded-2xl border border-emerald-800 shadow-2xl">
+      <div id="board" class="board-grid w-full h-full relative">
+        <!-- Center Console -->
+        <div style="grid-column: 2 / 7; grid-row: 2 / 7;" class="bg-slate-900/90 rounded-xl border border-slate-700/80 p-2.5 sm:p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-emerald-400">環島地產大亨</span>
+            <span id="diceDisplay" class="text-base sm:text-xl font-bold text-amber-300">🎲 - + -</span>
+          </div>
+
+          <div id="logBox" class="flex-1 my-2 overflow-y-auto text-xs text-slate-300 space-y-1 bg-slate-950/60 rounded-lg p-2 border border-slate-800"></div>
+
+          <div id="actionArea" class="flex flex-wrap items-center justify-center gap-2">
+            <button id="rollBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow">擲骰子</button>
+            <button id="buyBtn" class="hidden px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm">購買地產</button>
+            <button id="upgradeBtn" class="hidden px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs sm:text-sm">加蓋房屋</button>
+            <button id="bailBtn" class="hidden px-3.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs sm:text-sm">付 $500 保釋</button>
+            <button id="endTurnBtn" class="hidden px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold text-xs sm:text-sm">結束回合</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Players Sidebar -->
+    <aside class="w-full lg:w-[38%] space-y-2.5">
+      <div id="playersList" class="grid grid-cols-2 lg:grid-cols-1 gap-2.5"></div>
+      <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3 text-xs text-slate-400 leading-relaxed">
+        <div class="font-semibold text-slate-200 mb-1">遊戲規則</div>
+        起始資金 <span class="text-amber-300">$15,000</span>，經過起點領 <span class="text-emerald-300">$2,000</span>。買下空地後再次踩到可加蓋房屋（最多 4 級變飯店）提高過路費。其他玩家全數破產即獲勝！
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // 24-tile perimeter on 7x7 grid:
+    // Top row: (0,0)..(0,6) -> indices 0..6
+    // Right col: (1,6)..(5,6) -> indices 7..11
+    // Bottom row: (6,6)..(6,0) -> indices 12..18
+    // Left col: (5,0)..(1,0) -> indices 19..23
+    const TILES = [
+      { name: '起點', type: 'go', color: 'bg-emerald-700' },
+      { name: '基隆廟口', type: 'prop', price: 1000, rent: 200, color: 'bg-sky-700' },
+      { name: '機會', type: 'chance', color: 'bg-amber-700' },
+      { name: '台北信義', type: 'prop', price: 2400, rent: 450, color: 'bg-rose-700' },
+      { name: '台北 101', type: 'prop', price: 2800, rent: 550, color: 'bg-rose-700' },
+      { name: '台鐵台北站', type: 'station', price: 2000, rent: 400, color: 'bg-slate-700' },
+      { name: '桃園休息站', type: 'jail', color: 'bg-orange-800' },
+      { name: '新竹竹科', type: 'prop', price: 2200, rent: 420, color: 'bg-indigo-700' },
+      { name: '命運', type: 'fate', color: 'bg-purple-700' },
+      { name: '台中七期', type: 'prop', price: 2000, rent: 380, color: 'bg-indigo-700' },
+      { name: '日月潭', type: 'prop', price: 1600, rent: 300, color: 'bg-teal-700' },
+      { name: '綜合所得稅', type: 'tax', amount: 1000, color: 'bg-red-900' },
+      { name: '環島免費停車', type: 'park', color: 'bg-emerald-800' },
+      { name: '嘉義阿里山', type: 'prop', price: 1500, rent: 280, color: 'bg-teal-700' },
+      { name: '機會', type: 'chance', color: 'bg-amber-700' },
+      { name: '台南安平', type: 'prop', price: 1800, rent: 340, color: 'bg-cyan-700' },
+      { name: '高雄亞灣', type: 'prop', price: 2200, rent: 420, color: 'bg-cyan-700' },
+      { name: '高鐵左營站', type: 'station', price: 2000, rent: 400, color: 'bg-slate-700' },
+      { name: '前往休息站', type: 'gotojail', color: 'bg-red-800' },
+      { name: '墾丁大街', type: 'prop', price: 1700, rent: 320, color: 'bg-fuchsia-700' },
+      { name: '台東知本', type: 'prop', price: 1400, rent: 260, color: 'bg-fuchsia-700' },
+      { name: '命運', type: 'fate', color: 'bg-purple-700' },
+      { name: '花蓮太魯閣', type: 'prop', price: 1600, rent: 300, color: 'bg-sky-700' },
+      { name: '宜蘭礁溪', type: 'prop', price: 1500, rent: 280, color: 'bg-sky-700' }
+    ];
+
+    const CARDS = [
+      { text: '台積電股利入帳，獲得 $1,500！', cash: 1500 },
+      { text: '統一發票中大獎，獲得 $1,000！', cash: 1000 },
+      { text: '國道超速罰單，支付 $600。', cash: -600 },
+      { text: '房屋修繕費，支付 $800。', cash: -800 },
+      { text: '搭高鐵直達起點，領取 $2,000！', goto: 0, bonus: 2000 },
+      { text: '被派去休息站閉關思考！', jail: true }
+    ];
+
+    const TOKEN_COLORS = ['bg-amber-400 text-slate-950', 'bg-rose-500 text-white', 'bg-sky-400 text-slate-950', 'bg-emerald-400 text-slate-950'];
+    const TOKEN_NAMES = ['你', '電腦 紅', '電腦 藍', '電腦 綠'];
+
+    let players = [];
+    let owners = {}; // tileIdx -> { owner: playerIdx, level: 0..4 }
+    let turn = 0;
+    let rolledThisTurn = false;
+    let gameOver = false;
+    let muted = false;
+    let audioCtx = null;
+
+    function playTone(freq, dur = 0.08) {
+      if (muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'triangle'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function gridPos(idx) {
+      if (idx <= 6) return [1, idx + 1];
+      if (idx <= 11) return [idx - 5, 7];
+      if (idx <= 18) return [7, 19 - idx];
+      return [25 - idx, 1];
+    }
+
+    function addLog(msg) {
+      const box = document.getElementById('logBox');
+      const div = document.createElement('div');
+      div.textContent = msg;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function startGame() {
+      const aiCnt = Number(document.getElementById('aiCountSelect').value);
+      players = [];
+      for (let i = 0; i <= aiCnt; i++) {
+        players.push({
+          id: i,
+          name: TOKEN_NAMES[i],
+          isAI: i > 0,
+          cash: 15000,
+          pos: 0,
+          jailTurns: 0,
+          bankrupt: false
+        });
+      }
+      owners = {};
+      turn = 0;
+      rolledThisTurn = false;
+      gameOver = false;
+      document.getElementById('logBox').innerHTML = '';
+      document.getElementById('diceDisplay').textContent = '🎲 - + -';
+      addLog('遊戲開始！每人起始資金 $15,000。');
+      render();
+    }
+
+    function calcRent(idx) {
+      const t = TILES[idx];
+      const ow = owners[idx];
+      if (!ow) return 0;
+      if (t.type === 'station') {
+        const stCount = [5, 17].filter(s => owners[s] && owners[s].owner === ow.owner).length;
+        return t.rent * stCount;
+      }
+      return Math.round(t.rent * (1 + ow.level * 0.8));
+    }
+
+    function checkBankrupt(p) {
+      if (p.cash >= 0) return;
+      p.bankrupt = true;
+      for (const [k, v] of Object.entries(owners)) {
+        if (v.owner === p.id) delete owners[k];
+      }
+      addLog(`💥 ${p.name} 破產出局，名下地產充公！`);
+      const alive = players.filter(x => !x.bankrupt);
+      if (alive.length === 1) {
+        gameOver = true;
+        addLog(`🏆 ${alive[0].name} 成為台灣環島大富翁！`);
+        playTone(760, 0.3);
+      }
+    }
+
+    function rollDice() {
+      if (gameOver || rolledThisTurn) return;
+      const p = players[turn];
+      if (p.jailTurns > 0) {
+        p.jailTurns--;
+        addLog(`⏸️ ${p.name} 在休息站暫停一回合（剩 ${p.jailTurns} 回合）。`);
+        rolledThisTurn = true;
+        finishTurnOrPrompt();
+        return;
+      }
+
+      const d1 = Math.floor(Math.random() * 6) + 1;
+      const d2 = Math.floor(Math.random() * 6) + 1;
+      const steps = d1 + d2;
+      document.getElementById('diceDisplay').textContent = `🎲 ${d1} + ${d2} = ${steps}`;
+      playTone(520, 0.08);
+
+      const oldPos = p.pos;
+      p.pos = (p.pos + steps) % TILES.length;
+      if (p.pos < oldPos) {
+        p.cash += 2000;
+        addLog(`💰 ${p.name} 經過起點，領取薪水 $2,000！`);
+      }
+
+      const tile = TILES[p.pos];
+      addLog(`${p.name} 擲出 ${steps} 點，來到【${tile.name}】。`);
+
+      if (tile.type === 'tax') {
+        p.cash -= tile.amount;
+        addLog(`💸 ${p.name} 繳納稅金 $${tile.amount}。`);
+        checkBankrupt(p);
+      } else if (tile.type === 'gotojail') {
+        p.pos = 6;
+        p.jailTurns = 2;
+        addLog(`🚧 ${p.name} 被送到桃園休息站暫停 2 回合！`);
+      } else if (tile.type === 'chance' || tile.type === 'fate') {
+        const card = CARDS[Math.floor(Math.random() * CARDS.length)];
+        addLog(`🃏 ${tile.name}卡：${card.text}`);
+        if (card.cash) { p.cash += card.cash; checkBankrupt(p); }
+        if (card.goto !== undefined) { p.pos = card.goto; p.cash += card.bonus || 0; }
+        if (card.jail) { p.pos = 6; p.jailTurns = 2; }
+      } else if (tile.type === 'prop' || tile.type === 'station') {
+        const ow = owners[p.pos];
+        if (ow && ow.owner !== p.id) {
+          const rent = calcRent(p.pos);
+          p.cash -= rent;
+          players[ow.owner].cash += rent;
+          addLog(`🏠 ${p.name} 支付過路費 $${rent} 給 ${players[ow.owner].name}。`);
+          playTone(300, 0.12);
+          checkBankrupt(p);
+        }
+      }
+
+      rolledThisTurn = true;
+      finishTurnOrPrompt();
+    }
+
+    function finishTurnOrPrompt() {
+      render();
+      if (gameOver) return;
+      const p = players[turn];
+      if (p.isAI) {
+        setTimeout(() => {
+          if (!p.bankrupt) {
+            const t = TILES[p.pos];
+            const ow = owners[p.pos];
+            if ((t.type === 'prop' || t.type === 'station') && !ow && p.cash >= t.price + 1000) {
+              owners[p.pos] = { owner: p.id, level: 0 };
+              p.cash -= t.price;
+              addLog(`🏗️ ${p.name} 買下了【${t.name}】($${t.price})。`);
+            } else if (t.type === 'prop' && ow && ow.owner === p.id && ow.level < 4 && p.cash >= Math.round(t.price * 0.6) + 1000) {
+              const cost = Math.round(t.price * 0.6);
+              ow.level++;
+              p.cash -= cost;
+              addLog(`🏨 ${p.name} 在【${t.name}】加蓋建築（Lv.${ow.level}）。`);
+            }
+          }
+          nextTurn();
+        }, 550);
+      }
+    }
+
+    function nextTurn() {
+      if (gameOver) return;
+      rolledThisTurn = false;
+      do {
+        turn = (turn + 1) % players.length;
+      } while (players[turn].bankrupt);
+      render();
+      if (players[turn].isAI) {
+        setTimeout(rollDice, 500);
+      }
+    }
+
+    function render() {
+      const board = document.getElementById('board');
+      // Remove existing tile elements (keep center console which is first child)
+      while (board.children.length > 1) board.removeChild(board.lastChild);
+
+      TILES.forEach((t, idx) => {
+        const [r, c] = gridPos(idx);
+        const cell = document.createElement('div');
+        cell.style.gridRow = r;
+        cell.style.gridColumn = c;
+        const ow = owners[idx];
+        const borderCls = ow ? `ring-2 ${['ring-amber-400','ring-rose-500','ring-sky-400','ring-emerald-400'][ow.owner]}` : 'border border-slate-700';
+        cell.className = `rounded-lg bg-slate-900 ${borderCls} p-0.5 sm:p-1 flex flex-col justify-between overflow-hidden text-center`;
+
+        const topBar = document.createElement('div');
+        topBar.className = `${t.color} text-[8px] sm:text-[10px] font-bold text-white rounded px-0.5 truncate`;
+        topBar.textContent = t.name;
+
+        const mid = document.createElement('div');
+        mid.className = 'text-[8px] sm:text-[10px] text-slate-300 leading-tight';
+        if (t.price) mid.textContent = ow ? (ow.level === 4 ? '🏨' : '🏠'.repeat(ow.level) || '已售') : `$${t.price}`;
+        else if (t.amount) mid.textContent = `-$${t.amount}`;
+
+        const tokRow = document.createElement('div');
+        tokRow.className = 'flex flex-wrap justify-center gap-0.5';
+        players.forEach(p => {
+          if (!p.bankrupt && p.pos === idx) {
+            const dot = document.createElement('span');
+            dot.className = `w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full text-[7px] sm:text-[9px] font-bold flex items-center justify-center ${TOKEN_COLORS[p.id]}`;
+            dot.textContent = p.id === 0 ? '我' : p.id;
+            tokRow.appendChild(dot);
+          }
+        });
+
+        cell.appendChild(topBar);
+        cell.appendChild(mid);
+        cell.appendChild(tokRow);
+        board.appendChild(cell);
+      });
+
+      // Sidebar players
+      const plist = document.getElementById('playersList');
+      plist.innerHTML = '';
+      players.forEach(p => {
+        const active = !gameOver && turn === p.id;
+        const card = document.createElement('div');
+        card.className = `rounded-xl p-2.5 border ${active ? 'border-amber-400 bg-slate-800/90' : 'border-slate-800 bg-slate-900/70'} ${p.bankrupt ? 'opacity-45' : ''}`;
+        const propCount = Object.values(owners).filter(o => o.owner === p.id).length;
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-xs sm:text-sm flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full inline-block ${TOKEN_COLORS[p.id]}"></span>${p.name}
+            </span>
+            <span class="text-xs font-mono font-bold text-emerald-300">${p.bankrupt ? '已破產' : '$' + p.cash.toLocaleString()}</span>
+          </div>
+          <div class="text-[11px] text-slate-400 mt-1">位置：${TILES[p.pos].name}｜地產：${propCount} 筆</div>
+        `;
+        plist.appendChild(card);
+      });
+
+      const cur = players[turn];
+      const isHumanTurn = !gameOver && !cur.isAI;
+      document.getElementById('turnBanner').textContent = gameOver ? '對局結束' : `輪到：${cur.name}`;
+
+      const rollBtn = document.getElementById('rollBtn');
+      const buyBtn = document.getElementById('buyBtn');
+      const upgradeBtn = document.getElementById('upgradeBtn');
+      const bailBtn = document.getElementById('bailBtn');
+      const endTurnBtn = document.getElementById('endTurnBtn');
+
+      rollBtn.classList.toggle('hidden', !isHumanTurn || rolledThisTurn);
+      bailBtn.classList.toggle('hidden', !isHumanTurn || rolledThisTurn || cur.jailTurns === 0 || cur.cash < 500);
+      endTurnBtn.classList.toggle('hidden', !isHumanTurn || !rolledThisTurn);
+
+      const tile = TILES[cur.pos];
+      const ow = owners[cur.pos];
+      const canBuy = isHumanTurn && rolledThisTurn && (tile.type === 'prop' || tile.type === 'station') && !ow && cur.cash >= tile.price;
+      buyBtn.classList.toggle('hidden', !canBuy);
+      if (canBuy) buyBtn.textContent = `購買 ($${tile.price})`;
+
+      const upCost = tile.price ? Math.round(tile.price * 0.6) : 0;
+      const canUpgrade = isHumanTurn && rolledThisTurn && tile.type === 'prop' && ow && ow.owner === cur.id && ow.level < 4 && cur.cash >= upCost;
+      upgradeBtn.classList.toggle('hidden', !canUpgrade);
+      if (canUpgrade) upgradeBtn.textContent = `加蓋 ($${upCost})`;
+    }
+
+    document.getElementById('rollBtn').addEventListener('click', rollDice);
+    document.getElementById('buyBtn').addEventListener('click', () => {
+      const p = players[turn], t = TILES[p.pos];
+      if (!owners[p.pos] && p.cash >= t.price) {
+        owners[p.pos] = { owner: p.id, level: 0 };
+        p.cash -= t.price;
+        addLog(`🏗️ ${p.name} 買下了【${t.name}】($${t.price})。`);
+        playTone(640, 0.1);
+        render();
+      }
+    });
+    document.getElementById('upgradeBtn').addEventListener('click', () => {
+      const p = players[turn], t = TILES[p.pos], ow = owners[p.pos];
+      const cost = Math.round(t.price * 0.6);
+      if (ow && ow.owner === p.id && ow.level < 4 && p.cash >= cost) {
+        ow.level++;
+        p.cash -= cost;
+        addLog(`🏨 ${p.name} 在【${t.name}】加蓋建築（Lv.${ow.level}）。`);
+        playTone(680, 0.1);
+        render();
+      }
+    });
+    document.getElementById('bailBtn').addEventListener('click', () => {
+      const p = players[turn];
+      if (p.jailTurns > 0 && p.cash >= 500) {
+        p.cash -= 500;
+        p.jailTurns = 0;
+        addLog(`🔓 ${p.name} 支付 $500 保釋出站，請擲骰子！`);
+        render();
+      }
+    });
+    document.getElementById('endTurnBtn').addEventListener('click', nextTurn);
+    document.getElementById('newBtn').addEventListener('click', startGame);
+    document.getElementById('aiCountSelect').addEventListener('change', startGame);
+    document.getElementById('muteBtn').addEventListener('click', (e) => {
+      muted = !muted;
+      e.target.textContent = `音效：${muted ? '關' : '開'}`;
+    });
+
+    window.onload = startGame;
+  </script>
+</body>
+</html>

@@ -21,6 +21,11 @@
         <option value="ai">人機對戰（你執紅）</option>
         <option value="pvp">雙人對弈（同機）</option>
       </select>
+      <select id="diffSelect" class="bg-stone-800 border border-amber-600/60 text-amber-200 text-xs sm:text-sm rounded-lg px-2.5 py-1.5">
+        <option value="easy">難度：初級</option>
+        <option value="medium" selected>難度：中級</option>
+        <option value="hard">難度：高階</option>
+      </select>
       <button id="undoBtn" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs sm:text-sm">悔棋</button>
       <button id="resetBtn" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-stone-950 font-semibold text-xs sm:text-sm">新局</button>
       <button id="muteBtn" class="px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs sm:text-sm">音效：開</button>
@@ -59,6 +64,7 @@
     const statusText = document.getElementById('statusText');
     const banner = document.getElementById('banner');
     const modeSelect = document.getElementById('modeSelect');
+    const diffSelect = document.getElementById('diffSelect');
 
     function playTone(freq, dur = 0.08, type = 'triangle') {
       if (muted) return;
@@ -99,6 +105,7 @@
       gameOver = false;
       aiThinking = false;
       banner.classList.add('hidden');
+      diffSelect.classList.toggle('hidden', modeSelect.value !== 'ai');
       updateStatus();
       drawBoard();
     }
@@ -133,7 +140,6 @@
           const nr = r + dr, nc = c + dc;
           if (nr >= minR && nr <= maxR && nc >= 3 && nc <= 5) add(nr, nc);
         }
-        // Flying general
         const step = side === RED ? -1 : 1;
         for (let nr = r + step; inBounds(nr, c); nr += step) {
           if (b[nr][c]) {
@@ -256,35 +262,42 @@
       return all;
     }
 
-    function evaluateBoard(b) {
+    function evaluateBoard(b, level = 'medium') {
       let score = 0;
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
           const p = b[r][c];
           if (!p) continue;
           const s = sideOf(p);
-          let val = VALUES[p.toLowerCase()] || 0;
-          if (p.toLowerCase() === 'p') {
+          const t = p.toLowerCase();
+          let val = VALUES[t] || 0;
+          if (t === 'p') {
             const crossed = s === RED ? r <= 4 : r >= 5;
-            if (crossed) val += 70;
+            if (crossed) {
+              val += 75;
+              if (c >= 2 && c <= 6) val += 25;
+            }
           }
-          if (p.toLowerCase() === 'h' || p.toLowerCase() === 'c') {
-            val += (4 - Math.abs(4 - c)) * 6;
+          if (level === 'hard') {
+            if (t === 'h' || t === 'c') val += (4 - Math.abs(4 - c)) * 8;
+            if (t === 'r') {
+              const advance = s === RED ? (9 - r) : r;
+              val += advance * 4;
+            }
           }
           score += s * val;
         }
       }
-      return score; // Positive favors RED, negative favors BLACK
+      return score;
     }
 
-    function minimax(b, depth, alpha, beta, maximizingRed) {
-      if (depth === 0) return [evaluateBoard(b), null];
+    function minimax(b, depth, alpha, beta, maximizingRed, level) {
+      if (depth === 0) return [evaluateBoard(b, level), null];
       const side = maximizingRed ? RED : BLACK;
       const moves = getAllLegalMoves(b, side);
       if (moves.length === 0) {
         return [maximizingRed ? -99999 - depth : 99999 + depth, null];
       }
-      // Order captures first
       moves.sort((a, m2) => (b[m2[2]][m2[3]] ? 1 : 0) - (b[a[2]][a[3]] ? 1 : 0));
 
       let bestMove = moves[0];
@@ -294,7 +307,7 @@
           const nb = cloneBoard(b);
           nb[m[2]][m[3]] = nb[m[0]][m[1]];
           nb[m[0]][m[1]] = null;
-          const [ev] = minimax(nb, depth - 1, alpha, beta, false);
+          const [ev] = minimax(nb, depth - 1, alpha, beta, false, level);
           if (ev > maxEval) { maxEval = ev; bestMove = m; }
           alpha = Math.max(alpha, ev);
           if (beta <= alpha) break;
@@ -306,13 +319,31 @@
           const nb = cloneBoard(b);
           nb[m[2]][m[3]] = nb[m[0]][m[1]];
           nb[m[0]][m[1]] = null;
-          const [ev] = minimax(nb, depth - 1, alpha, beta, true);
+          const [ev] = minimax(nb, depth - 1, alpha, beta, true, level);
           if (ev < minEval) { minEval = ev; bestMove = m; }
           beta = Math.min(beta, ev);
           if (beta <= alpha) break;
         }
         return [minEval, bestMove];
       }
+    }
+
+    function pickAIMove() {
+      const level = diffSelect.value;
+      if (level === 'easy') {
+        const moves = getAllLegalMoves(board, BLACK);
+        if (moves.length === 0) return null;
+        const scored = moves.map(m => {
+          const nb = cloneBoard(board);
+          nb[m[2]][m[3]] = nb[m[0]][m[1]];
+          nb[m[0]][m[1]] = null;
+          return { m, sc: evaluateBoard(nb, 'easy') + (Math.random() - 0.5) * 180 };
+        }).sort((a, b) => a.sc - b.sc);
+        return scored[0].m;
+      }
+      const depth = level === 'hard' ? 3 : 2;
+      const [, best] = minimax(board, depth, -Infinity, Infinity, false, level);
+      return best;
     }
 
     function executeMove(r1, c1, r2, c2) {
@@ -347,10 +378,10 @@
         aiThinking = true;
         updateStatus(inChk);
         setTimeout(() => {
-          const [, best] = minimax(board, 3, -Infinity, Infinity, false);
+          const best = pickAIMove();
           aiThinking = false;
           if (best) executeMove(best[0], best[1], best[2], best[3]);
-        }, 80);
+        }, 90);
       }
     }
 
@@ -383,14 +414,12 @@
       const cw = (w - pad * 2) / 8;
       const ch = (h - pad * 2) / 9;
 
-      // Board wood
       ctx.fillStyle = '#e6c187';
       ctx.fillRect(0, 0, w, h);
 
       ctx.strokeStyle = '#5c3a16';
       ctx.lineWidth = 1.4;
 
-      // Grid lines
       for (let r = 0; r < ROWS; r++) {
         ctx.beginPath();
         ctx.moveTo(pad, pad + r * ch);
@@ -415,7 +444,6 @@
         }
       }
 
-      // Palaces
       const drawX = (r1, c1, r2, c2) => {
         ctx.beginPath();
         ctx.moveTo(pad + c1 * cw, pad + r1 * ch);
@@ -425,7 +453,6 @@
       drawX(0, 3, 2, 5); drawX(0, 5, 2, 3);
       drawX(7, 3, 9, 5); drawX(7, 5, 9, 3);
 
-      // River text
       ctx.fillStyle = '#6b4218';
       ctx.font = `bold ${Math.round(cw * 0.42)}px "Noto Serif TC", serif`;
       ctx.textAlign = 'center';
@@ -433,7 +460,6 @@
       ctx.fillText('楚 河', pad + 2 * cw, pad + 4.5 * ch);
       ctx.fillText('漢 界', pad + 6 * cw, pad + 4.5 * ch);
 
-      // Last move highlight
       if (lastMove) {
         const [r1, c1, r2, c2] = lastMove;
         ctx.strokeStyle = 'rgba(217, 119, 6, 0.75)';
@@ -442,7 +468,6 @@
         ctx.strokeRect(pad + c2 * cw - cw * 0.42, pad + r2 * ch - ch * 0.42, cw * 0.84, ch * 0.84);
       }
 
-      // Legal move dots
       for (const [mr, mc] of legalMovesForSelected) {
         ctx.beginPath();
         ctx.arc(pad + mc * cw, pad + mr * ch, board[mr][mc] ? cw * 0.44 : cw * 0.14, 0, Math.PI * 2);
@@ -456,7 +481,6 @@
         }
       }
 
-      // Pieces
       const radius = Math.min(cw, ch) * 0.42;
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
@@ -494,10 +518,10 @@
       const rect = canvas.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      const w = rect.width, h = rect.height;
+      const w = rect.width;
       const pad = w * 0.065;
       const cw = (w - pad * 2) / 8;
-      const ch = (h - pad * 2) / 9;
+      const ch = (rect.height - pad * 2) / 9;
       const c = Math.round((x - pad) / cw);
       const r = Math.round((y - pad) / ch);
       if (!inBounds(r, c)) return;
@@ -538,6 +562,9 @@
 
     document.getElementById('resetBtn').addEventListener('click', initBoard);
     modeSelect.addEventListener('change', initBoard);
+    diffSelect.addEventListener('change', () => {
+      if (history.length === 0) initBoard();
+    });
     document.getElementById('muteBtn').addEventListener('click', (e) => {
       muted = !muted;
       e.target.textContent = `音效：${muted ? '關' : '開'}`;
