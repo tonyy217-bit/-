@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台灣 16 張麻將 — 單機對戰</title>
+  <title>台灣 16 張麻將 — 單機／線上多人對戰</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     body { font-family: "Inter", "Noto Sans TC", system-ui, sans-serif; user-select: none; }
     .tile-btn { transition: transform 0.12s ease; }
@@ -17,34 +18,66 @@
       <h1 class="text-xl sm:text-2xl font-bold text-amber-300">台灣 16 張麻將</h1>
       <p id="statusMsg" class="text-xs sm:text-sm text-emerald-200">準備開局</p>
     </div>
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
       <span id="wallCount" class="px-2.5 py-1 rounded-lg bg-emerald-900 border border-emerald-700 text-xs">剩餘牌牆：0</span>
+      <button id="multiBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs">多人連線</button>
       <button id="muteBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-xs">音效：開</button>
-      <button id="newBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm">新局</button>
+      <button id="newBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm">單機新局</button>
     </div>
   </header>
 
+  <!-- P2P Multiplayer Panel -->
+  <section id="lobbyPanel" class="hidden w-full max-w-5xl mb-3 rounded-2xl bg-slate-900/90 border border-sky-500/40 p-4 shadow-xl">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h2 class="text-sm sm:text-base font-bold text-sky-300">P2P 真人連線麻將廳（免伺服器｜不足 4 人 AI 自動補位）</h2>
+      <button id="closeLobbyBtn" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800">收起</button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+      <div class="rounded-xl bg-slate-800/70 p-3 space-y-2">
+        <div class="text-xs text-slate-300 font-semibold">1. 建立麻將房（當莊家）</div>
+        <div class="flex gap-2">
+          <input id="nickInput" type="text" maxlength="10" placeholder="你的暱稱（選填）" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+          <button id="hostBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">建立房間</button>
+        </div>
+        <div id="hostInfo" class="hidden text-xs text-emerald-300 space-y-1.5 pt-1">
+          <div>房號：<span id="roomCodeText" class="font-mono font-bold text-amber-300 text-sm"></span></div>
+          <div class="flex flex-wrap gap-2">
+            <button id="copyLinkBtn" class="px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white text-xs">複製邀請連結</button>
+            <button id="startMultiBtn" class="px-3 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">開始多人對局</button>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-xl bg-slate-800/70 p-3 space-y-2">
+        <div class="text-xs text-slate-300 font-semibold">2. 加入朋友房間</div>
+        <div class="flex gap-2">
+          <input id="joinCodeInput" type="text" maxlength="8" placeholder="輸入 6 碼房號" class="flex-1 uppercase bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono" />
+          <button id="joinBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">加入</button>
+        </div>
+        <div id="netStatus" class="text-xs text-slate-400">目前為單機模式</div>
+      </div>
+    </div>
+    <div id="seatList" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+  </section>
+
   <main class="w-full max-w-5xl flex-1 flex flex-col gap-3">
-    <!-- Opponents info -->
     <div class="grid grid-cols-3 gap-2 text-center">
-      <div id="p3Box" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2">
-        <div class="text-xs text-emerald-300">上家（西）</div>
-        <div id="p3Info" class="text-xs sm:text-sm font-semibold mt-0.5">16 張</div>
-        <div id="p3Melds" class="text-[11px] text-amber-300 mt-0.5 truncate"></div>
+      <div id="opp3Box" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2">
+        <div id="opp3Name" class="text-xs text-emerald-300">上家（西）</div>
+        <div id="opp3Info" class="text-xs sm:text-sm font-semibold mt-0.5">16 張</div>
+        <div id="opp3Melds" class="text-[11px] text-amber-300 mt-0.5 truncate"></div>
       </div>
-      <div id="p2Box" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2">
-        <div class="text-xs text-emerald-300">對家（北）</div>
-        <div id="p2Info" class="text-xs sm:text-sm font-semibold mt-0.5">16 張</div>
-        <div id="p2Melds" class="text-[11px] text-amber-300 mt-0.5 truncate"></div>
+      <div id="opp2Box" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2">
+        <div id="opp2Name" class="text-xs text-emerald-300">對家（北）</div>
+        <div id="opp2Info" class="text-xs sm:text-sm font-semibold mt-0.5">16 張</div>
+        <div id="opp2Melds" class="text-[11px] text-amber-300 mt-0.5 truncate"></div>
       </div>
-      <div id="p1Box" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2">
-        <div class="text-xs text-emerald-300">下家（南）</div>
-        <div id="p1Info" class="text-xs sm:text-sm font-semibold mt-0.5">16 張</div>
-        <div id="p1Melds" class="text-[11px] text-amber-300 mt-0.5 truncate"></div>
+      <div id="opp1Box" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2">
+        <div id="opp1Name" class="text-xs text-emerald-300">下家（南）</div>
+        <div id="opp1Info" class="text-xs sm:text-sm font-semibold mt-0.5">16 張</div>
+        <div id="opp1Melds" class="text-[11px] text-amber-300 mt-0.5 truncate"></div>
       </div>
     </div>
 
-    <!-- Discard River -->
     <section class="rounded-2xl bg-emerald-900/50 border border-emerald-700/60 p-3 min-h-[170px] flex flex-col justify-between">
       <div class="flex items-center justify-between text-xs text-emerald-300 mb-2">
         <span>海底棄牌區</span>
@@ -54,14 +87,12 @@
       <div id="resultBanner" class="hidden mt-3 p-3 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-100 text-sm font-semibold"></div>
     </section>
 
-    <!-- Action Bar -->
     <div id="actionBar" class="hidden flex flex-wrap items-center justify-center gap-2 py-1"></div>
 
-    <!-- Player Area -->
     <section class="rounded-2xl bg-emerald-900/70 border border-emerald-800 p-3 sm:p-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs text-emerald-200">
         <div>
-          <span class="font-bold text-amber-300">你（東／莊家）</span>
+          <span id="myNameBadge" class="font-bold text-amber-300">你（東／莊家）</span>
           <span id="myFlowers" class="ml-2 text-pink-300"></span>
         </div>
         <div id="myMelds" class="text-amber-300 font-medium"></div>
@@ -71,10 +102,10 @@
   </main>
 
   <script>
-    // Tile codes: m1..m9, p1..p9, s1..s9, z1..z7 (東南西北中發白), f1..f8 (花)
     const Z_NAMES = ['','東','南','西','北','中','發','白'];
     const F_NAMES = ['','春','夏','秋','冬','梅','蘭','竹','菊'];
     const NUM_CN = ['','一','二','三','四','五','六','七','八','九'];
+    const PREFIX = 'twgame-mj-';
 
     let wall = [];
     let hands = [[],[],[],[]];
@@ -82,12 +113,26 @@
     let flowers = [[],[],[],[]];
     let river = [];
     let turn = 0;
-    let drawnTile = null;
-    let lastDiscard = null; // { player, tile }
-    let awaitingClaim = false;
+    let lastDiscard = null;
+    let pendingClaim = null; // { discarder, tile, optionsBySeat: { seat: [...] }, waitingSeats: Set }
     let gameOver = false;
+    let resultMessage = '';
     let muted = false;
     let audioCtx = null;
+
+    // Multiplayer
+    let netMode = 'solo';
+    let mySeat = 0;
+    let peer = null;
+    let hostConn = null;
+    let guestConns = {};
+    let seats = [
+      { isAI: false, name: '你（東／莊家）', connected: true },
+      { isAI: true, name: '電腦 南家', connected: false },
+      { isAI: true, name: '電腦 北家', connected: false },
+      { isAI: true, name: '電腦 西家', connected: false }
+    ];
+    let guestState = null;
 
     function playTone(freq, dur = 0.06) {
       if (muted) return;
@@ -125,14 +170,11 @@
       const order = { m: 0, p: 1, s: 2, z: 3, f: 4 };
       return order[t[0]] * 20 + Number(t.slice(1));
     }
-
     function sortHand(h) { h.sort((a, b) => sortKey(a) - sortKey(b)); }
 
     function buildWall() {
       const w = [];
-      for (const s of ['m','p','s']) {
-        for (let n = 1; n <= 9; n++) for (let k = 0; k < 4; k++) w.push(s + n);
-      }
+      for (const s of ['m','p','s']) for (let n = 1; n <= 9; n++) for (let k = 0; k < 4; k++) w.push(s + n);
       for (let n = 1; n <= 7; n++) for (let k = 0; k < 4; k++) w.push('z' + n);
       for (let n = 1; n <= 8; n++) w.push('f' + n);
       for (let i = w.length - 1; i > 0; i--) {
@@ -142,13 +184,11 @@
       return w;
     }
 
-    // Check 16-tile mahjong win (3*k + 2 tiles, e.g. 17 or 14 or 11 or 8 or 5 or 2)
     function canWin(tiles) {
       if (tiles.length % 3 !== 2) return false;
       const counts = {};
       for (const t of tiles) counts[t] = (counts[t] || 0) + 1;
       const keys = Object.keys(counts).sort((a, b) => sortKey(a) - sortKey(b));
-
       function checkMelds(rem) {
         let first = null;
         for (const k of keys) if ((rem[k] || 0) > 0) { first = k; break; }
@@ -169,7 +209,6 @@
         }
         return false;
       }
-
       for (const pairTile of keys) {
         if (counts[pairTile] >= 2) {
           const rem = { ...counts };
@@ -181,8 +220,7 @@
     }
 
     function calcTai(player, isZimo) {
-      let tai = 0;
-      const details = [];
+      let tai = 0; const details = [];
       if (player === 0) { tai += 1; details.push('莊家 1台'); }
       if (isZimo) { tai += 1; details.push('自摸 1台'); }
       if (melds[player].every(m => m.type === 'ankong')) { tai += 1; details.push('門清 1台'); }
@@ -198,27 +236,58 @@
     function drawFromWall(player) {
       while (wall.length > 0) {
         const t = wall.pop();
-        if (t[0] === 'f') {
-          flowers[player].push(t);
-          continue;
-        }
+        if (t[0] === 'f') { flowers[player].push(t); continue; }
         return t;
       }
       return null;
     }
 
-    function startGame() {
+    function broadcastState() {
+      if (netMode !== 'host') return;
+      const counts = hands.map(h => h.length);
+      for (const [sStr, conn] of Object.entries(guestConns)) {
+        const s = Number(sStr);
+        if (conn && conn.open) {
+          conn.send({
+            type: 'STATE',
+            mySeat: s,
+            hand: hands[s],
+            counts,
+            melds,
+            flowers,
+            river,
+            wallCount: wall.length,
+            turn,
+            lastDiscard,
+            myClaims: pendingClaim ? (pendingClaim.optionsBySeat[s] || []) : [],
+            gameOver,
+            resultMessage,
+            seats: seats.map(x => ({ isAI: x.isAI, name: x.name }))
+          });
+        }
+      }
+    }
+
+    function startDeal(isMulti = false) {
+      if (!isMulti) {
+        netMode = 'solo';
+        mySeat = 0;
+        seats = [
+          { isAI: false, name: '你（東／莊家）', connected: true },
+          { isAI: true, name: '電腦 南家', connected: false },
+          { isAI: true, name: '電腦 北家', connected: false },
+          { isAI: true, name: '電腦 西家', connected: false }
+        ];
+      }
       wall = buildWall();
       hands = [[],[],[],[]];
       melds = [[],[],[],[]];
       flowers = [[],[],[],[]];
       river = [];
-      drawnTile = null;
       lastDiscard = null;
-      awaitingClaim = false;
+      pendingClaim = null;
       gameOver = false;
-      document.getElementById('resultBanner').classList.add('hidden');
-      document.getElementById('actionBar').classList.add('hidden');
+      resultMessage = '';
 
       for (let i = 0; i < 16; i++) {
         for (let p = 0; p < 4; p++) {
@@ -227,7 +296,6 @@
         }
       }
       hands.forEach(sortHand);
-      turn = 0;
       beginTurn(0);
     }
 
@@ -239,31 +307,21 @@
         endGame('牌牆已摸完，流局！');
         return;
       }
-      drawnTile = t;
       hands[p].push(t);
+      broadcastState();
       render();
 
-      if (p === 0) {
-        const canZimo = canWin(hands[0]);
-        if (canZimo) {
-          showActionButtons([{ label: '自摸胡牌！', cls: 'bg-amber-500 text-slate-950 font-bold', fn: () => declareWin(0, true) }]);
-        } else {
-          document.getElementById('actionBar').classList.add('hidden');
-        }
-        document.getElementById('statusMsg').textContent = '輪到你摸牌，請點選一張牌打出';
-      } else {
-        document.getElementById('statusMsg').textContent = `${['你','下家','對家','上家'][p]} 思考中…`;
+      if (seats[p].isAI) {
         setTimeout(() => aiDiscard(p), 420);
       }
     }
 
     function aiDiscard(p) {
-      if (gameOver) return;
+      if (netMode === 'guest' || gameOver || !seats[p].isAI) return;
       if (canWin(hands[p])) {
         declareWin(p, true);
         return;
       }
-      // Simple heuristic: discard isolated honor or terminal
       sortHand(hands[p]);
       const counts = {};
       hands[p].forEach(t => counts[t] = (counts[t] || 0) + 1);
@@ -274,98 +332,125 @@
       handleDiscard(p, tile);
     }
 
+    function computeClaimOptions(seat, discarder, tile) {
+      const opts = [];
+      if (canWin([...hands[seat], tile])) {
+        opts.push({ action: 'HU', label: `胡 ${tileLabel(tile)}`, cls: 'bg-rose-600 text-white font-bold' });
+      }
+      if (hands[seat].filter(x => x === tile).length >= 2) {
+        opts.push({ action: 'PONG', label: `碰 ${tileLabel(tile)}`, cls: 'bg-amber-500 text-slate-950 font-bold' });
+      }
+      if ((discarder + 1) % 4 === seat && 'mps'.includes(tile[0])) {
+        const s = tile[0], n = Number(tile.slice(1));
+        const combos = [[n-2,n-1],[n-1,n+1],[n+1,n+2]].filter(([a,b]) => a>=1 && b<=9 && hands[seat].includes(s+a) && hands[seat].includes(s+b));
+        for (const [a, b] of combos) {
+          opts.push({ action: 'CHOW', t1: s+a, t2: s+b, label: `吃 ${tileLabel(s+a)}·${tileLabel(s+b)}`, cls: 'bg-sky-500 text-white font-semibold' });
+        }
+      }
+      return opts;
+    }
+
     function handleDiscard(p, tile) {
-      drawnTile = null;
       river.push({ player: p, tile });
       lastDiscard = { player: p, tile };
       playTone(460, 0.05);
-      render();
 
-      // Check if player 0 can claim (Hu / Pong / Chow)
-      if (p !== 0) {
-        const actions = [];
-        if (canWin([...hands[0], tile])) {
-          actions.push({ label: `胡 ${tileLabel(tile)}`, cls: 'bg-rose-600 text-white font-bold', fn: () => { hands[0].push(tile); declareWin(0, false); } });
-        }
-        const cnt0 = hands[0].filter(x => x === tile).length;
-        if (cnt0 >= 2) {
-          actions.push({ label: `碰 ${tileLabel(tile)}`, cls: 'bg-amber-500 text-slate-950 font-bold', fn: () => claimPong(0, tile) });
-        }
-        if (p === 3 && 'mps'.includes(tile[0])) {
-          const s = tile[0], n = Number(tile.slice(1));
-          const combos = [[n-2,n-1],[n-1,n+1],[n+1,n+2]].filter(([a,b]) => a>=1 && b<=9 && hands[0].includes(s+a) && hands[0].includes(s+b));
-          for (const [a, b] of combos) {
-            actions.push({ label: `吃 ${tileLabel(s+a)}·${tileLabel(s+b)}`, cls: 'bg-sky-500 text-white font-semibold', fn: () => claimChow(0, tile, s+a, s+b) });
-          }
-        }
-        if (actions.length > 0) {
-          awaitingClaim = true;
-          actions.push({ label: '過', cls: 'bg-slate-700 text-white', fn: () => { awaitingClaim = false; document.getElementById('actionBar').classList.add('hidden'); beginTurn((p + 1) % 4); } });
-          showActionButtons(actions);
-          document.getElementById('statusMsg').textContent = `${['你','下家','對家','上家'][p]} 打出 ${tileLabel(tile)}，請選擇操作`;
-          return;
+      const optionsBySeat = {};
+      const waitingSeats = new Set();
+      for (let s = 0; s < 4; s++) {
+        if (s === p || seats[s].isAI) continue;
+        const opts = computeClaimOptions(s, p, tile);
+        if (opts.length > 0) {
+          optionsBySeat[s] = opts;
+          waitingSeats.add(s);
         }
       }
 
+      if (waitingSeats.size > 0) {
+        pendingClaim = { discarder: p, tile, optionsBySeat, waitingSeats };
+        broadcastState();
+        render();
+        return;
+      }
+
+      pendingClaim = null;
       beginTurn((p + 1) % 4);
     }
 
-    function claimPong(p, tile) {
-      awaitingClaim = false;
-      document.getElementById('actionBar').classList.add('hidden');
-      let removed = 0;
-      hands[p] = hands[p].filter(x => { if (x === tile && removed < 2) { removed++; return false; } return true; });
-      melds[p].push({ type: 'pong', tiles: [tile, tile, tile] });
-      river.pop();
-      turn = p;
-      playTone(620, 0.09);
-      document.getElementById('statusMsg').textContent = '碰牌成功！請打出一張牌';
-      render();
-    }
-
-    function claimChow(p, tile, t1, t2) {
-      awaitingClaim = false;
-      document.getElementById('actionBar').classList.add('hidden');
-      hands[p].splice(hands[p].indexOf(t1), 1);
-      hands[p].splice(hands[p].indexOf(t2), 1);
-      melds[p].push({ type: 'chow', tiles: [t1, tile, t2].sort((a,b) => sortKey(a) - sortKey(b)) });
-      river.pop();
-      turn = p;
-      playTone(580, 0.09);
-      document.getElementById('statusMsg').textContent = '吃牌成功！請打出一張牌';
-      render();
+    function resolveClaim(seat, cmd) {
+      if (!pendingClaim || !pendingClaim.waitingSeats.has(seat)) return;
+      const { discarder, tile } = pendingClaim;
+      if (cmd.action === 'PASS') {
+        pendingClaim.waitingSeats.delete(seat);
+        delete pendingClaim.optionsBySeat[seat];
+        if (pendingClaim.waitingSeats.size === 0) {
+          pendingClaim = null;
+          beginTurn((discarder + 1) % 4);
+        } else {
+          broadcastState();
+          render();
+        }
+        return;
+      }
+      if (cmd.action === 'HU') {
+        pendingClaim = null;
+        hands[seat].push(tile);
+        declareWin(seat, false);
+        return;
+      }
+      if (cmd.action === 'PONG') {
+        pendingClaim = null;
+        let rem = 0;
+        hands[seat] = hands[seat].filter(x => { if (x === tile && rem < 2) { rem++; return false; } return true; });
+        melds[seat].push({ type: 'pong', tiles: [tile, tile, tile] });
+        river.pop();
+        turn = seat;
+        playTone(620, 0.09);
+        broadcastState();
+        render();
+        return;
+      }
+      if (cmd.action === 'CHOW') {
+        pendingClaim = null;
+        hands[seat].splice(hands[seat].indexOf(cmd.t1), 1);
+        hands[seat].splice(hands[seat].indexOf(cmd.t2), 1);
+        melds[seat].push({ type: 'chow', tiles: [cmd.t1, tile, cmd.t2].sort((a,b) => sortKey(a) - sortKey(b)) });
+        river.pop();
+        turn = seat;
+        playTone(580, 0.09);
+        broadcastState();
+        render();
+      }
     }
 
     function declareWin(p, isZimo) {
-      gameOver = true;
-      awaitingClaim = false;
-      document.getElementById('actionBar').classList.add('hidden');
-      const names = ['你', '下家（南）', '對家（北）', '上家（西）'];
       const { tai, details } = calcTai(p, isZimo);
-      endGame(`${names[p]} ${isZimo ? '自摸' : '胡牌'}！共 ${tai} 台（${details.join('、')}）`);
+      endGame(`${seats[p].name} ${isZimo ? '自摸' : '胡牌'}！共 ${tai} 台（${details.join('、')}）`);
       playTone(760, 0.25);
     }
 
     function endGame(msg) {
       gameOver = true;
-      const b = document.getElementById('resultBanner');
-      b.textContent = msg;
-      b.classList.remove('hidden');
-      document.getElementById('statusMsg').textContent = '本局結束';
+      pendingClaim = null;
+      resultMessage = msg;
+      broadcastState();
       render();
     }
 
-    function showActionButtons(actions) {
-      const bar = document.getElementById('actionBar');
-      bar.innerHTML = '';
-      actions.forEach(a => {
-        const btn = document.createElement('button');
-        btn.className = `px-3.5 py-1.5 rounded-lg text-xs sm:text-sm ${a.cls}`;
-        btn.textContent = a.label;
-        btn.addEventListener('click', a.fn);
-        bar.appendChild(btn);
-      });
-      bar.classList.remove('hidden');
+    function sendMyAction(msg) {
+      if (netMode === 'guest') hostConn.send(msg);
+      else if (msg.type === 'DISCARD') {
+        const idx = hands[mySeat].indexOf(msg.tile);
+        if (idx !== -1) {
+          hands[mySeat].splice(idx, 1);
+          sortHand(hands[mySeat]);
+          handleDiscard(mySeat, msg.tile);
+        }
+      } else if (msg.type === 'ZIMO') {
+        declareWin(mySeat, true);
+      } else if (msg.type === 'CLAIM') {
+        resolveClaim(mySeat, msg.cmd);
+      }
     }
 
     function makeTileEl(t, clickable = false) {
@@ -374,14 +459,7 @@
       el.textContent = tileLabel(t);
       if (clickable) {
         el.addEventListener('click', () => {
-          if (gameOver || awaitingClaim || turn !== 0) return;
-          if (hands[0].length % 3 !== 2) return;
-          const idx = hands[0].indexOf(t);
-          if (idx !== -1) {
-            hands[0].splice(idx, 1);
-            sortHand(hands[0]);
-            handleDiscard(0, t);
-          }
+          sendMyAction({ type: 'DISCARD', tile: t });
         });
       } else {
         el.disabled = true;
@@ -389,43 +467,268 @@
       return el;
     }
 
+    function renderSeatsLobby() {
+      const list = document.getElementById('seatList');
+      list.innerHTML = '';
+      seats.forEach((s, idx) => {
+        const div = document.createElement('div');
+        div.className = `rounded-lg p-2 border ${s.isAI ? 'bg-slate-800/50 border-slate-700 text-slate-400' : 'bg-emerald-900/50 border-emerald-500/50 text-emerald-200'}`;
+        div.innerHTML = `<div class="font-bold">座位 ${idx + 1}</div><div class="truncate">${s.name}</div>`;
+        list.appendChild(div);
+      });
+    }
+
     function render() {
-      document.getElementById('wallCount').textContent = `剩餘牌牆：${wall.length}`;
-      for (let i = 1; i <= 3; i++) {
-        document.getElementById(`p${i}Info`).textContent = `${hands[i].length} 張｜花 ${flowers[i].length}`;
-        document.getElementById(`p${i}Melds`).textContent = melds[i].map(m => m.tiles.map(tileLabel).join('')).join(' ');
-        document.getElementById(`p${i}Box`).classList.toggle('ring-2', turn === i && !gameOver);
-        document.getElementById(`p${i}Box`).classList.toggle('ring-amber-400', turn === i && !gameOver);
+      renderSeatsLobby();
+      const st = netMode === 'guest' && guestState ? guestState : {
+        hand: hands[mySeat],
+        counts: hands.map(h => h.length),
+        melds, flowers, river,
+        wallCount: wall.length,
+        turn, lastDiscard,
+        myClaims: pendingClaim ? (pendingClaim.optionsBySeat[mySeat] || []) : [],
+        gameOver, resultMessage, seats
+      };
+
+      document.getElementById('wallCount').textContent = `剩餘牌牆：${st.wallCount}`;
+      for (let off = 1; off <= 3; off++) {
+        const sIdx = (mySeat + off) % 4;
+        document.getElementById(`opp${off}Name`).textContent = st.seats[sIdx].name;
+        document.getElementById(`opp${off}Info`).textContent = `${st.counts[sIdx]} 張｜花 ${st.flowers[sIdx].length}`;
+        document.getElementById(`opp${off}Melds`).textContent = st.melds[sIdx].map(m => m.tiles.map(tileLabel).join('')).join(' ');
+        document.getElementById(`opp${off}Box`).classList.toggle('ring-2', st.turn === sIdx && !st.gameOver);
+        document.getElementById(`opp${off}Box`).classList.toggle('ring-amber-400', st.turn === sIdx && !st.gameOver);
       }
 
       const riverDiv = document.getElementById('riverDiv');
       riverDiv.innerHTML = '';
-      river.forEach((item, idx) => {
+      st.river.forEach((item, idx) => {
         const el = document.createElement('span');
-        const isLast = idx === river.length - 1;
+        const isLast = idx === st.river.length - 1;
         el.className = `px-1.5 py-1 rounded bg-amber-50 text-xs font-bold border ${isLast ? 'border-amber-400 ring-2 ring-amber-400' : 'border-amber-200'} ${tileColor(item.tile)}`;
         el.textContent = tileLabel(item.tile);
         riverDiv.appendChild(el);
       });
-      document.getElementById('lastDiscardInfo').textContent = lastDiscard ? `最新棄牌：${tileLabel(lastDiscard.tile)}` : '';
+      document.getElementById('lastDiscardInfo').textContent = st.lastDiscard ? `最新棄牌：${tileLabel(st.lastDiscard.tile)}` : '';
 
-      document.getElementById('myFlowers').textContent = flowers[0].length ? `花牌：${flowers[0].map(tileLabel).join(' ')}` : '';
-      document.getElementById('myMelds').textContent = melds[0].length ? `副露：${melds[0].map(m => m.tiles.map(tileLabel).join('')).join(' ｜ ')}` : '';
+      const rb = document.getElementById('resultBanner');
+      if (st.gameOver && st.resultMessage) {
+        rb.textContent = st.resultMessage;
+        rb.classList.remove('hidden');
+      } else {
+        rb.classList.add('hidden');
+      }
+
+      document.getElementById('myNameBadge').textContent = st.seats[mySeat].name;
+      document.getElementById('myFlowers').textContent = st.flowers[mySeat].length ? `花牌：${st.flowers[mySeat].map(tileLabel).join(' ')}` : '';
+      document.getElementById('myMelds').textContent = st.melds[mySeat].length ? `副露：${st.melds[mySeat].map(m => m.tiles.map(tileLabel).join('')).join(' ｜ ')}` : '';
+
+      const actionBar = document.getElementById('actionBar');
+      actionBar.innerHTML = '';
+      const myHand = (st.hand || []).slice();
+      sortHand(myHand);
+      const isMyTurnDiscard = !st.gameOver && st.turn === mySeat && myHand.length % 3 === 2 && st.myClaims.length === 0;
+
+      if (!st.gameOver && st.myClaims.length > 0) {
+        st.myClaims.forEach(c => {
+          const btn = document.createElement('button');
+          btn.className = `px-3.5 py-1.5 rounded-lg text-xs sm:text-sm ${c.cls}`;
+          btn.textContent = c.label;
+          btn.addEventListener('click', () => sendMyAction({ type: 'CLAIM', cmd: c }));
+          actionBar.appendChild(btn);
+        });
+        const passBtn = document.createElement('button');
+        passBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm bg-slate-700 text-white';
+        passBtn.textContent = '過';
+        passBtn.addEventListener('click', () => sendMyAction({ type: 'CLAIM', cmd: { action: 'PASS' } }));
+        actionBar.appendChild(passBtn);
+        actionBar.classList.remove('hidden');
+      } else if (isMyTurnDiscard && canWin(myHand)) {
+        const zimoBtn = document.createElement('button');
+        zimoBtn.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm bg-amber-500 text-slate-950 font-bold';
+        zimoBtn.textContent = '自摸胡牌！';
+        zimoBtn.addEventListener('click', () => sendMyAction({ type: 'ZIMO' }));
+        actionBar.appendChild(zimoBtn);
+        actionBar.classList.remove('hidden');
+      } else {
+        actionBar.classList.add('hidden');
+      }
 
       const myHandDiv = document.getElementById('myHand');
       myHandDiv.innerHTML = '';
-      const displayHand = hands[0].slice();
-      sortHand(displayHand);
-      const canDiscard = turn === 0 && !awaitingClaim && !gameOver && hands[0].length % 3 === 2;
-      displayHand.forEach(t => myHandDiv.appendChild(makeTileEl(t, canDiscard)));
+      myHand.forEach(t => myHandDiv.appendChild(makeTileEl(t, isMyTurnDiscard)));
+
+      if (st.gameOver) document.getElementById('statusMsg').textContent = '本局結束';
+      else if (st.myClaims.length > 0) document.getElementById('statusMsg').textContent = `有玩家打出 ${tileLabel(st.lastDiscard.tile)}，請選擇吃／碰／胡或過`;
+      else if (isMyTurnDiscard) document.getElementById('statusMsg').textContent = '輪到你出牌，請點選一張牌打出';
+      else document.getElementById('statusMsg').textContent = `等待 ${st.seats[st.turn].name} 出牌…`;
     }
 
-    document.getElementById('newBtn').addEventListener('click', startGame);
-    document.getElementById('muteBtn').addEventListener('click', (e) => {
-      muted = !muted;
-      e.target.textContent = `音效：${muted ? '關' : '開'}`;
+    document.getElementById('newBtn').addEventListener('click', () => {
+      if (netMode === 'host') startDeal(true);
+      else if (netMode === 'solo') startDeal(false);
     });
-    window.onload = startGame;
+    document.getElementById('muteBtn').addEventListener('click', (e) => {
+      muted = !muted; e.target.textContent = `音效：${muted ? '關' : '開'}`;
+    });
+
+    // Multiplayer Lobby
+    document.getElementById('multiBtn').addEventListener('click', () => document.getElementById('lobbyPanel').classList.toggle('hidden'));
+    document.getElementById('closeLobbyBtn').addEventListener('click', () => document.getElementById('lobbyPanel').classList.add('hidden'));
+
+    function randomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let s = '';
+      for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+      return s;
+    }
+
+    document.getElementById('hostBtn').addEventListener('click', () => {
+      if (typeof Peer === 'undefined') {
+        document.getElementById('netStatus').textContent = '連線元件載入失敗，請檢查網路。';
+        return;
+      }
+      if (peer) peer.destroy();
+      const code = randomCode();
+      const nick = document.getElementById('nickInput').value.trim() || '莊家(房主)';
+      netMode = 'host';
+      mySeat = 0;
+      guestConns = {};
+      seats = [
+        { isAI: false, name: nick, connected: true },
+        { isAI: true, name: '電腦 南家', connected: false },
+        { isAI: true, name: '電腦 北家', connected: false },
+        { isAI: true, name: '電腦 西家', connected: false }
+      ];
+      document.getElementById('netStatus').textContent = '正在建立房間…';
+      peer = new Peer(PREFIX + code);
+      peer.on('open', () => {
+        document.getElementById('roomCodeText').textContent = code;
+        document.getElementById('hostInfo').classList.remove('hidden');
+        document.getElementById('netStatus').textContent = '房間已開啟，等待牌友加入';
+        renderSeatsLobby();
+      });
+      peer.on('connection', (conn) => {
+        conn.on('data', (msg) => {
+          if (msg.type === 'JOIN') {
+            const freeSeat = seats.findIndex((s, i) => i > 0 && s.isAI);
+            if (freeSeat === -1) { conn.send({ type: 'FULL' }); return; }
+            seats[freeSeat] = { isAI: false, name: msg.name || `牌友 ${freeSeat + 1}`, connected: true };
+            guestConns[freeSeat] = conn;
+            conn.seatIndex = freeSeat;
+            renderSeatsLobby();
+            conn.send({ type: 'JOINED', mySeat: freeSeat, seats: seats.map(x => ({ isAI: x.isAI, name: x.name })) });
+            broadcastState();
+          } else if (msg.type === 'DISCARD' && conn.seatIndex === turn && !pendingClaim) {
+            const s = conn.seatIndex;
+            const idx = hands[s].indexOf(msg.tile);
+            if (idx !== -1 && hands[s].length % 3 === 2) {
+              hands[s].splice(idx, 1);
+              sortHand(hands[s]);
+              handleDiscard(s, msg.tile);
+            }
+          } else if (msg.type === 'ZIMO' && conn.seatIndex === turn && canWin(hands[conn.seatIndex])) {
+            declareWin(conn.seatIndex, true);
+          } else if (msg.type === 'CLAIM') {
+            resolveClaim(conn.seatIndex, msg.cmd);
+          }
+        });
+        conn.on('close', () => {
+          if (conn.seatIndex !== undefined) {
+            const idx = conn.seatIndex;
+            seats[idx] = { isAI: true, name: `電腦(代打 ${idx + 1})`, connected: false };
+            delete guestConns[idx];
+            renderSeatsLobby();
+            if (pendingClaim && pendingClaim.waitingSeats.has(idx)) {
+              resolveClaim(idx, { action: 'PASS' });
+            } else {
+              broadcastState();
+              if (!gameOver && turn === idx) setTimeout(() => aiDiscard(idx), 500);
+            }
+          }
+        });
+      });
+      peer.on('error', (err) => {
+        document.getElementById('netStatus').textContent = `連線錯誤：${err.type}`;
+      });
+    });
+
+    document.getElementById('startMultiBtn').addEventListener('click', () => {
+      if (netMode === 'host') {
+        startDeal(true);
+        document.getElementById('lobbyPanel').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('copyLinkBtn').addEventListener('click', () => {
+      const code = document.getElementById('roomCodeText').textContent;
+      const url = `${location.origin}${location.pathname}?room=${code}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          document.getElementById('netStatus').textContent = '已複製邀請連結，貼給牌友即可上桌！';
+        }).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        document.getElementById('netStatus').textContent = '已複製邀請連結！';
+      }
+    });
+
+    function joinRoom(code) {
+      if (typeof Peer === 'undefined') {
+        document.getElementById('netStatus').textContent = '連線元件載入失敗。';
+        return;
+      }
+      if (peer) peer.destroy();
+      const nick = document.getElementById('nickInput').value.trim() || '牌友';
+      netMode = 'guest';
+      document.getElementById('netStatus').textContent = `正在連線至房間 ${code}…`;
+      peer = new Peer();
+      peer.on('open', () => {
+        hostConn = peer.connect(PREFIX + code);
+        hostConn.on('open', () => hostConn.send({ type: 'JOIN', name: nick }));
+        hostConn.on('data', (msg) => {
+          if (msg.type === 'FULL') {
+            document.getElementById('netStatus').textContent = '牌桌已滿！';
+          } else if (msg.type === 'JOINED') {
+            mySeat = msg.mySeat;
+            seats = msg.seats;
+            document.getElementById('netStatus').textContent = `已入座（座位 ${mySeat + 1}），等待莊家開局`;
+            renderSeatsLobby();
+          } else if (msg.type === 'STATE') {
+            mySeat = msg.mySeat;
+            guestState = msg;
+            seats = msg.seats;
+            document.getElementById('lobbyPanel').classList.add('hidden');
+            render();
+          }
+        });
+        hostConn.on('close', () => {
+          document.getElementById('netStatus').textContent = '與房主斷線，請重新整理或改玩單機。';
+          document.getElementById('lobbyPanel').classList.remove('hidden');
+        });
+      });
+      peer.on('error', (err) => {
+        document.getElementById('netStatus').textContent = `找不到房間或連線失敗（${err.type}）`;
+      });
+    }
+
+    document.getElementById('joinBtn').addEventListener('click', () => {
+      const code = document.getElementById('joinCodeInput').value.trim().toUpperCase();
+      if (code.length >= 4) joinRoom(code);
+    });
+
+    window.onload = () => {
+      startDeal(false);
+      const params = new URLSearchParams(location.search);
+      const r = params.get('room');
+      if (r) {
+        document.getElementById('lobbyPanel').classList.remove('hidden');
+        document.getElementById('joinCodeInput').value = r.toUpperCase();
+        joinRoom(r.toUpperCase());
+      }
+    };
   </script>
 </body>
 </html>

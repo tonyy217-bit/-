@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台灣大老二 — 單機撲克對戰</title>
+  <title>台灣大老二 — 單機／線上多人對戰</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     body { font-family: "Inter", "Noto Sans TC", system-ui, sans-serif; user-select: none; }
     .card-btn { transition: transform 0.14s ease, box-shadow 0.14s ease; }
@@ -15,32 +16,66 @@
   <header class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-2 mb-3">
     <div>
       <h1 class="text-xl sm:text-2xl font-bold text-amber-300">台灣大老二</h1>
-      <p id="statusBar" class="text-xs sm:text-sm text-emerald-200">點擊「新局」或直接選牌出牌（♣3 先出）</p>
+      <p id="statusBar" class="text-xs sm:text-sm text-emerald-200">點擊「新局」或選牌出牌（♣3 先出）</p>
     </div>
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <button id="multiBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs sm:text-sm">多人連線</button>
       <button id="sortBtn" class="px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-xs sm:text-sm">排序：點數</button>
       <button id="muteBtn" class="px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-xs sm:text-sm">音效：開</button>
-      <button id="newGameBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm">新局</button>
+      <button id="newGameBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm">單機新局</button>
     </div>
   </header>
 
+  <!-- P2P Multiplayer Panel -->
+  <section id="lobbyPanel" class="hidden w-full max-w-4xl mb-4 rounded-2xl bg-slate-900/90 border border-sky-500/40 p-4 shadow-xl">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h2 class="text-sm sm:text-base font-bold text-sky-300">P2P 真人連線大廳（免伺服器｜不足 4 人 AI 自動補位）</h2>
+      <button id="closeLobbyBtn" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800">收起</button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+      <div class="rounded-xl bg-slate-800/70 p-3 space-y-2">
+        <div class="text-xs text-slate-300 font-semibold">1. 建立新房間（當房主）</div>
+        <div class="flex gap-2">
+          <input id="nickInput" type="text" maxlength="10" placeholder="你的暱稱（選填）" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+          <button id="hostBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">建立房間</button>
+        </div>
+        <div id="hostInfo" class="hidden text-xs text-emerald-300 space-y-1.5 pt-1">
+          <div>房號：<span id="roomCodeText" class="font-mono font-bold text-amber-300 text-sm"></span></div>
+          <div class="flex flex-wrap gap-2">
+            <button id="copyLinkBtn" class="px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white text-xs">複製邀請連結</button>
+            <button id="startMultiBtn" class="px-3 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">開始多人對局</button>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-xl bg-slate-800/70 p-3 space-y-2">
+        <div class="text-xs text-slate-300 font-semibold">2. 加入朋友房間</div>
+        <div class="flex gap-2">
+          <input id="joinCodeInput" type="text" maxlength="8" placeholder="輸入 6 碼房號" class="flex-1 uppercase bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono" />
+          <button id="joinBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">加入</button>
+        </div>
+        <div id="netStatus" class="text-xs text-slate-400">目前為單機模式</div>
+      </div>
+    </div>
+    <div id="seatList" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+  </section>
+
   <main class="w-full max-w-4xl flex-1 flex flex-col justify-between gap-4">
-    <!-- Opponents -->
+    <!-- Opponents (relative to mySeat) -->
     <div class="grid grid-cols-3 gap-2 sm:gap-4 text-center">
       <div id="opp1" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2.5">
-        <div class="text-xs text-emerald-300">電腦 西家</div>
+        <div id="opp1Name" class="text-xs text-emerald-300">電腦 西家</div>
         <div id="opp1Count" class="text-lg font-bold text-white mt-0.5">13 張</div>
-        <div id="opp1Action" class="text-xs text-amber-300 h-4 mt-0.5"></div>
+        <div id="opp1Action" class="text-xs text-amber-300 h-4 mt-0.5 truncate"></div>
       </div>
       <div id="opp2" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2.5">
-        <div class="text-xs text-emerald-300">電腦 北家</div>
+        <div id="opp2Name" class="text-xs text-emerald-300">電腦 北家</div>
         <div id="opp2Count" class="text-lg font-bold text-white mt-0.5">13 張</div>
-        <div id="opp2Action" class="text-xs text-amber-300 h-4 mt-0.5"></div>
+        <div id="opp2Action" class="text-xs text-amber-300 h-4 mt-0.5 truncate"></div>
       </div>
       <div id="opp3" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2.5">
-        <div class="text-xs text-emerald-300">電腦 東家</div>
+        <div id="opp3Name" class="text-xs text-emerald-300">電腦 東家</div>
         <div id="opp3Count" class="text-lg font-bold text-white mt-0.5">13 張</div>
-        <div id="opp3Action" class="text-xs text-amber-300 h-4 mt-0.5"></div>
+        <div id="opp3Action" class="text-xs text-amber-300 h-4 mt-0.5 truncate"></div>
       </div>
     </div>
 
@@ -67,19 +102,35 @@
   </main>
 
   <script>
-    // Rank: 3=0 .. K=10, A=11, 2=12 ; Suit: ♣=0, ♦=1, ♥=2, ♠=3
     const RANKS = ['3','4','5','6','7','8','9','10','J','Q','K','A','2'];
     const SUITS = ['♣','♦','♥','♠'];
+    const PREFIX = 'twgame-bt-';
+
     let hands = [[], [], [], []];
     let selectedIds = new Set();
     let currentTurn = 0;
-    let lastPlay = null; // { player, type, power, cards }
+    let lastPlay = null;
     let passCount = 0;
     let mustIncludeClub3 = true;
     let gameOver = false;
+    let winnerSeat = -1;
     let sortBySuit = false;
     let muted = false;
     let audioCtx = null;
+
+    // Multiplayer state
+    let netMode = 'solo'; // 'solo' | 'host' | 'guest'
+    let mySeat = 0;
+    let peer = null;
+    let hostConn = null;
+    let guestConns = {}; // seat -> DataConnection
+    let seats = [
+      { isAI: false, name: '你（房主）', connected: true },
+      { isAI: true, name: '電腦 西家', connected: false },
+      { isAI: true, name: '電腦 北家', connected: false },
+      { isAI: true, name: '電腦 東家', connected: false }
+    ];
+    let seatActions = ['', '', '', ''];
 
     function playSound(freq, dur = 0.07) {
       if (muted) return;
@@ -115,8 +166,6 @@
       hand.sort((a, b) => sortBySuit ? (a.s - b.s || a.r - b.r) : (a.r - b.r || a.s - b.s));
     }
 
-    // Hand evaluation: returns { type, rankLevel, power } or null
-    // type: 1=single, 2=pair, 51=straight, 52=fullhouse, 53=fourkind, 54=straightflush
     function evalCombo(cards) {
       const n = cards.length;
       const sc = cards.slice().sort((a, b) => cardPower(a) - cardPower(b));
@@ -129,17 +178,14 @@
       const freqs = Object.entries(counts).map(([r, cnt]) => ({ r: Number(r), cnt })).sort((a, b) => b.cnt - a.cnt || b.r - a.r);
 
       const isFlush = sc.every(c => c.s === sc[0].s);
-      // Straight check (ranks 0..12; 2 cannot be in middle, allow A-2-3-4-5 or 2-3-4-5-6 or standard consecutive)
       let isStraight = true;
       for (let i = 1; i < 5; i++) {
         if (sc[i].r !== sc[i - 1].r + 1) { isStraight = false; break; }
       }
-      // 2-3-4-5-6 (r: 0,1,2,3,12) or A-2-3-4-5 (0,1,2,11,12)
       let straightHigh = cardPower(sc[4]);
       if (!isStraight) {
         const rs = sc.map(c => c.r).join(',');
-        if (rs === '0,1,2,3,12') { isStraight = true; straightHigh = cardPower(sc[4]); }
-        else if (rs === '0,1,2,11,12') { isStraight = true; straightHigh = cardPower(sc[4]); }
+        if (rs === '0,1,2,3,12' || rs === '0,1,2,11,12') { isStraight = true; straightHigh = cardPower(sc[4]); }
       }
 
       if (isStraight && isFlush) return { type: 'straightflush', level: 54, power: straightHigh };
@@ -172,10 +218,7 @@
         const ev = evalCombo(cards);
         if (ev && canBeat(ev, target)) results.push({ cards, ev });
       };
-
-      if (!target || target.level === 1) {
-        for (const c of hand) tryAdd([c]);
-      }
+      if (!target || target.level === 1) for (const c of hand) tryAdd([c]);
       if (!target || target.level === 2) {
         for (let i = 0; i < hand.length; i++) {
           for (let j = i + 1; j < hand.length; j++) {
@@ -184,24 +227,13 @@
         }
       }
       if (!target || target.level >= 51) {
-        // Group by rank for full house / four of a kind, and find straights
         const byRank = {};
         for (const c of hand) (byRank[c.r] = byRank[c.r] || []).push(c);
         const trips = Object.values(byRank).filter(g => g.length >= 3);
         const pairs = Object.values(byRank).filter(g => g.length >= 2);
         const quads = Object.values(byRank).filter(g => g.length === 4);
-
-        for (const t of trips) {
-          for (const p of pairs) {
-            if (t[0].r !== p[0].r) tryAdd([...t.slice(0, 3), ...p.slice(0, 2)]);
-          }
-        }
-        for (const q of quads) {
-          for (const c of hand) {
-            if (c.r !== q[0].r) { tryAdd([...q, c]); break; }
-          }
-        }
-        // Straights
+        for (const t of trips) for (const p of pairs) if (t[0].r !== p[0].r) tryAdd([...t.slice(0, 3), ...p.slice(0, 2)]);
+        for (const q of quads) for (const c of hand) if (c.r !== q[0].r) { tryAdd([...q, c]); break; }
         for (let start = 0; start <= 8; start++) {
           if (byRank[start] && byRank[start+1] && byRank[start+2] && byRank[start+3] && byRank[start+4]) {
             tryAdd([byRank[start][0], byRank[start+1][0], byRank[start+2][0], byRank[start+3][0], byRank[start+4][0]]);
@@ -212,7 +244,41 @@
       return results;
     }
 
-    function startGame() {
+    function broadcastState() {
+      if (netMode !== 'host') return;
+      const counts = hands.map(h => h.length);
+      for (const [sStr, conn] of Object.entries(guestConns)) {
+        const s = Number(sStr);
+        if (conn && conn.open) {
+          conn.send({
+            type: 'STATE',
+            mySeat: s,
+            hand: hands[s],
+            counts,
+            currentTurn,
+            lastPlay,
+            passCount,
+            mustIncludeClub3,
+            gameOver,
+            winnerSeat,
+            seats: seats.map(x => ({ isAI: x.isAI, name: x.name })),
+            seatActions
+          });
+        }
+      }
+    }
+
+    function startDeal(isMultiplayer = false) {
+      if (!isMultiplayer) {
+        netMode = 'solo';
+        mySeat = 0;
+        seats = [
+          { isAI: false, name: '你', connected: true },
+          { isAI: true, name: '電腦 西家', connected: false },
+          { isAI: true, name: '電腦 北家', connected: false },
+          { isAI: true, name: '電腦 東家', connected: false }
+        ];
+      }
       const deck = makeDeck();
       hands = [deck.slice(0,13), deck.slice(13,26), deck.slice(26,39), deck.slice(39,52)];
       hands.forEach(sortHand);
@@ -221,63 +287,61 @@
       passCount = 0;
       mustIncludeClub3 = true;
       gameOver = false;
-      document.getElementById('winnerBanner').classList.add('hidden');
-      for (let i = 1; i <= 3; i++) document.getElementById(`opp${i}Action`).textContent = '';
-
+      winnerSeat = -1;
+      seatActions = ['', '', '', ''];
       currentTurn = hands.findIndex(h => h.some(c => c.r === 0 && c.s === 0));
+      broadcastState();
       render();
-      if (currentTurn !== 0) setTimeout(aiTurn, 550);
+      if (seats[currentTurn].isAI) setTimeout(aiTurn, 550);
     }
 
-    function playCards(player, cards, ev) {
+    function applyPlay(player, cards, ev) {
       const ids = new Set(cards.map(c => c.id));
       hands[player] = hands[player].filter(c => !ids.has(c.id));
       lastPlay = { player, ...ev, cards };
       passCount = 0;
       mustIncludeClub3 = false;
+      seatActions[player] = `出 ${cards.map(c => c.label).join(' ')}`;
       playSound(480, 0.08);
-
-      if (player > 0) document.getElementById(`opp${player}Action`).textContent = `出 ${cards.map(c => c.label).join(' ')}`;
 
       if (hands[player].length === 0) {
         gameOver = true;
-        const names = ['你', '電腦 西家', '電腦 北家', '電腦 東家'];
-        const wb = document.getElementById('winnerBanner');
-        wb.textContent = `${names[player]} 贏得本局！`;
-        wb.classList.remove('hidden');
+        winnerSeat = player;
         playSound(720, 0.25);
+        broadcastState();
         render();
         return;
       }
 
       currentTurn = (player + 1) % 4;
+      broadcastState();
       render();
-      if (currentTurn !== 0) setTimeout(aiTurn, 600);
+      if (seats[currentTurn].isAI) setTimeout(aiTurn, 600);
     }
 
-    function passTurn(player) {
+    function applyPass(player) {
       passCount++;
+      seatActions[player] = 'Pass';
       playSound(240, 0.06);
-      if (player > 0) document.getElementById(`opp${player}Action`).textContent = 'Pass';
       if (passCount >= 3) {
         lastPlay = null;
         passCount = 0;
       }
       currentTurn = (player + 1) % 4;
+      broadcastState();
       render();
-      if (currentTurn !== 0) setTimeout(aiTurn, 550);
+      if (seats[currentTurn].isAI) setTimeout(aiTurn, 550);
     }
 
     function aiTurn() {
-      if (gameOver || currentTurn === 0) return;
+      if (netMode === 'guest' || gameOver || !seats[currentTurn].isAI) return;
       const target = lastPlay && lastPlay.player !== currentTurn ? lastPlay : null;
       const valid = findValidPlays(hands[currentTurn], target, mustIncludeClub3);
       if (valid.length > 0) {
-        // Prefer 5-card combos when leading
         const pick = !target ? (valid.find(v => v.ev.level >= 51) || valid[0]) : valid[0];
-        playCards(currentTurn, pick.cards, pick.ev);
+        applyPlay(currentTurn, pick.cards, pick.ev);
       } else {
-        passTurn(currentTurn);
+        applyPass(currentTurn);
       }
     }
 
@@ -299,76 +363,106 @@
       return el;
     }
 
+    function renderSeatsLobby() {
+      const list = document.getElementById('seatList');
+      list.innerHTML = '';
+      seats.forEach((s, idx) => {
+        const div = document.createElement('div');
+        div.className = `rounded-lg p-2 border ${s.isAI ? 'bg-slate-800/50 border-slate-700 text-slate-400' : 'bg-emerald-900/50 border-emerald-500/50 text-emerald-200'}`;
+        div.innerHTML = `<div class="font-bold">座位 ${idx + 1}</div><div class="truncate">${s.name}</div>`;
+        list.appendChild(div);
+      });
+    }
+
     function render() {
-      for (let i = 1; i <= 3; i++) {
-        document.getElementById(`opp${i}Count`).textContent = `${hands[i].length} 張`;
-        const box = document.getElementById(`opp${i}`);
-        box.classList.toggle('ring-2', currentTurn === i && !gameOver);
-        box.classList.toggle('ring-amber-400', currentTurn === i && !gameOver);
+      renderSeatsLobby();
+      for (let offset = 1; offset <= 3; offset++) {
+        const sIdx = (mySeat + offset) % 4;
+        document.getElementById(`opp${offset}Name`).textContent = seats[sIdx].name;
+        const cnt = netMode === 'guest' ? (window.guestCounts ? window.guestCounts[sIdx] : 13) : hands[sIdx].length;
+        document.getElementById(`opp${offset}Count`).textContent = `${cnt} 張`;
+        document.getElementById(`opp${offset}Action`).textContent = seatActions[sIdx] || '';
+        const box = document.getElementById(`opp${offset}`);
+        box.classList.toggle('ring-2', currentTurn === sIdx && !gameOver);
+        box.classList.toggle('ring-amber-400', currentTurn === sIdx && !gameOver);
       }
 
       const tableCards = document.getElementById('tableCards');
       tableCards.innerHTML = '';
       if (lastPlay) {
-        const names = ['你', '電腦 西家', '電腦 北家', '電腦 東家'];
-        document.getElementById('tableLabel').textContent = `${names[lastPlay.player]} 出牌`;
+        document.getElementById('tableLabel').textContent = `${seats[lastPlay.player].name} 出牌`;
         lastPlay.cards.forEach(c => tableCards.appendChild(renderCardEl(c, false)));
       } else {
         document.getElementById('tableLabel').textContent = mustIncludeClub3 ? '首家必須出含 ♣3 的牌型' : '自由出牌權（可出任意合法牌型）';
       }
 
+      const wb = document.getElementById('winnerBanner');
+      if (gameOver && winnerSeat >= 0) {
+        wb.textContent = `${seats[winnerSeat].name} 贏得本局！`;
+        wb.classList.remove('hidden');
+      } else {
+        wb.classList.add('hidden');
+      }
+
+      const myHand = hands[mySeat] || [];
       const handDiv = document.getElementById('playerHand');
       handDiv.innerHTML = '';
-      sortHand(hands[0]);
-      hands[0].forEach(c => handDiv.appendChild(renderCardEl(c, currentTurn === 0 && !gameOver)));
+      sortHand(myHand);
+      const myTurn = currentTurn === mySeat && !gameOver;
+      myHand.forEach(c => handDiv.appendChild(renderCardEl(c, myTurn)));
 
-      const myTurn = currentTurn === 0 && !gameOver;
-      document.getElementById('playerTurnBadge').textContent = myTurn ? '輪到你出牌！' : (gameOver ? '本局結束' : '等待其他玩家…');
+      document.getElementById('playerTurnBadge').textContent = myTurn ? `輪到你出牌（${seats[mySeat].name}）` : (gameOver ? '本局結束' : `等待 ${seats[currentTurn].name} 出牌…`);
       document.getElementById('playBtn').disabled = !myTurn;
-      document.getElementById('passBtn').disabled = !myTurn || !lastPlay || lastPlay.player === 0;
+      document.getElementById('passBtn').disabled = !myTurn || !lastPlay || lastPlay.player === mySeat;
       document.getElementById('hintBtn').disabled = !myTurn;
-      document.getElementById('statusBar').textContent = myTurn ? '請選擇要出的牌或按提示' : '電腦出牌中…';
+      document.getElementById('statusBar').textContent = myTurn ? '請選擇要出的牌或按提示' : (gameOver ? '本局結束' : `輪到 ${seats[currentTurn].name}`);
     }
 
-    document.getElementById('playBtn').addEventListener('click', () => {
-      if (currentTurn !== 0 || gameOver) return;
-      const chosen = hands[0].filter(c => selectedIds.has(c.id));
-      if (chosen.length === 0) return;
+    function handleMyPlay(chosen) {
       if (mustIncludeClub3 && !chosen.some(c => c.r === 0 && c.s === 0)) {
         document.getElementById('statusBar').textContent = '首手必須包含 ♣3！';
         return;
       }
       const ev = evalCombo(chosen);
-      const target = lastPlay && lastPlay.player !== 0 ? lastPlay : null;
+      const target = lastPlay && lastPlay.player !== mySeat ? lastPlay : null;
       if (!ev || !canBeat(ev, target)) {
         document.getElementById('statusBar').textContent = '牌型不合法或點數不夠大！';
         return;
       }
       selectedIds.clear();
-      playCards(0, chosen, ev);
+      if (netMode === 'guest') {
+        hostConn.send({ type: 'ACTION_PLAY', cards: chosen, ev });
+      } else {
+        applyPlay(mySeat, chosen, ev);
+      }
+    }
+
+    document.getElementById('playBtn').addEventListener('click', () => {
+      if (currentTurn !== mySeat || gameOver) return;
+      const chosen = hands[mySeat].filter(c => selectedIds.has(c.id));
+      if (chosen.length === 0) return;
+      handleMyPlay(chosen);
     });
 
     document.getElementById('passBtn').addEventListener('click', () => {
-      if (currentTurn !== 0 || gameOver || !lastPlay || lastPlay.player === 0) return;
+      if (currentTurn !== mySeat || gameOver || !lastPlay || lastPlay.player === mySeat) return;
       selectedIds.clear();
-      passTurn(0);
+      if (netMode === 'guest') {
+        hostConn.send({ type: 'ACTION_PASS' });
+      } else {
+        applyPass(mySeat);
+      }
     });
 
-    document.getElementById('clearBtn').addEventListener('click', () => {
-      selectedIds.clear();
-      render();
-    });
+    document.getElementById('clearBtn').addEventListener('click', () => { selectedIds.clear(); render(); });
 
     document.getElementById('hintBtn').addEventListener('click', () => {
-      if (currentTurn !== 0 || gameOver) return;
-      const target = lastPlay && lastPlay.player !== 0 ? lastPlay : null;
-      const valid = findValidPlays(hands[0], target, mustIncludeClub3);
+      if (currentTurn !== mySeat || gameOver) return;
+      const target = lastPlay && lastPlay.player !== mySeat ? lastPlay : null;
+      const valid = findValidPlays(hands[mySeat], target, mustIncludeClub3);
       selectedIds.clear();
-      if (valid.length > 0) {
-        valid[0].cards.forEach(c => selectedIds.add(c.id));
-      } else {
-        document.getElementById('statusBar').textContent = '沒有可壓過的牌，請按 Pass。';
-      }
+      if (valid.length > 0) valid[0].cards.forEach(c => selectedIds.add(c.id));
+      else document.getElementById('statusBar').textContent = '沒有可壓過的牌，請按 Pass。';
       render();
     });
 
@@ -383,8 +477,173 @@
       e.target.textContent = `音效：${muted ? '關' : '開'}`;
     });
 
-    document.getElementById('newGameBtn').addEventListener('click', startGame);
-    window.onload = startGame;
+    document.getElementById('newGameBtn').addEventListener('click', () => {
+      if (netMode === 'host') startDeal(true);
+      else if (netMode === 'solo') startDeal(false);
+    });
+
+    // Multiplayer UI handlers
+    document.getElementById('multiBtn').addEventListener('click', () => {
+      document.getElementById('lobbyPanel').classList.toggle('hidden');
+    });
+    document.getElementById('closeLobbyBtn').addEventListener('click', () => {
+      document.getElementById('lobbyPanel').classList.add('hidden');
+    });
+
+    function randomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let s = '';
+      for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+      return s;
+    }
+
+    document.getElementById('hostBtn').addEventListener('click', () => {
+      if (typeof Peer === 'undefined') {
+        document.getElementById('netStatus').textContent = '連線元件載入失敗，請檢查網路。';
+        return;
+      }
+      if (peer) peer.destroy();
+      const code = randomCode();
+      const nick = document.getElementById('nickInput').value.trim() || '房主';
+      netMode = 'host';
+      mySeat = 0;
+      guestConns = {};
+      seats = [
+        { isAI: false, name: nick, connected: true },
+        { isAI: true, name: '電腦 西家', connected: false },
+        { isAI: true, name: '電腦 北家', connected: false },
+        { isAI: true, name: '電腦 東家', connected: false }
+      ];
+      document.getElementById('netStatus').textContent = '正在建立房間…';
+      peer = new Peer(PREFIX + code);
+      peer.on('open', () => {
+        document.getElementById('roomCodeText').textContent = code;
+        document.getElementById('hostInfo').classList.remove('hidden');
+        document.getElementById('netStatus').textContent = '房間已開啟，等待朋友加入';
+        renderSeatsLobby();
+      });
+      peer.on('connection', (conn) => {
+        conn.on('data', (msg) => {
+          if (msg.type === 'JOIN') {
+            const freeSeat = seats.findIndex((s, i) => i > 0 && s.isAI);
+            if (freeSeat === -1) {
+              conn.send({ type: 'FULL' });
+              return;
+            }
+            seats[freeSeat] = { isAI: false, name: msg.name || `玩家 ${freeSeat + 1}`, connected: true };
+            guestConns[freeSeat] = conn;
+            conn.seatIndex = freeSeat;
+            renderSeatsLobby();
+            conn.send({ type: 'JOINED', mySeat: freeSeat, seats: seats.map(x => ({ isAI: x.isAI, name: x.name })) });
+            broadcastState();
+          } else if (msg.type === 'ACTION_PLAY' && conn.seatIndex === currentTurn) {
+            applyPlay(conn.seatIndex, msg.cards, msg.ev);
+          } else if (msg.type === 'ACTION_PASS' && conn.seatIndex === currentTurn) {
+            applyPass(conn.seatIndex);
+          }
+        });
+        conn.on('close', () => {
+          if (conn.seatIndex !== undefined) {
+            const idx = conn.seatIndex;
+            seats[idx] = { isAI: true, name: `電腦(代打 ${idx + 1})`, connected: false };
+            delete guestConns[idx];
+            renderSeatsLobby();
+            broadcastState();
+            if (!gameOver && currentTurn === idx) setTimeout(aiTurn, 500);
+          }
+        });
+      });
+      peer.on('error', (err) => {
+        document.getElementById('netStatus').textContent = `連線錯誤：${err.type}`;
+      });
+    });
+
+    document.getElementById('startMultiBtn').addEventListener('click', () => {
+      if (netMode === 'host') {
+        startDeal(true);
+        document.getElementById('lobbyPanel').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('copyLinkBtn').addEventListener('click', () => {
+      const code = document.getElementById('roomCodeText').textContent;
+      const url = `${location.origin}${location.pathname}?room=${code}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          document.getElementById('netStatus').textContent = '已複製邀請連結，貼給朋友即可加入！';
+        }).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        document.getElementById('netStatus').textContent = '已複製邀請連結！';
+      }
+    });
+
+    function joinRoom(code) {
+      if (typeof Peer === 'undefined') {
+        document.getElementById('netStatus').textContent = '連線元件載入失敗。';
+        return;
+      }
+      if (peer) peer.destroy();
+      const nick = document.getElementById('nickInput').value.trim() || '朋友';
+      netMode = 'guest';
+      document.getElementById('netStatus').textContent = `正在連線至房間 ${code}…`;
+      peer = new Peer();
+      peer.on('open', () => {
+        hostConn = peer.connect(PREFIX + code);
+        hostConn.on('open', () => {
+          hostConn.send({ type: 'JOIN', name: nick });
+        });
+        hostConn.on('data', (msg) => {
+          if (msg.type === 'FULL') {
+            document.getElementById('netStatus').textContent = '房間已滿！';
+          } else if (msg.type === 'JOINED') {
+            mySeat = msg.mySeat;
+            seats = msg.seats;
+            document.getElementById('netStatus').textContent = `已加入房間 ${code}（座位 ${mySeat + 1}），等待房主開局`;
+            renderSeatsLobby();
+          } else if (msg.type === 'STATE') {
+            mySeat = msg.mySeat;
+            hands[mySeat] = msg.hand;
+            window.guestCounts = msg.counts;
+            currentTurn = msg.currentTurn;
+            lastPlay = msg.lastPlay;
+            passCount = msg.passCount;
+            mustIncludeClub3 = msg.mustIncludeClub3;
+            gameOver = msg.gameOver;
+            winnerSeat = msg.winnerSeat;
+            seats = msg.seats;
+            seatActions = msg.seatActions;
+            document.getElementById('lobbyPanel').classList.add('hidden');
+            render();
+          }
+        });
+        hostConn.on('close', () => {
+          document.getElementById('netStatus').textContent = '與房主斷線，請重新整理或改玩單機。';
+          document.getElementById('lobbyPanel').classList.remove('hidden');
+        });
+      });
+      peer.on('error', (err) => {
+        document.getElementById('netStatus').textContent = `找不到房間或連線失敗（${err.type}）`;
+      });
+    }
+
+    document.getElementById('joinBtn').addEventListener('click', () => {
+      const code = document.getElementById('joinCodeInput').value.trim().toUpperCase();
+      if (code.length >= 4) joinRoom(code);
+    });
+
+    window.onload = () => {
+      startDeal(false);
+      const params = new URLSearchParams(location.search);
+      const r = params.get('room');
+      if (r) {
+        document.getElementById('lobbyPanel').classList.remove('hidden');
+        document.getElementById('joinCodeInput').value = r.toUpperCase();
+        joinRoom(r.toUpperCase());
+      }
+    };
   </script>
 </body>
 </html>
