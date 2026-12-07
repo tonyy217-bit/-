@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣經典小瑪莉水果台（麻仔台）</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body { font-family: "Inter", "Noto Sans TC", system-ui, sans-serif; user-select: none; }
+    .mary-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-template-rows: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+    }
+    .cell-lit {
+      background: radial-gradient(circle, #fef08a 0%, #f59e0b 65%, #b45309 100%) !important;
+      border-color: #fef08a !important;
+      box-shadow: 0 0 14px 3px rgba(250, 204, 21, 0.95);
+      transform: scale(1.04);
+      z-index: 10;
+    }
+    .cell-bonus {
+      background: radial-gradient(circle, #fda4af 0%, #e11d48 70%) !important;
+      border-color: #fde047 !important;
+      box-shadow: 0 0 14px 3px rgba(244, 63, 94, 0.9);
+    }
+    .led-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; text-shadow: 0 0 8px rgba(239, 68, 68, 0.8); }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col items-center py-3 px-2 sm:px-3">
+  <header class="w-full max-w-xl flex flex-wrap items-center justify-between gap-2 mb-2.5">
+    <div>
+      <h1 class="text-lg sm:text-2xl font-extrabold text-amber-300 tracking-wide">🍒 經典小瑪莉水果台</h1>
+      <p class="text-[11px] sm:text-xs text-slate-400">24 燈跑馬燈・GOOD LUCK 送燈・比倍猜大小</p>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button id="muteBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs">音效：開</button>
+      <button id="refillBtn" class="hidden px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">補幣 +500</button>
+    </div>
+  </header>
+
+  <main class="w-full max-w-xl space-y-2.5">
+    <!-- Top LED Scoreboard -->
+    <div class="grid grid-cols-2 gap-2 rounded-xl bg-slate-900 border-2 border-amber-600/60 p-2.5">
+      <div class="bg-black rounded-lg p-2 border border-slate-800 flex items-center justify-between">
+        <span class="text-xs text-amber-300 font-bold">WIN 贏分</span>
+        <span id="winLed" class="led-num text-xl sm:text-2xl font-black text-rose-500">0</span>
+      </div>
+      <div class="bg-black rounded-lg p-2 border border-slate-800 flex items-center justify-between">
+        <span class="text-xs text-emerald-300 font-bold">CREDIT 餘額</span>
+        <span id="creditLed" class="led-num text-xl sm:text-2xl font-black text-emerald-400">500</span>
+      </div>
+    </div>
+
+    <!-- 24-Light Perimeter Board -->
+    <section class="w-full aspect-square bg-gradient-to-b from-amber-700 via-amber-600 to-amber-800 p-1.5 sm:p-2 rounded-2xl border-2 border-amber-400/70 shadow-2xl">
+      <div id="maryBoard" class="mary-grid w-full h-full">
+        <!-- Center Display -->
+        <div style="grid-column: 2 / 7; grid-row: 2 / 7;" class="bg-slate-950 rounded-xl border-2 border-amber-900/90 p-2 sm:p-3 flex flex-col items-center justify-between text-center overflow-hidden">
+          <div class="w-full flex items-center justify-between text-[10px] sm:text-xs text-amber-300 font-bold border-b border-slate-800 pb-1">
+            <span>LITTLE MARY</span>
+            <span id="totalBetLabel">本局押注：0</span>
+          </div>
+
+          <div id="centerStatus" class="text-xs sm:text-sm font-bold text-amber-200 px-1 leading-snug">
+            點擊下方水果押注，再按「START 啟動」跑燈！
+          </div>
+
+          <!-- Center Big/Small Gamble LED -->
+          <div class="w-full rounded-lg bg-black/80 border border-slate-800 p-2 flex flex-col items-center gap-1.5">
+            <div class="text-[10px] text-slate-400">比倍數字（1～7 小 ｜ 8～14 大）</div>
+            <div id="gambleNum" class="led-num text-2xl sm:text-3xl font-black text-amber-400">--</div>
+            <div id="gambleControls" class="hidden flex flex-wrap justify-center gap-1.5">
+              <button id="smallBtn" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs">押小 (1-7)</button>
+              <button id="bigBtn" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs">押大 (8-14)</button>
+              <button id="takeBtn" class="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">得分入袋</button>
+            </div>
+          </div>
+
+          <div class="text-[10px] text-slate-500">🍀 GOOD LUCK 隨機連送 2～4 燈！</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Betting Buttons -->
+    <section class="rounded-2xl bg-slate-900 border border-slate-800 p-2.5 sm:p-3 space-y-2.5">
+      <div id="betGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5"></div>
+
+      <!-- Action Row -->
+      <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
+        <button id="clearBetBtn" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200">清除押注</button>
+        <button id="allBetBtn" class="py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-xs font-bold text-white">全押 +1</button>
+        <button id="repeatBetBtn" class="py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-xs font-bold text-white">續押上局</button>
+        <button id="startBtn" class="py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-500 hover:brightness-110 text-white font-extrabold text-xs sm:text-sm shadow-lg active:scale-95 transition">START 啟動</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 8 Bettable Types
+    const BET_TYPES = [
+      { key: 'bar',   icon: '🎰', label: 'BAR',  mult: 100, color: 'text-rose-400' },
+      { key: 'seven', icon: '7️⃣', label: '雙七', mult: 40,  color: 'text-amber-300' },
+      { key: 'star',  icon: '⭐', label: '雙星', mult: 30,  color: 'text-yellow-300' },
+      { key: 'melon', icon: '🍉', label: '西瓜', mult: 20,  color: 'text-emerald-400' },
+      { key: 'bell',  icon: '🔔', label: '鈴鐺', mult: 20,  color: 'text-amber-200' },
+      { key: 'lemon', icon: '🍋', label: '檸檬', mult: 15,  color: 'text-lime-300' },
+      { key: 'orange',icon: '🍊', label: '橘子', mult: 10,  color: 'text-orange-400' },
+      { key: 'apple', icon: '🍎', label: '蘋果', mult: 5,   color: 'text-red-400' }
+    ];
+
+    // Authentic 24-cell perimeter layout (clockwise starting top-left)
+    const CELLS = [
+      { key: 'orange', icon: '🍊', tag: '',     mult: 10,  weight: 10 }, // 0
+      { key: 'bell',   icon: '🔔', tag: '',     mult: 20,  weight: 6 },  // 1
+      { key: 'bar',    icon: '🎰', tag: '小50', mult: 50,  weight: 2 },  // 2
+      { key: 'bar',    icon: '🎰', tag: '100',  mult: 100, weight: 1 },  // 3
+      { key: 'apple',  icon: '🍎', tag: '',     mult: 5,   weight: 14 }, // 4
+      { key: 'apple',  icon: '🍎', tag: 'x3',   mult: 3,   weight: 12 }, // 5
+      { key: 'lemon',  icon: '🍋', tag: '',     mult: 15,  weight: 8 },  // 6 (Top-Right)
+      { key: 'melon',  icon: '🍉', tag: '',     mult: 20,  weight: 6 },  // 7
+      { key: 'melon',  icon: '🍉', tag: 'x3',   mult: 3,   weight: 10 }, // 8
+      { key: 'luck',   icon: '🍀', tag: '送燈', mult: 0,   weight: 4 },  // 9
+      { key: 'apple',  icon: '🍎', tag: '',     mult: 5,   weight: 14 }, // 10
+      { key: 'orange', icon: '🍊', tag: 'x3',   mult: 3,   weight: 11 }, // 11
+      { key: 'orange', icon: '🍊', tag: '',     mult: 10,  weight: 10 }, // 12 (Bottom-Right)
+      { key: 'bell',   icon: '🔔', tag: '',     mult: 20,  weight: 6 },  // 13
+      { key: 'seven',  icon: '7️⃣', tag: 'x3',   mult: 3,   weight: 9 },  // 14
+      { key: 'seven',  icon: '7️⃣', tag: '40',   mult: 40,  weight: 3 },  // 15
+      { key: 'apple',  icon: '🍎', tag: '',     mult: 5,   weight: 14 }, // 16
+      { key: 'lemon',  icon: '🍋', tag: 'x3',   mult: 3,   weight: 10 }, // 17
+      { key: 'lemon',  icon: '🍋', tag: '',     mult: 15,  weight: 8 },  // 18 (Bottom-Left)
+      { key: 'star',   icon: '⭐', tag: '',     mult: 30,  weight: 4 },  // 19
+      { key: 'star',   icon: '⭐', tag: 'x3',   mult: 3,   weight: 9 },  // 20
+      { key: 'luck',   icon: '🍀', tag: '送燈', mult: 0,   weight: 4 },  // 21
+      { key: 'apple',  icon: '🍎', tag: '',     mult: 5,   weight: 14 }, // 22
+      { key: 'bell',   icon: '🔔', tag: 'x3',   mult: 3,   weight: 10 }  // 23
+    ];
+
+    const WEIGHT_POOL = [];
+    CELLS.forEach((c, idx) => { for (let i = 0; i < c.weight; i++) WEIGHT_POOL.push(idx); });
+
+    let credit = 500;
+    let winScore = 0;
+    let bets = {};
+    let lastBets = {};
+    let currentLight = 0;
+    let bonusLights = new Set();
+    let running = false;
+    let muted = false;
+    let audioCtx = null;
+
+    BET_TYPES.forEach(t => { bets[t.key] = 0; lastBets[t.key] = 0; });
+
+    try {
+      const saved = Number(localStorage.getItem('twgame_mary_credit'));
+      if (!Number.isNaN(saved) && saved >= 0) credit = saved;
+    } catch (e) {}
+
+    function saveCredit() {
+      try { localStorage.setItem('twgame_mary_credit', String(credit)); } catch (e) {}
+    }
+
+    function playTone(freq, dur = 0.05, type = 'square', vol = 0.08) {
+      if (muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function playWinJingle(big = false) {
+      const seq = big ? [523, 659, 784, 1046, 880, 1046, 1318] : [523, 659, 784, 1046];
+      seq.forEach((f, i) => setTimeout(() => playTone(f, 0.11, 'square', 0.08), i * 85));
+    }
+
+    function gridPos(idx) {
+      if (idx <= 6) return [1, idx + 1];
+      if (idx <= 11) return [idx - 5, 7];
+      if (idx <= 18) return [7, 19 - idx];
+      return [25 - idx, 1];
+    }
+
+    function totalBet() {
+      return Object.values(bets).reduce((a, b) => a + b, 0);
+    }
+
+    function renderBoard() {
+      const board = document.getElementById('maryBoard');
+      while (board.children.length > 1) board.removeChild(board.lastChild);
+
+      CELLS.forEach((c, idx) => {
+        const [r, col] = gridPos(idx);
+        const div = document.createElement('div');
+        div.style.gridRow = r;
+        div.style.gridColumn = col;
+        const isLit = idx === currentLight;
+        const isBonus = bonusLights.has(idx);
+        div.className = `rounded-lg bg-slate-900 border border-amber-800/80 flex flex-col items-center justify-center p-0.5 transition-transform ${isLit ? 'cell-lit' : ''} ${isBonus ? 'cell-bonus' : ''}`;
+        div.innerHTML = `
+          <span class="text-base sm:text-xl leading-none">${c.icon}</span>
+          ${c.tag ? `<span class="text-[8px] sm:text-[9px] font-extrabold ${isLit ? 'text-slate-950' : 'text-amber-300'} leading-none mt-0.5">${c.tag}</span>` : ''}
+        `;
+        board.appendChild(div);
+      });
+    }
+
+    function renderBets() {
+      const grid = document.getElementById('betGrid');
+      grid.innerHTML = '';
+      BET_TYPES.forEach(t => {
+        const btn = document.createElement('button');
+        btn.disabled = running || winScore > 0;
+        btn.className = `rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 border ${bets[t.key] > 0 ? 'border-amber-400 bg-slate-800' : 'border-slate-700'} p-1.5 flex flex-col items-center justify-between transition disabled:opacity-60`;
+        btn.innerHTML = `
+          <span class="text-lg sm:text-xl leading-none">${t.icon}</span>
+          <span class="text-[10px] ${t.color} font-bold mt-0.5">${t.label} x${t.mult}</span>
+          <span class="w-full mt-1 rounded bg-black text-amber-300 font-mono font-bold text-xs py-0.5">${bets[t.key]}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (running || winScore > 0) return;
+          if (credit <= 0 || bets[t.key] >= 99) return;
+          credit--;
+          bets[t.key]++;
+          playTone(620, 0.03, 'triangle', 0.07);
+          updateUI();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateUI() {
+      document.getElementById('winLed').textContent = winScore;
+      document.getElementById('creditLed').textContent = credit;
+      document.getElementById('totalBetLabel').textContent = `本局押注：${totalBet()}`;
+      document.getElementById('gambleControls').classList.toggle('hidden', winScore <= 0 || running);
+      document.getElementById('startBtn').disabled = running || winScore > 0;
+      document.getElementById('clearBetBtn').disabled = running || winScore > 0;
+      document.getElementById('allBetBtn').disabled = running || winScore > 0;
+      document.getElementById('repeatBetBtn').disabled = running || winScore > 0;
+      document.getElementById('refillBtn').classList.toggle('hidden', credit > 0 || totalBet() > 0 || winScore > 0 || running);
+      renderBoard();
+      renderBets();
+      saveCredit();
+    }
+
+    function takeWin() {
+      if (winScore <= 0 || running) return;
+      credit += winScore;
+      document.getElementById('centerStatus').textContent = `💰 已將 ${winScore} 分存入餘額！`;
+      winScore = 0;
+      bonusLights.clear();
+      playTone(780, 0.1, 'triangle', 0.1);
+      updateUI();
+    }
+
+    function startSpin() {
+      if (running || winScore > 0) return;
+      if (totalBet() === 0) {
+        // Auto repeat last bet if player pressed START directly
+        const lastSum = Object.values(lastBets).reduce((a, b) => a + b, 0);
+        if (lastSum > 0 && credit >= lastSum) {
+          BET_TYPES.forEach(t => { bets[t.key] = lastBets[t.key]; });
+          credit -= lastSum;
+        } else {
+          document.getElementById('centerStatus').textContent = '請先點擊下方水果按鈕押注！';
+          return;
+        }
+      }
+
+      lastBets = { ...bets };
+      bonusLights.clear();
+      running = true;
+      document.getElementById('gambleNum').textContent = '--';
+      document.getElementById('centerStatus').textContent = '跑燈中… 祝中大獎！';
+      updateUI();
+
+      const targetIdx = WEIGHT_POOL[Math.floor(Math.random() * WEIGHT_POOL.length)];
+      const rounds = 3;
+      const totalSteps = rounds * 24 + ((targetIdx - currentLight + 24) % 24);
+      let step = 0;
+
+      function tick() {
+        currentLight = (currentLight + 1) % 24;
+        step++;
+        renderBoard();
+        const remain = totalSteps - step;
+        playTone(300 + (currentLight % 8) * 45, 0.035, 'square', 0.06);
+
+        if (remain <= 0) {
+          finishSpin(targetIdx);
+          return;
+        }
+        let delay = 42;
+        if (step < 6) delay = 90 - step * 8;
+        else if (remain < 12) delay = 50 + (12 - remain) * 26;
+        setTimeout(tick, delay);
+      }
+      tick();
+    }
+
+    function finishSpin(landedIdx) {
+      const cell = CELLS[landedIdx];
+      let earned = 0;
+      const hits = [];
+
+      if (cell.key === 'luck') {
+        // GOOD LUCK 送燈（2~4 顆額外隨機燈）
+        const count = 2 + Math.floor(Math.random() * 3);
+        const nonLuckIndices = CELLS.map((c, i) => (c.key !== 'luck' ? i : -1)).filter(i => i >= 0);
+        for (let k = 0; k < count; k++) {
+          const pick = nonLuckIndices[Math.floor(Math.random() * nonLuckIndices.length)];
+          bonusLights.add(pick);
+          const bc = CELLS[pick];
+          const bAmt = bets[bc.key] || 0;
+          if (bAmt > 0) {
+            earned += bAmt * bc.mult;
+            hits.push(`${bc.icon}x${bc.mult}`);
+          }
+        }
+        playWinJingle(true);
+        document.getElementById('centerStatus').textContent = earned > 0
+          ? `🍀 GOOD LUCK 連送 ${count} 燈！中獎 ${earned} 分（${hits.join('、')}）`
+          : `🍀 GOOD LUCK 送出 ${count} 燈，可惜沒押中！`;
+      } else {
+        const bAmt = bets[cell.key] || 0;
+        if (bAmt > 0) {
+          earned = bAmt * cell.mult;
+          playWinJingle(cell.mult >= 30);
+          document.getElementById('centerStatus').textContent = `🎉 中獎 ${cell.icon}（x${cell.mult}）贏得 ${earned} 分！可比倍或得分`;
+        } else {
+          playTone(180, 0.14, 'sawtooth', 0.07);
+          document.getElementById('centerStatus').textContent = `停在 ${cell.icon}，未押中！按「續押上局」再戰`;
+        }
+      }
+
+      // Clear bets for next round
+      BET_TYPES.forEach(t => { bets[t.key] = 0; });
+      winScore = earned;
+      running = false;
+      updateUI();
+    }
+
+    function gamble(guessBig) {
+      if (winScore <= 0 || running) return;
+      const num = Math.floor(Math.random() * 14) + 1;
+      document.getElementById('gambleNum').textContent = String(num).padStart(2, '0');
+      const isBig = num >= 8;
+      if (isBig === guessBig) {
+        winScore *= 2;
+        playWinJingle(false);
+        document.getElementById('centerStatus').textContent = `🔥 開出 ${num}（${isBig ? '大' : '小'}）猜中！獎金翻倍為 ${winScore}！`;
+      } else {
+        winScore = 0;
+        bonusLights.clear();
+        playTone(150, 0.22, 'sawtooth', 0.09);
+        document.getElementById('centerStatus').textContent = `💥 開出 ${num}（${isBig ? '大' : '小'}），比倍失敗歸零！`;
+      }
+      updateUI();
+    }
+
+    document.getElementById('startBtn').addEventListener('click', startSpin);
+    document.getElementById('smallBtn').addEventListener('click', () => gamble(false));
+    document.getElementById('bigBtn').addEventListener('click', () => gamble(true));
+    document.getElementById('takeBtn').addEventListener('click', takeWin);
+
+    document.getElementById('clearBetBtn').addEventListener('click', () => {
+      if (running || winScore > 0) return;
+      credit += totalBet();
+      BET_TYPES.forEach(t => { bets[t.key] = 0; });
+      updateUI();
+    });
+
+    document.getElementById('allBetBtn').addEventListener('click', () => {
+      if (running || winScore > 0) return;
+      BET_TYPES.forEach(t => {
+        if (credit > 0 && bets[t.key] < 99) { credit--; bets[t.key]++; }
+      });
+      playTone(660, 0.04, 'triangle', 0.07);
+      updateUI();
+    });
+
+    document.getElementById('repeatBetBtn').addEventListener('click', () => {
+      if (running || winScore > 0) return;
+      credit += totalBet();
+      BET_TYPES.forEach(t => { bets[t.key] = 0; });
+      const needed = Object.values(lastBets).reduce((a, b) => a + b, 0);
+      if (needed > 0 && credit >= needed) {
+        BET_TYPES.forEach(t => { bets[t.key] = lastBets[t.key]; });
+        credit -= needed;
+        playTone(620, 0.04, 'triangle', 0.07);
+      } else if (needed === 0) {
+        document.getElementById('centerStatus').textContent = '尚無上一局押注紀錄。';
+      } else {
+        document.getElementById('centerStatus').textContent = '餘額不足以續押上局！';
+      }
+      updateUI();
+    });
+
+    document.getElementById('refillBtn').addEventListener('click', () => {
+      credit = 500;
+      document.getElementById('centerStatus').textContent = '已免費補充 500 代幣！';
+      updateUI();
+    });
+
+    document.getElementById('muteBtn').addEventListener('click', (e) => {
+      muted = !muted;
+      e.target.textContent = `音效：${muted ? '關' : '開'}`;
+    });
+
+    window.onload = updateUI;
+  </script>
+</body>
+</html>
