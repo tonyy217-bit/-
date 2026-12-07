@@ -39,6 +39,10 @@
       <h2 class="text-sm font-bold text-sky-300">雲端象棋對弈廳（紅方開房先手｜黑方加入後手）</h2>
       <button id="closeLobbyBtn" class="text-xs text-stone-400 hover:text-white px-2 py-1 rounded bg-stone-800">收起</button>
     </div>
+    <div class="mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-stone-900 border border-amber-500/40 p-2.5">
+      <label for="nickInput" class="text-xs font-bold text-amber-300 shrink-0">你的名字：</label>
+      <input id="nickInput" type="text" maxlength="12" placeholder="輸入你的棋手名稱" class="flex-1 min-w-[160px] bg-stone-950 border border-stone-600 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+    </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <div class="rounded-xl bg-stone-900 p-3 space-y-2">
         <div class="text-xs text-stone-300 font-semibold">1. 建立對弈房（執紅）</div>
@@ -140,6 +144,7 @@
 
     // Cloud Multiplayer
     let onlineSide = 0; // 0 = offline, RED = host, BLACK = guest
+    let redName = '紅方', blackName = '黑方';
     let roomCode = '';
     let myToken = '';
     let pollTimer = null;
@@ -491,7 +496,7 @@
       const who = turn === RED ? '紅方' : '黑方';
       const chk = inChk ? '（將軍！）' : '';
       if (onlineSide !== 0) {
-        const mine = onlineSide === RED ? '你執紅' : '你執黑';
+        const mine = onlineSide === RED ? `${redName}(紅)` : `${blackName}(黑)`;
         const turnTip = turn === onlineSide ? '輪到你走棋' : '等待對手走棋…';
         statusText.textContent = `線上對戰（${mine}）｜輪到 ${who}${chk} — ${turnTip}`;
       } else {
@@ -623,8 +628,10 @@
         if (!res.ok) return;
         const data = await res.json();
         if (!data) return;
+        if (data.redName) redName = data.redName;
+        if (data.blackName) blackName = data.blackName;
         if (onlineSide === RED && data.blackToken && document.getElementById('netStatus').textContent.includes('等待黑方')) {
-          document.getElementById('netStatus').textContent = '黑方已加入！對戰進行中';
+          document.getElementById('netStatus').textContent = `${blackName}（黑方）已加入！對戰進行中`;
         }
         if (data.state && data.state.moveCount !== moveCount) {
           board = data.state.board;
@@ -664,7 +671,7 @@
         const res = await fetch(roomUrl(), {
           method: 'PUT', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            redToken: myToken, blackToken: '',
+            redToken: myToken, blackToken: '', redName: (document.getElementById('nickInput').value.trim() || '紅方'), blackName: '等待中…',
             state: { board, turn, lastMove, gameOver, moveCount: 0, updatedAt: Date.now() }
           })
         });
@@ -698,7 +705,9 @@
           onlineSide = RED;
         } else if (!data.blackToken || data.blackToken === myToken) {
           onlineSide = BLACK;
+          const myN = document.getElementById('nickInput').value.trim() || '黑方';
           await fetch(roomUrl('/blackToken'), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(myToken) });
+          await fetch(roomUrl('/blackName'), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(myN) });
         } else {
           document.getElementById('netStatus').textContent = '房間已滿！';
           return;
@@ -722,6 +731,13 @@
     window.addEventListener('resize', () => { sizeCanvas(); drawBoard(); });
     window.onload = () => {
       sizeCanvas(); initBoard(false);
+      try {
+        const savedNick = localStorage.getItem('twgame_player_nick');
+        if (savedNick) document.getElementById('nickInput').value = savedNick;
+      } catch (e) {}
+      document.getElementById('nickInput').addEventListener('input', (e) => {
+        try { localStorage.setItem('twgame_player_nick', e.target.value.trim()); } catch (err) {}
+      });
       const r = new URLSearchParams(location.search).get('room');
       if (r) {
         document.getElementById('lobbyPanel').classList.remove('hidden');

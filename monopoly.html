@@ -39,11 +39,15 @@
       <h2 class="text-sm sm:text-base font-bold text-sky-300">雲端真人連線大富翁（Firebase 即時同步｜支援斷線重連與 AI 補位）</h2>
       <button id="closeLobbyBtn" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800">收起</button>
     </div>
+    <div class="mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-slate-800/90 border border-amber-500/40 p-2.5">
+      <label for="nickInput" class="text-xs font-bold text-amber-300 shrink-0">你的名字：</label>
+      <input id="nickInput" type="text" maxlength="12" placeholder="輸入你的玩家名稱（單機與連線都會顯示）" class="flex-1 min-w-[160px] bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+    </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
       <div class="rounded-xl bg-slate-800/70 p-3 space-y-2">
         <div class="text-xs text-slate-300 font-semibold">1. 建立房間（當房主）</div>
         <div class="flex gap-2">
-          <input id="nickInput" type="text" maxlength="10" placeholder="請輸入你的名字（建房/加入共用）" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+          
           <button id="hostBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">建立房間</button>
         </div>
         <div id="hostInfo" class="hidden text-xs text-emerald-300 space-y-1.5 pt-1">
@@ -291,7 +295,8 @@
         mySeat = 0;
         const aiCnt = Number(document.getElementById('aiCountSelect').value);
         seats = [];
-        for (let i = 0; i <= aiCnt; i++) seats.push({ isAI: i > 0, name: DEFAULT_AI_NAMES[i], token: i === 0 ? myToken : '' });
+        const myName = (document.getElementById('nickInput') && document.getElementById('nickInput').value.trim()) || '你';
+        for (let i = 0; i <= aiCnt; i++) seats.push({ isAI: i > 0, name: i === 0 ? myName : DEFAULT_AI_NAMES[i], token: i === 0 ? myToken : '' });
       }
       players = seats.map((s, i) => ({
         id: i,

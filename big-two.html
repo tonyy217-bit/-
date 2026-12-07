@@ -19,6 +19,11 @@
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <button id="multiBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs sm:text-sm">多人連線</button>
+      <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-900 border border-emerald-700 text-xs">
+        <span class="text-emerald-200">每張</span>
+        <input id="ptPerCardInput" type="number" min="1" max="10000" value="10" class="w-12 bg-emerald-950 border border-emerald-700 rounded px-1 py-0.5 text-center text-amber-300 font-bold" />
+        <span class="text-emerald-200">分</span>
+      </label>
       <button id="sortBtn" class="px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-xs sm:text-sm">排序：點數</button>
       <button id="muteBtn" class="px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-xs sm:text-sm">音效：開</button>
       <button id="newGameBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm">單機新局</button>
@@ -31,11 +36,15 @@
       <h2 class="text-sm sm:text-base font-bold text-sky-300">雲端真人連線大廳（Firebase 即時同步｜支援斷線重連與 AI 補位）</h2>
       <button id="closeLobbyBtn" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800">收起</button>
     </div>
+    <div class="mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-slate-800/90 border border-amber-500/40 p-2.5">
+      <label for="nickInput" class="text-xs font-bold text-amber-300 shrink-0">你的名字：</label>
+      <input id="nickInput" type="text" maxlength="12" placeholder="輸入你的玩家名稱（單機與連線都會顯示）" class="flex-1 min-w-[160px] bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+    </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
       <div class="rounded-xl bg-slate-800/70 p-3 space-y-2">
         <div class="text-xs text-slate-300 font-semibold">1. 建立新房間（當房主）</div>
         <div class="flex gap-2">
-          <input id="nickInput" type="text" maxlength="10" placeholder="你的暱稱（選填）" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+          
           <button id="hostBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">建立房間</button>
         </div>
         <div id="hostInfo" class="hidden text-xs text-emerald-300 space-y-1.5 pt-1">
@@ -63,16 +72,19 @@
       <div id="opp1" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2.5">
         <div id="opp1Name" class="text-xs text-emerald-300">電腦 西家</div>
         <div id="opp1Count" class="text-lg font-bold text-white mt-0.5">13 張</div>
+        <div id="opp1Score" class="text-xs font-mono text-emerald-300">分數：0</div>
         <div id="opp1Action" class="text-xs text-amber-300 h-4 mt-0.5 truncate"></div>
       </div>
       <div id="opp2" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2.5">
         <div id="opp2Name" class="text-xs text-emerald-300">電腦 北家</div>
         <div id="opp2Count" class="text-lg font-bold text-white mt-0.5">13 張</div>
+        <div id="opp2Score" class="text-xs font-mono text-emerald-300">分數：0</div>
         <div id="opp2Action" class="text-xs text-amber-300 h-4 mt-0.5 truncate"></div>
       </div>
       <div id="opp3" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2.5">
         <div id="opp3Name" class="text-xs text-emerald-300">電腦 東家</div>
         <div id="opp3Count" class="text-lg font-bold text-white mt-0.5">13 張</div>
+        <div id="opp3Score" class="text-xs font-mono text-emerald-300">分數：0</div>
         <div id="opp3Action" class="text-xs text-amber-300 h-4 mt-0.5 truncate"></div>
       </div>
     </div>
@@ -85,7 +97,7 @@
 
     <section class="rounded-2xl bg-emerald-900/60 border border-emerald-800 p-3 sm:p-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <span id="playerTurnBadge" class="text-xs sm:text-sm font-semibold text-amber-300">你的手牌</span>
+        <div class="flex items-center gap-2"><span id="playerTurnBadge" class="text-xs sm:text-sm font-semibold text-amber-300">你的手牌</span><span id="myScoreBadge" class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700 text-xs font-mono text-amber-300">分數：0</span></div>
         <div class="flex flex-wrap gap-2">
           <button id="hintBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-medium">提示</button>
           <button id="clearBtn" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm">重選</button>
@@ -110,6 +122,9 @@
     let mustIncludeClub3 = true;
     let gameOver = false;
     let winnerSeat = -1;
+    let scores = [0, 0, 0, 0];
+    let pointPerCard = 10;
+    let lastScoreSummary = '';
     let sortBySuit = false;
     let muted = false;
     let audioCtx = null;
@@ -124,7 +139,7 @@
     let processedActions = new Set();
     let guestCounts = [13, 13, 13, 13];
     let seats = [
-      { isAI: false, name: '你', token: '' },
+      { isAI: false, name: (document.getElementById('nickInput') && document.getElementById('nickInput').value.trim()) || '你', token: '' },
       { isAI: true, name: '電腦 西家', token: '' },
       { isAI: true, name: '電腦 北家', token: '' },
       { isAI: true, name: '電腦 東家', token: '' }
@@ -256,6 +271,9 @@
             mustIncludeClub3,
             gameOver,
             winnerSeat,
+            scores,
+            pointPerCard,
+            lastScoreSummary,
             seats,
             seatActions,
             updatedAt: Date.now()
@@ -270,7 +288,7 @@
         netMode = 'solo';
         mySeat = 0;
         seats = [
-          { isAI: false, name: '你', token: myToken },
+          { isAI: false, name: (document.getElementById('nickInput') && document.getElementById('nickInput').value.trim()) || '你', token: myToken },
           { isAI: true, name: '電腦 西家', token: '' },
           { isAI: true, name: '電腦 北家', token: '' },
           { isAI: true, name: '電腦 東家', token: '' }
@@ -285,6 +303,8 @@
       mustIncludeClub3 = true;
       gameOver = false;
       winnerSeat = -1;
+      lastScoreSummary = '';
+      pointPerCard = Math.max(1, Number(document.getElementById('ptPerCardInput').value) || 10);
       seatActions = ['', '', '', ''];
       currentTurn = hands.findIndex(h => h.some(c => c.r === 0 && c.s === 0));
       syncStateToCloud();
@@ -304,6 +324,19 @@
       if (hands[player].length === 0) {
         gameOver = true;
         winnerSeat = player;
+        pointPerCard = Math.max(1, Number(document.getElementById('ptPerCardInput').value) || 10);
+        let totalWin = 0;
+        const parts = [];
+        for (let i = 0; i < 4; i++) {
+          if (i === player) continue;
+          const rem = hands[i].length;
+          const loss = rem * pointPerCard;
+          scores[i] -= loss;
+          totalWin += loss;
+          parts.push(`${seats[i].name} 剩${rem}張(-${loss})`);
+        }
+        scores[player] += totalWin;
+        lastScoreSummary = `${seats[player].name} 獲勝 +${totalWin}分（每張${pointPerCard}分｜${parts.join('、')}）`;
         playSound(720, 0.25);
         syncStateToCloud();
         render();
@@ -360,13 +393,47 @@
       return el;
     }
 
+    async function kickSeat(idx) {
+      if (netMode !== 'host' || idx <= 0 || idx >= seats.length) return;
+      const aiNames = ['你', '電腦 西家', '電腦 北家', '電腦 東家'];
+      seats[idx] = { isAI: true, name: aiNames[idx] || ('電腦 ' + (idx + 1)), token: '' };
+      if (typeof players !== 'undefined' && players[idx]) {
+        players[idx].isAI = true;
+        players[idx].name = seats[idx].name;
+      }
+      renderSeatsLobby();
+      const startBtn = document.getElementById('startMultiBtn');
+      if (startBtn) {
+        const hCnt = seats.filter(s => !s.isAI).length;
+        startBtn.textContent = `開始發牌（目前 ${hCnt} 位真人）`;
+      }
+      try {
+        await fetch(roomUrl(`/seats/${idx}`), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(seats[idx])
+        });
+        await syncStateToCloud();
+      } catch (e) {}
+    }
+
     function renderSeatsLobby() {
       const list = document.getElementById('seatList');
       list.innerHTML = '';
       seats.forEach((s, idx) => {
         const div = document.createElement('div');
-        div.className = `rounded-lg p-2 border ${s.isAI ? 'bg-slate-800/50 border-slate-700 text-slate-400' : 'bg-emerald-900/50 border-emerald-500/50 text-emerald-200'}`;
-        div.innerHTML = `<div class="font-bold">座位 ${idx + 1}</div><div class="truncate">${s.name}</div>`;
+        div.className = `rounded-lg p-2 border flex items-center justify-between gap-1 ${s.isAI ? 'bg-slate-800/50 border-slate-700 text-slate-400' : 'bg-emerald-900/50 border-emerald-500/50 text-emerald-200'}`;
+        const info = document.createElement('div');
+        info.className = 'min-w-0';
+        info.innerHTML = `<div class="font-bold">座位 ${idx + 1}</div><div class="truncate">${s.name}</div>`;
+        div.appendChild(info);
+        if (netMode === 'host' && idx > 0 && !s.isAI) {
+          const kickBtn = document.createElement('button');
+          kickBtn.className = 'shrink-0 px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold';
+          kickBtn.textContent = '踢除';
+          kickBtn.addEventListener('click', () => kickSeat(idx));
+          div.appendChild(kickBtn);
+        }
         list.appendChild(div);
       });
     }
@@ -378,6 +445,8 @@
         document.getElementById(`opp${offset}Name`).textContent = seats[sIdx].name;
         const cnt = netMode === 'guest' ? guestCounts[sIdx] : hands[sIdx].length;
         document.getElementById(`opp${offset}Count`).textContent = `${cnt} 張`;
+        const scVal = scores[sIdx] || 0;
+        document.getElementById(`opp${offset}Score`).textContent = `分數：${scVal >= 0 ? '+' + scVal : scVal}`;
         document.getElementById(`opp${offset}Action`).textContent = seatActions[sIdx] || '';
         const box = document.getElementById(`opp${offset}`);
         box.classList.toggle('ring-2', currentTurn === sIdx && !gameOver);
@@ -395,7 +464,7 @@
 
       const wb = document.getElementById('winnerBanner');
       if (gameOver && winnerSeat >= 0) {
-        wb.textContent = `${seats[winnerSeat].name} 贏得本局！`;
+        wb.textContent = lastScoreSummary || `${seats[winnerSeat].name} 贏得本局！`;
         wb.classList.remove('hidden');
       } else {
         wb.classList.add('hidden');
@@ -408,6 +477,8 @@
       const myTurn = currentTurn === mySeat && !gameOver;
       myHand.forEach(c => handDiv.appendChild(renderCardEl(c, myTurn)));
 
+      const mySc = scores[mySeat] || 0;
+      document.getElementById('myScoreBadge').textContent = `分數：${mySc >= 0 ? '+' + mySc : mySc}`;
       document.getElementById('playerTurnBadge').textContent = myTurn ? `輪到你出牌（${seats[mySeat].name}）` : (gameOver ? '本局結束' : `等待 ${seats[currentTurn].name} 出牌…`);
       document.getElementById('playBtn').disabled = !myTurn;
       document.getElementById('passBtn').disabled = !myTurn || !lastPlay || lastPlay.player === mySeat;
@@ -475,6 +546,11 @@
       render();
     });
 
+    document.getElementById('ptPerCardInput').addEventListener('change', (e) => {
+      pointPerCard = Math.max(1, Number(e.target.value) || 10);
+      e.target.value = pointPerCard;
+      if (netMode === 'host') syncStateToCloud();
+    });
     document.getElementById('muteBtn').addEventListener('click', (e) => {
       muted = !muted;
       e.target.textContent = `音效：${muted ? '關' : '開'}`;
@@ -529,9 +605,16 @@
         } else if (netMode === 'guest') {
           if (data.seats) {
             seats = data.seats;
+            if (seats[mySeat] && seats[mySeat].token !== myToken) {
+              stopCloudListeners();
+              netMode = 'solo';
+              roomCode = '';
+              document.getElementById('lobbyPanel').classList.remove('hidden');
+              document.getElementById('netStatus').textContent = '你已被房主移出房間。';
+              renderSeatsLobby();
+              return;
+            }
             renderSeatsLobby();
-            const hCnt = seats.filter(s => !s.isAI).length;
-            document.getElementById('startMultiBtn').textContent = `開始發牌（目前 ${hCnt} 位真人）`;
           }
           if (data.state) {
             const st = data.state;
@@ -543,6 +626,9 @@
             mustIncludeClub3 = st.mustIncludeClub3;
             gameOver = st.gameOver;
             winnerSeat = st.winnerSeat;
+            if (st.scores) scores = st.scores;
+            if (st.pointPerCard) { pointPerCard = st.pointPerCard; document.getElementById('ptPerCardInput').value = pointPerCard; }
+            lastScoreSummary = st.lastScoreSummary || '';
             seatActions = st.seatActions || ['','','',''];
             if (st.seats) seats = st.seats;
             document.getElementById('lobbyPanel').classList.add('hidden');
@@ -665,11 +751,20 @@
 
     window.onload = () => {
       startDeal(false);
+      try {
+        const savedNick = localStorage.getItem('twgame_player_nick');
+        if (savedNick) document.getElementById('nickInput').value = savedNick;
+      } catch (e) {}
+      document.getElementById('nickInput').addEventListener('input', (e) => {
+        try { localStorage.setItem('twgame_player_nick', e.target.value.trim()); } catch (err) {}
+      });
       const r = new URLSearchParams(location.search).get('room');
       if (r) {
+        const code = r.toUpperCase();
         document.getElementById('lobbyPanel').classList.remove('hidden');
-        document.getElementById('joinCodeInput').value = r.toUpperCase();
-        joinRoom(r.toUpperCase());
+        document.getElementById('joinCodeInput').value = code;
+        document.getElementById('netStatus').textContent = `已帶入房號 ${code}，請先輸入你的名字後按「加入」！`;
+        document.getElementById('nickInput').focus();
       }
     };
   </script>
