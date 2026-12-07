@@ -43,7 +43,7 @@
       <div class="rounded-xl bg-slate-800/70 p-3 space-y-2">
         <div class="text-xs text-slate-300 font-semibold">1. 建立房間（當房主）</div>
         <div class="flex gap-2">
-          <input id="nickInput" type="text" maxlength="10" placeholder="你的暱稱（選填）" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+          <input id="nickInput" type="text" maxlength="10" placeholder="請輸入你的名字（建房/加入共用）" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
           <button id="hostBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">建立房間</button>
         </div>
         <div id="hostInfo" class="hidden text-xs text-emerald-300 space-y-1.5 pt-1">
@@ -93,6 +93,7 @@
             <button id="upgradeBtn" class="hidden px-3 py-1.5 sm:py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs sm:text-sm">加蓋房屋</button>
             <button id="bailBtn" class="hidden px-3 py-1.5 sm:py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs sm:text-sm">付 $500 保釋</button>
             <button id="endTurnBtn" class="hidden px-3 py-1.5 sm:py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold text-xs sm:text-sm">結束回合</button>
+            <button id="forceSkipBtn" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-800/80 hover:bg-rose-700 text-rose-100 text-xs">跳過此人</button>
           </div>
         </div>
       </div>
@@ -555,6 +556,7 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ seat: mySeat, token: myToken, ...msg })
           });
+          setTimeout(fetchRoomSnapshot, 350);
         } catch (e) {}
       } else {
         processAction(mySeat, msg);
@@ -598,13 +600,47 @@
       }
     }
 
+    async function kickSeat(idx) {
+      if (netMode !== 'host' || idx <= 0 || idx >= seats.length) return;
+      const aiNames = ['你', '電腦 紅', '電腦 藍', '電腦 綠'];
+      seats[idx] = { isAI: true, name: aiNames[idx] || ('電腦 ' + (idx + 1)), token: '' };
+      if (typeof players !== 'undefined' && players[idx]) {
+        players[idx].isAI = true;
+        players[idx].name = seats[idx].name;
+      }
+      renderSeatsLobby();
+      const startBtn = document.getElementById('startMultiBtn');
+      if (startBtn) {
+        const hCnt = seats.filter(s => !s.isAI).length;
+        startBtn.textContent = `開始發牌（目前 ${hCnt} 位真人）`;
+      }
+      try {
+        await fetch(roomUrl(`/seats/${idx}`), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(seats[idx])
+        });
+        await syncStateToCloud();
+      } catch (e) {}
+    }
+
     function renderSeatsLobby() {
       const list = document.getElementById('seatList');
       list.innerHTML = '';
       seats.forEach((s, idx) => {
         const div = document.createElement('div');
-        div.className = `rounded-lg p-2 border ${s.isAI ? 'bg-slate-800/50 border-slate-700 text-slate-400' : 'bg-emerald-900/50 border-emerald-500/50 text-emerald-200'}`;
-        div.innerHTML = `<div class="font-bold">玩家 ${idx + 1}</div><div class="truncate">${s.name}</div>`;
+        div.className = `rounded-lg p-2 border flex items-center justify-between gap-1 ${s.isAI ? 'bg-slate-800/50 border-slate-700 text-slate-400' : 'bg-emerald-900/50 border-emerald-500/50 text-emerald-200'}`;
+        const info = document.createElement('div');
+        info.className = 'min-w-0';
+        info.innerHTML = `<div class="font-bold">座位 ${idx + 1}</div><div class="truncate">${s.name}</div>`;
+        div.appendChild(info);
+        if (netMode === 'host' && idx > 0 && !s.isAI) {
+          const kickBtn = document.createElement('button');
+          kickBtn.className = 'shrink-0 px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold';
+          kickBtn.textContent = '踢除';
+          kickBtn.addEventListener('click', () => kickSeat(idx));
+          div.appendChild(kickBtn);
+        }
         list.appendChild(div);
       });
     }
@@ -704,6 +740,7 @@
       document.getElementById('turnBanner').textContent = gameOver ? '對局結束' : `輪到：${cur.name}${isMyTurn ? '（輪到你！）' : ''}`;
 
       document.getElementById('rollBtn').classList.toggle('hidden', !isMyTurn || rolledThisTurn);
+      document.getElementById('forceSkipBtn').classList.toggle('hidden', netMode !== 'host' || gameOver || isMyTurn);
       document.getElementById('bailBtn').classList.toggle('hidden', !isMyTurn || rolledThisTurn || cur.jailTurns === 0 || cur.cash < 500);
       const endBtn = document.getElementById('endTurnBtn');
       endBtn.classList.toggle('hidden', !isMyTurn || !rolledThisTurn);
@@ -727,6 +764,13 @@
     document.getElementById('upgradeBtn').addEventListener('click', () => dispatchMyAction({ type: 'UPGRADE' }));
     document.getElementById('bailBtn').addEventListener('click', () => dispatchMyAction({ type: 'BAIL' }));
     document.getElementById('endTurnBtn').addEventListener('click', () => dispatchMyAction({ type: 'END_TURN' }));
+    document.getElementById('forceSkipBtn').addEventListener('click', () => {
+      if (netMode === 'host' && !gameOver) {
+        addLog(`⏭️ 房主跳過 ${players[turn].name} 的回合。`);
+        bonusRoll = false;
+        nextTurn();
+      }
+    });
 
     document.getElementById('newBtn').addEventListener('click', () => {
       if (netMode === 'host') startGame(true);
@@ -768,21 +812,18 @@
             }
           }
         } else if (netMode === 'guest') {
-          if (data.seats) { seats = data.seats; renderSeatsLobby(); }
-          if (data.state) {
-            const st = data.state;
-            players = (st.players || []).map(p => ({ ...p, items: p.items || [] }));
-            owners = st.owners || {};
-            turn = st.turn;
-            rolledThisTurn = st.rolledThisTurn;
-            boughtThisTurn = st.boughtThisTurn;
-            bonusRoll = st.bonusRoll;
-            gameOver = st.gameOver;
-            logs = st.logs || [];
-            lastDiceText = st.lastDiceText || '🎲 - + -';
-            seats = st.seats || seats;
-            document.getElementById('lobbyPanel').classList.add('hidden');
-            render();
+          if (data.seats) {
+            seats = data.seats;
+            if (seats[mySeat] && seats[mySeat].token !== myToken) {
+              stopCloudListeners();
+              netMode = 'solo';
+              roomCode = '';
+              document.getElementById('lobbyPanel').classList.remove('hidden');
+              document.getElementById('netStatus').textContent = '你已被房主移出房間。';
+              renderSeatsLobby();
+              return;
+            }
+            renderSeatsLobby();
           }
         }
       } catch (e) {}
@@ -863,6 +904,17 @@
         }
         seats = data.seats;
         let seatIdx = seats.findIndex(s => s.token === myToken);
+        if (seatIdx === -1 && nick && nick !== '朋友') {
+          seatIdx = seats.findIndex(s => !s.isAI && s.name === nick);
+          if (seatIdx !== -1) {
+            seats[seatIdx].token = myToken;
+            await fetch(roomUrl(`/seats/${seatIdx}/token`), {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(myToken)
+            });
+          }
+        }
         if (seatIdx === -1) {
           seatIdx = seats.findIndex((s, i) => i > 0 && s.isAI);
           if (seatIdx === -1) {
@@ -878,8 +930,26 @@
         }
         netMode = seatIdx === 0 ? 'host' : 'guest';
         mySeat = seatIdx;
-        document.getElementById('netStatus').textContent = `已加入房間 ${code}（玩家 ${mySeat + 1}），等待房主開局`;
-        renderSeatsLobby();
+        if (data.state) {
+          const st = data.state;
+          players = (st.players || []).map(p => ({ ...p, items: p.items || [] }));
+          owners = st.owners || {};
+          turn = st.turn;
+          rolledThisTurn = st.rolledThisTurn;
+          boughtThisTurn = st.boughtThisTurn;
+          bonusRoll = st.bonusRoll;
+          gameOver = st.gameOver;
+          logs = st.logs || [];
+          lastDiceText = st.lastDiceText || '🎲 - + -';
+          document.getElementById('lobbyPanel').classList.add('hidden');
+          render();
+          if (netMode === 'host' && !gameOver && players[turn] && players[turn].isAI && !rolledThisTurn) {
+            setTimeout(() => executeMove(), 500);
+          }
+        } else {
+          document.getElementById('netStatus').textContent = `已加入房間 ${code}（座位 ${mySeat + 1}），等待房主開局`;
+          renderSeatsLobby();
+        }
         startCloudSync();
         fetchRoomSnapshot();
       } catch (e) {
@@ -898,11 +968,20 @@
 
     window.onload = () => {
       startGame(false);
+      try {
+        const savedNick = localStorage.getItem('twgame_player_nick');
+        if (savedNick) document.getElementById('nickInput').value = savedNick;
+      } catch (e) {}
+      document.getElementById('nickInput').addEventListener('input', (e) => {
+        try { localStorage.setItem('twgame_player_nick', e.target.value.trim()); } catch (err) {}
+      });
       const r = new URLSearchParams(location.search).get('room');
       if (r) {
+        const code = r.toUpperCase();
         document.getElementById('lobbyPanel').classList.remove('hidden');
-        document.getElementById('joinCodeInput').value = r.toUpperCase();
-        joinRoom(r.toUpperCase());
+        document.getElementById('joinCodeInput').value = code;
+        document.getElementById('netStatus').textContent = `已帶入房號 ${code}，請先輸入你的名字後按「加入」！`;
+        document.getElementById('nickInput').focus();
       }
     };
   </script>
