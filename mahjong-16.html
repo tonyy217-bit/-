@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台灣 16 張麻將 — 單機／雲端連線對戰</title>
+  <title>台灣 16 張麻將 — 圖案牌面／雲端連線</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     body { font-family: "Inter", "Noto Sans TC", system-ui, sans-serif; user-select: none; }
@@ -11,7 +11,7 @@
     .tile-btn:hover:not(:disabled) { transform: translateY(-6px); }
   </style>
 </head>
-<body class="bg-emerald-950 text-slate-100 min-h-screen flex flex-col items-center py-4 px-3">
+<body class="bg-emerald-950 text-slate-100 min-h-screen flex flex-col items-center py-4 px-2 sm:px-3">
   <header class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-2 mb-3">
     <div>
       <h1 class="text-xl sm:text-2xl font-bold text-amber-300">台灣 16 張麻將</h1>
@@ -77,12 +77,12 @@
       </div>
     </div>
 
-    <section class="rounded-2xl bg-emerald-900/50 border border-emerald-700/60 p-3 min-h-[170px] flex flex-col justify-between">
+    <section class="rounded-2xl bg-emerald-900/50 border border-emerald-700/60 p-3 min-h-[175px] flex flex-col justify-between">
       <div class="flex items-center justify-between text-xs text-emerald-300 mb-2">
         <span>海底棄牌區</span>
         <span id="lastDiscardInfo" class="text-amber-300 font-semibold"></span>
       </div>
-      <div id="riverDiv" class="flex flex-wrap gap-1.5 items-start"></div>
+      <div id="riverDiv" class="flex flex-wrap gap-1 items-start"></div>
       <div id="resultBanner" class="hidden mt-3 p-3 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-100 text-sm font-semibold"></div>
     </section>
 
@@ -113,13 +113,12 @@
     let river = [];
     let turn = 0;
     let lastDiscard = null;
-    let pendingClaim = null; // { discarder, tile, optionsBySeat: { seat: [...] }, waitingSeats: [...] }
+    let pendingClaim = null;
     let gameOver = false;
     let resultMessage = '';
     let muted = false;
     let audioCtx = null;
 
-    // Cloud Multiplayer
     let netMode = 'solo';
     let mySeat = 0;
     let roomCode = '';
@@ -167,14 +166,71 @@
       return F_NAMES[n];
     }
 
-    function tileColor(t) {
-      if (t[0] === 'm') return 'text-rose-700';
-      if (t[0] === 'p') return 'text-blue-700';
-      if (t[0] === 's') return 'text-emerald-700';
-      if (t === 'z5') return 'text-rose-700';
-      if (t === 'z6') return 'text-emerald-700';
-      if (t[0] === 'f') return 'text-pink-600';
-      return 'text-slate-900';
+    // Authentic SVG artwork for Mahjong tiles (viewBox 0 0 40 56)
+    function tileSVG(t) {
+      const type = t[0], n = Number(t.slice(1));
+      if (type === 'm') {
+        return `<svg viewBox="0 0 40 56" class="w-full h-full">
+          <text x="20" y="22" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b">${NUM_CN[n]}</text>
+          <text x="20" y="45" text-anchor="middle" font-size="17" font-weight="900" fill="#b91c1c">萬</text>
+        </svg>`;
+      }
+      if (type === 'p') {
+        const dot = (x, y, r, col) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#fff" stroke-width="1"/><circle cx="${x}" cy="${y}" r="${r*0.38}" fill="none" stroke="#fff" stroke-width="1"/>`;
+        let inner = '';
+        if (n === 1) {
+          inner = `<circle cx="20" cy="28" r="13" fill="#15803d" stroke="#dc2626" stroke-width="2"/><circle cx="20" cy="28" r="7" fill="#dc2626" stroke="#fff" stroke-width="1.2"/><circle cx="20" cy="28" r="2.5" fill="#fef08a"/>`;
+        } else {
+          const layouts = {
+            2: [[20,16,'#15803d'],[20,40,'#1d4ed8']],
+            3: [[11,13,'#1d4ed8'],[20,28,'#dc2626'],[29,43,'#15803d']],
+            4: [[12,16,'#1d4ed8'],[28,16,'#15803d'],[12,40,'#15803d'],[28,40,'#1d4ed8']],
+            5: [[11,14,'#1d4ed8'],[29,14,'#15803d'],[20,28,'#dc2626'],[11,42,'#15803d'],[29,42,'#1d4ed8']],
+            6: [[12,13,'#15803d'],[28,13,'#15803d'],[12,29,'#dc2626'],[28,29,'#dc2626'],[12,43,'#dc2626'],[28,43,'#dc2626']],
+            7: [[10,12,'#15803d'],[20,16,'#15803d'],[30,20,'#15803d'],[12,31,'#dc2626'],[28,31,'#dc2626'],[12,44,'#dc2626'],[28,44,'#dc2626']],
+            8: [[12,11,'#1d4ed8'],[28,11,'#1d4ed8'],[12,22,'#1d4ed8'],[28,22,'#1d4ed8'],[12,34,'#1d4ed8'],[28,34,'#1d4ed8'],[12,45,'#1d4ed8'],[28,45,'#1d4ed8']],
+            9: [[10,12,'#15803d'],[20,12,'#15803d'],[30,12,'#15803d'],[10,28,'#dc2626'],[20,28,'#dc2626'],[30,28,'#dc2626'],[10,44,'#1d4ed8'],[20,44,'#1d4ed8'],[30,44,'#1d4ed8']]
+          };
+          const r = n >= 8 ? 4.3 : (n >= 6 ? 4.8 : 5.5);
+          inner = layouts[n].map(([x, y, c]) => dot(x, y, r, c)).join('');
+        }
+        return `<svg viewBox="0 0 40 56" class="w-full h-full">${inner}</svg>`;
+      }
+      if (type === 's') {
+        if (n === 1) {
+          // 1 Bamboo Bird Icon
+          return `<svg viewBox="0 0 40 56" class="w-full h-full">
+            <path d="M20 12 C25 12 28 16 26 21 C29 24 30 31 24 37 L27 46 L21 41 L17 47 L17 38 C11 35 10 26 14 21 C12 16 15 12 20 12 Z" fill="#15803d"/>
+            <circle cx="22" cy="17" r="1.8" fill="#fff"/>
+            <path d="M26 17 L32 15 L27 20 Z" fill="#dc2626"/>
+            <path d="M14 27 Q20 24 25 29" stroke="#fef08a" stroke-width="2" fill="none"/>
+          </svg>`;
+        }
+        const stick = (x, y, h, col) => `<rect x="${x-2}" y="${y}" width="4" height="${h}" rx="1.8" fill="${col}"/><line x1="${x-2.4}" y1="${y+h/2}" x2="${x+2.4}" y2="${y+h/2}" stroke="#fef9c3" stroke-width="1.2"/>`;
+        const rows = {
+          2: [[20,10,16,'#15803d'],[20,30,16,'#15803d']],
+          3: [[20,10,15,'#15803d'],[12,30,16,'#15803d'],[28,30,16,'#15803d']],
+          4: [[12,10,16,'#1d4ed8'],[28,10,16,'#15803d'],[12,30,16,'#15803d'],[28,30,16,'#1d4ed8']],
+          5: [[11,10,15,'#15803d'],[29,10,15,'#1d4ed8'],[20,20,16,'#dc2626'],[11,31,15,'#1d4ed8'],[29,31,15,'#15803d']],
+          6: [[11,10,16,'#15803d'],[20,10,16,'#15803d'],[29,10,16,'#15803d'],[11,30,16,'#15803d'],[20,30,16,'#15803d'],[29,30,16,'#15803d']],
+          7: [[20,6,12,'#dc2626'],[11,21,13,'#15803d'],[20,21,13,'#1d4ed8'],[29,21,13,'#15803d'],[11,37,13,'#15803d'],[20,37,13,'#1d4ed8'],[29,37,13,'#15803d']],
+          8: [[10,10,14,'#15803d'],[17,10,14,'#15803d'],[23,10,14,'#15803d'],[30,10,14,'#15803d'],[10,32,14,'#15803d'],[17,32,14,'#15803d'],[23,32,14,'#15803d'],[30,32,14,'#15803d']],
+          9: [[10,8,12,'#dc2626'],[20,8,12,'#15803d'],[30,8,12,'#1d4ed8'],[10,22,12,'#dc2626'],[20,22,12,'#15803d'],[30,22,12,'#1d4ed8'],[10,36,12,'#dc2626'],[20,36,12,'#15803d'],[30,36,12,'#1d4ed8']]
+        };
+        return `<svg viewBox="0 0 40 56" class="w-full h-full">${rows[n].map(([x,y,h,c]) => stick(x,y,h,c)).join('')}</svg>`;
+      }
+      if (type === 'z') {
+        if (n === 7) {
+          return `<svg viewBox="0 0 40 56" class="w-full h-full"><rect x="7" y="9" width="26" height="38" rx="3" fill="none" stroke="#1d4ed8" stroke-width="3"/></svg>`;
+        }
+        const col = n === 5 ? '#b91c1c' : (n === 6 ? '#15803d' : '#1e293b');
+        return `<svg viewBox="0 0 40 56" class="w-full h-full"><text x="20" y="36" text-anchor="middle" font-size="24" font-weight="900" fill="${col}">${Z_NAMES[n]}</text></svg>`;
+      }
+      // Flower
+      return `<svg viewBox="0 0 40 56" class="w-full h-full">
+        <text x="8" y="13" font-size="9" font-weight="bold" fill="#db2777">${n}</text>
+        <text x="20" y="36" text-anchor="middle" font-size="20" font-weight="900" fill="#be185d">${F_NAMES[n]}</text>
+      </svg>`;
     }
 
     function sortKey(t) {
@@ -253,9 +309,7 @@
       return null;
     }
 
-    function roomUrl(path = '') {
-      return `${DB_URL}/rooms/mj_${roomCode}${path}.json`;
-    }
+    function roomUrl(path = '') { return `${DB_URL}/rooms/mj_${roomCode}${path}.json`; }
 
     async function syncStateToCloud() {
       if (netMode !== 'host') return;
@@ -264,19 +318,10 @@
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            hands,
-            counts: hands.map(h => h.length),
-            melds,
-            flowers,
-            river,
-            wallCount: wall.length,
-            turn,
-            lastDiscard,
+            hands, counts: hands.map(h => h.length), melds, flowers, river,
+            wallCount: wall.length, turn, lastDiscard,
             optionsBySeat: pendingClaim ? pendingClaim.optionsBySeat : {},
-            gameOver,
-            resultMessage,
-            seats,
-            updatedAt: Date.now()
+            gameOver, resultMessage, seats, updatedAt: Date.now()
           })
         });
       } catch (e) {}
@@ -295,15 +340,8 @@
         ];
       }
       wall = buildWall();
-      hands = [[],[],[],[]];
-      melds = [[],[],[],[]];
-      flowers = [[],[],[],[]];
-      river = [];
-      lastDiscard = null;
-      pendingClaim = null;
-      gameOver = false;
-      resultMessage = '';
-
+      hands = [[],[],[],[]]; melds = [[],[],[],[]]; flowers = [[],[],[],[]];
+      river = []; lastDiscard = null; pendingClaim = null; gameOver = false; resultMessage = '';
       for (let i = 0; i < 16; i++) for (let p = 0; p < 4; p++) {
         const t = drawFromWall(p);
         if (t) hands[p].push(t);
@@ -338,18 +376,12 @@
 
     function computeClaimOptions(seat, discarder, tile) {
       const opts = [];
-      if (canWin([...hands[seat], tile])) {
-        opts.push({ action: 'HU', label: `胡 ${tileLabel(tile)}`, cls: 'bg-rose-600 text-white font-bold' });
-      }
-      if (hands[seat].filter(x => x === tile).length >= 2) {
-        opts.push({ action: 'PONG', label: `碰 ${tileLabel(tile)}`, cls: 'bg-amber-500 text-slate-950 font-bold' });
-      }
+      if (canWin([...hands[seat], tile])) opts.push({ action: 'HU', label: `胡 ${tileLabel(tile)}`, cls: 'bg-rose-600 text-white font-bold' });
+      if (hands[seat].filter(x => x === tile).length >= 2) opts.push({ action: 'PONG', label: `碰 ${tileLabel(tile)}`, cls: 'bg-amber-500 text-slate-950 font-bold' });
       if ((discarder + 1) % 4 === seat && 'mps'.includes(tile[0])) {
         const s = tile[0], n = Number(tile.slice(1));
         const combos = [[n-2,n-1],[n-1,n+1],[n+1,n+2]].filter(([a,b]) => a>=1 && b<=9 && hands[seat].includes(s+a) && hands[seat].includes(s+b));
-        for (const [a, b] of combos) {
-          opts.push({ action: 'CHOW', t1: s+a, t2: s+b, label: `吃 ${tileLabel(s+a)}·${tileLabel(s+b)}`, cls: 'bg-sky-500 text-white font-semibold' });
-        }
+        for (const [a, b] of combos) opts.push({ action: 'CHOW', t1: s+a, t2: s+b, label: `吃 ${tileLabel(s+a)}·${tileLabel(s+b)}`, cls: 'bg-sky-500 text-white font-semibold' });
       }
       return opts;
     }
@@ -359,24 +391,16 @@
       lastDiscard = { player: p, tile };
       playTone(460, 0.05);
 
-      const optionsBySeat = {};
-      const waitingSeats = [];
+      const optionsBySeat = {}, waitingSeats = [];
       for (let s = 0; s < 4; s++) {
         if (s === p || seats[s].isAI) continue;
         const opts = computeClaimOptions(s, p, tile);
-        if (opts.length > 0) {
-          optionsBySeat[s] = opts;
-          waitingSeats.push(s);
-        }
+        if (opts.length > 0) { optionsBySeat[s] = opts; waitingSeats.push(s); }
       }
-
       if (waitingSeats.length > 0) {
         pendingClaim = { discarder: p, tile, optionsBySeat, waitingSeats };
-        syncStateToCloud();
-        render();
-        return;
+        syncStateToCloud(); render(); return;
       }
-
       pendingClaim = null;
       beginTurn((p + 1) % 4);
     }
@@ -387,43 +411,23 @@
       if (cmd.action === 'PASS') {
         pendingClaim.waitingSeats = pendingClaim.waitingSeats.filter(x => x !== seat);
         delete pendingClaim.optionsBySeat[seat];
-        if (pendingClaim.waitingSeats.length === 0) {
-          pendingClaim = null;
-          beginTurn((discarder + 1) % 4);
-        } else {
-          syncStateToCloud();
-          render();
-        }
+        if (pendingClaim.waitingSeats.length === 0) { pendingClaim = null; beginTurn((discarder + 1) % 4); }
+        else { syncStateToCloud(); render(); }
         return;
       }
-      if (cmd.action === 'HU') {
-        pendingClaim = null;
-        hands[seat].push(tile);
-        declareWin(seat, false);
-        return;
-      }
+      if (cmd.action === 'HU') { pendingClaim = null; hands[seat].push(tile); declareWin(seat, false); return; }
       if (cmd.action === 'PONG') {
-        pendingClaim = null;
-        let rem = 0;
+        pendingClaim = null; let rem = 0;
         hands[seat] = hands[seat].filter(x => { if (x === tile && rem < 2) { rem++; return false; } return true; });
         melds[seat].push({ type: 'pong', tiles: [tile, tile, tile] });
-        river.pop();
-        turn = seat;
-        playTone(620, 0.09);
-        syncStateToCloud();
-        render();
-        return;
+        river.pop(); turn = seat; playTone(620, 0.09); syncStateToCloud(); render(); return;
       }
       if (cmd.action === 'CHOW') {
         pendingClaim = null;
         hands[seat].splice(hands[seat].indexOf(cmd.t1), 1);
         hands[seat].splice(hands[seat].indexOf(cmd.t2), 1);
         melds[seat].push({ type: 'chow', tiles: [cmd.t1, tile, cmd.t2].sort((a,b) => sortKey(a) - sortKey(b)) });
-        river.pop();
-        turn = seat;
-        playTone(580, 0.09);
-        syncStateToCloud();
-        render();
+        river.pop(); turn = seat; playTone(580, 0.09); syncStateToCloud(); render();
       }
     }
 
@@ -434,45 +438,32 @@
     }
 
     function endGame(msg) {
-      gameOver = true;
-      pendingClaim = null;
-      resultMessage = msg;
-      syncStateToCloud();
-      render();
+      gameOver = true; pendingClaim = null; resultMessage = msg;
+      syncStateToCloud(); render();
     }
 
     async function sendMyAction(msg) {
       if (netMode === 'guest') {
         try {
           await fetch(roomUrl('/actions'), {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ seat: mySeat, token: myToken, ...msg })
           });
         } catch (e) {}
       } else if (msg.type === 'DISCARD') {
         const idx = hands[mySeat].indexOf(msg.tile);
-        if (idx !== -1) {
-          hands[mySeat].splice(idx, 1);
-          sortHand(hands[mySeat]);
-          handleDiscard(mySeat, msg.tile);
-        }
-      } else if (msg.type === 'ZIMO') {
-        declareWin(mySeat, true);
-      } else if (msg.type === 'CLAIM') {
-        resolveClaim(mySeat, msg.cmd);
-      }
+        if (idx !== -1) { hands[mySeat].splice(idx, 1); sortHand(hands[mySeat]); handleDiscard(mySeat, msg.tile); }
+      } else if (msg.type === 'ZIMO') declareWin(mySeat, true);
+      else if (msg.type === 'CLAIM') resolveClaim(mySeat, msg.cmd);
     }
 
     function makeTileEl(t, clickable = false) {
       const el = document.createElement('button');
-      el.className = `tile-btn w-10 sm:w-11 h-14 sm:h-16 rounded-lg bg-amber-50 border-2 border-amber-200 shadow flex items-center justify-center font-bold text-sm sm:text-base ${tileColor(t)}`;
-      el.textContent = tileLabel(t);
-      if (clickable) {
-        el.addEventListener('click', () => sendMyAction({ type: 'DISCARD', tile: t }));
-      } else {
-        el.disabled = true;
-      }
+      el.className = 'tile-btn w-10 sm:w-12 h-14 sm:h-[68px] rounded-lg bg-amber-50 border-2 border-amber-200 shadow-md p-0.5 flex items-center justify-center';
+      el.innerHTML = tileSVG(t);
+      el.title = tileLabel(t);
+      if (clickable) el.addEventListener('click', () => sendMyAction({ type: 'DISCARD', tile: t }));
+      else el.disabled = true;
       return el;
     }
 
@@ -490,11 +481,8 @@
     function render() {
       renderSeatsLobby();
       const st = netMode === 'guest' && guestState ? guestState : {
-        hand: hands[mySeat],
-        counts: hands.map(h => h.length),
-        melds, flowers, river,
-        wallCount: wall.length,
-        turn, lastDiscard,
+        hand: hands[mySeat], counts: hands.map(h => h.length), melds, flowers, river,
+        wallCount: wall.length, turn, lastDiscard,
         myClaims: pendingClaim ? (pendingClaim.optionsBySeat[mySeat] || []) : [],
         gameOver, resultMessage, seats
       };
@@ -516,19 +504,16 @@
       (st.river || []).forEach((item, idx) => {
         const el = document.createElement('span');
         const isLast = idx === st.river.length - 1;
-        el.className = `px-1.5 py-1 rounded bg-amber-50 text-xs font-bold border ${isLast ? 'border-amber-400 ring-2 ring-amber-400' : 'border-amber-200'} ${tileColor(item.tile)}`;
-        el.textContent = tileLabel(item.tile);
+        el.className = `inline-flex items-center justify-center w-7 sm:w-8 h-10 sm:h-11 rounded bg-amber-50 p-0.5 border ${isLast ? 'border-amber-400 ring-2 ring-amber-400' : 'border-amber-200'}`;
+        el.innerHTML = tileSVG(item.tile);
+        el.title = tileLabel(item.tile);
         riverDiv.appendChild(el);
       });
       document.getElementById('lastDiscardInfo').textContent = st.lastDiscard ? `最新棄牌：${tileLabel(st.lastDiscard.tile)}` : '';
 
       const rb = document.getElementById('resultBanner');
-      if (st.gameOver && st.resultMessage) {
-        rb.textContent = st.resultMessage;
-        rb.classList.remove('hidden');
-      } else {
-        rb.classList.add('hidden');
-      }
+      if (st.gameOver && st.resultMessage) { rb.textContent = st.resultMessage; rb.classList.remove('hidden'); }
+      else rb.classList.add('hidden');
 
       const myF = (st.flowers && st.flowers[mySeat]) || [];
       const myM = (st.melds && st.melds[mySeat]) || [];
@@ -577,20 +562,14 @@
       else document.getElementById('statusMsg').textContent = `等待 ${st.seats[st.turn].name} 出牌…`;
     }
 
-    document.getElementById('newBtn').addEventListener('click', () => {
-      if (netMode === 'host') startDeal(true);
-      else startDeal(false);
-    });
-    document.getElementById('muteBtn').addEventListener('click', (e) => {
-      muted = !muted; e.target.textContent = `音效：${muted ? '關' : '開'}`;
-    });
+    document.getElementById('newBtn').addEventListener('click', () => { if (netMode === 'host') startDeal(true); else startDeal(false); });
+    document.getElementById('muteBtn').addEventListener('click', (e) => { muted = !muted; e.target.textContent = `音效：${muted ? '關' : '開'}`; });
     document.getElementById('multiBtn').addEventListener('click', () => document.getElementById('lobbyPanel').classList.toggle('hidden'));
     document.getElementById('closeLobbyBtn').addEventListener('click', () => document.getElementById('lobbyPanel').classList.add('hidden'));
 
     function randomCode() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let s = '';
-      for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+      let s = ''; for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
       return s;
     }
 
@@ -616,13 +595,8 @@
               fetch(roomUrl(`/actions/${aid}`), { method: 'DELETE' }).catch(() => {});
               if (!act) continue;
               if (act.type === 'DISCARD' && act.seat === turn && !pendingClaim) {
-                const s = act.seat;
-                const idx = hands[s].indexOf(act.tile);
-                if (idx !== -1 && hands[s].length % 3 === 2) {
-                  hands[s].splice(idx, 1);
-                  sortHand(hands[s]);
-                  handleDiscard(s, act.tile);
-                }
+                const s = act.seat, idx = hands[s].indexOf(act.tile);
+                if (idx !== -1 && hands[s].length % 3 === 2) { hands[s].splice(idx, 1); sortHand(hands[s]); handleDiscard(s, act.tile); }
               } else if (act.type === 'ZIMO' && act.seat === turn && canWin(hands[act.seat])) {
                 declareWin(act.seat, true);
               } else if (act.type === 'CLAIM') {
@@ -641,12 +615,9 @@
               flowers: st.flowers || [[],[],[],[]],
               river: st.river || [],
               wallCount: st.wallCount || 0,
-              turn: st.turn,
-              lastDiscard: st.lastDiscard || null,
+              turn: st.turn, lastDiscard: st.lastDiscard || null,
               myClaims: (st.optionsBySeat && st.optionsBySeat[mySeat]) ? st.optionsBySeat[mySeat] : [],
-              gameOver: st.gameOver,
-              resultMessage: st.resultMessage || '',
-              seats: st.seats || seats
+              gameOver: st.gameOver, resultMessage: st.resultMessage || '', seats: st.seats || seats
             };
             seats = guestState.seats;
             document.getElementById('lobbyPanel').classList.add('hidden');
@@ -669,10 +640,7 @@
     document.getElementById('hostBtn').addEventListener('click', async () => {
       const code = randomCode();
       const nick = document.getElementById('nickInput').value.trim() || '莊家(房主)';
-      roomCode = code;
-      netMode = 'host';
-      mySeat = 0;
-      processedActions.clear();
+      roomCode = code; netMode = 'host'; mySeat = 0; processedActions.clear();
       seats = [
         { isAI: false, name: nick, token: myToken },
         { isAI: true, name: '電腦 南家', token: '' },
@@ -682,37 +650,27 @@
       document.getElementById('netStatus').textContent = '正在建立雲端麻將房…';
       try {
         const res = await fetch(roomUrl(), {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ seats, createdAt: Date.now() })
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         document.getElementById('roomCodeText').textContent = code;
         document.getElementById('hostInfo').classList.remove('hidden');
         document.getElementById('netStatus').textContent = '雲端麻將房已建立，可邀請牌友！';
-        renderSeatsLobby();
-        startCloudSync();
-      } catch (e) {
-        document.getElementById('netStatus').textContent = '建立房間失敗，請檢查網路連線。';
-      }
+        renderSeatsLobby(); startCloudSync();
+      } catch (e) { document.getElementById('netStatus').textContent = '建立房間失敗，請檢查網路連線。'; }
     });
 
     document.getElementById('startMultiBtn').addEventListener('click', () => {
-      if (netMode === 'host') {
-        startDeal(true);
-        document.getElementById('lobbyPanel').classList.add('hidden');
-      }
+      if (netMode === 'host') { startDeal(true); document.getElementById('lobbyPanel').classList.add('hidden'); }
     });
 
     document.getElementById('copyLinkBtn').addEventListener('click', () => {
       const url = `${location.origin}${location.pathname}?room=${roomCode}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => {
-          document.getElementById('netStatus').textContent = '已複製邀請連結，貼給牌友即可上桌！';
-        }).catch(() => {});
+        navigator.clipboard.writeText(url).then(() => { document.getElementById('netStatus').textContent = '已複製邀請連結！'; }).catch(() => {});
       } else {
-        const ta = document.createElement('textarea');
-        ta.value = url; document.body.appendChild(ta); ta.select();
+        const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select();
         document.execCommand('copy'); document.body.removeChild(ta);
         document.getElementById('netStatus').textContent = '已複製邀請連結！';
       }
@@ -725,34 +683,20 @@
       try {
         const res = await fetch(roomUrl());
         const data = await res.json();
-        if (!data || !data.seats) {
-          document.getElementById('netStatus').textContent = `找不到房間 ${code}，請確認房號。`;
-          return;
-        }
+        if (!data || !data.seats) { document.getElementById('netStatus').textContent = `找不到房間 ${code}。`; return; }
         seats = data.seats;
         let seatIdx = seats.findIndex(s => s.token === myToken);
         if (seatIdx === -1) {
           seatIdx = seats.findIndex((s, i) => i > 0 && s.isAI);
-          if (seatIdx === -1) {
-            document.getElementById('netStatus').textContent = '牌桌已滿！';
-            return;
-          }
+          if (seatIdx === -1) { document.getElementById('netStatus').textContent = '牌桌已滿！'; return; }
           seats[seatIdx] = { isAI: false, name: nick, token: myToken };
-          await fetch(roomUrl(`/seats/${seatIdx}`), {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(seats[seatIdx])
-          });
+          await fetch(roomUrl(`/seats/${seatIdx}`), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(seats[seatIdx]) });
         }
         netMode = seatIdx === 0 ? 'host' : 'guest';
         mySeat = seatIdx;
         document.getElementById('netStatus').textContent = `已入座（座位 ${mySeat + 1}），等待莊家開局`;
-        renderSeatsLobby();
-        startCloudSync();
-        fetchRoomSnapshot();
-      } catch (e) {
-        document.getElementById('netStatus').textContent = '連線失敗，請稍後重試。';
-      }
+        renderSeatsLobby(); startCloudSync(); fetchRoomSnapshot();
+      } catch (e) { document.getElementById('netStatus').textContent = '連線失敗，請稍後重試。'; }
     }
 
     document.getElementById('joinBtn').addEventListener('click', () => {
@@ -760,9 +704,7 @@
       if (code.length >= 4) joinRoom(code);
     });
 
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && roomCode) fetchRoomSnapshot();
-    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && roomCode) fetchRoomSnapshot(); });
 
     window.onload = () => {
       startDeal(false);

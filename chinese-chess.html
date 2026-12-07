@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>中國象棋 — 進階 AI 對戰／雙人對弈</title>
+  <title>中國象棋 — 進階 AI／雙人／雲端對戰</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     body { font-family: "Inter", "Noto Sans TC", system-ui, sans-serif; user-select: none; }
@@ -17,20 +17,47 @@
       <p id="statusText" class="text-xs sm:text-sm text-stone-300 mt-0.5">紅方先手</p>
     </div>
     <div class="flex flex-wrap items-center gap-2">
-      <select id="modeSelect" class="bg-stone-800 border border-stone-700 text-stone-100 text-xs sm:text-sm rounded-lg px-2.5 py-1.5">
-        <option value="ai">人機對戰（你執紅）</option>
-        <option value="pvp">雙人對弈（同機）</option>
+      <button id="multiBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs sm:text-sm">真人對戰</button>
+      <select id="modeSelect" class="bg-stone-800 border border-stone-700 text-stone-100 text-xs sm:text-sm rounded-lg px-2 py-1.5">
+        <option value="ai">人機對戰</option>
+        <option value="pvp">同機雙人</option>
       </select>
-      <select id="diffSelect" class="bg-stone-800 border border-amber-600/60 text-amber-200 text-xs sm:text-sm rounded-lg px-2.5 py-1.5">
-        <option value="easy">難度：初級</option>
-        <option value="medium">難度：中級</option>
-        <option value="hard" selected>難度：高階（強化引擎）</option>
+      <select id="diffSelect" class="bg-stone-800 border border-amber-600/60 text-amber-200 text-xs sm:text-sm rounded-lg px-2 py-1.5">
+        <option value="easy">初級</option>
+        <option value="medium">中級</option>
+        <option value="hard" selected>高階</option>
       </select>
-      <button id="undoBtn" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs sm:text-sm">悔棋</button>
+      <button id="undoBtn" class="px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs sm:text-sm">悔棋</button>
       <button id="resetBtn" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-stone-950 font-semibold text-xs sm:text-sm">新局</button>
       <button id="muteBtn" class="px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs sm:text-sm">音效：開</button>
     </div>
   </header>
+
+  <!-- Firebase Cloud Lobby -->
+  <section id="lobbyPanel" class="hidden w-full max-w-2xl mb-3 rounded-2xl bg-stone-950/95 border border-sky-500/40 p-4 shadow-xl">
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <h2 class="text-sm font-bold text-sky-300">雲端象棋對弈廳（紅方開房先手｜黑方加入後手）</h2>
+      <button id="closeLobbyBtn" class="text-xs text-stone-400 hover:text-white px-2 py-1 rounded bg-stone-800">收起</button>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="rounded-xl bg-stone-900 p-3 space-y-2">
+        <div class="text-xs text-stone-300 font-semibold">1. 建立對弈房（執紅）</div>
+        <button id="hostBtn" class="w-full px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-600 text-white text-xs font-semibold">建立象棋房</button>
+        <div id="hostInfo" class="hidden text-xs text-emerald-300 space-y-1.5">
+          <div>房號：<span id="roomCodeText" class="font-mono font-bold text-amber-300 text-sm"></span></div>
+          <button id="copyLinkBtn" class="px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white text-xs">複製對戰連結</button>
+        </div>
+      </div>
+      <div class="rounded-xl bg-stone-900 p-3 space-y-2">
+        <div class="text-xs text-stone-300 font-semibold">2. 加入對弈房（執黑）</div>
+        <div class="flex gap-2">
+          <input id="joinCodeInput" type="text" maxlength="8" placeholder="輸入 6 碼房號" class="flex-1 uppercase bg-stone-950 border border-stone-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono" />
+          <button id="joinBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">加入</button>
+        </div>
+        <div id="netStatus" class="text-xs text-stone-400">目前為單機模式</div>
+      </div>
+    </div>
+  </section>
 
   <main class="w-full max-w-2xl flex flex-col items-center">
     <div id="boardWrap" class="w-full max-w-[520px] bg-amber-950/60 p-2 sm:p-3 rounded-2xl border border-amber-800/60 shadow-2xl">
@@ -40,6 +67,7 @@
   </main>
 
   <script>
+    const DB_URL = 'https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app';
     const ROWS = 10, COLS = 9;
     const RED = 1, BLACK = -1;
     const NAMES = {
@@ -48,7 +76,6 @@
     };
     const VALUES = { k: 10000, r: 900, c: 460, h: 410, e: 200, a: 200, p: 100 };
 
-    // Piece-Square Tables (from RED's perspective: row 0 is top/enemy, row 9 is bottom/own)
     const PST = {
       r: [
         [206,208,207,213,214,213,207,208,206],
@@ -111,6 +138,24 @@
     let aiThinking = false;
     let audioCtx = null;
 
+    // Cloud Multiplayer
+    let onlineSide = 0; // 0 = offline, RED = host, BLACK = guest
+    let roomCode = '';
+    let myToken = '';
+    let pollTimer = null;
+    let sseSource = null;
+    let moveCount = 0;
+
+    try {
+      myToken = localStorage.getItem('twgame_player_token');
+      if (!myToken) {
+        myToken = 'p_' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('twgame_player_token', myToken);
+      }
+    } catch (e) {
+      myToken = 'p_' + Math.random().toString(36).slice(2, 10);
+    }
+
     const canvas = document.getElementById('boardCanvas');
     const ctx = canvas.getContext('2d');
     const statusText = document.getElementById('statusText');
@@ -131,7 +176,26 @@
       } catch (e) {}
     }
 
-    function initBoard() {
+    function roomUrl(path = '') { return `${DB_URL}/rooms/cc_${roomCode}${path}.json`; }
+
+    function stopCloud() {
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      if (sseSource) { sseSource.close(); sseSource = null; }
+    }
+
+    async function syncBoardToCloud() {
+      if (!onlineSide || !roomCode) return;
+      try {
+        await fetch(roomUrl('/state'), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ board, turn, lastMove, gameOver, moveCount, updatedAt: Date.now() })
+        });
+      } catch (e) {}
+    }
+
+    function initBoard(keepOnline = false) {
+      if (!keepOnline) { stopCloud(); onlineSide = 0; roomCode = ''; }
       const setup = [
         ['r','h','e','a','k','a','e','h','r'],
         [null,null,null,null,null,null,null,null,null],
@@ -145,37 +209,24 @@
         ['R','H','E','A','K','A','E','H','R']
       ];
       board = setup.map(r => r.slice());
-      turn = RED;
-      selected = null;
-      legalMovesForSelected = [];
-      history = [];
-      lastMove = null;
-      gameOver = false;
-      aiThinking = false;
+      turn = RED; selected = null; legalMovesForSelected = [];
+      history = []; lastMove = null; gameOver = false; aiThinking = false; moveCount = 0;
       banner.classList.add('hidden');
-      diffSelect.classList.toggle('hidden', modeSelect.value !== 'ai');
+      diffSelect.classList.toggle('hidden', onlineSide !== 0 || modeSelect.value !== 'ai');
+      modeSelect.classList.toggle('hidden', onlineSide !== 0);
+      if (keepOnline) syncBoardToCloud();
       updateStatus();
       drawBoard();
     }
 
-    function sideOf(piece) {
-      if (!piece) return 0;
-      return piece === piece.toUpperCase() ? RED : BLACK;
-    }
-
+    function sideOf(piece) { return !piece ? 0 : (piece === piece.toUpperCase() ? RED : BLACK); }
     function inBounds(r, c) { return r >= 0 && r < ROWS && c >= 0 && c < COLS; }
     function cloneBoard(b) { return b.map(r => r.slice()); }
 
     function getPseudoMoves(b, r, c) {
-      const p = b[r][c];
-      if (!p) return [];
-      const side = sideOf(p);
-      const t = p.toLowerCase();
-      const moves = [];
-      const add = (nr, nc) => {
-        if (!inBounds(nr, nc)) return;
-        if (sideOf(b[nr][nc]) !== side) moves.push([nr, nc]);
-      };
+      const p = b[r][c]; if (!p) return [];
+      const side = sideOf(p), t = p.toLowerCase(), moves = [];
+      const add = (nr, nc) => { if (inBounds(nr, nc) && sideOf(b[nr][nc]) !== side) moves.push([nr, nc]); };
 
       if (t === 'k') {
         const minR = side === RED ? 7 : 0, maxR = side === RED ? 9 : 2;
@@ -185,10 +236,7 @@
         }
         const step = side === RED ? -1 : 1;
         for (let nr = r + step; inBounds(nr, c); nr += step) {
-          if (b[nr][c]) {
-            if (b[nr][c].toLowerCase() === 'k') moves.push([nr, c]);
-            break;
-          }
+          if (b[nr][c]) { if (b[nr][c].toLowerCase() === 'k') moves.push([nr, c]); break; }
         }
       } else if (t === 'a') {
         const minR = side === RED ? 7 : 0, maxR = side === RED ? 9 : 2;
@@ -198,21 +246,15 @@
         }
       } else if (t === 'e') {
         for (const [dr, dc] of [[2,2],[2,-2],[-2,2],[-2,-2]]) {
-          const nr = r + dr, nc = c + dc;
-          const er = r + dr / 2, ec = c + dc / 2;
+          const nr = r + dr, nc = c + dc, er = r + dr / 2, ec = c + dc / 2;
           if (!inBounds(nr, nc)) continue;
           if (side === RED && nr < 5) continue;
           if (side === BLACK && nr > 4) continue;
           if (!b[er][ec]) add(nr, nc);
         }
       } else if (t === 'h') {
-        const dirs = [
-          [-2,-1,-1,0], [-2,1,-1,0], [2,-1,1,0], [2,1,1,0],
-          [-1,-2,0,-1], [1,-2,0,-1], [-1,2,0,1], [1,2,0,1]
-        ];
-        for (const [dr, dc, lr, lc] of dirs) {
-          if (inBounds(r + lr, c + lc) && !b[r + lr][c + lc]) add(r + dr, c + dc);
-        }
+        const dirs = [[-2,-1,-1,0],[-2,1,-1,0],[2,-1,1,0],[2,1,1,0],[-1,-2,0,-1],[1,-2,0,-1],[-1,2,0,1],[1,2,0,1]];
+        for (const [dr, dc, lr, lc] of dirs) if (inBounds(r + lr, c + lc) && !b[r + lr][c + lc]) add(r + dr, c + dc);
       } else if (t === 'r') {
         for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
           let nr = r + dr, nc = c + dc;
@@ -226,31 +268,22 @@
         for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
           let nr = r + dr, nc = c + dc, jumped = false;
           while (inBounds(nr, nc)) {
-            if (!jumped) {
-              if (!b[nr][nc]) moves.push([nr, nc]);
-              else jumped = true;
-            } else if (b[nr][nc]) {
-              if (sideOf(b[nr][nc]) !== side) moves.push([nr, nc]);
-              break;
-            }
+            if (!jumped) { if (!b[nr][nc]) moves.push([nr, nc]); else jumped = true; }
+            else if (b[nr][nc]) { if (sideOf(b[nr][nc]) !== side) moves.push([nr, nc]); break; }
             nr += dr; nc += dc;
           }
         }
       } else if (t === 'p') {
         const fwd = side === RED ? -1 : 1;
         add(r + fwd, c);
-        if (side === RED ? r <= 4 : r >= 5) {
-          add(r, c - 1); add(r, c + 1);
-        }
+        if (side === RED ? r <= 4 : r >= 5) { add(r, c - 1); add(r, c + 1); }
       }
       return moves;
     }
 
     function findKing(b, side) {
       const target = side === RED ? 'K' : 'k';
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) if (b[r][c] === target) return [r, c];
-      }
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (b[r][c] === target) return [r, c];
       return null;
     }
 
@@ -262,9 +295,7 @@
         for (let c = 0; c < COLS; c++) {
           if (sideOf(b[r][c]) === -side) {
             const pm = getPseudoMoves(b, r, c);
-            for (let i = 0; i < pm.length; i++) {
-              if (pm[i][0] === kr && pm[i][1] === kc) return true;
-            }
+            for (let i = 0; i < pm.length; i++) if (pm[i][0] === kr && pm[i][1] === kc) return true;
           }
         }
       }
@@ -272,12 +303,9 @@
     }
 
     function getLegalMoves(b, r, c) {
-      const side = sideOf(b[r][c]);
-      if (!side) return [];
-      const pm = getPseudoMoves(b, r, c);
-      return pm.filter(([nr, nc]) => {
-        const cap = b[nr][nc];
-        b[nr][nc] = b[r][c]; b[r][c] = null;
+      const side = sideOf(b[r][c]); if (!side) return [];
+      return getPseudoMoves(b, r, c).filter(([nr, nc]) => {
+        const cap = b[nr][nc]; b[nr][nc] = b[r][c]; b[r][c] = null;
         const ok = !isInCheck(b, side);
         b[r][c] = b[nr][nc]; b[nr][nc] = cap;
         return ok;
@@ -286,14 +314,12 @@
 
     function getAllPseudoMoves(b, side, capturesOnly = false) {
       const all = [];
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          if (sideOf(b[r][c]) === side) {
-            const pm = getPseudoMoves(b, r, c);
-            for (let i = 0; i < pm.length; i++) {
-              const nr = pm[i][0], nc = pm[i][1];
-              if (!capturesOnly || b[nr][nc]) all.push([r, c, nr, nc]);
-            }
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        if (sideOf(b[r][c]) === side) {
+          const pm = getPseudoMoves(b, r, c);
+          for (let i = 0; i < pm.length; i++) {
+            const nr = pm[i][0], nc = pm[i][1];
+            if (!capturesOnly || b[nr][nc]) all.push([r, c, nr, nc]);
           }
         }
       }
@@ -302,12 +328,10 @@
 
     function getAllLegalMoves(b, side) {
       const all = [];
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          if (sideOf(b[r][c]) === side) {
-            const lm = getLegalMoves(b, r, c);
-            for (let i = 0; i < lm.length; i++) all.push([r, c, lm[i][0], lm[i][1]]);
-          }
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        if (sideOf(b[r][c]) === side) {
+          const lm = getLegalMoves(b, r, c);
+          for (let i = 0; i < lm.length; i++) all.push([r, c, lm[i][0], lm[i][1]]);
         }
       }
       return all;
@@ -315,36 +339,28 @@
 
     function evaluateBoard(b) {
       let score = 0;
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          const p = b[r][c];
-          if (!p) continue;
-          const s = sideOf(p);
-          const t = p.toLowerCase();
-          let val = VALUES[t] || 0;
-          const pstRow = s === RED ? r : (9 - r);
-          if (PST[t]) val += PST[t][pstRow][c];
-          score += s * val;
-        }
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        const p = b[r][c]; if (!p) continue;
+        const s = sideOf(p), t = p.toLowerCase();
+        let val = VALUES[t] || 0;
+        const pstRow = s === RED ? r : (9 - r);
+        if (PST[t]) val += PST[t][pstRow][c];
+        score += s * val;
       }
       return score;
     }
 
     function mvvLvaScore(b, m) {
-      const cap = b[m[2]][m[3]];
-      if (!cap) return 0;
-      const att = b[m[0]][m[1]];
-      return (VALUES[cap.toLowerCase()] || 0) * 10 - (VALUES[att.toLowerCase()] || 0);
+      const cap = b[m[2]][m[3]]; if (!cap) return 0;
+      return (VALUES[cap.toLowerCase()] || 0) * 10 - (VALUES[b[m[0]][m[1]].toLowerCase()] || 0);
     }
 
-    let searchDeadline = 0;
-    let searchAborted = false;
+    let searchDeadline = 0, searchAborted = false;
 
     function quiescence(b, alpha, beta, maximizingRed, qDepth) {
       if ((qDepth & 3) === 0 && performance.now() > searchDeadline) { searchAborted = true; return 0; }
       const standPat = evaluateBoard(b);
       if (qDepth >= 4) return standPat;
-
       if (maximizingRed) {
         if (standPat >= beta) return beta;
         if (standPat > alpha) alpha = standPat;
@@ -382,16 +398,11 @@
 
     function alphaBeta(b, depth, alpha, beta, maximizingRed, useQuiesce) {
       if (performance.now() > searchDeadline) { searchAborted = true; return [0, null]; }
-      if (depth === 0) {
-        return [useQuiesce ? quiescence(b, alpha, beta, maximizingRed, 0) : evaluateBoard(b), null];
-      }
+      if (depth === 0) return [useQuiesce ? quiescence(b, alpha, beta, maximizingRed, 0) : evaluateBoard(b), null];
       const side = maximizingRed ? RED : BLACK;
       const moves = getAllLegalMoves(b, side);
-      if (moves.length === 0) {
-        return [maximizingRed ? -99999 - depth : 99999 + depth, null];
-      }
+      if (moves.length === 0) return [maximizingRed ? -99999 - depth : 99999 + depth, null];
       moves.sort((a, m2) => mvvLvaScore(b, m2) - mvvLvaScore(b, a));
-
       let bestMove = moves[0];
       if (maximizingRed) {
         let maxEval = -Infinity;
@@ -402,8 +413,7 @@
           b[m[0]][m[1]] = b[m[2]][m[3]]; b[m[2]][m[3]] = cap;
           if (searchAborted) return [0, null];
           if (ev > maxEval) { maxEval = ev; bestMove = m; }
-          alpha = Math.max(alpha, ev);
-          if (beta <= alpha) break;
+          alpha = Math.max(alpha, ev); if (beta <= alpha) break;
         }
         return [maxEval, bestMove];
       } else {
@@ -415,34 +425,23 @@
           b[m[0]][m[1]] = b[m[2]][m[3]]; b[m[2]][m[3]] = cap;
           if (searchAborted) return [0, null];
           if (ev < minEval) { minEval = ev; bestMove = m; }
-          beta = Math.min(beta, ev);
-          if (beta <= alpha) break;
+          beta = Math.min(beta, ev); if (beta <= alpha) break;
         }
         return [minEval, bestMove];
       }
     }
 
     function pickAIMove() {
-      const level = diffSelect.value;
-      const b = cloneBoard(board);
-      const legal = getAllLegalMoves(b, BLACK);
+      const level = diffSelect.value, b = cloneBoard(board), legal = getAllLegalMoves(b, BLACK);
       if (legal.length === 0) return null;
-
       if (level === 'easy') {
-        searchDeadline = performance.now() + 300;
-        searchAborted = false;
-        const [, best] = alphaBeta(b, 2, -Infinity, Infinity, false, false);
-        return best || legal[0];
+        searchDeadline = performance.now() + 300; searchAborted = false;
+        return alphaBeta(b, 2, -Infinity, Infinity, false, false)[1] || legal[0];
       }
-
       if (level === 'medium') {
-        searchDeadline = performance.now() + 600;
-        searchAborted = false;
-        const [, best] = alphaBeta(b, 3, -Infinity, Infinity, false, true);
-        return best || legal[0];
+        searchDeadline = performance.now() + 600; searchAborted = false;
+        return alphaBeta(b, 3, -Infinity, Infinity, false, true)[1] || legal[0];
       }
-
-      // Hard: Iterative Deepening up to depth 5 within 1.4s + Quiescence Search
       searchDeadline = performance.now() + 1400;
       let bestMove = legal[0];
       for (let d = 2; d <= 5; d++) {
@@ -457,37 +456,31 @@
     function executeMove(r1, c1, r2, c2) {
       history.push({ board: cloneBoard(board), turn, lastMove });
       const captured = board[r2][c2];
-      board[r2][c2] = board[r1][c1];
-      board[r1][c1] = null;
-      lastMove = [r1, c1, r2, c2];
-      selected = null;
-      legalMovesForSelected = [];
-      turn = -turn;
+      board[r2][c2] = board[r1][c1]; board[r1][c1] = null;
+      lastMove = [r1, c1, r2, c2]; selected = null; legalMovesForSelected = [];
+      turn = -turn; moveCount++;
 
-      if (captured) playTone(320, 0.11, 'square');
-      else playTone(520, 0.06, 'triangle');
+      if (captured) playTone(320, 0.11, 'square'); else playTone(520, 0.06, 'triangle');
 
       const nextMoves = getAllLegalMoves(board, turn);
       const inChk = isInCheck(board, turn);
       if (nextMoves.length === 0) {
         gameOver = true;
-        const winner = turn === RED ? '黑方' : '紅方';
-        banner.textContent = `將死！${winner}獲勝！`;
+        banner.textContent = `將死！${turn === RED ? '黑方' : '紅方'}獲勝！`;
         banner.classList.remove('hidden');
         playTone(660, 0.25, 'sine');
       } else if (inChk) {
         playTone(780, 0.16, 'sawtooth');
       }
 
+      if (onlineSide !== 0) syncBoardToCloud();
       updateStatus(inChk);
       drawBoard();
 
-      if (!gameOver && modeSelect.value === 'ai' && turn === BLACK) {
-        aiThinking = true;
-        updateStatus(inChk);
+      if (onlineSide === 0 && !gameOver && modeSelect.value === 'ai' && turn === BLACK) {
+        aiThinking = true; updateStatus(inChk);
         setTimeout(() => {
-          const best = pickAIMove();
-          aiThinking = false;
+          const best = pickAIMove(); aiThinking = false;
           if (best) executeMove(best[0], best[1], best[2], best[3]);
         }, 60);
       }
@@ -497,50 +490,42 @@
       if (gameOver) { statusText.textContent = '對局結束'; return; }
       const who = turn === RED ? '紅方' : '黑方';
       const chk = inChk ? '（將軍！）' : '';
-      const ai = aiThinking ? ' 電腦深度計算中…' : '';
-      statusText.textContent = `輪到 ${who}${chk}${ai}`;
+      if (onlineSide !== 0) {
+        const mine = onlineSide === RED ? '你執紅' : '你執黑';
+        const turnTip = turn === onlineSide ? '輪到你走棋' : '等待對手走棋…';
+        statusText.textContent = `線上對戰（${mine}）｜輪到 ${who}${chk} — ${turnTip}`;
+      } else {
+        const ai = aiThinking ? ' 電腦深度計算中…' : '';
+        statusText.textContent = `輪到 ${who}${chk}${ai}`;
+      }
     }
 
     function sizeCanvas() {
       const w = canvas.parentElement.clientWidth - (window.innerWidth < 640 ? 16 : 24);
       const dpr = window.devicePixelRatio || 1;
       const h = Math.round(w * 10 / 9);
-      canvas.style.width = w + 'px';
-      canvas.style.height = h + 'px';
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     function drawBoard() {
-      const w = parseFloat(canvas.style.width) || 480;
-      const h = parseFloat(canvas.style.height) || 533;
-      const pad = w * 0.065;
-      const cw = (w - pad * 2) / 8;
-      const ch = (h - pad * 2) / 9;
+      const w = parseFloat(canvas.style.width) || 480, h = parseFloat(canvas.style.height) || 533;
+      const pad = w * 0.065, cw = (w - pad * 2) / 8, ch = (h - pad * 2) / 9;
 
-      ctx.fillStyle = '#e6c187';
-      ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = '#5c3a16';
-      ctx.lineWidth = 1.4;
+      ctx.fillStyle = '#e6c187'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#5c3a16'; ctx.lineWidth = 1.4;
 
-      for (let r = 0; r < ROWS; r++) {
-        ctx.beginPath(); ctx.moveTo(pad, pad + r * ch); ctx.lineTo(pad + 8 * cw, pad + r * ch); ctx.stroke();
-      }
+      for (let r = 0; r < ROWS; r++) { ctx.beginPath(); ctx.moveTo(pad, pad + r * ch); ctx.lineTo(pad + 8 * cw, pad + r * ch); ctx.stroke(); }
       for (let c = 0; c < COLS; c++) {
-        if (c === 0 || c === 8) {
-          ctx.beginPath(); ctx.moveTo(pad + c * cw, pad); ctx.lineTo(pad + c * cw, pad + 9 * ch); ctx.stroke();
-        } else {
+        if (c === 0 || c === 8) { ctx.beginPath(); ctx.moveTo(pad + c * cw, pad); ctx.lineTo(pad + c * cw, pad + 9 * ch); ctx.stroke(); }
+        else {
           ctx.beginPath(); ctx.moveTo(pad + c * cw, pad); ctx.lineTo(pad + c * cw, pad + 4 * ch); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(pad + c * cw, pad + 5 * ch); ctx.lineTo(pad + c * cw, pad + 9 * ch); ctx.stroke();
         }
       }
-
-      const drawX = (r1, c1, r2, c2) => {
-        ctx.beginPath(); ctx.moveTo(pad + c1 * cw, pad + r1 * ch); ctx.lineTo(pad + c2 * cw, pad + r2 * ch); ctx.stroke();
-      };
-      drawX(0, 3, 2, 5); drawX(0, 5, 2, 3);
-      drawX(7, 3, 9, 5); drawX(7, 5, 9, 3);
+      const drawX = (r1, c1, r2, c2) => { ctx.beginPath(); ctx.moveTo(pad + c1 * cw, pad + r1 * ch); ctx.lineTo(pad + c2 * cw, pad + r2 * ch); ctx.stroke(); };
+      drawX(0, 3, 2, 5); drawX(0, 5, 2, 3); drawX(7, 3, 9, 5); drawX(7, 5, 9, 3);
 
       ctx.fillStyle = '#6b4218';
       ctx.font = `bold ${Math.round(cw * 0.42)}px "Noto Serif TC", serif`;
@@ -550,8 +535,7 @@
 
       if (lastMove) {
         const [r1, c1, r2, c2] = lastMove;
-        ctx.strokeStyle = 'rgba(217, 119, 6, 0.75)';
-        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = 'rgba(217, 119, 6, 0.75)'; ctx.lineWidth = 2.5;
         ctx.strokeRect(pad + c1 * cw - cw * 0.42, pad + r1 * ch - ch * 0.42, cw * 0.84, ch * 0.84);
         ctx.strokeRect(pad + c2 * cw - cw * 0.42, pad + r2 * ch - ch * 0.42, cw * 0.84, ch * 0.84);
       }
@@ -564,32 +548,30 @@
       }
 
       const radius = Math.min(cw, ch) * 0.42;
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          const p = board[r][c];
-          if (!p) continue;
-          const x = pad + c * cw, y = pad + r * ch;
-          const isSel = selected && selected[0] === r && selected[1] === c;
-          ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2);
-          ctx.fillStyle = isSel ? '#fef08a' : '#f7ebd2'; ctx.fill();
-          ctx.lineWidth = isSel ? 3 : 2;
-          ctx.strokeStyle = sideOf(p) === RED ? '#b91c1c' : '#1f2937'; ctx.stroke();
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        const p = board[r][c]; if (!p) continue;
+        const x = pad + c * cw, y = pad + r * ch;
+        const isSel = selected && selected[0] === r && selected[1] === c;
+        ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = isSel ? '#fef08a' : '#f7ebd2'; ctx.fill();
+        ctx.lineWidth = isSel ? 3 : 2;
+        ctx.strokeStyle = sideOf(p) === RED ? '#b91c1c' : '#1f2937'; ctx.stroke();
 
-          ctx.beginPath(); ctx.arc(x, y, radius * 0.82, 0, Math.PI * 2);
-          ctx.lineWidth = 1;
-          ctx.strokeStyle = sideOf(p) === RED ? 'rgba(185,28,28,0.45)' : 'rgba(31,41,55,0.45)'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(x, y, radius * 0.82, 0, Math.PI * 2);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = sideOf(p) === RED ? 'rgba(185,28,28,0.45)' : 'rgba(31,41,55,0.45)'; ctx.stroke();
 
-          ctx.fillStyle = sideOf(p) === RED ? '#b91c1c' : '#111827';
-          ctx.font = `bold ${Math.round(radius * 1.15)}px "Noto Serif TC", "DFKai-SB", serif`;
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(NAMES[p], x, y + 1);
-        }
+        ctx.fillStyle = sideOf(p) === RED ? '#b91c1c' : '#111827';
+        ctx.font = `bold ${Math.round(radius * 1.15)}px "Noto Serif TC", "DFKai-SB", serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(NAMES[p], x, y + 1);
       }
     }
 
     canvas.addEventListener('click', (e) => {
       if (gameOver || aiThinking) return;
-      if (modeSelect.value === 'ai' && turn === BLACK) return;
+      if (onlineSide !== 0 && turn !== onlineSide) return;
+      if (onlineSide === 0 && modeSelect.value === 'ai' && turn === BLACK) return;
       const rect = canvas.getBoundingClientRect();
       const x = e.clientX - rect.left, y = e.clientY - rect.top;
       const pad = rect.width * 0.065;
@@ -602,38 +584,151 @@
         return;
       }
       if (sideOf(board[r][c]) === turn) {
-        selected = [r, c];
-        legalMovesForSelected = getLegalMoves(board, r, c);
-        playTone(420, 0.04, 'sine');
-        drawBoard();
+        selected = [r, c]; legalMovesForSelected = getLegalMoves(board, r, c);
+        playTone(420, 0.04, 'sine'); drawBoard();
       } else {
         selected = null; legalMovesForSelected = []; drawBoard();
       }
     });
 
     document.getElementById('undoBtn').addEventListener('click', () => {
-      if (aiThinking || history.length === 0) return;
+      if (onlineSide !== 0 || aiThinking || history.length === 0) return;
       let steps = modeSelect.value === 'ai' && turn === RED && history.length >= 2 ? 2 : 1;
       while (steps > 0 && history.length > 0) {
         const prev = history.pop();
-        board = prev.board; turn = prev.turn; lastMove = prev.lastMove;
-        steps--;
+        board = prev.board; turn = prev.turn; lastMove = prev.lastMove; steps--;
       }
       selected = null; legalMovesForSelected = []; gameOver = false;
       banner.classList.add('hidden');
-      updateStatus(isInCheck(board, turn));
-      drawBoard();
+      updateStatus(isInCheck(board, turn)); drawBoard();
     });
 
-    document.getElementById('resetBtn').addEventListener('click', initBoard);
-    modeSelect.addEventListener('change', initBoard);
-    diffSelect.addEventListener('change', () => { if (history.length === 0) initBoard(); });
-    document.getElementById('muteBtn').addEventListener('click', (e) => {
-      muted = !muted; e.target.textContent = `音效：${muted ? '關' : '開'}`;
+    document.getElementById('resetBtn').addEventListener('click', () => initBoard(onlineSide !== 0));
+    modeSelect.addEventListener('change', () => initBoard(false));
+    diffSelect.addEventListener('change', () => { if (history.length === 0) initBoard(false); });
+    document.getElementById('muteBtn').addEventListener('click', (e) => { muted = !muted; e.target.textContent = `音效：${muted ? '關' : '開'}`; });
+    document.getElementById('multiBtn').addEventListener('click', () => document.getElementById('lobbyPanel').classList.toggle('hidden'));
+    document.getElementById('closeLobbyBtn').addEventListener('click', () => document.getElementById('lobbyPanel').classList.add('hidden'));
+
+    function randomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let s = ''; for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+      return s;
+    }
+
+    async function fetchCloudState() {
+      if (!roomCode || onlineSide === 0) return;
+      try {
+        const res = await fetch(roomUrl());
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data) return;
+        if (onlineSide === RED && data.blackToken && document.getElementById('netStatus').textContent.includes('等待黑方')) {
+          document.getElementById('netStatus').textContent = '黑方已加入！對戰進行中';
+        }
+        if (data.state && data.state.moveCount !== moveCount) {
+          board = data.state.board;
+          turn = data.state.turn;
+          lastMove = data.state.lastMove || null;
+          gameOver = data.state.gameOver;
+          moveCount = data.state.moveCount;
+          selected = null; legalMovesForSelected = [];
+          const inChk = isInCheck(board, turn);
+          if (gameOver) {
+            banner.textContent = `將死！${turn === RED ? '黑方' : '紅方'}獲勝！`;
+            banner.classList.remove('hidden');
+          } else banner.classList.add('hidden');
+          playTone(500, 0.06);
+          updateStatus(inChk);
+          drawBoard();
+        }
+      } catch (e) {}
+    }
+
+    function startCloudSync() {
+      stopCloud();
+      try {
+        sseSource = new EventSource(roomUrl());
+        sseSource.addEventListener('put', () => fetchCloudState());
+        sseSource.addEventListener('patch', () => fetchCloudState());
+      } catch (e) {}
+      pollTimer = setInterval(fetchCloudState, 1500);
+    }
+
+    document.getElementById('hostBtn').addEventListener('click', async () => {
+      const code = randomCode();
+      roomCode = code; onlineSide = RED;
+      initBoard(true);
+      document.getElementById('netStatus').textContent = '正在建立雲端象棋房…';
+      try {
+        const res = await fetch(roomUrl(), {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            redToken: myToken, blackToken: '',
+            state: { board, turn, lastMove, gameOver, moveCount: 0, updatedAt: Date.now() }
+          })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        document.getElementById('roomCodeText').textContent = code;
+        document.getElementById('hostInfo').classList.remove('hidden');
+        document.getElementById('netStatus').textContent = '房間已開好（你執紅），等待黑方加入…';
+        startCloudSync();
+      } catch (e) { document.getElementById('netStatus').textContent = '建立房間失敗，請檢查網路。'; }
     });
 
+    document.getElementById('copyLinkBtn').addEventListener('click', () => {
+      const url = `${location.origin}${location.pathname}?room=${roomCode}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => { document.getElementById('netStatus').textContent = '已複製對戰連結，貼給朋友即可開戰！'; }).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        document.getElementById('netStatus').textContent = '已複製對戰連結！';
+      }
+    });
+
+    async function joinRoom(code) {
+      roomCode = code;
+      document.getElementById('netStatus').textContent = `正在加入象棋房 ${code}…`;
+      try {
+        const res = await fetch(roomUrl());
+        const data = await res.json();
+        if (!data) { document.getElementById('netStatus').textContent = `找不到房間 ${code}`; return; }
+        if (data.redToken === myToken) {
+          onlineSide = RED;
+        } else if (!data.blackToken || data.blackToken === myToken) {
+          onlineSide = BLACK;
+          await fetch(roomUrl('/blackToken'), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(myToken) });
+        } else {
+          document.getElementById('netStatus').textContent = '房間已滿！';
+          return;
+        }
+        diffSelect.classList.add('hidden');
+        modeSelect.classList.add('hidden');
+        document.getElementById('netStatus').textContent = `已加入房間 ${code}（你執${onlineSide === RED ? '紅' : '黑'}）`;
+        document.getElementById('lobbyPanel').classList.add('hidden');
+        moveCount = -1; // Force sync load
+        startCloudSync();
+        fetchCloudState();
+      } catch (e) { document.getElementById('netStatus').textContent = '加入失敗，請稍後重試。'; }
+    }
+
+    document.getElementById('joinBtn').addEventListener('click', () => {
+      const code = document.getElementById('joinCodeInput').value.trim().toUpperCase();
+      if (code.length >= 4) joinRoom(code);
+    });
+
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && roomCode) fetchCloudState(); });
     window.addEventListener('resize', () => { sizeCanvas(); drawBoard(); });
-    window.onload = () => { sizeCanvas(); initBoard(); };
+    window.onload = () => {
+      sizeCanvas(); initBoard(false);
+      const r = new URLSearchParams(location.search).get('room');
+      if (r) {
+        document.getElementById('lobbyPanel').classList.remove('hidden');
+        document.getElementById('joinCodeInput').value = r.toUpperCase();
+        joinRoom(r.toUpperCase());
+      }
+    };
   </script>
 </body>
 </html>
