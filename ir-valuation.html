@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>&#x4e0a;&#x6d77;&#x5546;&#x696d;&#x5132;&#x84c4;&#x9280;&#x884c; &#x2014; &#x5229;&#x7387;&#x578b;&#x7d50;&#x69cb;&#x578b;&#x5546;&#x54c1;&#x8a55;&#x50f9;&#x8207;&#x98a8;&#x96aa;&#x6a21;&#x578b;</title>
+  <style>
+    :root {
+      --brand-primary: #9e1b32;
+      --brand-dark: #7d1427;
+      --brand-bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --emerald: #047857;
+      --rose: #be123c;
+      --blue: #1d4ed8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--brand-bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .header-inner {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--brand-primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand h1 { font-size: 15px; font-weight: 700; color: var(--text-main); }
+    .brand p { font-size: 11px; color: var(--text-muted); }
+
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-primary {
+      background: var(--brand-primary);
+      border-color: var(--brand-primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--brand-dark); }
+
+    .tabs-bar {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 8px 18px;
+      border-top: 1px solid #f1f5f9;
+      background: #f8fafc;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .prod-tab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .prod-tab:hover { color: var(--text-main); border-color: #94a3b8; }
+    .prod-tab.active {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      box-shadow: 0 0 0 1px rgba(158, 27, 50, 0.15);
+    }
+    .tag {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .prod-tab.active .tag { background: #ffe4e6; color: #9f1239; }
+
+    .workspace {
+      max-width: 1560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 16px;
+      padding: 16px 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 11px 14px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .panel-head h2 { font-size: 13px; font-weight: 700; color: var(--text-main); }
+    .panel-body { padding: 14px; }
+
+    .form-section {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .form-section-title {
+      background: #f1f5f9;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1e293b;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-grid {
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .col-span-2 { grid-column: span 2; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 3px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text-main);
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 2px rgba(158, 27, 50, 0.14);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 1280px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-label { font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .kpi-value { font-size: 20px; font-weight: 700; color: var(--text-main); }
+    .kpi-sub { font-size: 11px; color: var(--text-sub); margin-top: 3px; }
+    .kpi-pos { color: var(--emerald); }
+    .kpi-neg { color: var(--rose); }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+
+    .chart-box {
+      width: 100%;
+      height: 250px;
+      position: relative;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.data-table th, table.data-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    table.data-table th:first-child, table.data-table td:first-child { text-align: left; }
+    table.data-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+      position: sticky;
+      top: 0;
+    }
+    table.data-table tr:hover td { background: #f8fafc; }
+
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 8px 14px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+    .sub-tab {
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: #fff;
+      color: var(--text-main);
+      border-color: var(--border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+    .hidden { display: none !important; }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      font-size: 12px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .formula-note {
+      background: #f8fafc;
+      border-left: 3px solid var(--brand-primary);
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #334155;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">QUANT</div>
+        <div>
+          <h1>&#x5229;&#x7387;&#x578b;&#x7d50;&#x69cb;&#x578b;&#x5546;&#x54c1;&#x8a55;&#x50f9;&#x8207;&#x98a8;&#x96aa;&#x6a21;&#x578b;</h1>
+          <p>Hull-White / Bachelier &#x8499;&#x5730;&#x5361;&#x7f85;&#x8def;&#x5f91;&#x6a21;&#x64ec; &#x00b7; LSMC &#x767c;&#x884c;&#x6a5f;&#x69cb;&#x767e;&#x6155;&#x9054;&#x8d16;&#x56de;&#x6b0a;&#x8a55;&#x50f9;&#xff08;100% &#x96e2;&#x7dda;&#x53ef;&#x57f7;&#x884c;&#xff09;</p>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <button id="btn-run" class="btn btn-primary">&#x91cd;&#x65b0;&#x8a55;&#x50f9;&#x8a08;&#x7b97;</button>
+        <button id="btn-reset" class="btn">&#x91cd;&#x8a2d;&#x7522;&#x54c1;&#x9810;&#x8a2d;&#x503c;</button>
+        <button id="btn-export-csv" class="btn">&#x532f;&#x51fa;&#x8a55;&#x50f9;&#x5831;&#x544a; (.csv)</button>
+      </div>
+    </div>
+    <div id="product-tabs" class="tabs-bar"></div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Column: Inputs -->
+    <aside class="panel">
+      <div class="panel-head">
+        <h2>&#x5546;&#x54c1;&#x689d;&#x4ef6;&#x8207;&#x5e02;&#x5834;&#x8a55;&#x50f9;&#x53c3;&#x6578;</h2>
+        <span id="badge-code" class="tag"></span>
+      </div>
+      <div id="editor-body" class="panel-body"></div>
+    </aside>
+
+    <!-- Right Column: Valuation Outputs -->
+    <section>
+      <div id="formula-banner" class="formula-note"></div>
+
+      <!-- KPI Cards -->
+      <div id="kpi-grid" class="kpi-grid"></div>
+
+      <!-- Sub-View Panel -->
+      <div class="panel">
+        <div class="sub-tabs">
+          <button class="sub-tab active" data-subview="charts">&#x98a8;&#x96aa;&#x66f2;&#x7dda;&#x8207;&#x73fe;&#x91d1;&#x6d41;&#x5206;&#x5e03;</button>
+          <button class="sub-tab" data-subview="shock">CMS &#x5229;&#x7387;&#x58d3;&#x529b;&#x6e2c;&#x8a66;&#x77e9;&#x9663;</button>
+          <button class="sub-tab" data-subview="cashflow">&#x5404;&#x5b63;&#x9810;&#x671f;&#x73fe;&#x91d1;&#x6d41;&#x8207;&#x51fa;&#x5834;&#x6a5f;&#x7387;</button>
+        </div>
+
+        <div id="view-charts" class="panel-body">
+          <div class="charts-grid">
+            <div class="panel" style="padding:12px;">
+              <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">&#x516c;&#x5e73;&#x50f9;&#x503c; (%) &#x5c0d; 10Y CMS &#x5229;&#x7387;&#x654f;&#x611f;&#x5ea6;</div>
+              <div style="font-size:11px;color:#64748b;margin-bottom:8px;">&#x5be6;&#x7dda;&#xff1a;&#x542b;&#x767c;&#x884c;&#x6a5f;&#x69cb;&#x8d16;&#x56de;&#x6b0a;&#x516c;&#x5141;&#x50f9; (Callable) &#xff5c; &#x865b;&#x7dda;&#xff1a;&#x4e0d;&#x542b;&#x8d16;&#x56de;&#x6b0a;&#x50f9;&#x503c; (Non-Callable)</div>
+              <div id="chart-shock-svg" class="chart-box"></div>
+            </div>
+            <div class="panel" style="padding:12px;">
+              <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">&#x5404;&#x5b63;&#x9810;&#x671f;&#x914d;&#x606f;&#x7387; (%) &#x8207;&#x63d0;&#x524d;&#x51fa;&#x5834;/&#x8d16;&#x56de;&#x6a5f;&#x7387;</div>
+              <div style="font-size:11px;color:#64748b;margin-bottom:8px;">&#x9577;&#x689d;&#xff1a;&#x7576;&#x5b63;&#x689d;&#x4ef6;&#x9810;&#x671f;&#x914d;&#x606f; (%) &#xff5c; &#x6298;&#x7dda;&#xff1a;&#x7d2f;&#x8a08;&#x63d0;&#x524d;&#x51fa;&#x5834;&#xff0f;&#x8d16;&#x56de;&#x6a5f;&#x7387; (%)</div>
+              <div id="chart-cf-svg" class="chart-box"></div>
+            </div>
+          </div>
+          <div id="greeks-summary"></div>
+        </div>
+
+        <div id="view-shock" class="panel-body hidden" style="max-height:520px;overflow:auto;">
+          <table id="shock-table" class="data-table"></table>
+        </div>
+
+        <div id="view-cashflow" class="panel-body hidden" style="max-height:520px;overflow:auto;">
+          <table id="cf-table" class="data-table"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-wrap" class="toast-wrap"></div>
+
+  <script>
+    // =========================================================================
+    // 1. PRODUCT DEFINITIONS (4 INTEREST-RATE PRODUCTS STANDARD TEMPLATES)
+    // =========================================================================
+    const MARKET_BENCHMARKS = {
+      sofr_cms_2y:  { label: 'USD SOFR CMS 2Y (4.53%)',  tenorY: 2,  spot: 4.53, longMean: 4.65, volBps: 110, disc: 4.62 },
+      sofr_cms_5y:  { label: 'USD SOFR CMS 5Y (4.47%)',  tenorY: 5,  spot: 4.47, longMean: 4.65, volBps: 100, disc: 4.62 },
+      sofr_cms_10y: { label: 'USD SOFR CMS 10Y (4.54%)', tenorY: 10, spot: 4.54, longMean: 4.70, volBps: 95,  disc: 4.62 },
+      sofr_cms_30y: { label: 'USD SOFR CMS 30Y (4.65%)', tenorY: 30, spot: 4.65, longMean: 4.75, volBps: 85,  disc: 4.65 },
+      ust_2y:       { label: '\u7f8e\u570b\u516c\u50b5 CMT 2Y (4.83%)',  tenorY: 2,  spot: 4.83, longMean: 4.75, volBps: 110, disc: 4.62 },
+      ust_10y:      { label: '\u7f8e\u570b\u516c\u50b5 CMT 10Y (5.00%)', tenorY: 10, spot: 5.00, longMean: 4.85, volBps: 95,  disc: 4.62 },
+      custom:       { label: '\u81ea\u8a02\u5229\u7387\u8207\u6ce2\u52d5\u5ea6\u53c3\u6578',      tenorY: 10, spot: null, longMean: null, volBps: null, disc: null }
+    };
+
+    const IR_PRODUCTS = [
+      {
+        id: 'dra',
+        short: 'DRA (5Y \u5340\u9593\u8a08\u606f)',
+        tag: 'IGC12 \u00b7 2026RY3',
+        name: '\u7f8e\u5143\u8a08\u50f9\u4e94\u5e74\u671f\u5229\u7387\u5340\u9593\u8a08\u606f\u5229\u7387\u578b\u7d50\u69cb\u578b\u5546\u54c1',
+        desc: '100% \u4fdd\u672c \u00b7 \u89c0\u5bdf\u6307\u6a19\uff1a\u7f8e\u5143 10 \u5e74\u671f SOFR ICE \u4ea4\u63db\u5229\u7387 \u00b7 \u689d\u4ef6\u914d\u606f\u5e74\u7387 6.0% \u00d7 n/N \u00b7 \u767c\u884c\u6a5f\u69cb\u6eff 1 \u5e74\u8d77\u6bcf\u5b63\u53ef\u8d16\u56de\u3002'
+      },
+      {
+        id: 'dra_out',
+        short: 'DRA+OUT (10Y \u81ea\u52d5\u51fa\u5834)',
+        tag: 'IGC19 \u00b7 2026RX5',
+        name: '\u7f8e\u5143\u8a08\u50f910\u5e74\u671f\u5340\u9593\u8a08\u606f\u81ea\u52d5\u63d0\u524d\u51fa\u5834\u5229\u7387\u578b\u7d50\u69cb\u578b\u5546\u54c1',
+        desc: '100% \u4fdd\u672c \u00b7 \u7b2c1\u5e74\u56fa\u5b9a 7.0%\uff0c\u7b2c2~10\u5e74 7.0% \u00d7 n/N \u00b7 \u7d2f\u8a08\u6536\u76ca\u9054 21.0% \u81ea\u52d5\u63d0\u524d\u51fa\u5834 \u00b7 \u767c\u884c\u6a5f\u69cb\u6eff 1 \u5e74\u8d77\u53ef\u8d16\u56de\u3002'
+      },
+      {
+        id: 'inv',
+        short: 'INV (10Y \u53cd\u6d6e\u52d5\u53ef\u8d16\u56de)',
+        tag: 'IGC24 \u00b7 2026RN2',
+        name: '\u7f8e\u5143\u8a08\u50f9\u5341\u5e74\u671f\u53cd\u6d6e\u52d5\u4e4b\u53ef\u8d16\u56de\u5229\u7387\u578b\u7d50\u69cb\u578b\u5546\u54c1',
+        desc: '100% \u4fdd\u672c \u00b7 \u7b2c1\u5e74\u56fa\u5b9a 10.0%\uff0c\u7b2c2~10\u5e74 10.0 \u00d7 [4.6% - 10Y CMS] (\u4e0b\u96500%, \u4e0a\u965010%) \u00b7 \u767c\u884c\u6a5f\u69cb\u6eff 1 \u5e74\u8d77\u53ef\u8d16\u56de\u3002'
+      },
+      {
+        id: 'dra_float',
+        short: 'DRA Floater (\u6d6e\u52d5\u5340\u9593)',
+        tag: 'Flow Coupon \u00b7 SOFR+Spread',
+        name: '\u7f8e\u5143\u8a08\u50f9\u6d6e\u52d5\u5229\u7387\u5340\u9593\u8a08\u606f\u7d50\u69cb\u578b\u5546\u54c1 (Floating Range Accrual)',
+        desc: '100% \u4fdd\u672c \u00b7 \u96d9\u56e0\u5b50\u76f8\u95dc\u4fc2\u6578\u6a21\u64ec \u00b7 \u914d\u606f\u5e74\u7387 = (\u6d6e\u52d5\u57fa\u6e96\u5229\u7387 SOFR + \u52a0\u78bc\u5229\u5dee) \u00d7 n/N\uff0c\u542b\u914d\u606f\u4e0a\u4e0b\u9650\u8207\u767c\u884c\u6a5f\u69cb\u53ef\u8d16\u56de\u6b0a\u3002'
+      },
+      {
+        id: 'inv_out',
+        short: 'INV+OUT (10Y \u53cd\u6d6e\u52d5\u81ea\u52d5\u51fa\u5834)',
+        tag: 'IGC29 \u00b7 2026RV7',
+        name: '\u7f8e\u5143\u8a08\u50f9\u5341\u5e74\u671f\u53cd\u6d6e\u52d5\u81ea\u52d5\u63d0\u524d\u51fa\u5834\u5229\u7387\u578b\u7d50\u69cb\u578b\u5546\u54c1',
+        desc: '100% \u4fdd\u672c \u00b7 \u7b2c1\u5e74\u56fa\u5b9a 9.0%\uff0c\u7b2c2~10\u5e74 10.0 \u00d7 [5.3% - 10Y CMS] (\u4e0b\u96500%, \u4e0a\u965010%) \u00b7 \u7d2f\u8a08\u9054 12.0% \u81ea\u52d5\u51fa\u5834\u3002'
+      }
+    ];
+
+    const DEFAULTS = {
+      dra: {
+        notional: 100000,
+        tenorYears: 5,
+        elapsedQuarters: 0,
+        couponType: 'fixed',
+        fixedYears: 0,
+        fixedRate: 6.0,
+        condRate: 6.0,
+        draFloorRate: 0.0,
+        floatSpread: 1.50,
+        floatFloor: 0.0,
+        floatCap: 10.0,
+        floatSpot: 4.30,
+        cmsFloatCorr: 0.75,
+        rangeLow: 0.5,
+        rangeHigh: 5.0,
+        firstCallYear: 1,
+        // Market Data
+        benchmarkKey: 'sofr_cms_10y',
+        cmsSpot: 4.54,
+        cmsLongMean: 4.70,
+        meanRevKappa: 0.03,
+        cmsNormalVolBps: 95,
+        cmsConvexBps: 15,
+        discRate: 4.62,
+        creditSpreadBps: 20,
+        nPaths: 1500
+      },
+      dra_out: {
+        notional: 500000,
+        tenorYears: 10,
+        elapsedQuarters: 0,
+        couponType: 'fixed',
+        fixedYears: 1,
+        fixedRate: 7.0,
+        condRate: 7.0,
+        draFloorRate: 0.0,
+        floatSpread: 2.00,
+        floatFloor: 0.0,
+        floatCap: 12.0,
+        floatSpot: 4.30,
+        cmsFloatCorr: 0.75,
+        rangeLow: 0.5,
+        rangeHigh: 4.9,
+        autocallTarget: 21.0,
+        firstCallYear: 1,
+        benchmarkKey: 'sofr_cms_10y',
+        cmsSpot: 4.54,
+        cmsLongMean: 4.70,
+        meanRevKappa: 0.03,
+        cmsNormalVolBps: 95,
+        cmsConvexBps: 15,
+        discRate: 4.62,
+        creditSpreadBps: 20,
+        nPaths: 1500
+      },
+      dra_float: {
+        notional: 500000,
+        tenorYears: 5,
+        elapsedQuarters: 0,
+        couponType: 'floating',
+        fixedYears: 0,
+        fixedRate: 6.0,
+        condRate: 6.0,
+        draFloorRate: 3.0,
+        floatSpread: 1.80,
+        floatFloor: 0.0,
+        floatCap: 10.0,
+        floatSpot: 4.30,
+        cmsFloatCorr: 0.75,
+        rangeLow: 0.5,
+        rangeHigh: 5.0,
+        autocallTarget: 0,
+        firstCallYear: 1,
+        benchmarkKey: 'sofr_cms_10y',
+        cmsSpot: 4.54,
+        cmsLongMean: 4.70,
+        meanRevKappa: 0.03,
+        cmsNormalVolBps: 95,
+        cmsConvexBps: 15,
+        discRate: 4.62,
+        creditSpreadBps: 20,
+        nPaths: 1500
+      },
+      inv: {
+        notional: 500000,
+        tenorYears: 10,
+        elapsedQuarters: 0,
+        fixedYears: 1,
+        fixedRate: 10.0,
+        multiplier: 10.0,
+        strikeRate: 4.6,
+        floorRate: 0.0,
+        capRate: 10.0,
+        firstCallYear: 1,
+        benchmarkKey: 'sofr_cms_10y',
+        cmsSpot: 4.54,
+        cmsLongMean: 4.70,
+        meanRevKappa: 0.03,
+        cmsNormalVolBps: 95,
+        cmsConvexBps: 15,
+        discRate: 4.62,
+        creditSpreadBps: 20,
+        nPaths: 1500
+      },
+      inv_out: {
+        notional: 300000,
+        tenorYears: 10,
+        elapsedQuarters: 0,
+        fixedYears: 1,
+        fixedRate: 9.0,
+        multiplier: 10.0,
+        strikeRate: 5.3,
+        floorRate: 0.0,
+        capRate: 10.0,
+        autocallTarget: 12.0,
+        firstCallYear: 1,
+        benchmarkKey: 'sofr_cms_10y',
+        cmsSpot: 4.54,
+        cmsLongMean: 4.70,
+        meanRevKappa: 0.03,
+        cmsNormalVolBps: 95,
+        cmsConvexBps: 15,
+        discRate: 4.62,
+        creditSpreadBps: 20,
+        nPaths: 1500
+      }
+    };
+
+    let state = {
+      activeId: 'dra',
+      subview: 'charts',
+      volMatrix: null, // { expiries: [1,2,3,5,7,10], tenors: [2,5,10,30], grid: [[...]] }
+      params: JSON.parse(JSON.stringify(DEFAULTS))
+    };
+
+    try {
+      const saved = localStorage.getItem('quant_ir_valuation_v2');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.activeId && DEFAULTS[parsed.activeId]) state.activeId = parsed.activeId;
+        if (parsed.volMatrix && Array.isArray(parsed.volMatrix.expiries)) state.volMatrix = parsed.volMatrix;
+        if (parsed.params) {
+          for (const k of Object.keys(DEFAULTS)) {
+            if (parsed.params[k]) state.params[k] = { ...DEFAULTS[k], ...parsed.params[k] };
+          }
+        }
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem('quant_ir_valuation_v2', JSON.stringify({ activeId: state.activeId, volMatrix: state.volMatrix, params: state.params }));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const wrap = document.getElementById('toast-wrap');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }
+
+    // =========================================================================
+    // 2. QUANTITATIVE MONTE CARLO + LSMC CALLABLE PRICING ENGINE
+    // =========================================================================
+    // Deterministic seeded PRNG (Mulberry32) so Greeks bumps are smooth (Common Random Numbers)
+    function makePRNG(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // Standard Normal CDF (Abramowitz & Stegun)
+    function normCDF(x) {
+      const t = 1 / (1 + 0.2316419 * Math.abs(x));
+      const d = 0.3989422804 * Math.exp(-x * x / 2);
+      const p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+      return x >= 0 ? 1 - p : p;
+    }
+
+    // Linear least squares solver for 3x3 normal equations: beta = (X^T X)^-1 X^T Y
+    function olsQuadFit(xs, ys) {
+      let s0 = 0, s1 = 0, s2 = 0, s3 = 0, s4 = 0, y0 = 0, y1 = 0, y2 = 0;
+      const n = xs.length;
+      if (n < 6) {
+        const avg = n ? ys.reduce((a, b) => a + b, 0) / n : 100;
+        return () => avg;
+      }
+      for (let i = 0; i < n; i++) {
+        const x = xs[i], x2 = x * x, y = ys[i];
+        s0 += 1; s1 += x; s2 += x2; s3 += x * x2; s4 += x2 * x2;
+        y0 += y; y1 += x * y; y2 += x2 * y;
+      }
+      // 3x3 Gaussian elimination
+      const A = [
+        [s0 + 1e-6, s1, s2, y0],
+        [s1, s2 + 1e-6, s3, y1],
+        [s2, s3, s4 + 1e-6, y2]
+      ];
+      for (let i = 0; i < 3; i++) {
+        let piv = i;
+        for (let r = i + 1; r < 3; r++) {
+          if (Math.abs(A[r][i]) > Math.abs(A[piv][i])) piv = r;
+        }
+        [A[i], A[piv]] = [A[piv], A[i]];
+        const div = A[i][i] || 1e-9;
+        for (let j = i; j < 4; j++) A[i][j] /= div;
+        for (let r = 0; r < 3; r++) {
+          if (r !== i) {
+            const f = A[r][i];
+            for (let j = i; j < 4; j++) A[r][j] -= f * A[i][j];
+          }
+        }
+      }
+      const b0 = A[0][3], b1 = A[1][3], b2 = A[2][3];
+      return (x) => b0 + b1 * x + b2 * x * x;
+    }
+
+    // Bilinear interpolation of Swaption Vol Matrix (Bachelier Normal Vol in bps)
+    function parseTenorNum(str) {
+      const s = String(str).trim().toUpperCase();
+      const n = parseFloat(s);
+      if (isNaN(n)) return null;
+      if (s.endsWith('M')) return n / 12;
+      return n;
+    }
+
+    function parseVolMatrixCSV(text) {
+      const lines = text.trim().split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) throw new Error('CSV \u81f3\u5c11\u9700\u5305\u542b\u6a19\u984c\u5217\u8207\u4e00\u7b46\u8cc7\u6599');
+      const headers = lines[0].split(',').map(s => s.trim());
+      const tenors = [];
+      for (let j = 1; j < headers.length; j++) {
+        const t = parseTenorNum(headers[j]);
+        if (t !== null) tenors.push({ idx: j, val: t });
+      }
+      if (!tenors.length) throw new Error('\u6a19\u984c\u5217\u627e\u4e0d\u5230\u6a19\u7684\u5929\u671f\uff08\u4f8b\u5982 2Y, 5Y, 10Y\uff09');
+      const expiries = [];
+      const grid = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(',').map(s => s.trim());
+        const exp = parseTenorNum(cols[0]);
+        if (exp === null) continue;
+        const row = [];
+        for (const t of tenors) {
+          const v = parseFloat(cols[t.idx]);
+          row.push(isNaN(v) ? 95 : v);
+        }
+        expiries.push(exp);
+        grid.push(row);
+      }
+      if (!expiries.length) throw new Error('\u627e\u4e0d\u5230\u6709\u6548\u7684\u5230\u671f\u5929\u671f\u8cc7\u6599\u5217');
+      return { expiries, tenors: tenors.map(t => t.val), grid };
+    }
+
+    function interpVolBps(vm, expiryY, tenorY) {
+      if (!vm || !vm.expiries.length || !vm.tenors.length) return null;
+      const exps = vm.expiries, tens = vm.tenors, g = vm.grid;
+      const findBounds = (arr, x) => {
+        if (x <= arr[0]) return [0, 0, 0];
+        if (x >= arr[arr.length - 1]) return [arr.length - 1, arr.length - 1, 0];
+        for (let i = 0; i < arr.length - 1; i++) {
+          if (x >= arr[i] && x <= arr[i + 1]) {
+            return [i, i + 1, (x - arr[i]) / (arr[i + 1] - arr[i] || 1)];
+          }
+        }
+        return [0, 0, 0];
+      };
+      const [e0, e1, we] = findBounds(exps, expiryY);
+      const [t0, t1, wt] = findBounds(tens, tenorY);
+      const v00 = g[e0][t0], v01 = g[e0][t1], v10 = g[e1][t0], v11 = g[e1][t1];
+      const v0 = v00 * (1 - wt) + v01 * wt;
+      const v1 = v10 * (1 - wt) + v11 * wt;
+      return v0 * (1 - we) + v1 * we;
+    }
+
+    function runValuation(pid, p, spotOverride = null, volOverride = null, discOverride = null) {
+      const totalQ = Math.max(4, Math.round((Number(p.tenorYears) || 5) * 4));
+      const elapsedQ = Math.min(totalQ - 1, Math.max(0, Math.round(Number(p.elapsedQuarters) || 0)));
+      const remQ = totalQ - elapsedQ;
+      const fixedQ = Math.round((Number(p.fixedYears) || 0) * 4);
+      const firstCallQ = Math.max(1, Math.round((Number(p.firstCallYear) || 1) * 4));
+
+      const hasAutocall = (pid === 'dra_out' || pid === 'inv_out' || (pid === 'dra_float' && Number(p.autocallTarget) > 0));
+      const isDRA = (pid === 'dra' || pid === 'dra_out' || pid === 'dra_float');
+      const isFlowDRA = isDRA && (p.couponType === 'floating' || pid === 'dra_float');
+      const targetPct = hasAutocall ? (Number(p.autocallTarget) || 21.0) : Infinity;
+
+      const cms0 = (spotOverride !== null ? spotOverride : Number(p.cmsSpot)) / 100;
+      const theta = Number(p.cmsLongMean) / 100;
+      const kappa = Math.max(0.001, Number(p.meanRevKappa) || 0.03);
+      const baseVolBps = volOverride !== null ? volOverride : Number(p.cmsNormalVolBps);
+      const volBumpBps = volOverride !== null ? (volOverride - Number(p.cmsNormalVolBps)) : 0;
+      const sigN = baseVolBps / 10000;
+
+      // In Swap Valuation: OIS/SOFR curve discounts both legs; Funding Spread (bps) is paid on the floating leg (SOFR + Spread, Act/360)
+      const rOIS0 = (discOverride !== null ? discOverride : Number(p.discRate)) / 100;
+      const fundingSpread = (Number(p.creditSpreadBps) || 0) / 10000;
+      const cmsConvex = (Number(p.cmsConvexBps) || 0) / 10000;
+
+      const nPaths = Math.min(5000, Math.max(200, Math.round(Number(p.nPaths) || 1500)));
+      const dt = 0.25;
+      const act360Factor = 365 / (4 * 360); // Act/360 quarterly accrual (~0.253472)
+      const decay = Math.exp(-kappa * dt);
+      const ouScale = Math.sqrt((1 - Math.exp(-2 * kappa * dt)) / (2 * kappa));
+      const benchTenorY = (MARKET_BENCHMARKS[p.benchmarkKey || 'sofr_cms_10y'] || {}).tenorY || 10;
+      const qStepStd = new Float64Array(remQ);
+      const qIntraStd = new Float64Array(remQ);
+      for (let q = 0; q < remQ; q++) {
+        const tY = (q + 1) * dt;
+        const mVol = state.volMatrix ? interpVolBps(state.volMatrix, tY, benchTenorY) : null;
+        const effSigN = ((mVol !== null ? (mVol + volBumpBps) : baseVolBps) / 10000);
+        qStepStd[q] = effSigN * ouScale;
+        qIntraStd[q] = effSigN * Math.sqrt(dt / 2);
+      }
+
+      const rand = makePRNG(1234567);
+      function randNorm() {
+        const u1 = Math.max(1e-12, rand());
+        const u2 = rand();
+        return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+      }
+
+      const rates = new Array(nPaths);
+      const coupons = new Array(nPaths);     // Structured coupon received (%)
+      const fundingCpn = new Array(nPaths);  // Floating funding paid: (SOFR + Spread) Act/360 (%)
+      const dfs = new Array(nPaths);         // OIS stochastic discount factor per quarter
+      const autocallStoppedAt = new Int16Array(nPaths).fill(-1);
+
+      const low = (Number(p.rangeLow) || 0.5) / 100;
+      const high = (Number(p.rangeHigh) || 5.0) / 100;
+      const qFixedPct = (Number(p.fixedRate) || 0) * 0.25;
+      const qCondPct = (Number(p.condRate) || 0) * 0.25;
+
+      const mult = Number(p.multiplier) || 10.0;
+      const kStrike = (Number(p.strikeRate) || 4.6) / 100;
+      const floorR = (Number(p.floorRate) || 0.0);
+      const capR = (Number(p.capRate) || 10.0);
+
+      const draFloorPct = Number(p.draFloorRate) || 0;
+      const float0 = (Number(p.floatSpot) || 4.30) / 100;
+      const floatSpread = Number(p.floatSpread) || 0;
+      const floatFloor = Number(p.floatFloor) || 0;
+      const floatCap = Number(p.floatCap) || 10.0;
+      const rho = Math.max(-0.99, Math.min(0.99, Number(p.cmsFloatCorr ?? 0.75)));
+      const rhoComp = Math.sqrt(1 - rho * rho);
+
+      for (let i = 0; i < nPaths; i++) {
+        const rPath = new Float64Array(remQ);
+        const cPath = new Float64Array(remQ);
+        const fPayPath = new Float64Array(remQ);
+        const dfPath = new Float64Array(remQ);
+        let rPrev = cms0;
+        let fPrev = float0;
+        let cumC = 0;
+
+        for (let q = 0; q < remQ; q++) {
+          const absQ = elapsedQ + q + 1;
+          const z1 = randNorm();
+          const z2 = randNorm();
+          const zFloat = rho * z1 + rhoComp * z2;
+          const rNext = rPrev * decay + (theta + cmsConvex) * (1 - decay) + qStepStd[q] * z1;
+          const fNext = fPrev * decay + rOIS0 * (1 - decay) + qStepStd[q] * zFloat;
+          rPath[q] = rNext;
+
+          // Structured coupon leg (received by Issuer)
+          let cPct = 0;
+          if (absQ <= fixedQ) {
+            cPct = qFixedPct;
+          } else if (isDRA) {
+            const rMid = 0.5 * (rPrev + rNext);
+            const probInRange = Math.max(0, normCDF((high - rMid) / qIntraStd[q]) - normCDF((low - rMid) / qIntraStd[q]));
+            if (isFlowDRA) {
+              const flowAnnual = Math.max(floatFloor, Math.min(floatCap, fNext * 100 + floatSpread));
+              cPct = Math.max(draFloorPct * 0.25, (flowAnnual * 0.25) * probInRange);
+            } else {
+              cPct = Math.max(draFloorPct * 0.25, qCondPct * probInRange);
+            }
+          } else {
+            const invAnnual = Math.max(floorR, Math.min(capR, mult * (kStrike - rNext) * 100));
+            cPct = invAnnual * 0.25;
+          }
+          cPath[q] = cPct;
+          cumC += cPct;
+
+          // Stochastic OIS short rate & Funding leg (SOFR compounding + spread, Act/360)
+          const rStochOIS = Math.max(0.001, rOIS0 + 0.75 * (rNext - cms0));
+          dfPath[q] = Math.exp(-rStochOIS * dt);
+          fPayPath[q] = (rStochOIS + fundingSpread) * act360Factor * 100;
+
+          if (hasAutocall && autocallStoppedAt[i] === -1 && cumC >= targetPct) {
+            autocallStoppedAt[i] = q;
+          }
+          rPrev = rNext;
+          fPrev = fNext;
+        }
+        rates[i] = rPath;
+        coupons[i] = cPath;
+        fundingCpn[i] = fPayPath;
+        dfs[i] = dfPath;
+      }
+
+      // 1. Non-Callable Swap Valuation (Rec Structured Coupons + 100 - Pay (SOFR+Spread) - 100)
+      let nonCallSwapSum = 0;
+      let recLegSum = 0;
+      let payLegSum = 0;
+      const qExpectedCpn = new Float64Array(remQ);
+      const qAutocallProb = new Float64Array(remQ);
+
+      for (let i = 0; i < nPaths; i++) {
+        const stopQ = autocallStoppedAt[i] !== -1 ? autocallStoppedAt[i] : remQ - 1;
+        let pvRec = 0;
+        let pvPay = 0;
+        let cumDf = 1.0;
+        for (let q = 0; q <= stopQ; q++) {
+          cumDf *= dfs[i][q];
+          pvRec += coupons[i][q] * cumDf;
+          pvPay += fundingCpn[i][q] * cumDf;
+          qExpectedCpn[q] += coupons[i][q] / nPaths;
+        }
+        if (autocallStoppedAt[i] !== -1) {
+          qAutocallProb[stopQ] += 1 / nPaths;
+        }
+        // Principal exchanges at termination cancel out in swap, but we track note-equivalent legs (+100 * cumDf)
+        const pvRecTotal = pvRec + 100 * cumDf;
+        const pvPayTotal = pvPay + 100 * cumDf;
+        recLegSum += pvRecTotal;
+        payLegSum += pvPayTotal;
+        nonCallSwapSum += (pvRecTotal - pvPayTotal);
+      }
+      const nonCallSwapNPV = nonCallSwapSum / nPaths;
+      const recLegPV = recLegSum / nPaths;
+      const payLegPV = payLegSum / nPaths;
+
+      // 2. Callable Swap Valuation via LSMC Backward Induction
+      // S[i] = continuation Swap NPV (ex-coupon at current quarter end: PV(future Rec - future Pay))
+      // Dealer calls the swap whenever E[Swap_cont | R_q] > 0 (i.e. swap is in-the-money to Issuer, so dealer terminates at 0)
+      const S = new Float64Array(nPaths);
+      const callExerciseQ = new Int16Array(nPaths).fill(-1);
+
+      for (let i = 0; i < nPaths; i++) {
+        if (autocallStoppedAt[i] !== -1 && autocallStoppedAt[i] < remQ - 1) {
+          S[i] = 0;
+        } else {
+          S[i] = coupons[i][remQ - 1] - fundingCpn[i][remQ - 1];
+        }
+      }
+
+      for (let q = remQ - 2; q >= 0; q--) {
+        const absQ = elapsedQ + q + 1;
+        const canCall = absQ >= firstCallQ;
+
+        const aliveIdx = [];
+        const xs = [];
+        const ys = [];
+        for (let i = 0; i < nPaths; i++) {
+          if (autocallStoppedAt[i] !== -1 && autocallStoppedAt[i] <= q) {
+            if (autocallStoppedAt[i] === q) {
+              S[i] = coupons[i][q] - fundingCpn[i][q];
+            }
+            continue;
+          }
+          const contSwap = S[i] * dfs[i][q + 1];
+          const netQ = coupons[i][q] - fundingCpn[i][q];
+          S[i] = netQ + contSwap;
+          if (canCall) {
+            aliveIdx.push(i);
+            xs.push(rates[i][q] * 100);
+            ys.push(contSwap);
+          }
+        }
+
+        if (canCall && aliveIdx.length >= 10) {
+          const fit = olsQuadFit(xs, ys);
+          for (const i of aliveIdx) {
+            const estContSwap = fit(rates[i][q] * 100);
+            // Dealer holds the Bermudan Call Option and terminates the swap at 0 if continuation Swap NPV > 0
+            if (estContSwap > 0.0) {
+              S[i] = coupons[i][q] - fundingCpn[i][q];
+              callExerciseQ[i] = q;
+            }
+          }
+        }
+      }
+
+      let callSwapSum = 0;
+      const qCallProb = new Float64Array(remQ);
+      let walSum = 0;
+      let totalAutocallRate = 0;
+      let totalIssuerCallRate = 0;
+
+      for (let i = 0; i < nPaths; i++) {
+        callSwapSum += S[i] * dfs[i][0];
+        const acQ = autocallStoppedAt[i];
+        const icQ = callExerciseQ[i];
+        let termQ = remQ - 1;
+        if (acQ !== -1 && (icQ === -1 || acQ <= icQ)) {
+          termQ = acQ;
+          totalAutocallRate += 1 / nPaths;
+        } else if (icQ !== -1) {
+          termQ = icQ;
+          qCallProb[icQ] += 1 / nPaths;
+          totalIssuerCallRate += 1 / nPaths;
+        }
+        walSum += ((termQ + 1) * dt) / nPaths;
+      }
+
+      const swapNPV = callSwapSum / nPaths;
+      const callOptionVal = Math.max(0, nonCallSwapNPV - swapNPV);
+      const fairPrice = 100 + swapNPV; // Note-equivalent Fair Value (%)
+      const nonCallPrice = 100 + nonCallSwapNPV;
+
+      const schedule = [];
+      let cumTermProb = 0;
+      for (let q = 0; q < remQ; q++) {
+        const termP = qAutocallProb[q] + qCallProb[q];
+        cumTermProb += termP;
+        schedule.push({
+          q: elapsedQ + q + 1,
+          year: ((elapsedQ + q + 1) * 0.25).toFixed(2),
+          expCouponPct: qExpectedCpn[q],
+          autocallProbPct: qAutocallProb[q] * 100,
+          callProbPct: qCallProb[q] * 100,
+          cumTermProbPct: Math.min(100, cumTermProb * 100)
+        });
+      }
+
+      return {
+        swapNPV,
+        nonCallSwapNPV,
+        recLegPV,
+        payLegPV,
+        fairPrice,
+        nonCallPrice,
+        callOptionVal,
+        mtmDollar: (swapNPV / 100) * (Number(p.notional) || 100000),
+        noteMtmDollar: (fairPrice / 100) * (Number(p.notional) || 100000),
+        walYears: walSum,
+        autocallProbPct: totalAutocallRate * 100,
+        issuerCallProbPct: totalIssuerCallRate * 100,
+        schedule
+      };
+    }
+
+    function computeFullAnalysis(pid, p) {
+      const base = runValuation(pid, p);
+      // Greeks (using Common Random Numbers)
+      const up1bp = runValuation(pid, p, Number(p.cmsSpot) + 0.01);
+      const dn1bp = runValuation(pid, p, Number(p.cmsSpot) - 0.01);
+      const cmsDelta1bp = (up1bp.fairPrice - dn1bp.fairPrice) / 2; // % price change per +1bp CMS
+
+      const volUp = runValuation(pid, p, null, Number(p.cmsNormalVolBps) + 10);
+      const vega10bp = volUp.fairPrice - base.fairPrice;
+
+      const discUp = runValuation(pid, p, null, null, Number(p.discRate) + 0.01);
+      const pv01Pct = discUp.fairPrice - base.fairPrice;
+
+      // CMS Rate Shock Grid (-150bps to +150bps in 25bp steps)
+      const shocksBps = [-150, -100, -75, -50, -25, 0, 25, 50, 75, 100, 150];
+      const shockGrid = shocksBps.map(bps => {
+        const sSpot = Math.max(0.1, Number(p.cmsSpot) + bps / 100);
+        const r = runValuation(pid, p, sSpot);
+        return {
+          bps,
+          spot: sSpot,
+          fairPrice: r.fairPrice,
+          nonCallPrice: r.nonCallPrice,
+          callVal: r.callOptionVal,
+          wal: r.walYears,
+          mtmDollar: (r.fairPrice / 100) * (Number(p.notional) || 100000)
+        };
+      });
+
+      return { base, cmsDelta1bp, vega10bp, pv01Pct, shockGrid };
+    }
+
+    // =========================================================================
+    // 3. UI RENDERING (TABS, EDITOR, CHARTS, TABLES)
+    // =========================================================================
+    function renderTabs() {
+      const el = document.getElementById('product-tabs');
+      el.innerHTML = IR_PRODUCTS.map(m => `
+        <button class="prod-tab ${m.id === state.activeId ? 'active' : ''}" data-pid="${m.id}">
+          <span>${m.short}</span>
+          <span class="tag">${m.tag}</span>
+        </button>
+      `).join('');
+      document.querySelectorAll('.prod-tab').forEach(b => {
+        b.addEventListener('click', () => {
+          state.activeId = b.dataset.pid;
+          saveState();
+          renderTabs();
+          renderEditor();
+          recalcAndRender();
+        });
+      });
+    }
+
+    function fld(label, key, step = 'any') {
+      const val = state.params[state.activeId][key];
+      return `
+        <div class="field">
+          <label>${label}</label>
+          <input type="number" step="${step}" data-key="${key}" value="${val}" class="param-inp" />
+        </div>
+      `;
+    }
+
+    function renderEditor() {
+      const pid = state.activeId;
+      const meta = IR_PRODUCTS.find(m => m.id === pid);
+      document.getElementById('badge-code').textContent = meta.tag;
+      document.getElementById('formula-banner').innerHTML = `<strong>${meta.name}</strong><br/>${meta.desc}`;
+
+      let structFields = '';
+      if (pid === 'dra' || pid === 'dra_out' || pid === 'dra_float') {
+        const curType = state.params[pid].couponType || (pid === 'dra_float' ? 'floating' : 'fixed');
+        const isFlow = curType === 'floating';
+        structFields = `
+          ${fld('\u6295\u8cc7\u672c\u91d1 (USD)', 'notional', 10000)}
+          ${fld('\u5546\u54c1\u7e3d\u5929\u671f (\u5e74)', 'tenorYears', 1)}
+          ${fld('\u5df2\u7d93\u904e\u5b63\u6578 (\u5b63)', 'elapsedQuarters', 1)}
+          <div class="field">
+            <label>\u5340\u9593\u914d\u606f\u985e\u578b</label>
+            <select data-key="couponType" class="param-select">
+              <option value="fixed" ${!isFlow ? 'selected' : ''}>Fixed \u56fa\u5b9a\u689d\u4ef6\u5e74\u7387</option>
+              <option value="floating" ${isFlow ? 'selected' : ''}>Flow Coupon \u6d6e\u52d5(SOFR+Spread)</option>
+            </select>
+          </div>
+          ${fld('\u56fa\u5b9a\u914d\u606f\u671f\u9593 (\u5e74)', 'fixedYears', 0.25)}
+          ${fld('\u56fa\u5b9a\u671f\u5e74\u7387 (%)', 'fixedRate', 0.1)}
+          ${!isFlow ? fld('\u689d\u4ef6\u5f0f\u56fa\u5b9a\u5e74\u7387 (%)', 'condRate', 0.1) : fld('\u6d6e\u52d5\u52a0\u78bc\u5229\u5dee Spread (%)', 'floatSpread', 0.05)}
+          ${fld('\u5340\u9593\u4fdd\u5e95\u5e74\u7387 Max(\u4fdd\u5e95, \u689d\u4ef6\u00d7n/N) (%)', 'draFloorRate', 0.1)}
+          ${isFlow ? fld('\u6d6e\u52d5\u57fa\u6e96 SOFR \u5373\u671f (%)', 'floatSpot', 0.05) : ''}
+          ${isFlow ? fld('\u6d6e\u52d5\u914d\u606f\u4e0b\u9650 Floor (%)', 'floatFloor', 0.1) : ''}
+          ${isFlow ? fld('\u6d6e\u52d5\u914d\u606f\u4e0a\u9650 Cap (%)', 'floatCap', 0.1) : ''}
+          ${isFlow ? fld('CMS \u8207 SOFR \u76f8\u95dc\u4fc2\u6578 \u03c1', 'cmsFloatCorr', 0.05) : ''}
+          ${fld('\u8a08\u606f\u4e0b\u754c (%)', 'rangeLow', 0.1)}
+          ${fld('\u8a08\u606f\u4e0a\u754c (%)', 'rangeHigh', 0.1)}
+          ${(pid === 'dra_out' || pid === 'dra_float') ? fld('\u81ea\u52d5\u51fa\u5834\u9580\u6abb (%, 0=\u7121)', 'autocallTarget', 0.5) : ''}
+          ${fld('\u9996\u6b21\u53ef\u8d16\u56de\u5e74 (\u5e74)', 'firstCallYear', 0.25)}
+        `;
+      } else {
+        structFields = `
+          ${fld('\u6295\u8cc7\u672c\u91d1 (USD)', 'notional', 10000)}
+          ${fld('\u5546\u54c1\u7e3d\u5929\u671f (\u5e74)', 'tenorYears', 1)}
+          ${fld('\u5df2\u7d93\u904e\u5b63\u6578 (\u5b63)', 'elapsedQuarters', 1)}
+          ${fld('\u56fa\u5b9a\u914d\u606f\u671f\u9593 (\u5e74)', 'fixedYears', 0.25)}
+          ${fld('\u56fa\u5b9a\u914d\u606f\u5e74\u7387 (%)', 'fixedRate', 0.1)}
+          ${fld('\u53cd\u6d6e\u52d5\u500d\u6578', 'multiplier', 0.5)}
+          ${fld('\u56fa\u5b9a\u6578\u503c\u5229\u7387 (%)', 'strikeRate', 0.1)}
+          ${fld('\u914d\u606f\u4e0b\u9650 / \u4e0a\u9650 (%)', 'floorRate', 0.1)}
+          ${fld('\u914d\u606f\u4e0a\u9650 (%)', 'capRate', 0.1)}
+          ${pid === 'inv_out' ? fld('\u81ea\u52d5\u51fa\u5834\u9580\u6abb (%)', 'autocallTarget', 0.5) : ''}
+          ${fld('\u9996\u6b21\u53ef\u8d16\u56de\u5e74 (\u5e74)', 'firstCallYear', 0.25)}
+        `;
+      }
+
+      const curBench = state.params[pid].benchmarkKey || 'sofr_cms_10y';
+      const benchOptions = Object.entries(MARKET_BENCHMARKS).map(([k, v]) =>
+        `<option value="${k}" ${curBench === k ? 'selected' : ''}>${v.label}</option>`
+      ).join('');
+      const marketFields = `
+        <div class="field col-span-2">
+          <label>\u9023\u7d50\u6a19\u7684\u5229\u7387\u57fa\u6e96 (2026/12 \u6700\u65b0\u5e02\u5834\u57fa\u6e96)</label>
+          <select id="sel-benchmark" class="bench-select">${benchOptions}</select>
+        </div>
+        <div class="field col-span-2" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <button type="button" id="btn-fetch-sofr" class="btn" style="width:100%;justify-content:center;font-size:11px;padding:5px 8px;">
+            \u66f4\u65b0\u5e02\u5834\u5229\u7387\u57fa\u6e96 (CMS / \u516c\u50b5 / Swap \u66f2\u7dda)
+          </button>
+        </div>
+        ${fld('\u89c0\u5bdf\u6307\u6a19\u5373\u671f\u5229\u7387 (%)', 'cmsSpot', 0.05)}
+        ${fld('CMS \u9577\u671f\u5747\u8861\u5229\u7387 (%)', 'cmsLongMean', 0.05)}
+        ${fld('\u5747\u503c\u56de\u6b78\u901f\u5ea6 \u03ba', 'meanRevKappa', 0.005)}
+        ${fld('Bachelier \u6ce2\u52d5\u5ea6 (bps)', 'cmsNormalVolBps', 5)}
+        ${fld('CMS \u51f8\u6027\u8abf\u6574 (bps)', 'cmsConvexBps', 5)}
+        ${fld('USD Swap \u6298\u73fe\u66f2\u7dda (%)', 'discRate', 0.05)}
+        ${fld('Pay Leg \u52a0\u78bc (SOFR+bps)', 'creditSpreadBps', 5)}
+        ${fld('\u8499\u5730\u5361\u7f85\u6a21\u64ec\u8def\u5f91\u6578', 'nPaths', 250)}
+        <div class="field col-span-2" style="border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:2px;">
+          <label>Swaption Vol Matrix (.csv \u671f\u9650\u7d50\u69cb\u532f\u5165)</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <label class="btn" style="font-size:11px;padding:4px 8px;cursor:pointer;">
+              \u532f\u5165 Vol (.csv)
+              <input type="file" id="input-vol-csv" accept=".csv,.txt" class="hidden" />
+            </label>
+            <button type="button" id="btn-dl-vol-tpl" class="btn" style="font-size:11px;padding:4px 8px;">\u4e0b\u8f09 Vol \u7bc4\u672c</button>
+            ${state.volMatrix ? `<button type="button" id="btn-clear-vol" class="btn" style="font-size:11px;padding:4px 8px;color:#be123c;">\u6e05\u9664\u77e9\u9663</button>` : ''}
+          </div>
+          <div style="font-size:10.5px;color:${state.volMatrix ? '#047857' : '#64748b'};margin-top:4px;">
+            ${state.volMatrix ? `\u2713 \u5df2\u5957\u7528 Vol Matrix\uff08${state.volMatrix.expiries.length}\u00d7${state.volMatrix.tenors.length} \u671f\u9650\u7d50\u69cb\u63d2\u88dc\uff09` : '\u672a\u532f\u5165\u77e9\u9663\uff0c\u76ee\u524d\u4f7f\u7528\u4e0a\u65b9\u55ae\u4e00 Bachelier \u6ce2\u52d5\u5ea6'}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('editor-body').innerHTML = `
+        <div class="form-section">
+          <div class="form-section-title">\u5546\u54c1\u7d50\u69cb\u689d\u6b3e</div>
+          <div class="form-grid">${structFields}</div>
+        </div>
+        <div class="form-section">
+          <div class="form-section-title">\u5229\u7387\u66f2\u7dda\u8207\u8499\u5730\u5361\u7f85\u6a21\u578b\u53c3\u6578</div>
+          <div class="form-grid">${marketFields}</div>
+        </div>
+      `;
+
+      document.querySelectorAll('.param-inp').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          state.params[state.activeId][e.target.dataset.key] = parseFloat(e.target.value) || 0;
+          saveState();
+          recalcAndRender();
+        });
+      });
+      const benchSel = document.getElementById('sel-benchmark');
+      if (benchSel) {
+        benchSel.addEventListener('change', (e) => {
+          const bk = e.target.value;
+          state.params[state.activeId].benchmarkKey = bk;
+          const bData = MARKET_BENCHMARKS[bk];
+          if (bData && bData.spot !== null) {
+            state.params[state.activeId].cmsSpot = bData.spot;
+            state.params[state.activeId].cmsLongMean = bData.longMean;
+            state.params[state.activeId].cmsNormalVolBps = bData.volBps;
+            state.params[state.activeId].discRate = bData.disc;
+          }
+          saveState();
+          renderEditor();
+          recalcAndRender();
+          if (bData && bData.spot !== null) showToast(`\u5df2\u5957\u7528 ${bData.label} \u5e02\u5834\u53c3\u6578`);
+        });
+      }
+      const fetchBtn = document.getElementById('btn-fetch-sofr');
+      if (fetchBtn) {
+        fetchBtn.addEventListener('click', async () => {
+          const bk = state.params[state.activeId].benchmarkKey || 'sofr_cms_10y';
+          const bData = MARKET_BENCHMARKS[bk];
+          if (bData && bData.spot !== null) {
+            state.params[state.activeId].cmsSpot = bData.spot;
+            state.params[state.activeId].cmsLongMean = bData.longMean;
+            state.params[state.activeId].cmsNormalVolBps = bData.volBps;
+            state.params[state.activeId].discRate = bData.disc;
+          }
+          // If online and product uses Flow Coupon (floatSpot), optionally update floatSpot from NY Fed without touching Swap discRate
+          if (state.params[state.activeId].floatSpot !== undefined && state.params[state.activeId].couponType === 'floating') {
+            try {
+              const resp = await fetch('https://markets.newyorkfed.org/api/rates/secured/sofr/last/1.json');
+              if (resp.ok) {
+                const json = await resp.json();
+                const rate = json && json.refRates && json.refRates[0] && json.refRates[0].percentRate;
+                if (rate) state.params[state.activeId].floatSpot = Number(rate);
+              }
+            } catch (e) {}
+          }
+          saveState();
+          renderEditor();
+          recalcAndRender();
+          showToast(`\u5df2\u66f4\u65b0 ${bData ? bData.label : '\u5e02\u5834\u5229\u7387\u57fa\u6e96'}\uff08\u4e0d\u8986\u84cb Swap \u6298\u73fe\u66f2\u7dda\uff09`);
+        });
+      }
+      const volInp = document.getElementById('input-vol-csv');
+      if (volInp) {
+        volInp.addEventListener('change', (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const rdr = new FileReader();
+          rdr.onload = (ev) => {
+            try {
+              state.volMatrix = parseVolMatrixCSV(ev.target.result);
+              saveState();
+              renderEditor();
+              recalcAndRender();
+              showToast(`\u5df2\u532f\u5165 Swaption Vol Matrix (${state.volMatrix.expiries.length}\u00d7${state.volMatrix.tenors.length})`);
+            } catch (err) {
+              showToast('Vol CSV \u683c\u5f0f\u932f\u8aa4\uff1a' + err.message);
+            }
+          };
+          rdr.readAsText(f);
+          e.target.value = '';
+        });
+      }
+      const dlVolBtn = document.getElementById('btn-dl-vol-tpl');
+      if (dlVolBtn) {
+        dlVolBtn.addEventListener('click', () => {
+          const sampleCsv = [
+            'Expiry\\Tenor,2Y,5Y,10Y,30Y',
+            '1Y,115,105,98,88',
+            '2Y,110,102,95,86',
+            '3Y,105,98,92,84',
+            '5Y,98,93,88,80',
+            '7Y,92,88,84,77',
+            '10Y,86,83,79,73'
+          ].join('\n');
+          const blob = new Blob([sampleCsv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'quant_swaption_vol_template.csv';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('\u5df2\u4e0b\u8f09 Swaption Vol Matrix \u7bc4\u672c (.csv)');
+        });
+      }
+      const clrVolBtn = document.getElementById('btn-clear-vol');
+      if (clrVolBtn) {
+        clrVolBtn.addEventListener('click', () => {
+          state.volMatrix = null;
+          saveState();
+          renderEditor();
+          recalcAndRender();
+          showToast('\u5df2\u6e05\u9664 Vol Matrix\uff0c\u6539\u56de\u55ae\u4e00\u6ce2\u52d5\u5ea6');
+        });
+      }
+      document.querySelectorAll('.param-select').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          state.params[state.activeId][e.target.dataset.key] = e.target.value;
+          saveState();
+          renderEditor();
+          recalcAndRender();
+        });
+      });
+    }
+
+    function renderShockSVG(shockGrid) {
+      const container = document.getElementById('chart-shock-svg');
+      const w = 520, h = 235, padL = 44, padR = 16, padT = 16, padB = 30;
+      const allY = shockGrid.flatMap(d => [d.fairPrice, d.nonCallPrice]);
+      const minY = Math.floor(Math.min(...allY, 95) - 1);
+      const maxY = Math.ceil(Math.max(...allY, 105) + 1);
+      const xScale = (i) => padL + (i / (shockGrid.length - 1)) * (w - padL - padR);
+      const yScale = (v) => h - padB - ((v - minY) / (maxY - minY || 1)) * (h - padT - padB);
+
+      const pathFair = shockGrid.map((d, i) => `${i === 0 ? 'M' : 'L'}${xScale(i).toFixed(1)},${yScale(d.fairPrice).toFixed(1)}`).join(' ');
+      const pathNon = shockGrid.map((d, i) => `${i === 0 ? 'M' : 'L'}${xScale(i).toFixed(1)},${yScale(d.nonCallPrice).toFixed(1)}`).join(' ');
+
+      let gridLines = '';
+      for (let t = 0; t <= 4; t++) {
+        const val = minY + (t / 4) * (maxY - minY);
+        const y = yScale(val);
+        gridLines += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+        gridLines += `<text x="${padL - 6}" y="${y + 3}" font-size="10" fill="#64748b" text-anchor="end">${val.toFixed(0)}%</text>`;
+      }
+
+      const y100 = yScale(100);
+      const parLine = (y100 >= padT && y100 <= h - padB)
+        ? `<line x1="${padL}" y1="${y100}" x2="${w - padR}" y2="${y100}" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1"/>` : '';
+
+      const xLabels = shockGrid.map((d, i) => (i % 2 === 0 || d.bps === 0)
+        ? `<text x="${xScale(i)}" y="${h - 10}" font-size="10" fill="${d.bps === 0 ? '#9e1b32' : '#64748b'}" font-weight="${d.bps === 0 ? '700' : '400'}" text-anchor="middle">${d.bps >= 0 ? '+' + d.bps : d.bps}</text>`
+        : '').join('');
+
+      const dots = shockGrid.map((d, i) => `
+        <circle cx="${xScale(i)}" cy="${yScale(d.fairPrice)}" r="${d.bps === 0 ? 4.5 : 3}" fill="#9e1b32">
+          <title>CMS ${d.spot.toFixed(2)}% (${d.bps >= 0 ? '+' + d.bps : d.bps}bps): \u542b\u6b0a\u516c\u5141\u50f9 ${d.fairPrice.toFixed(2)}%</title>
+        </circle>
+      `).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:100%;display:block;">
+          ${gridLines}${parLine}
+          <path d="${pathNon}" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4" />
+          <path d="${pathFair}" fill="none" stroke="#9e1b32" stroke-width="2.5" />
+          ${dots}${xLabels}
+        </svg>
+      `;
+    }
+
+    function renderCashflowSVG(schedule) {
+      const container = document.getElementById('chart-cf-svg');
+      const w = 520, h = 235, padL = 38, padR = 38, padT = 16, padB = 30;
+      const maxC = Math.max(2.5, ...schedule.map(s => s.expCouponPct));
+      const bw = (w - padL - padR) / schedule.length;
+
+      const xCenter = (i) => padL + (i + 0.5) * bw;
+      const yCpn = (v) => h - padB - (v / maxC) * (h - padT - padB);
+      const yProb = (v) => h - padB - (v / 100) * (h - padT - padB);
+
+      let bars = '';
+      schedule.forEach((s, i) => {
+        const barH = (h - padB) - yCpn(s.expCouponPct);
+        bars += `<rect x="${(padL + i * bw + 1).toFixed(1)}" y="${yCpn(s.expCouponPct).toFixed(1)}" width="${Math.max(2, bw - 2).toFixed(1)}" height="${barH.toFixed(1)}" fill="#0f766e" opacity="0.8">
+          <title>\u7b2c${s.q}\u5b63: \u9810\u671f\u914d\u606f ${s.expCouponPct.toFixed(3)}%, \u7d2f\u8a08\u51fa\u5834/\u8d16\u56de\u7387 ${s.cumTermProbPct.toFixed(1)}%</title>
+        </rect>`;
+      });
+
+      const probPath = schedule.map((s, i) => `${i === 0 ? 'M' : 'L'}${xCenter(i).toFixed(1)},${yProb(s.cumTermProbPct).toFixed(1)}`).join(' ');
+      const xLabels = schedule.filter((_, i) => i % 4 === 3 || i === 0).map(s => {
+        const idx = schedule.indexOf(s);
+        return `<text x="${xCenter(idx)}" y="${h - 10}" font-size="10" fill="#64748b" text-anchor="middle">Q${s.q}</text>`;
+      }).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:100%;display:block;">
+          <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="#cbd5e1" />
+          <text x="${padL - 4}" y="${padT + 4}" font-size="10" fill="#0f766e" text-anchor="end">${maxC.toFixed(1)}%</text>
+          <text x="${padL - 4}" y="${h - padB}" font-size="10" fill="#0f766e" text-anchor="end">0%</text>
+          <text x="${w - padR + 4}" y="${padT + 4}" font-size="10" fill="#be123c" text-anchor="start">100%</text>
+          <text x="${w - padR + 4}" y="${h - padB}" font-size="10" fill="#be123c" text-anchor="start">0%</text>
+          ${bars}
+          <path d="${probPath}" fill="none" stroke="#be123c" stroke-width="2" />
+          ${xLabels}
+        </svg>
+      `;
+    }
+
+    let lastAnalysis = null;
+
+    function buildDynamicBanner(pid, p) {
+      const benchObj = MARKET_BENCHMARKS[p.benchmarkKey || 'sofr_cms_10y'];
+      const benchName = benchObj ? benchObj.label.split(' (')[0] : '\u81ea\u8a02\u5229\u7387\u6307\u6a19';
+      const tenor = Number(p.tenorYears) || 5;
+      const fixedY = Number(p.fixedYears) || 0;
+      const firstCallY = Number(p.firstCallYear) || 1;
+      const spreadBps = Number(p.creditSpreadBps) || 0;
+
+      let typeTitle = '\u5229\u7387\u5340\u9593\u8a08\u606f\u7d50\u69cb\u578b\u5546\u54c1';
+      if (pid === 'dra_out') typeTitle = '\u5229\u7387\u5340\u9593\u8a08\u606f\u81ea\u52d5\u63d0\u524d\u51fa\u5834\u7d50\u69cb\u578b\u5546\u54c1';
+      else if (pid === 'dra_float') typeTitle = '\u6d6e\u52d5\u5229\u7387\u5340\u9593\u8a08\u606f\u7d50\u69cb\u578b\u5546\u54c1 (Flow Coupon)';
+      else if (pid === 'inv') typeTitle = '\u53cd\u6d6e\u52d5\u4e4b\u53ef\u8d16\u56de\u5229\u7387\u578b\u7d50\u69cb\u578b\u5546\u54c1';
+      else if (pid === 'inv_out') typeTitle = '\u53cd\u6d6e\u52d5\u81ea\u52d5\u63d0\u524d\u51fa\u5834\u5229\u7387\u578b\u7d50\u69cb\u578b\u5546\u54c1';
+
+      const title = `\u7f8e\u5143\u8a08\u50f9 ${tenor} \u5e74\u671f${typeTitle}`;
+      const parts = ['100% \u4fdd\u672c', `\u89c0\u5bdf\u6307\u6a19\uff1a${benchName} (\u5373\u671f ${p.cmsSpot}%)`];
+
+      if (fixedY > 0) {
+        const fixedLabel = fixedY === 1 ? '\u7b2c1\u5e74' : `\u524d ${fixedY} \u5e74`;
+        parts.push(`${fixedLabel}\u56fa\u5b9a ${p.fixedRate}%`);
+      }
+      const condPrefix = fixedY > 0 ? `\u7b2c${fixedY + 1}\u5e74\u8d77` : '\u5168\u671f';
+
+      if (pid === 'dra' || pid === 'dra_out' || pid === 'dra_float') {
+        const isFlow = (p.couponType === 'floating' || pid === 'dra_float');
+        const baseStr = isFlow
+          ? `(SOFR+${p.floatSpread}% [Floor ${p.floatFloor}%, Cap ${p.floatCap}%]) \u00d7 n/N`
+          : `${p.condRate}% \u00d7 n/N`;
+        const cpnExpr = Number(p.draFloorRate) > 0 ? `Max(${p.draFloorRate}%, ${baseStr})` : baseStr;
+        parts.push(`${condPrefix} ${cpnExpr}`);
+        parts.push(`\u8a08\u606f\u5340\u9593 [${p.rangeLow}% ~ ${p.rangeHigh}%]`);
+        if ((pid === 'dra_out' || pid === 'dra_float') && Number(p.autocallTarget) > 0) {
+          parts.push(`\u7d2f\u8a08\u9054 ${p.autocallTarget}% \u81ea\u52d5\u63d0\u524d\u51fa\u5834`);
+        }
+      } else {
+        parts.push(`${condPrefix} ${p.multiplier} \u00d7 [${p.strikeRate}% - ${benchName}] (\u4e0b\u9650 ${p.floorRate}%, \u4e0a\u9650 ${p.capRate}%)`);
+        if (pid === 'inv_out' && Number(p.autocallTarget) > 0) {
+          parts.push(`\u7d2f\u8a08\u9054 ${p.autocallTarget}% \u81ea\u52d5\u63d0\u524d\u51fa\u5834`);
+        }
+      }
+
+      parts.push(`\u6eff ${firstCallY} \u5e74\u8d77\u6bcf\u5b63\u53ef\u8d16\u56de`);
+      parts.push(`Pay Leg\uff1aSOFR + ${spreadBps}bps (Act/360)`);
+      return `<strong>${title}</strong><br/>${parts.join(' \u00b7 ')}`;
+    }
+
+    function recalcAndRender() {
+      const pid = state.activeId;
+      const p = state.params[pid];
+      const res = computeFullAnalysis(pid, p);
+      lastAnalysis = res;
+      const b = res.base;
+      document.getElementById('formula-banner').innerHTML = buildDynamicBanner(pid, p);
+
+      // KPI Cards (Swap Valuation Perspective: Rec Structured - Pay SOFR+Spread)
+      // UF convention: Note < 100% => UF is POSITIVE (UF = 100% - Note Fair Value = -Swap NPV)
+      const uf = -b.swapNPV;
+      document.getElementById('kpi-grid').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">\u9810\u4f30 Upfront (UF = 100% \u2212 Note\u50f9)</div>
+          <div class="kpi-value ${uf >= 0 ? 'kpi-pos' : 'kpi-neg'}">${uf.toFixed(3)}%</div>
+          <div class="kpi-sub">Note \u7b49\u50f9 ${b.fairPrice.toFixed(3)}% \uff5c Swap NPV ${b.swapNPV >= 0 ? '+' : ''}${b.swapNPV.toFixed(3)}% (USD ${Math.round(b.mtmDollar).toLocaleString('en-US')})</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">\u7121\u8d16\u56de\u6b0a Swap NPV / \u4ea4\u6613\u5546\u8d16\u56de\u6b0a</div>
+          <div class="kpi-value">${b.nonCallSwapNPV >= 0 ? '+' : ''}${b.nonCallSwapNPV.toFixed(3)}%</div>
+          <div class="kpi-sub">Rec ${b.recLegPV.toFixed(2)}% \u2212 Pay ${b.payLegPV.toFixed(2)}% \uff5c Call: <strong style="color:#9e1b32;">-${b.callOptionVal.toFixed(3)}%</strong></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">\u9810\u671f\u5e73\u5747\u5b58\u7e8c\u5e74\u671f (WAL)</div>
+          <div class="kpi-value">${b.walYears.toFixed(2)} \u5e74</div>
+          <div class="kpi-sub">\u81ea\u52d5\u51fa\u5834\u7387 ${b.autocallProbPct.toFixed(1)}% \u00b7 \u4ea4\u6613\u5546\u8d16\u56de\u7387 ${b.issuerCallProbPct.toFixed(1)}%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Swap \u5229\u7387\u98a8\u96aa\u654f\u611f\u5ea6 (Greeks)</div>
+          <div class="kpi-value" style="font-size:16px;">CMS \u0394: ${res.cmsDelta1bp >= 0 ? '+' : ''}${res.cmsDelta1bp.toFixed(4)}%</div>
+          <div class="kpi-sub">Vega (+10bps): ${res.vega10bp >= 0 ? '+' : ''}${res.vega10bp.toFixed(3)}% \uff5c PV01: ${res.pv01Pct >= 0 ? '+' : ''}${res.pv01Pct.toFixed(4)}%</div>
+        </div>
+      `;
+
+      renderShockSVG(res.shockGrid);
+      renderCashflowSVG(b.schedule);
+
+      // Greeks summary strip
+      const notional = Number(p.notional) || 100000;
+      document.getElementById('greeks-summary').innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#f8fafc;padding:10px 12px;border-radius:8px;border:1px solid #e2e8f0;font-size:12px;">
+          <div><strong>CMS DV01 (USD/1bp)\uff1a</strong> ${((res.cmsDelta1bp / 100) * notional).toFixed(2)}</div>
+          <div><strong>\u6298\u73fe PV01 (USD/1bp)\uff1a</strong> ${((res.pv01Pct / 100) * notional).toFixed(2)}</div>
+          <div><strong>Vega (USD/+10bps Vol)\uff1a</strong> ${((res.vega10bp / 100) * notional).toFixed(2)}</div>
+        </div>
+      `;
+
+      // Shock Table
+      document.getElementById('shock-table').innerHTML = `
+        <thead>
+          <tr>
+            <th>CMS \u5e73\u884c\u79fb\u52d5</th>
+            <th>\u5047\u8a2d 10Y CMS (%)</th>
+            <th>\u542b\u6b0a\u516c\u5141\u50f9 (%)</th>
+            <th>\u7121\u8d16\u56de\u6b0a\u50f9 (%)</th>
+            <th>\u8d16\u56de\u6b0a\u50f9\u503c (%)</th>
+            <th>\u9810\u671f\u5b58\u7e8c (\u5e74)</th>
+            <th>\u5e02\u503c (USD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${res.shockGrid.map(r => `
+            <tr style="${r.bps === 0 ? 'background:#fff1f2;font-weight:700;' : ''}">
+              <td>${r.bps >= 0 ? '+' + r.bps : r.bps} bps</td>
+              <td>${r.spot.toFixed(2)}%</td>
+              <td class="${r.fairPrice >= 100 ? 'kpi-pos' : 'kpi-neg'}">${r.fairPrice.toFixed(3)}%</td>
+              <td>${r.nonCallPrice.toFixed(3)}%</td>
+              <td>-${r.callVal.toFixed(3)}%</td>
+              <td>${r.wal.toFixed(2)}</td>
+              <td>${Math.round(r.mtmDollar).toLocaleString('en-US')}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      // Cashflow Table
+      document.getElementById('cf-table').innerHTML = `
+        <thead>
+          <tr>
+            <th>\u671f\u5225 (\u5b63)</th>
+            <th>\u6642\u9593 (\u5e74)</th>
+            <th>\u7576\u5b63\u9810\u671f\u914d\u606f (%)</th>
+            <th>\u7576\u5b63\u81ea\u52d5\u51fa\u5834\u6a5f\u7387 (%)</th>
+            <th>\u7576\u5b63\u767c\u884c\u4eba\u8d16\u56de\u6a5f\u7387 (%)</th>
+            <th>\u7d2f\u8a08\u7d42\u6b62\u6a5f\u7387 (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${b.schedule.map(s => `
+            <tr>
+              <td>\u7b2c ${s.q} \u5b63</td>
+              <td>${s.year}Y</td>
+              <td>${s.expCouponPct.toFixed(4)}%</td>
+              <td>${s.autocallProbPct.toFixed(2)}%</td>
+              <td>${s.callProbPct.toFixed(2)}%</td>
+              <td>${s.cumTermProbPct.toFixed(2)}%</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+    }
+
+    // Sub-tabs
+    document.querySelectorAll('.sub-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = btn.dataset.subview;
+        state.subview = v;
+        document.querySelectorAll('.sub-tab').forEach(b => b.classList.toggle('active', b.dataset.subview === v));
+        document.getElementById('view-charts').classList.toggle('hidden', v !== 'charts');
+        document.getElementById('view-shock').classList.toggle('hidden', v !== 'shock');
+        document.getElementById('view-cashflow').classList.toggle('hidden', v !== 'cashflow');
+      });
+    });
+
+    document.getElementById('btn-run').addEventListener('click', () => {
+      recalcAndRender();
+      showToast('\u5df2\u5b8c\u6210\u8499\u5730\u5361\u7f85\u8207\u767e\u6155\u9054\u8d16\u56de\u6b0a\u91cd\u7b97');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      state.params[state.activeId] = JSON.parse(JSON.stringify(DEFAULTS[state.activeId]));
+      saveState();
+      renderEditor();
+      recalcAndRender();
+      showToast('\u5df2\u91cd\u8a2d\u6b64\u7522\u54c1\u8a55\u50f9\u53c3\u6578');
+    });
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      if (!lastAnalysis) return;
+      const meta = IR_PRODUCTS.find(m => m.id === state.activeId);
+      const p = state.params[state.activeId];
+      const b = lastAnalysis.base;
+      const rows = [
+        ['\u4e0a\u6d77\u5546\u696d\u5132\u84c4\u9280\u884c \u2014 \u5229\u7387\u578b\u7d50\u69cb\u578b\u5546\u54c1\u8a55\u50f9\u5831\u544a'],
+        ['\u5546\u54c1\u540d\u7a31', meta.name],
+        ['\u5546\u54c1\u4ee3\u78bc', meta.tag],
+        ['\u6295\u8cc7\u672c\u91d1 (USD)', p.notional],
+        ['10Y CMS \u5373\u671f (%)', p.cmsSpot],
+        ['Bachelier \u6ce2\u52d5\u5ea6 (bps)', p.cmsNormalVolBps],
+        ['\u542b\u6b0a\u516c\u5141\u50f9\u503c (%)', b.fairPrice.toFixed(4)],
+        ['\u6298\u5408\u5e02\u503c (USD)', b.mtmDollar.toFixed(2)],
+        ['\u4e0d\u542b\u8d16\u56de\u6b0a\u50f9\u503c (%)', b.nonCallPrice.toFixed(4)],
+        ['\u767c\u884c\u4eba\u8d16\u56de\u6b0a\u50f9\u503c (%)', b.callOptionVal.toFixed(4)],
+        ['\u9810\u671f\u5b58\u7e8c\u5e74\u671f (\u5e74)', b.walYears.toFixed(2)],
+        [],
+        ['CMS \u58d3\u529b\u6e2c\u8a66 (bps)', '10Y CMS (%)', '\u542b\u6b0a\u516c\u5141\u50f9 (%)', '\u7121\u8d16\u56de\u6b0a\u50f9 (%)', '\u9810\u671f\u5b58\u7e8c(\u5e74)', '\u5e02\u503c(USD)']
+      ];
+      lastAnalysis.shockGrid.forEach(r => {
+        rows.push([r.bps, r.spot.toFixed(2), r.fairPrice.toFixed(4), r.nonCallPrice.toFixed(4), r.wal.toFixed(2), r.mtmDollar.toFixed(2)]);
+      });
+      const csv = '\ufeff' + rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${state.activeId}_valuation_report.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('\u5df2\u532f\u51fa\u8a55\u50f9\u5831\u544a (.csv)');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTabs();
+      renderEditor();
+      recalcAndRender();
+    });
+  </script>
+</body>
+</html>

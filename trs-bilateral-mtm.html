@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>&#x7d50;&#x69cb;&#x578b;&#x50b5;&#x5238; &amp; TRS &#x96d9;&#x908a; MTM &#x8a55;&#x50f9;&#x8207;&#x4e2d;&#x53f0;&#x7cfb;&#x7d71;</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .brand-gradient {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #7f1d1d 100%);
+      color: #ffffff;
+    }
+    .brand-gradient h1, .brand-gradient p, .brand-gradient span, .brand-gradient button, .brand-gradient label {
+      color: #ffffff;
+    }
+    .hidden { display: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="brand-gradient text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-red-600 flex items-center justify-center font-bold text-lg shadow-inner shrink-0">
+          demo
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">&#x7d50;&#x69cb;&#x578b;&#x50b5;&#x5238; &amp; TRS &#x96d9;&#x908a; MTM &#x8a55;&#x50f9;&#x8207;&#x4e2d;&#x53f0;&#x5e73;&#x53f0;</h1>
+          <p id="hdrSubtitle" class="text-xs text-slate-300 mt-0.5">
+            &#x9023;&#x7d50;&#x6a19;&#x7684;&#xff1a;&#x51f1;&#x57fa;&#x4eba;&#x58fd; 115-1 &#x671f;&#x7121;&#x64d4;&#x4fdd;&#x7d2f;&#x7a4d;&#x6b21;&#x9806;&#x4f4d;&#x50b5; (TW000B9AK072, 3.75%) &#xff5c; &#x4e0a;&#x624b;&#x5c0d;&#x6c96;&#xff1a;SCB TW Total Return Swap
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btnExportAllJson" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center gap-1.5 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> &#x532f;&#x51fa;&#x5e33;&#x7c3f;&#x5099;&#x4efd;
+        </button>
+        <label class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center gap-1.5 cursor-pointer transition">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i> &#x532f;&#x5165;&#x5099;&#x4efd;
+          <input type="file" id="inputImportJson" accept=".json" class="hidden" />
+        </label>
+        <button id="btnResetDemo" class="px-3 py-1.5 rounded-lg bg-red-600/80 hover:bg-red-600 text-xs font-medium flex items-center gap-1.5 transition">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> &#x91cd;&#x7f6e;&#x7bc4;&#x4f8b;&#x8cc7;&#x6599;
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex gap-2 overflow-x-auto">
+      <button class="tab-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition bg-white/10 text-slate-200 hover:bg-white/20" data-tab="pricer">
+        <i data-lucide="calculator" class="w-4 h-4"></i> &#x96d9;&#x908a;&#x5373;&#x6642;&#x8a55;&#x50f9; (Dual MTM)
+      </button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition bg-white/10 text-slate-200 hover:bg-white/20" data-tab="resets">
+        <i data-lucide="repeat" class="w-4 h-4"></i> &#x5b63;&#x5ea6; 3M TAIBOR &#x8207; TRS &#x4ea4;&#x5272;&#x7d00;&#x9304;
+      </button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition bg-white/10 text-slate-200 hover:bg-white/20" data-tab="blotter">
+        <i data-lucide="table-2" class="w-4 h-4"></i> &#x4e2d;&#x53f0;&#x4ea4;&#x6613;&#x5e33;&#x7c3f; (Blotter)
+      </button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition bg-white/10 text-slate-200 hover:bg-white/20" data-tab="daily">
+        <i data-lucide="calendar-check" class="w-4 h-4"></i> &#x6bcf;&#x65e5; MTM &#x8a66;&#x7b97;&#x8207;&#x6b77;&#x53f2;
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ==================== TAB 1: DUAL MTM PRICER ==================== -->
+    <section id="tab-pricer" class="tab-panel space-y-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-100">
+          <div>
+            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="sliders" class="w-4 h-4 text-red-600"></i> &#x5e02;&#x5834;&#x53c3;&#x6578;&#x8207;&#x96d9;&#x908a;&#x8a55;&#x50f9;&#x8a2d;&#x5b9a;
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">&#x9078;&#x64c7;&#x4ea4;&#x6613;&#x4e26;&#x8abf;&#x6574;&#x8a55;&#x50f9;&#x65e5;&#x3001;&#x50b5;&#x5238;&#x5831;&#x50f9;&#x8207; 3M TAIBOR&#xff0c;&#x5373;&#x6642;&#x540c;&#x6b65;&#x8a08;&#x7b97;&#x300c;&#x5ba2;&#x6236;&#x7aef; MTM&#x300d;&#x8207;&#x300c;&#x4e0a;&#x624b; TRS &#x9810;&#x4f30; MTM&#x300d;</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <label class="text-xs font-medium text-slate-600">&#x9078;&#x64c7;&#x4ea4;&#x6613;&#xff1a;</label>
+            <select id="pricerDealSelect" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-slate-50 font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-500"></select>
+            <button id="btnEditSelectedDeal" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> &#x4fee;&#x6539;&#x96d9;&#x908a;&#x689d;&#x6b3e;
+            </button>
+            <button id="btnSaveTodayFromPricer" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
+              <i data-lucide="save" class="w-3.5 h-3.5"></i> &#x5beb;&#x5165;&#x4eca;&#x65e5; MTM &#x7d00;&#x9304;
+            </button>
+          </div>
+        </div>
+
+        <!-- Model Switch Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4 pb-4 border-b border-slate-100">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">&#x4e0a;&#x624b; TRS &#x8a55;&#x50f9;&#x6a21;&#x578b;</label>
+            <select id="selTrsModel" class="w-full border border-emerald-300 bg-emerald-50/50 rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold text-emerald-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+              <option value="model1">&#x6a21;&#x578b;&#x4e00;&#xff1a;&#x689d;&#x6b3e;&#x5e02;&#x50f9;&#x8207;&#x73fe;&#x91d1;&#x6d41;&#x6cd5; (Contract / VM CSA)</option>
+              <option value="model2">&#x6a21;&#x578b;&#x4e8c;&#xff1a;&#x4e0a;&#x624b;&#x5167;&#x90e8;&#x4e09;&#x90e8;&#x4f4d;&#x6298;&#x73fe;&#x6a21;&#x578b; (CRD-RTRS + IR-DEPO + IR-IRS)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">&#x4e0a;&#x624b;&#x5167;&#x90e8;&#x8a55;&#x50f9;&#x66f2;&#x7dda;&#x5229;&#x7387; (&#x6a21;&#x578b;&#x4e8c;&#x7528; %)</label>
+            <input type="number" id="inpInternalCurve" value="2.05" step="0.01" min="0" max="15" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold tabular-nums focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+          </div>
+          <div class="flex items-end">
+            <label class="inline-flex items-center gap-2 p-2.5 rounded-lg bg-emerald-50/60 border border-emerald-200 w-full cursor-pointer">
+              <input type="checkbox" id="chkAutoSettleTrs" checked class="rounded text-emerald-600 focus:ring-emerald-500" />
+              <span class="text-xs font-medium text-emerald-900">&#x81ea;&#x52d5;&#x5c07;&#x65e9;&#x65bc;&#x8a55;&#x50f9;&#x65e5;&#x4e4b; TRS &#x6bcf;&#x5b63;&#x4ea4;&#x5272;&#x8996;&#x70ba;&#x5df2;&#x4ed8;&#x6e05;</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Market Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">&#x8a55;&#x50f9;&#x57fa;&#x6e96;&#x65e5; (Valuation Date)</label>
+            <input type="date" id="inpValDate" value="2026-11-30" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm tabular-nums focus:ring-2 focus:ring-red-500 focus:outline-none" />
+            <div class="flex gap-1 mt-1.5">
+              <button type="button" class="quick-date-btn text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700" data-days="0">&#x751f;&#x6548;&#x65e5;</button>
+              <button type="button" class="quick-date-btn text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700" data-days="90">+3M</button>
+              <button type="button" class="quick-date-btn text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700" data-days="180">+6M</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-semibold text-slate-600">&#x9023;&#x7d50;&#x6a19;&#x7684;&#x767e;&#x5143;&#x5831;&#x50f9; (V<sub>t</sub>)</label>
+              <span id="badgeKOStatus" class="text-[11px] px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-700">&#x6b63;&#x5e38;&#x5b58;&#x7e8c;</span>
+            </div>
+            <input type="number" id="inpBondPrice" value="100.00" step="0.05" min="0" max="150" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold tabular-nums focus:ring-2 focus:ring-red-500 focus:outline-none" />
+            <input type="range" id="rngBondPrice" min="75" max="115" step="0.25" value="100" class="w-full mt-1.5 accent-red-600" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">3M TAIBOR &#x6307;&#x6a19;&#x5229;&#x7387; (%)</label>
+            <input type="number" id="inpTaibor" value="1.6800" step="0.0001" min="0" max="15" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold tabular-nums focus:ring-2 focus:ring-red-500 focus:outline-none" />
+            <p class="text-[11px] text-slate-400 mt-1.5 tabular-nums">
+              &#x5ba2;&#x6236; H<sub>i</sub>&#xff1a;<span id="lblClientHi" class="font-semibold text-slate-700">2.6800%</span> &#xff5c; TRS&#xff1a;<span id="lblTrsRate" class="font-semibold text-slate-700">2.1800%</span>
+            </p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">&#x524d;&#x671f;&#x672a;&#x6263;&#x62b5;&#x914d;&#x606f;&#x5dee;&#x984d; (ND<sub>i-1</sub>)</label>
+            <input type="number" id="inpPriorND" value="0" step="1000" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm tabular-nums focus:ring-2 focus:ring-red-500 focus:outline-none" />
+            <label class="inline-flex items-center gap-1.5 mt-2 cursor-pointer">
+              <input type="checkbox" id="chkIncludeBreakCost" class="rounded text-red-600 focus:ring-red-500" />
+              <span class="text-[11px] text-slate-600 font-medium" id="lblBreakCostChk">&#x8a08;&#x5165;&#x63d0;&#x524d;&#x89e3;&#x7d04; / Break Cost</span>
+            </label>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">TRS &#x984d;&#x5916;&#x5e73;&#x5009;/&#x7a05;&#x8ca0;&#x8abf;&#x6574; (TWD)</label>
+            <input type="number" id="inpTrsUnwindAdj" value="0" step="5000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm tabular-nums focus:ring-2 focus:ring-red-500 focus:outline-none" />
+            <p class="text-[11px] text-slate-400 mt-1.5">&#x542b; Unwind Costs / Custody &#x8abf;&#x6574;</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Main KPI Cards (Client & Counterparty Only) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-600"></div>
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">&#x5ba2;&#x6236;&#x7aef; MTM (&#x5951;&#x7d04;&#x50f9;&#x503c;)</span>
+              <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 tabular-nums" id="kpiClientMtm">TWD 0</h3>
+            </div>
+            <span id="kpiClientPct" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold text-sm tabular-nums">100.00%</span>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <span class="text-slate-400 block">&#x540d;&#x76ee;&#x672c;&#x91d1; / &#x53c3;&#x8207;&#x7387;</span>
+              <span class="font-semibold text-slate-700 tabular-nums" id="kpiClientNominal">-</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block" id="lblKoBufferTitle">&#x8ddd;&#x89f8;&#x767c;&#x7de9;&#x885d;</span>
+              <span class="font-semibold text-slate-700 tabular-nums" id="kpiKoBuffer">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-600"></div>
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600">&#x4e0a;&#x624b;&#x7aef; TRS &#x9810;&#x4f30; MTM (Swap Exposure)</span>
+              <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 tabular-nums" id="kpiTrsExposure">TWD 0</h3>
+            </div>
+            <span id="kpiTrsDirtyPct" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-bold text-sm tabular-nums">100.00%</span>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <span class="text-slate-400 block">&#x542b;&#x671f;&#x521d;&#x4fdd;&#x8b49;&#x91d1;&#x7e3d;&#x6b0a;&#x76ca; (Cash-Out)</span>
+              <span class="font-semibold text-slate-800 tabular-nums" id="kpiTrsTotalEquity">TWD 0</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block">TRS &#x672a;&#x4ed8;&#x61c9;&#x8a08;&#x606f;&#x8d77;&#x7b97;&#x65e5;</span>
+              <span class="font-semibold text-slate-700 tabular-nums" id="kpiTrsPaidThrough">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Breakdown Side-by-Side -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Client Breakdown -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+          <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center justify-between">
+            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> &#x5ba2;&#x6236;&#x7aef;&#x5951;&#x7d04;&#x8a55;&#x50f9;&#x516c;&#x5f0f;&#x62c6;&#x89e3;</span>
+            <span class="text-[11px] font-normal text-slate-400">&#x4f9d;&#x300a;&#x7522;&#x54c1;&#x8aaa;&#x660e;&#x66f8;&#x300b;&#x8a55;&#x50f9;&#x516c;&#x5f0f;</span>
+          </h3>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">1. &#x539f;&#x59cb;&#x672c;&#x91d1;&#x57fa;&#x6e96; (100%)</span>
+              <span class="font-semibold tabular-nums" id="brkClientBase">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">2. &#x69d3;&#x687f;&#x8cc7;&#x672c;&#x5229;&#x5f97; P &#x00d7; (V<sub>t</sub> &#x2212; S<sub>0</sub>) / S<sub>0</sub></span>
+              <span class="font-semibold tabular-nums" id="brkClientCapGain">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">3. &#x69d3;&#x687f;&#x61c9;&#x8a08;&#x606f;&#x7387; P &#x00d7; (100/S<sub>0</sub> &#x00d7; C<sub>i</sub> &#x00d7; &#x5929;&#x6578;/N<sub>1</sub>)</span>
+              <span class="font-semibold tabular-nums text-emerald-700" id="brkClientAccrued">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">4. &#x907f;&#x96aa;&#x8cc7;&#x91d1;&#x6210;&#x672c;&#x6263;&#x9664; (P&#x2212;1) &#x00d7; &#x03a3;(H<sub>i</sub> &#x00d7; Days<sub>i</sub> / N<sub>2</sub>)</span>
+              <span class="font-semibold tabular-nums text-red-600" id="brkClientFunding">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">5. &#x524d;&#x671f;&#x672a;&#x6263;&#x62b5;&#x914d;&#x606f;&#x5dee;&#x984d; (ND<sub>i-1</sub> / &#x5269;&#x9918;&#x672c;&#x91d1;)</span>
+              <span class="font-semibold tabular-nums text-red-600" id="brkClientND">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">6. &#x63d0;&#x524d;&#x7d42;&#x6b62;&#x624b;&#x7e8c;&#x8cbb;</span>
+              <span class="font-semibold tabular-nums text-red-600" id="brkClientEarlyFee">-</span>
+            </div>
+            <div class="flex justify-between pt-2 font-bold text-slate-900">
+              <span>&#x5ba2;&#x6236;&#x7aef;&#x5951;&#x7d04;&#x8a55;&#x50f9;&#x7d50;&#x679c; Max(..., 0)</span>
+              <span class="tabular-nums text-blue-700" id="brkClientTotal">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRS Breakdown -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+          <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center justify-between">
+            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> &#x4e0a;&#x624b;&#x7aef; TRS &#x9810;&#x4f30; MTM &#x62c6;&#x89e3; (Party B)</span>
+            <span id="lblTrsModelBadge" class="text-[11px] font-medium px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">&#x6a21;&#x578b;&#x4e00;&#xff1a;&#x689d;&#x6b3e;&#x5e02;&#x50f9;&#x6cd5;</span>
+          </h3>
+
+          <div id="panelTrsModel1" class="space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">1. &#x9023;&#x7d50;&#x6a19;&#x7684;&#x76ee;&#x524d;&#x542b;&#x606f;&#x5e02;&#x503c; (Ref Amt &#x00d7; Dirty Price<sub>t</sub>)</span>
+              <span class="font-semibold tabular-nums" id="brkTrsBondDirty">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">2. &#x6e1b;&#xff1a;TRS &#x5951;&#x7d04;&#x540d;&#x76ee;&#x672c;&#x91d1; (Transaction Notional)</span>
+              <span class="font-semibold tabular-nums text-slate-700" id="brkTrsNotional">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600" id="lblTrsFloatBTitle">3. &#x6e1b;&#xff1a;&#x61c9;&#x8a08;&#x672a;&#x4ed8; Floating Amount B</span>
+              <span class="font-semibold tabular-nums text-red-600" id="brkTrsFloatB">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">4. &#x6e1b;&#xff1a;&#x9810;&#x4f30; Break Costs &amp; Unwind &#x8abf;&#x6574;</span>
+              <span class="font-semibold tabular-nums text-red-600" id="brkTrsBreak">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100 bg-emerald-50/50 px-2 rounded">
+              <span class="font-semibold text-emerald-800">TRS Swap Exposure (VM CSA &#x6de8;&#x66dd;&#x96aa;)</span>
+              <span class="font-bold tabular-nums text-emerald-700" id="brkTrsExposure">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">5. &#x52a0;&#xff1a;Party B &#x671f;&#x521d;&#x4fdd;&#x8b49;&#x91d1;&#x8fd4;&#x9084; (Initial Exchange)</span>
+              <span class="font-semibold tabular-nums text-slate-700" id="brkTrsInitEx">-</span>
+            </div>
+            <div class="flex justify-between pt-2 font-bold text-slate-900">
+              <span>&#x4e0a;&#x624b;&#x7aef;&#x7d50;&#x7b97;&#x53ef;&#x53d6;&#x56de;&#x7e3d;&#x6b0a;&#x76ca; (Cash-Out Value)</span>
+              <span class="tabular-nums text-emerald-700" id="brkTrsTotal">-</span>
+            </div>
+          </div>
+
+          <div id="panelTrsModel2" class="hidden space-y-2 text-xs sm:text-sm">
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
+              <div class="flex justify-between font-semibold text-slate-800">
+                <span>1. CRD-RTRS (&#x50b5;&#x5238;&#x7e3d;&#x5831;&#x916c;&#x90e8;&#x4f4d;)</span>
+                <span class="tabular-nums text-emerald-700" id="m2CrdRtrs">-</span>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-500 pl-3">
+                <span>&#x2022; &#x50f9;&#x5dee;&#x640d;&#x76ca; A = (V<sub>t</sub> &#x2212; S<sub>0</sub>) &#x00d7; Ref Amt</span>
+                <span class="tabular-nums" id="m2PartA">-</span>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-500 pl-3">
+                <span>&#x2022; &#x61c9;&#x8a08;&#x7968;&#x606f; B = &#x751f;&#x6548;&#x65e5;&#x5f8c;&#x7d2f;&#x7a4d;&#x7968;&#x606f;</span>
+                <span class="tabular-nums" id="m2PartB">-</span>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-500 pl-3">
+                <span>&#x2022; &#x672a;&#x4f86;&#x5269;&#x9918;&#x671f;&#x9593;&#x6de8;&#x5229;&#x5dee;&#x6298;&#x73fe; (&#x7968;&#x606f; &#x2212; &#x5167;&#x90e8;&#x66f2;&#x7dda;)</span>
+                <span class="tabular-nums" id="m2FutureCarry">-</span>
+              </div>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">2. IR-DEPO (&#x671f;&#x521d;&#x672c;&#x91d1;&#x9060;&#x671f;&#x6298;&#x73fe;)</span>
+              <span class="font-semibold tabular-nums text-slate-800" id="m2IrDepo">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">3. IR-IRS (&#x878d;&#x8cc7;&#x5168;&#x671f; +Spread &#x6298;&#x73fe;&#x8a8d;&#x5217;)</span>
+              <span class="font-semibold tabular-nums text-red-600" id="m2IrIrs">-</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100 bg-emerald-50/50 px-2 rounded">
+              <span class="font-semibold text-emerald-800">Swap &#x6de8;&#x66dd;&#x96aa; (CRD-RTRS + IR-IRS)</span>
+              <span class="font-bold tabular-nums text-emerald-700" id="m2SwapNet">-</span>
+            </div>
+            <div class="flex justify-between pt-1.5 font-bold text-slate-900">
+              <span>&#x4e09;&#x90e8;&#x4f4d;&#x5408;&#x8a08;&#x7e3d;&#x6b0a;&#x76ca;</span>
+              <span class="tabular-nums text-emerald-700" id="m2TotalEquity">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sensitivity Chart -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800">&#x50b5;&#x5238;&#x50f9;&#x683c;&#x654f;&#x611f;&#x5ea6;&#x5206;&#x6790; (V<sub>t</sub>: 75 ~ 115 &#x5143;)</h3>
+            <p class="text-xs text-slate-500">&#x540c;&#x6b65;&#x6bd4;&#x8f03;&#x4e0d;&#x540c;&#x50b5;&#x5238;&#x767e;&#x5143;&#x5831;&#x50f9;&#x4e0b;&#x4e4b;&#x300c;&#x5ba2;&#x6236;&#x7aef; MTM&#x300d;&#x8207;&#x300c;&#x4e0a;&#x624b; TRS &#x7e3d;&#x6b0a;&#x76ca;&#x300d;</p>
+          </div>
+          <span id="lblSensKoBadge" class="text-xs px-2.5 py-1 rounded bg-amber-50 text-amber-700 border border-amber-200 font-medium">KO&#xff1a;85.00</span>
+        </div>
+        <div class="relative h-72">
+          <canvas id="sensitivityChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: QUARTERLY RESETS & TRS SETTLEMENTS ==================== -->
+    <section id="tab-resets" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+          <div>
+            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="repeat" class="w-4 h-4 text-red-600"></i> &#x5b63;&#x5ea6; 3M TAIBOR &#x91cd;&#x8a2d;&#x8207;&#x4e0a;&#x624b; TRS &#x6bcf;&#x5b63;&#x4ea4;&#x5272;&#x7d00;&#x9304;
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">&#x4f9d;&#x5404;&#x7b46;&#x4ea4;&#x6613;&#x751f;&#x6548;&#x65e5;&#x81ea;&#x52d5;&#x7522;&#x751f;&#x6bcf; 3 &#x500b;&#x6708;&#x4e4b; TRS &#x4ea4;&#x5272;&#x671f;&#x7a0b;&#xff1b;&#x65e9;&#x65bc;&#x8a55;&#x50f9;&#x65e5;&#x6216;&#x624b;&#x52d5;&#x6a19;&#x8a18;&#x300c;&#x5df2;&#x4ea4;&#x5272;&#x300d;&#x4e4b;&#x671f;&#x6578;&#x5c07;&#x4e0d;&#x518d;&#x8a08;&#x5165;&#x61c9;&#x8a08;&#x672a;&#x4ed8;&#x606f;</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <label class="text-xs font-medium text-slate-600">&#x9078;&#x64c7;&#x4ea4;&#x6613;&#xff1a;</label>
+            <select id="resetsDealSelect" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-slate-50 font-medium text-slate-800"></select>
+            <button id="btnRebuildSchedules" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition">
+              &#x4f9d;&#x751f;&#x6548;&#x65e5;&#x91cd;&#x5efa;&#x5b63;&#x5ea6;&#x8207;&#x4ea4;&#x5272;&#x8868;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client Resets -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> &#x5ba2;&#x6236;&#x7aef;&#x6bcf;&#x5b63; 3M TAIBOR &#x91cd;&#x8a2d;&#x8868; (&#x652f;&#x63f4; 4 &#x4f4d;&#x5c0f;&#x6578;)
+            </h3>
+            <p class="text-xs text-slate-500">&#x8abf;&#x6574;&#x5404;&#x5b63; 3M TAIBOR (%) &#x5373;&#x9396;&#x5b9a;&#x8a72;&#x5b63;&#x907f;&#x96aa;&#x8cc7;&#x91d1;&#x6210;&#x672c; H<sub>i</sub></p>
+          </div>
+          <button id="btnAddClientReset" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> &#x65b0;&#x589e;&#x4e00;&#x5b63;
+          </button>
+        </div>
+        <div class="overflow-x-auto max-h-80 overflow-y-auto border border-slate-200 rounded-lg">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="sticky top-0 bg-slate-100 z-10">
+              <tr class="text-slate-600 border-b border-slate-200">
+                <th class="py-2 px-3 font-semibold">&#x671f;&#x5225;</th>
+                <th class="py-2 px-3 font-semibold">&#x8a08;&#x606f;&#x8d77;&#x59cb;&#x65e5;</th>
+                <th class="py-2 px-3 font-semibold">&#x8a08;&#x606f;&#x7d42;&#x6b62;&#x65e5;</th>
+                <th class="py-2 px-3 font-semibold text-right">&#x5929;&#x6578;</th>
+                <th class="py-2 px-3 font-semibold text-right">3M TAIBOR (%)</th>
+                <th class="py-2 px-3 font-semibold text-right">&#x9396;&#x5b9a; H<sub>i</sub> (%)</th>
+                <th class="py-2 px-3 font-semibold text-right">&#x7576;&#x5b63;&#x907f;&#x96aa;&#x6210;&#x672c; (TWD)</th>
+                <th class="py-2 px-3 font-semibold text-center">&#x64cd;&#x4f5c;</th>
+              </tr>
+            </thead>
+            <tbody id="clientResetsBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TRS Quarterly Settlements -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> &#x4e0a;&#x624b;&#x7aef; TRS &#x6bcf;&#x4e09;&#x500b;&#x6708;&#x4ea4;&#x5272;&#x7d00;&#x9304; (Floating Amount B)
+            </h3>
+            <p class="text-xs text-slate-500">&#x82e5;&#x4e0a;&#x65b9;&#x52fe;&#x9078;&#x300c;&#x81ea;&#x52d5;&#x5c07;&#x65e9;&#x65bc;&#x8a55;&#x50f9;&#x65e5;&#x8996;&#x70ba;&#x5df2;&#x4ed8;&#x6e05;&#x300d;&#xff0c;&#x5247;&#x4ea4;&#x5272;&#x65e5; &le; &#x8a55;&#x50f9;&#x65e5;&#x4e4b;&#x671f;&#x6578;&#x6703;&#x81ea;&#x52d5;&#x6a19;&#x793a;&#x70ba;&#x5df2;&#x4ea4;&#x5272;</p>
+          </div>
+          <button id="btnAddTrsSettlement" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> &#x65b0;&#x589e;&#x4e00;&#x5b63; TRS &#x4ea4;&#x5272;
+          </button>
+        </div>
+        <div class="overflow-x-auto max-h-80 overflow-y-auto border border-slate-200 rounded-lg">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="sticky top-0 bg-slate-100 z-10">
+              <tr class="text-slate-600 border-b border-slate-200">
+                <th class="py-2 px-3 font-semibold">&#x671f;&#x5225;</th>
+                <th class="py-2 px-3 font-semibold">&#x8a08;&#x606f;&#x8d77;&#x59cb;&#x65e5;</th>
+                <th class="py-2 px-3 font-semibold">&#x4ea4;&#x5272;&#x65e5; (Payment Date)</th>
+                <th class="py-2 px-3 font-semibold text-right">&#x5929;&#x6578;</th>
+                <th class="py-2 px-3 font-semibold text-right">3M TAIBOR (%)</th>
+                <th class="py-2 px-3 font-semibold text-right">TRS &#x5229;&#x7387;</th>
+                <th class="py-2 px-3 font-semibold text-right">&#x7576;&#x5b63; Floating B (TWD)</th>
+                <th class="py-2 px-3 font-semibold text-center">&#x4ea4;&#x5272;&#x72c0;&#x614b;</th>
+                <th class="py-2 px-3 font-semibold text-center">&#x64cd;&#x4f5c;</th>
+              </tr>
+            </thead>
+            <tbody id="trsSettlementsBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MIDDLE OFFICE BLOTTER ==================== -->
+    <section id="tab-blotter" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="briefcase" class="w-4 h-4 text-red-600"></i> &#x4e2d;&#x53f0;&#x4ea4;&#x6613;&#x5e33;&#x7c3f; (Middle Office Trade Blotter)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">&#x7ba1;&#x7406;&#x5ba2;&#x6236;&#x7aef;&#x8207;&#x4e0a;&#x624b; TRS &#x96d9;&#x908a;&#x689d;&#x6b3e;&#xff0c;&#x4fee;&#x6539;&#x751f;&#x6548;&#x65e5;&#x6703;&#x81ea;&#x52d5;&#x91cd;&#x65b0;&#x5c0d;&#x9f4a;&#x5b63;&#x5ea6;&#x91cd;&#x8a2d;&#x8207; TRS &#x4ea4;&#x5272;&#x671f;&#x7a0b;</p>
+          </div>
+          <button id="btnOpenNewDealModal" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> &#x65b0;&#x589e;&#x4ea4;&#x6613;&#x7d00;&#x9304;
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <span class="text-[11px] text-slate-500 block">&#x6709;&#x6548;&#x4ea4;&#x6613;&#x7b46;&#x6578; (Active)</span>
+            <span class="text-lg font-bold text-slate-800 tabular-nums" id="blotterCount">1 &#x7b46;</span>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <span class="text-[11px] text-slate-500 block">&#x5ba2;&#x6236;&#x5951;&#x7d04;&#x7e3d;&#x540d;&#x76ee;&#x672c;&#x91d1;</span>
+            <span class="text-lg font-bold text-blue-700 tabular-nums" id="blotterTotalClientNom">-</span>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <span class="text-[11px] text-slate-500 block">&#x4e0a;&#x624b; TRS &#x7e3d;&#x540d;&#x76ee; (Ref Amt)</span>
+            <span class="text-lg font-bold text-emerald-700 tabular-nums" id="blotterTotalTrsRef">-</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 border-y border-slate-200">
+                <th class="py-2.5 px-3 font-semibold">&#x4ea4;&#x6613;&#x7de8;&#x865f;</th>
+                <th class="py-2.5 px-3 font-semibold">&#x5ba2;&#x6236; / &#x4e0a;&#x624b;</th>
+                <th class="py-2.5 px-3 font-semibold">&#x751f;&#x6548;&#x65e5; / &#x5230;&#x671f;&#x65e5;</th>
+                <th class="py-2.5 px-3 font-semibold text-right">&#x5ba2;&#x6236;&#x672c;&#x91d1;</th>
+                <th class="py-2.5 px-3 font-semibold text-right">TRS Ref</th>
+                <th class="py-2.5 px-3 font-semibold text-right">&#x5373;&#x6642;&#x5ba2;&#x6236; MTM</th>
+                <th class="py-2.5 px-3 font-semibold text-right">&#x5373;&#x6642; TRS Exposure</th>
+                <th class="py-2.5 px-3 font-semibold text-center">&#x72c0;&#x614b;</th>
+                <th class="py-2.5 px-3 font-semibold text-center">&#x64cd;&#x4f5c;</th>
+              </tr>
+            </thead>
+            <tbody id="blotterTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DAILY MTM ENGINE & HISTORY ==================== -->
+    <section id="tab-daily" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+          <div>
+            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-4 h-4 text-red-600"></i> &#x4e2d;&#x53f0;&#x6bcf;&#x65e5;&#x6279;&#x6b21; MTM &#x8a66;&#x7b97;&#x8207;&#x5b58;&#x6a94; (Daily EOD Run)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">&#x4e00;&#x9375;&#x70ba;&#x6240;&#x6709; Active &#x4ea4;&#x6613;&#x8a08;&#x7b97;&#x7576;&#x65e5;&#x5ba2;&#x6236;&#x7aef; MTM &#x8207;&#x4e0a;&#x624b;&#x7aef; TRS MTM &#x4e26;&#x7559;&#x5b58;&#x6b77;&#x53f2;&#x7d00;&#x9304;</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnExportCsv" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> &#x532f;&#x51fa;&#x6bcf;&#x65e5; MTM CSV
+            </button>
+            <button id="btnClearHistory" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> &#x6e05;&#x9664;&#x6b77;&#x53f2;&#x7d00;&#x9304;
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">&#x8a55;&#x50f9;&#x65e5;&#x671f; (EOD Date)</label>
+            <input type="date" id="eodDate" value="2026-11-30" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">&#x7576;&#x65e5;&#x50b5;&#x5238;&#x767e;&#x5143;&#x5831;&#x50f9; (V<sub>t</sub>)</label>
+            <input type="number" id="eodBondPrice" value="100.00" step="0.05" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">&#x7576;&#x65e5; 3M TAIBOR (%)</label>
+            <input type="number" id="eodTaibor" value="1.6800" step="0.0001" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm tabular-nums" />
+          </div>
+          <div>
+            <button id="btnRunEodBatch" class="w-full py-2 px-4 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition">
+              <i data-lucide="zap" class="w-4 h-4"></i> &#x57f7;&#x884c;&#x6bcf;&#x65e5;&#x8a55;&#x50f9;&#x4e26;&#x5b58;&#x6a94;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <h3 class="text-sm font-bold text-slate-800 mb-3">&#x6bcf;&#x65e5; MTM &#x6b77;&#x53f2;&#x8d70;&#x52e2;&#x5716;</h3>
+        <div class="relative h-72">
+          <canvas id="historyChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <h3 class="text-sm font-bold text-slate-800 mb-3">&#x6bcf;&#x65e5; MTM &#x8a55;&#x50f9;&#x7d00;&#x9304;&#x660e;&#x7d30;</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 border-y border-slate-200">
+                <th class="py-2.5 px-3 font-semibold">&#x8a55;&#x50f9;&#x65e5;&#x671f;</th>
+                <th class="py-2.5 px-3 font-semibold">&#x4ea4;&#x6613;&#x7de8;&#x865f;</th>
+                <th class="py-2.5 px-3 font-semibold text-right">&#x50b5;&#x5238;&#x5831;&#x50f9; V<sub>t</sub></th>
+                <th class="py-2.5 px-3 font-semibold text-right">3M TAIBOR</th>
+                <th class="py-2.5 px-3 font-semibold text-right">&#x5ba2;&#x6236; MTM (%)</th>
+                <th class="py-2.5 px-3 font-semibold text-right">&#x5ba2;&#x6236; MTM (TWD)</th>
+                <th class="py-2.5 px-3 font-semibold text-right">TRS Exposure</th>
+                <th class="py-2.5 px-3 font-semibold text-right">TRS &#x7e3d;&#x6b0a;&#x76ca;</th>
+                <th class="py-2.5 px-3 font-semibold text-center">&#x72c0;&#x614b;</th>
+              </tr>
+            </thead>
+            <tbody id="dailyHistoryBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Deal Add/Edit Modal -->
+  <div id="dealModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-200 mb-4">
+        <h3 id="dealModalTitle" class="text-lg font-bold text-slate-800">&#x65b0;&#x589e; / &#x7de8;&#x8f2f;&#x96d9;&#x908a;&#x689d;&#x6b3e;</h3>
+        <button id="btnCloseDealModal" class="text-slate-400 hover:text-slate-600 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="dealForm" class="space-y-5 text-sm">
+        <input type="hidden" id="fldEditIndex" value="-1" />
+
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">1. &#x5546;&#x54c1;&#x8207;&#x9023;&#x7d50;&#x6a19;&#x7684;&#x50b5;&#x5238;&#x8cc7;&#x6599;</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x4ea4;&#x6613;&#x7de8;&#x865f; (Deal ID)</label>
+              <input type="text" id="fldDealId" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x5ba2;&#x6236;&#x540d;&#x7a31; / &#x5e33;&#x865f;</label>
+              <input type="text" id="fldClientName" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x4ea4;&#x6613;&#x72c0;&#x614b;</label>
+              <select id="fldStatus" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white">
+                <option value="Active">Active (&#x6b63;&#x5e38;&#x5b58;&#x7e8c;)</option>
+                <option value="KO Triggered">KO Triggered (&#x89f8;&#x767c;&#x5931;&#x6548;)</option>
+                <option value="Early Terminated">Early Terminated (&#x63d0;&#x524d;&#x7d42;&#x6b62;)</option>
+                <option value="Matured">Matured (&#x5df2;&#x5230;&#x671f;)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x9023;&#x7d50;&#x6a19;&#x7684;&#x50b5;&#x5238;&#x540d;&#x7a31;</label>
+              <input type="text" id="fldBondName" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x50b5;&#x5238; ISIN / &#x4ee3;&#x865f;</label>
+              <input type="text" id="fldBondIsin" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x7968;&#x9762;&#x5229;&#x7387; C<sub>i</sub> (%)</label>
+              <input type="number" id="fldCouponRate" required step="0.01" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x6bcf;&#x5e74;&#x4ed8;&#x606f;&#x6708;-&#x65e5; (MM-DD)</label>
+              <input type="text" id="fldCouponMonthDay" required pattern="\d{2}-\d{2}" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x4ea4;&#x6613;&#x65e5; (Trade Date)</label>
+              <input type="date" id="fldTradeDate" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x751f;&#x6548;&#x65e5; (Effective Date)</label>
+              <input type="date" id="fldEffectiveDate" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x5ba2;&#x6236;&#x5230;&#x671f;&#x65e5; (Maturity Date)</label>
+              <input type="date" id="fldMaturityDate" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-blue-50/50 p-4 rounded-xl border border-blue-200">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-3">2. &#x5ba2;&#x6236;&#x7aef;&#x7d50;&#x69cb;&#x578b;&#x5546;&#x54c1;&#x689d;&#x6b3e;</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x5951;&#x7d04;&#x540d;&#x76ee;&#x672c;&#x91d1; (TWD)</label>
+              <input type="number" id="fldClientNominal" required step="100000" min="100000" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x53c3;&#x8207;&#x7387; P (%)</label>
+              <input type="number" id="fldParticipation" required step="10" min="50" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x671f;&#x521d;&#x50b5;&#x5238;&#x6de8;&#x50f9; S<sub>0</sub> (%)</label>
+              <input type="number" id="fldInitCleanPrice" required step="0.01" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x907f;&#x96aa;&#x52a0;&#x78bc; Spread (%)</label>
+              <input type="number" id="fldClientSpread" required step="0.05" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x907f;&#x96aa;&#x6210;&#x672c;&#x4e0b;&#x9650; Floor (%)</label>
+              <input type="number" id="fldClientHiFloor" required step="0.05" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x4e0b;&#x9650;&#x89f8;&#x767c;&#x50f9; KO Barrier (%)</label>
+              <input type="number" id="fldKoBarrier" required step="0.5" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x63d0;&#x524d;&#x7d42;&#x6b62;&#x624b;&#x7e8c;&#x8cbb; (%)</label>
+              <input type="number" id="fldEarlyTermFeePct" required step="0.05" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">&#x9589;&#x9396;&#x671f;&#x5929;&#x6578; (&#x65e5;&#x66c6;&#x65e5;)</label>
+              <input type="number" id="fldLockupDays" required step="1" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-emerald-50/50 p-4 rounded-xl border border-emerald-200">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-3">3. &#x4e0a;&#x624b;&#x7aef; Total Return Swap (TRS) &#x689d;&#x6b3e;</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">TRS &#x4e0a;&#x624b;&#x4ea4;&#x6613;&#x5c0d;&#x624b;</label>
+              <input type="text" id="fldCounterparty" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">TRS Reference Amount (TWD)</label>
+              <input type="number" id="fldTrsRefAmt" required step="100000" min="100000" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">TRS &#x671f;&#x521d;&#x542b;&#x606f;&#x50f9;&#x683c; (%)</label>
+              <input type="number" id="fldTrsInitDirtyPrice" required step="0.00001" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">TRS &#x671f;&#x521d;&#x4fdd;&#x8b49;&#x91d1;&#x6bd4;&#x4f8b; (%)</label>
+              <input type="number" id="fldTrsInitMarginPct" required step="1" min="0" max="100" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">TRS &#x5230;&#x671f; / &#x5c55;&#x671f;&#x65e5;</label>
+              <input type="date" id="fldTrsScheduledTermDate" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">TRS &#x878d;&#x8cc7;&#x52a0;&#x78bc; / &#x56fa;&#x5b9a;&#x5229;&#x7387; (%)</label>
+              <input type="number" id="fldTrsSpread" required step="0.05" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">TRS &#x878d;&#x8cc7;&#x8a08;&#x606f;&#x6a21;&#x5f0f;</label>
+              <select id="fldTrsRateType" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white">
+                <option value="Floating">&#x6d6e;&#x52d5; (3M TAIBOR + Spread)</option>
+                <option value="Fixed">&#x56fa;&#x5b9a;&#x5229;&#x7387; (Fixed Rate)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">TRS &#x8a08;&#x606f;&#x5929;&#x6578;&#x5206;&#x6bcd;</label>
+              <select id="fldTrsDayCount" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white">
+                <option value="365">Actual/365 (Fixed)</option>
+                <option value="360">Actual/360</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Break Cost (%) / &#x9810;&#x6263;&#x7a05; (%)</label>
+              <div class="flex gap-2">
+                <input type="number" id="fldTrsBreakCostPct" required step="0.05" min="0" class="w-1/2 border border-slate-300 rounded-lg px-2 py-1.5 bg-white tabular-nums" />
+                <input type="number" id="fldTrsWhtPct" required step="1" min="0" max="30" class="w-1/2 border border-slate-300 rounded-lg px-2 py-1.5 bg-white tabular-nums" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+          <button type="button" id="btnCancelDealModal" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">&#x53d6;&#x6d88;</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold shadow-sm">&#x5132;&#x5b58;&#x4ea4;&#x6613;</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-sm w-full p-5 space-y-4">
+      <h3 class="text-base font-bold text-slate-800" id="confirmTitle">&#x78ba;&#x8a8d;&#x64cd;&#x4f5c;</h3>
+      <p class="text-sm text-slate-600" id="confirmMessage"></p>
+      <div class="flex justify-end gap-2">
+        <button id="btnConfirmCancel" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium">&#x53d6;&#x6d88;</button>
+        <button id="btnConfirmOk" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-semibold">&#x78ba;&#x8a8d;</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+
+  <script>
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY_DEALS = 'quant_bilateral_trs_deals_v7';
+    const STORAGE_KEY_HISTORY = 'quant_bilateral_trs_history_v7';
+
+    const DEFAULT_DEALS = [
+      {
+        id: 'DEAL-001',
+        clientName: 'DBU \u5c08\u696d\u6295\u8cc7\u4eba (\u6a19\u6e96\u55ae)',
+        bondName: '\u51f1\u57fa\u4eba\u58fd 115-1 \u671f\u7121\u64d4\u4fdd\u7d2f\u7a4d\u6b21\u9806\u4f4d\u50b5',
+        bondIsin: 'TW000B9AK072',
+        couponMonthDay: '06-10',
+        tradeDate: '2026-06-10',
+        effectiveDate: '2026-06-10',
+        maturityDate: '2036-06-10',
+        trsScheduledTermDate: '2027-06-14',
+        counterparty: 'SCB TW (\u6e23\u6253\u53f0\u7063)',
+        clientNominal: 100000000,
+        participation: 500,
+        couponRate: 3.75,
+        initCleanPrice: 100.00,
+        clientSpread: 1.00,
+        clientHiFloor: 0.10,
+        earlyTermFeePct: 0.50,
+        lockupDays: 365,
+        koBarrier: 85.00,
+        trsRefAmt: 500000000,
+        trsInitDirtyPrice: 100.00000,
+        trsInitMarginPct: 0,
+        trsSpread: 0.50,
+        trsRateType: 'Floating',
+        trsDayCount: 365,
+        trsBreakCostPct: 0.00,
+        trsWhtPct: 0,
+        status: 'Active',
+        clientResets: [],
+        trsSettlements: []
+      }
+    ];
+
+    const DEFAULT_HISTORY = [];
+
+    let deals = [];
+    let mtmHistory = [];
+    let selectedDealId = 'DEAL-001';
+    let sensitivityChart = null;
+    let historyChart = null;
+    let confirmCallback = null;
+
+    // ==================== DATE & SCHEDULE HELPERS ====================
+    function parseDate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(Date.UTC(y, m - 1, d));
+    }
+
+    function diffDays(d1Str, d2Str) {
+      const ms = parseDate(d2Str) - parseDate(d1Str);
+      return Math.max(0, Math.round(ms / 86400000));
+    }
+
+    function addDays(dateStr, days) {
+      const d = parseDate(dateStr);
+      d.setUTCDate(d.getUTCDate() + days);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function addMonthsClamped(dateStr, months) {
+      const d = parseDate(dateStr);
+      const day = d.getUTCDate();
+      d.setUTCDate(1);
+      d.setUTCMonth(d.getUTCMonth() + months);
+      const maxDay = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+      d.setUTCDate(Math.min(day, maxDay));
+      return d.toISOString().slice(0, 10);
+    }
+
+    function getLastCouponDate(valDateStr, couponMonthDay = '06-10') {
+      const [mm, dd] = couponMonthDay.split('-').map(Number);
+      const val = parseDate(valDateStr);
+      const y = val.getUTCFullYear();
+      const cpnThisYear = new Date(Date.UTC(y, (mm || 6) - 1, dd || 10));
+      const mmStr = String(mm || 6).padStart(2, '0');
+      const ddStr = String(dd || 10).padStart(2, '0');
+      return val >= cpnThisYear ? `${y}-${mmStr}-${ddStr}` : `${y - 1}-${mmStr}-${ddStr}`;
+    }
+
+    function buildClientResetsFromEffective(d, defaultTaibor = 1.6800) {
+      // Step backward from maturityDate by 3 months so any short stub (\u7578\u96f6\u671f) is in Q1
+      const points = [d.maturityDate];
+      let cur = d.maturityDate;
+      let guard = 0;
+      while (cur > d.effectiveDate && guard < 48) {
+        const prev = addMonthsClamped(cur, -3);
+        if (prev <= d.effectiveDate) break;
+        points.push(prev);
+        cur = prev;
+        guard++;
+      }
+      points.push(d.effectiveDate);
+      points.reverse();
+      return points.slice(0, -1).map((start, idx) => {
+        const end = points[idx + 1];
+        const isStub = idx === 0 && diffDays(start, end) < 80;
+        return { label: isStub ? 'Q1 (\u7578\u96f6\u671f)' : `Q${idx + 1}`, startDate: start, endDate: end, taiborPct: defaultTaibor };
+      });
+    }
+
+    function buildTrsSettlementsFromEffective(d, defaultTaibor = 1.6800) {
+      // Step backward from trsScheduledTermDate by 3 months so any short stub (\u7578\u96f6\u671f) is in TRS-Q1
+      const term = d.trsScheduledTermDate || addMonthsClamped(d.effectiveDate, 12);
+      const points = [term];
+      let cur = term;
+      let guard = 0;
+      while (cur > d.effectiveDate && guard < 24) {
+        const prev = addMonthsClamped(cur, -3);
+        if (prev <= d.effectiveDate) break;
+        points.push(prev);
+        cur = prev;
+        guard++;
+      }
+      points.push(d.effectiveDate);
+      points.reverse();
+      return points.slice(0, -1).map((start, idx) => {
+        const pay = points[idx + 1];
+        const isStub = idx === 0 && diffDays(start, pay) < 80;
+        return { label: isStub ? 'TRS-Q1 (\u7578\u96f6\u671f)' : `TRS-Q${idx + 1}`, startDate: start, payDate: pay, taiborPct: defaultTaibor, settled: false };
+      });
+    }
+
+    function ensureDealSchedules(d) {
+      if (!d.bondName) d.bondName = '\u9023\u7d50\u50b5\u5238\u6a19\u7684';
+      if (!d.bondIsin) d.bondIsin = 'TW000B9AK072';
+      if (!d.couponMonthDay) d.couponMonthDay = '06-10';
+      if (d.trsRefAmt == null) d.trsRefAmt = d.clientNominal * (d.participation / 100);
+      if (d.clientHiFloor == null) d.clientHiFloor = 0.10;
+      if (d.earlyTermFeePct == null) d.earlyTermFeePct = 0.50;
+      if (d.lockupDays == null) d.lockupDays = 365;
+      if (!d.trsRateType) d.trsRateType = 'Floating';
+      if (!d.trsDayCount) d.trsDayCount = 365;
+      if (d.trsBreakCostPct == null) d.trsBreakCostPct = 0.00;
+      if (d.trsWhtPct == null) d.trsWhtPct = 0;
+      if (!Array.isArray(d.clientResets) || !d.clientResets.length) {
+        d.clientResets = buildClientResetsFromEffective(d, 1.6800);
+      }
+      if (!Array.isArray(d.trsSettlements) || !d.trsSettlements.length) {
+        d.trsSettlements = buildTrsSettlementsFromEffective(d, 1.6800);
+      }
+    }
+
+    function loadState() {
+      try {
+        const d = localStorage.getItem(STORAGE_KEY_DEALS);
+        deals = d ? JSON.parse(d) : JSON.parse(JSON.stringify(DEFAULT_DEALS));
+      } catch (e) { deals = JSON.parse(JSON.stringify(DEFAULT_DEALS)); }
+      try {
+        const h = localStorage.getItem(STORAGE_KEY_HISTORY);
+        mtmHistory = h ? JSON.parse(h) : JSON.parse(JSON.stringify(DEFAULT_HISTORY));
+      } catch (e) { mtmHistory = JSON.parse(JSON.stringify(DEFAULT_HISTORY)); }
+      if (!deals.length) deals = JSON.parse(JSON.stringify(DEFAULT_DEALS));
+      deals.forEach(d => ensureDealSchedules(d));
+      if (!deals.find(x => x.id === selectedDealId)) selectedDealId = deals[0].id;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_DEALS, JSON.stringify(deals));
+        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(mtmHistory));
+      } catch (e) {}
+    }
+
+    function fmtTWD(num) { return 'TWD ' + Math.round(num).toLocaleString('en-US'); }
+    function fmtSignedTWD(num) {
+      const n = Math.round(num);
+      return 'TWD ' + (n >= 0 ? '+' : '') + n.toLocaleString('en-US');
+    }
+    function fmtPct(num, dec = 2) { return num.toFixed(dec) + '%'; }
+
+    // ==================== CORE DUAL VALUATION ENGINE ====================
+    function evaluateDeal(deal, valDateStr, bondCleanPrice, taiborPct, priorND = 0, includeBreakCost = false, trsUnwindAdj = 0, trsModel = 'model1', internalCurvePct = 2.05, autoSettleTrs = true) {
+      ensureDealSchedules(deal);
+      const P = deal.participation / 100;
+      const levFactor = P - 1;
+      const S0 = deal.initCleanPrice;
+      const Vt = bondCleanPrice;
+      const C = deal.couponRate / 100;
+      const md = deal.couponMonthDay || '06-10';
+
+      const lastCoupon = getLastCouponDate(valDateStr, md);
+      const nextCouponYear = parseDate(lastCoupon).getUTCFullYear() + 1;
+      const nextCoupon = `${nextCouponYear}-${md}`;
+      const N1 = Math.max(365, diffDays(lastCoupon, nextCoupon));
+
+      const accStart = deal.effectiveDate > lastCoupon ? deal.effectiveDate : lastCoupon;
+      const clientAccruedDays = valDateStr >= accStart ? diffDays(accStart, valDateStr) : 0;
+
+      const floorRate = (deal.clientHiFloor ?? 0.10) / 100;
+      const clientHi = Math.max((taiborPct + deal.clientSpread) / 100, floorRate);
+      const N2 = N1;
+
+      let sumClientHiDaysRatio = 0;
+      let coveredDays = 0;
+      if (valDateStr > accStart) {
+        deal.clientResets.forEach(r => {
+          const oStart = r.startDate > accStart ? r.startDate : accStart;
+          const oEnd = r.endDate < valDateStr ? r.endDate : valDateStr;
+          if (oEnd > oStart) {
+            const dCnt = diffDays(oStart, oEnd);
+            const rHi = Math.max(((Number(r.taiborPct) ?? taiborPct) + deal.clientSpread) / 100, floorRate);
+            sumClientHiDaysRatio += rHi * (dCnt / N2);
+            coveredDays += dCnt;
+          }
+        });
+        const remDays = Math.max(0, clientAccruedDays - coveredDays);
+        if (remDays > 0) sumClientHiDaysRatio += clientHi * (remDays / N2);
+      }
+
+      const baseRatio = 1.0;
+      const capGainRatio = P * ((Vt - S0) / S0);
+      const accruedRatio = P * ((100 / S0) * C * (clientAccruedDays / N1));
+      const fundingRatio = levFactor * sumClientHiDaysRatio;
+      const ndRatio = deal.clientNominal > 0 ? (priorND / deal.clientNominal) : 0;
+      const earlyFeeRatio = includeBreakCost ? ((deal.earlyTermFeePct ?? 0.50) / 100) : 0.0;
+
+      const clientPriceRatio = Math.max(baseRatio + capGainRatio + accruedRatio - fundingRatio - ndRatio - earlyFeeRatio, 0);
+      const clientMtm = deal.clientNominal * clientPriceRatio;
+
+      // ==================== COUNTERPARTY TRS VALUATION ====================
+      const trsRefAmt = deal.trsRefAmt != null ? deal.trsRefAmt : (deal.clientNominal * P);
+      const trsNotional = trsRefAmt * (deal.trsInitDirtyPrice / 100);
+      const trsInitExchange = trsNotional * (deal.trsInitMarginPct / 100);
+      const trsCalcAmt = trsNotional - trsInitExchange;
+      const trsDenom = deal.trsDayCount || 365;
+      const whtFactor = 1 - ((deal.trsWhtPct || 0) / 100);
+
+      const fullBondAccruedDays = valDateStr >= lastCoupon ? diffDays(lastCoupon, valDateStr) : 0;
+      const bondAccruedPct = (C * whtFactor * (fullBondAccruedDays / N1)) * 100;
+      const trsDirtyPct = Vt + bondAccruedPct;
+      const trsBondDirtyValue = trsRefAmt * (trsDirtyPct / 100);
+
+      // Accrued unpaid Floating Amount B: only from latest SETTLED (or payDate <= valDate if autoSettleTrs) payment date
+      let paidThrough = deal.effectiveDate;
+      deal.trsSettlements.forEach(s => {
+        const isSettled = s.settled || (autoSettleTrs && s.payDate <= valDateStr);
+        if (isSettled && s.payDate <= valDateStr && s.payDate > paidThrough) {
+          paidThrough = s.payDate;
+        }
+      });
+
+      let trsAccruedFloatB = 0;
+      let trsCoveredDays = 0;
+      const unpaidFloatBDays = valDateStr > paidThrough ? diffDays(paidThrough, valDateStr) : 0;
+      if (unpaidFloatBDays > 0) {
+        deal.trsSettlements.forEach(s => {
+          const isSettled = s.settled || (autoSettleTrs && s.payDate <= valDateStr);
+          if (!isSettled) {
+            const oStart = s.startDate > paidThrough ? s.startDate : paidThrough;
+            const oEnd = s.payDate < valDateStr ? s.payDate : valDateStr;
+            if (oEnd > oStart) {
+              const dCnt = diffDays(oStart, oEnd);
+              const baseRate = deal.trsRateType === 'Fixed' ? 0 : (Number(s.taiborPct) ?? taiborPct);
+              trsAccruedFloatB += trsCalcAmt * ((baseRate + deal.trsSpread) / 100) * (dCnt / trsDenom);
+              trsCoveredDays += dCnt;
+            }
+          }
+        });
+        const remTrsAccDays = Math.max(0, unpaidFloatBDays - trsCoveredDays);
+        if (remTrsAccDays > 0) {
+          const baseRate = deal.trsRateType === 'Fixed' ? 0 : taiborPct;
+          trsAccruedFloatB += trsCalcAmt * ((baseRate + deal.trsSpread) / 100) * (remTrsAccDays / trsDenom);
+        }
+      }
+      const trsFloatRate = ((deal.trsRateType === 'Fixed' ? 0 : taiborPct) + deal.trsSpread) / 100;
+
+      const remTrsDays = deal.trsScheduledTermDate > valDateStr ? diffDays(valDateStr, deal.trsScheduledTermDate) : 0;
+      const trsBreakCost = includeBreakCost ? (trsCalcAmt * ((deal.trsBreakCostPct ?? 0) / 100) * (remTrsDays / trsDenom)) : 0;
+
+      // Model 1
+      const m1Exposure = (trsBondDirtyValue - trsNotional) - trsAccruedFloatB - trsBreakCost - trsUnwindAdj;
+      const m1TotalEquity = trsInitExchange + m1Exposure;
+
+      // Model 2: SCB 3-Leg Internal Curve
+      const intCurve = (internalCurvePct || 0) / 100;
+      const df = 1 / (1 + intCurve * (remTrsDays / trsDenom));
+      const m2PartA = ((Vt - S0) / 100) * trsRefAmt;
+      const effAccDays = valDateStr >= accStart ? diffDays(accStart, valDateStr) : 0;
+      const m2PartB = trsRefAmt * C * whtFactor * (effAccDays / N1);
+      const m2FutureCarry = trsRefAmt * ((C * whtFactor) - intCurve) * (remTrsDays / trsDenom) * df;
+      const m2CrdRtrs = m2PartA + m2PartB + m2FutureCarry;
+      const m2IrDepo = trsInitExchange * df;
+      const m2IrIrs = -trsCalcAmt * (deal.trsSpread / 100) * (remTrsDays / trsDenom) * df;
+      const m2SwapExposure = m2CrdRtrs + m2IrIrs - trsUnwindAdj;
+      const m2TotalEquity = m2CrdRtrs + m2IrDepo + m2IrIrs - trsUnwindAdj;
+
+      const trsExposure = trsModel === 'model2' ? m2SwapExposure : m1Exposure;
+      const trsTotalEquity = trsModel === 'model2' ? m2TotalEquity : m1TotalEquity;
+
+      return {
+        clientHiPct: clientHi * 100,
+        trsFloatRatePct: trsFloatRate * 100,
+        baseRatio, capGainRatio, accruedRatio, fundingRatio, ndRatio, earlyFeeRatio,
+        clientPriceRatio, clientMtm,
+        trsRefAmt, trsNotional, trsInitExchange, trsCalcAmt, trsDirtyPct,
+        trsBondDirtyValue, trsAccruedFloatB, trsBreakCost,
+        paidThrough, unpaidFloatBDays,
+        trsExposure, trsTotalEquity,
+        m1Exposure, m1TotalEquity,
+        m2PartA, m2PartB, m2FutureCarry, m2CrdRtrs, m2IrDepo, m2IrIrs, m2SwapExposure, m2TotalEquity,
+        koTriggered: deal.koBarrier > 0 && Vt < deal.koBarrier,
+        koBufferPt: Vt - deal.koBarrier,
+        koBufferPct: deal.koBarrier > 0 ? ((Vt - deal.koBarrier) / deal.koBarrier) * 100 : 0
+      };
+    }
+
+    // ==================== UI & RENDERING ====================
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      div.className = `${type === 'error' ? 'bg-red-600' : 'bg-slate-900'} text-white px-4 py-2.5 rounded-lg shadow-lg text-xs sm:text-sm font-medium transition-opacity duration-300`;
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => { div.classList.add('opacity-0'); setTimeout(() => div.remove(), 300); }, 2800);
+    }
+
+    function openConfirm(title, message, cb) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = cb;
+      document.getElementById('confirmModal').classList.remove('hidden');
+      document.getElementById('confirmModal').classList.add('flex');
+    }
+
+    function closeConfirm() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      document.getElementById('confirmModal').classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    function populateDealSelect() {
+      ['pricerDealSelect', 'resetsDealSelect'].forEach(selId => {
+        const sel = document.getElementById(selId);
+        if (!sel) return;
+        sel.innerHTML = '';
+        deals.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d.id;
+          opt.textContent = `${d.id}\uff5c${d.clientName} (${fmtTWD(d.clientNominal)}, ${d.participation}%)`;
+          if (d.id === selectedDealId) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      });
+    }
+
+    function updatePricerUI() {
+      const deal = deals.find(d => d.id === selectedDealId) || deals[0];
+      const valDate = document.getElementById('inpValDate').value || deal.effectiveDate;
+      const vt = parseFloat(document.getElementById('inpBondPrice').value) || 0;
+      const taibor = parseFloat(document.getElementById('inpTaibor').value) || 0;
+      const priorND = parseFloat(document.getElementById('inpPriorND').value) || 0;
+      const incBreak = document.getElementById('chkIncludeBreakCost').checked;
+      const trsAdj = parseFloat(document.getElementById('inpTrsUnwindAdj').value) || 0;
+      const trsModel = document.getElementById('selTrsModel').value;
+      const internalCurve = parseFloat(document.getElementById('inpInternalCurve').value) || 0;
+      const autoSettle = document.getElementById('chkAutoSettleTrs').checked;
+
+      const res = evaluateDeal(deal, valDate, vt, taibor, priorND, incBreak, trsAdj, trsModel, internalCurve, autoSettle);
+
+      document.getElementById('hdrSubtitle').textContent = `\u9023\u7d50\u6a19\u7684\uff1a${deal.bondName} (${deal.bondIsin}, ${deal.couponRate.toFixed(2)}%) \uff5c \u4e0a\u624b\u5c0d\u6c96\uff1a${deal.counterparty} Total Return Swap`;
+      document.getElementById('lblKoBufferTitle').textContent = `\u8ddd ${deal.koBarrier.toFixed(2)} \u5143\u89f8\u767c\u7de9\u885d`;
+      document.getElementById('lblBreakCostChk').textContent = `\u8a08\u5165\u63d0\u524d\u89e3\u7d04 / Break Cost (${deal.earlyTermFeePct.toFixed(2)}% / ${deal.trsBreakCostPct.toFixed(2)}%)`;
+      document.getElementById('lblSensKoBadge').textContent = deal.koBarrier > 0 ? `KO\uff1a${deal.koBarrier.toFixed(2)}` : '\u7121 KO';
+      document.getElementById('lblClientHi').textContent = fmtPct(res.clientHiPct, 4);
+      document.getElementById('lblTrsRate').textContent = fmtPct(res.trsFloatRatePct, 4);
+
+      const koBadge = document.getElementById('badgeKOStatus');
+      if (deal.koBarrier <= 0) {
+        koBadge.textContent = '\u7121 KO \u689d\u6b3e';
+        koBadge.className = 'text-[11px] px-2 py-0.5 rounded-full font-semibold bg-slate-100 text-slate-600';
+      } else if (res.koTriggered) {
+        koBadge.textContent = `\u5df2\u89f8\u767c KO (<${deal.koBarrier})`;
+        koBadge.className = 'text-[11px] px-2 py-0.5 rounded-full font-semibold bg-red-100 text-red-700';
+      } else if (vt < deal.koBarrier + 3) {
+        koBadge.textContent = '\u63a5\u8fd1\u89f8\u767c\u8b66\u6212';
+        koBadge.className = 'text-[11px] px-2 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-700';
+      } else {
+        koBadge.textContent = '\u6b63\u5e38\u5b58\u7e8c';
+        koBadge.className = 'text-[11px] px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-700';
+      }
+
+      document.getElementById('kpiClientMtm').textContent = fmtTWD(res.clientMtm);
+      document.getElementById('kpiClientPct').textContent = fmtPct(res.clientPriceRatio * 100, 2);
+      document.getElementById('kpiClientNominal').textContent = `${deal.clientNominal.toLocaleString()} / ${deal.participation}%`;
+      document.getElementById('kpiKoBuffer').textContent = deal.koBarrier > 0
+        ? `${res.koBufferPt >= 0 ? '+' : ''}${res.koBufferPt.toFixed(2)} pt (${res.koBufferPct >= 0 ? '+' : ''}${res.koBufferPct.toFixed(2)}%)`
+        : '\u7121\u9650\u5236';
+
+      document.getElementById('kpiTrsExposure').textContent = fmtSignedTWD(res.trsExposure);
+      document.getElementById('kpiTrsDirtyPct').textContent = fmtPct(res.trsDirtyPct, 2);
+      document.getElementById('kpiTrsTotalEquity').textContent = fmtTWD(res.trsTotalEquity);
+      document.getElementById('kpiTrsPaidThrough').textContent = `${res.paidThrough} \u8d77\u8a08 ${res.unpaidFloatBDays} \u5929`;
+
+      const nom = deal.clientNominal;
+      document.getElementById('brkClientBase').textContent = `${fmtPct(res.baseRatio * 100, 4)} (${fmtTWD(nom * res.baseRatio)})`;
+      document.getElementById('brkClientCapGain').textContent = `${res.capGainRatio >= 0 ? '+' : ''}${fmtPct(res.capGainRatio * 100, 4)} (${fmtSignedTWD(nom * res.capGainRatio)})`;
+      document.getElementById('brkClientAccrued').textContent = `+${fmtPct(res.accruedRatio * 100, 4)} (+${fmtTWD(nom * res.accruedRatio)})`;
+      document.getElementById('brkClientFunding').textContent = `-${fmtPct(res.fundingRatio * 100, 4)} (-${fmtTWD(nom * res.fundingRatio)})`;
+      document.getElementById('brkClientND').textContent = `-${fmtPct(res.ndRatio * 100, 4)} (-${fmtTWD(nom * res.ndRatio)})`;
+      document.getElementById('brkClientEarlyFee').textContent = `-${fmtPct(res.earlyFeeRatio * 100, 4)} (-${fmtTWD(nom * res.earlyFeeRatio)})`;
+      document.getElementById('brkClientTotal').textContent = `${fmtPct(res.clientPriceRatio * 100, 4)} (${fmtTWD(res.clientMtm)})`;
+
+      document.getElementById('brkTrsBondDirty').textContent = fmtTWD(res.trsBondDirtyValue);
+      document.getElementById('brkTrsNotional').textContent = `-${fmtTWD(res.trsNotional)}`;
+      document.getElementById('lblTrsFloatBTitle').textContent = `3. \u6e1b\uff1a\u61c9\u8a08\u672a\u4ed8 Floating B (\u81ea ${res.paidThrough} \u8d77 ${res.unpaidFloatBDays} \u5929)`;
+      document.getElementById('brkTrsFloatB').textContent = `-${fmtTWD(res.trsAccruedFloatB)}`;
+      document.getElementById('brkTrsBreak').textContent = `-${fmtTWD(res.trsBreakCost + trsAdj)}`;
+      document.getElementById('brkTrsExposure').textContent = fmtSignedTWD(res.m1Exposure);
+      document.getElementById('brkTrsInitEx').textContent = `+${fmtTWD(res.trsInitExchange)}`;
+      document.getElementById('brkTrsTotal').textContent = fmtTWD(res.m1TotalEquity);
+
+      document.getElementById('m2CrdRtrs').textContent = fmtSignedTWD(res.m2CrdRtrs);
+      document.getElementById('m2PartA').textContent = fmtSignedTWD(res.m2PartA);
+      document.getElementById('m2PartB').textContent = fmtSignedTWD(res.m2PartB);
+      document.getElementById('m2FutureCarry').textContent = fmtSignedTWD(res.m2FutureCarry);
+      document.getElementById('m2IrDepo').textContent = fmtTWD(res.m2IrDepo);
+      document.getElementById('m2IrIrs').textContent = fmtSignedTWD(res.m2IrIrs);
+      document.getElementById('m2SwapNet').textContent = fmtSignedTWD(res.m2SwapExposure);
+      document.getElementById('m2TotalEquity').textContent = fmtTWD(res.m2TotalEquity);
+
+      if (trsModel === 'model2') {
+        document.getElementById('panelTrsModel2').classList.remove('hidden');
+        document.getElementById('panelTrsModel1').classList.add('hidden');
+        document.getElementById('lblTrsModelBadge').textContent = '\u6a21\u578b\u4e8c\uff1a\u5167\u90e8\u4e09\u90e8\u4f4d\u6298\u73fe';
+      } else {
+        document.getElementById('panelTrsModel1').classList.remove('hidden');
+        document.getElementById('panelTrsModel2').classList.add('hidden');
+        document.getElementById('lblTrsModelBadge').textContent = '\u6a21\u578b\u4e00\uff1a\u689d\u6b3e\u5e02\u50f9\u6cd5 (VM CSA)';
+      }
+
+      renderSensitivityChart(deal, valDate, taibor, priorND, incBreak, trsAdj, trsModel, internalCurve, autoSettle);
+    }
+
+    function renderSensitivityChart(deal, valDate, taibor, priorND, incBreak, trsAdj, trsModel, internalCurve, autoSettle) {
+      const prices = [];
+      const clientVals = [];
+      const trsVals = [];
+      for (let p = 75; p <= 115; p += 2.5) {
+        prices.push(p.toFixed(1));
+        const r = evaluateDeal(deal, valDate, p, taibor, priorND, incBreak, trsAdj, trsModel, internalCurve, autoSettle);
+        clientVals.push(Math.round(r.clientMtm));
+        trsVals.push(Math.round(r.trsTotalEquity));
+      }
+      const ctx = document.getElementById('sensitivityChart').getContext('2d');
+      if (sensitivityChart) sensitivityChart.destroy();
+      sensitivityChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: prices,
+          datasets: [
+            { label: '\u5ba2\u6236\u7aef MTM (TWD)', data: clientVals, borderColor: '#2563eb', borderWidth: 2.5, tension: 0.2, pointRadius: 2.5 },
+            { label: '\u4e0a\u624b TRS \u7e3d\u6b0a\u76ca (TWD)', data: trsVals, borderColor: '#059669', borderWidth: 2.5, tension: 0.2, pointRadius: 2.5 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { position: 'top' } },
+          scales: {
+            x: { title: { display: true, text: '\u9023\u7d50\u6a19\u7684\u767e\u5143\u9664\u606f\u50f9\u683c (Vt)' } },
+            y: { ticks: { callback: v => (v / 1000000).toFixed(1) + 'M' } }
+          }
+        }
+      });
+    }
+
+    // ==================== TAB 2: RESETS & TRS SETTLEMENTS ====================
+    function renderResetsTab() {
+      const deal = deals.find(d => d.id === selectedDealId) || deals[0];
+      ensureDealSchedules(deal);
+      const valDate = document.getElementById('inpValDate').value || deal.effectiveDate;
+      const autoSettle = document.getElementById('chkAutoSettleTrs').checked;
+
+      const clientBody = document.getElementById('clientResetsBody');
+      clientBody.innerHTML = '';
+      deal.clientResets.forEach((r, idx) => {
+        const days = diffDays(r.startDate, r.endDate);
+        const hiPct = Math.max((Number(r.taiborPct) || 0) + deal.clientSpread, deal.clientHiFloor ?? 0.10);
+        const cost = Math.round(deal.clientNominal * ((deal.participation / 100) - 1) * (hiPct / 100) * (days / 365));
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="py-1.5 px-3 font-semibold text-slate-800">${r.label}</td>
+          <td class="py-1.5 px-3 tabular-nums">${r.startDate}</td>
+          <td class="py-1.5 px-3 tabular-nums">${r.endDate}</td>
+          <td class="py-1.5 px-3 text-right tabular-nums">${days}</td>
+          <td class="py-1.5 px-3 text-right">
+            <input type="number" step="0.0001" value="${Number(r.taiborPct).toFixed(4)}" data-idx="${idx}" class="inp-client-reset-taibor w-24 text-right border border-blue-300 bg-blue-50/40 rounded px-2 py-1 text-xs font-semibold tabular-nums" />
+          </td>
+          <td class="py-1.5 px-3 text-right tabular-nums font-semibold text-blue-700">${hiPct.toFixed(4)}%</td>
+          <td class="py-1.5 px-3 text-right tabular-nums font-semibold">${cost.toLocaleString()}</td>
+          <td class="py-1.5 px-3 text-center">
+            <button class="btn-del-client-reset p-1 rounded hover:bg-red-100 text-red-600" data-idx="${idx}"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+          </td>
+        `;
+        clientBody.appendChild(tr);
+      });
+
+      const trsBody = document.getElementById('trsSettlementsBody');
+      trsBody.innerHTML = '';
+      const trsRefAmt = deal.trsRefAmt != null ? deal.trsRefAmt : (deal.clientNominal * (deal.participation / 100));
+      const trsNotional = trsRefAmt * (deal.trsInitDirtyPrice / 100);
+      const trsCalcAmt = trsNotional * (1 - deal.trsInitMarginPct / 100);
+      const trsDenom = deal.trsDayCount || 365;
+
+      deal.trsSettlements.forEach((s, idx) => {
+        const days = diffDays(s.startDate, s.payDate);
+        const ratePct = (deal.trsRateType === 'Fixed' ? 0 : (Number(s.taiborPct) || 0)) + deal.trsSpread;
+        const amt = Math.round(trsCalcAmt * (ratePct / 100) * (days / trsDenom));
+        const isSettled = s.settled || (autoSettle && s.payDate <= valDate);
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="py-1.5 px-3 font-semibold text-slate-800">${s.label}</td>
+          <td class="py-1.5 px-3 tabular-nums">${s.startDate}</td>
+          <td class="py-1.5 px-3 tabular-nums">${s.payDate}</td>
+          <td class="py-1.5 px-3 text-right tabular-nums">${days}</td>
+          <td class="py-1.5 px-3 text-right">
+            <input type="number" step="0.0001" value="${Number(s.taiborPct).toFixed(4)}" data-idx="${idx}" class="inp-trs-reset-taibor w-24 text-right border border-emerald-300 bg-emerald-50/40 rounded px-2 py-1 text-xs font-semibold tabular-nums" />
+          </td>
+          <td class="py-1.5 px-3 text-right tabular-nums font-semibold text-emerald-700">${ratePct.toFixed(4)}%</td>
+          <td class="py-1.5 px-3 text-right tabular-nums font-semibold">${amt.toLocaleString()}</td>
+          <td class="py-1.5 px-3 text-center">
+            <button class="btn-toggle-trs-settled px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${isSettled ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}" data-idx="${idx}">
+              ${isSettled ? '\u5df2\u4ea4\u5272 (Settled)' : '\u672a\u4ea4\u5272 (Pending)'}
+            </button>
+          </td>
+          <td class="py-1.5 px-3 text-center">
+            <button class="btn-del-trs-reset p-1 rounded hover:bg-red-100 text-red-600" data-idx="${idx}"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+          </td>
+        `;
+        trsBody.appendChild(tr);
+      });
+
+      document.querySelectorAll('.inp-client-reset-taibor').forEach(inp => {
+        inp.addEventListener('change', e => {
+          deal.clientResets[parseInt(e.target.dataset.idx, 10)].taiborPct = parseFloat(e.target.value) || 0;
+          saveState(); renderResetsTab(); updatePricerUI();
+        });
+      });
+      document.querySelectorAll('.btn-del-client-reset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          deal.clientResets.splice(parseInt(btn.dataset.idx, 10), 1);
+          saveState(); renderResetsTab(); updatePricerUI();
+        });
+      });
+      document.querySelectorAll('.inp-trs-reset-taibor').forEach(inp => {
+        inp.addEventListener('change', e => {
+          deal.trsSettlements[parseInt(e.target.dataset.idx, 10)].taiborPct = parseFloat(e.target.value) || 0;
+          saveState(); renderResetsTab(); updatePricerUI();
+        });
+      });
+      document.querySelectorAll('.btn-toggle-trs-settled').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = deal.trsSettlements[parseInt(btn.dataset.idx, 10)];
+          s.settled = !s.settled;
+          saveState(); renderResetsTab(); updatePricerUI();
+        });
+      });
+      document.querySelectorAll('.btn-del-trs-reset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          deal.trsSettlements.splice(parseInt(btn.dataset.idx, 10), 1);
+          saveState(); renderResetsTab(); updatePricerUI();
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== BLOTTER & DAILY HISTORY ====================
+    function renderBlotter() {
+      const valDate = document.getElementById('inpValDate').value;
+      const vt = parseFloat(document.getElementById('inpBondPrice').value) || 100;
+      const taibor = parseFloat(document.getElementById('inpTaibor').value) || 1.68;
+      const trsModel = document.getElementById('selTrsModel').value;
+      const internalCurve = parseFloat(document.getElementById('inpInternalCurve').value) || 2.05;
+      const autoSettle = document.getElementById('chkAutoSettleTrs').checked;
+
+      let activeCount = 0, totalClientNom = 0, totalTrsRef = 0;
+      const tbody = document.getElementById('blotterTableBody');
+      tbody.innerHTML = '';
+
+      deals.forEach((d, idx) => {
+        const res = evaluateDeal(d, valDate, vt, taibor, 0, false, 0, trsModel, internalCurve, autoSettle);
+        if (d.status === 'Active') {
+          activeCount++;
+          totalClientNom += d.clientNominal;
+          totalTrsRef += res.trsRefAmt;
+        }
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-semibold text-slate-800">${d.id}</td>
+          <td class="py-2.5 px-3">
+            <div class="font-medium text-slate-800">${d.clientName}</div>
+            <div class="text-[11px] text-slate-400">\u4e0a\u624b\uff1a${d.counterparty}</div>
+          </td>
+          <td class="py-2.5 px-3 tabular-nums text-xs"><div>\u751f\u6548\uff1a${d.effectiveDate}</div><div class="text-slate-400">\u5230\u671f\uff1a${d.maturityDate}</div></td>
+          <td class="py-2.5 px-3 text-right tabular-nums">${d.clientNominal.toLocaleString()}</td>
+          <td class="py-2.5 px-3 text-right tabular-nums">${res.trsRefAmt.toLocaleString()}</td>
+          <td class="py-2.5 px-3 text-right tabular-nums text-blue-700 font-semibold">${Math.round(res.clientMtm).toLocaleString()}</td>
+          <td class="py-2.5 px-3 text-right tabular-nums text-emerald-700 font-semibold">${res.trsExposure >= 0 ? '+' : ''}${Math.round(res.trsExposure).toLocaleString()}</td>
+          <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">${d.status}</span></td>
+          <td class="py-2.5 px-3 text-center">
+            <div class="flex items-center justify-center gap-1.5">
+              <button class="btn-edit-deal p-1 rounded hover:bg-slate-200 text-slate-600" data-idx="${idx}"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <button class="btn-del-deal p-1 rounded hover:bg-red-100 text-red-600" data-idx="${idx}"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('blotterCount').textContent = `${activeCount} \u7b46`;
+      document.getElementById('blotterTotalClientNom').textContent = fmtTWD(totalClientNom);
+      document.getElementById('blotterTotalTrsRef').textContent = fmtTWD(totalTrsRef);
+
+      document.querySelectorAll('.btn-edit-deal').forEach(btn => btn.addEventListener('click', () => openDealModal(parseInt(btn.dataset.idx, 10))));
+      document.querySelectorAll('.btn-del-deal').forEach(btn => btn.addEventListener('click', () => {
+        const i = parseInt(btn.dataset.idx, 10);
+        openConfirm('\u522a\u9664\u4ea4\u6613', `\u78ba\u5b9a\u8981\u522a\u9664\u300c${deals[i].id}\u300d\u55ce\uff1f`, () => {
+          deals.splice(i, 1);
+          if (!deals.length) deals = JSON.parse(JSON.stringify(DEFAULT_DEALS));
+          deals.forEach(d => ensureDealSchedules(d));
+          selectedDealId = deals[0].id;
+          saveState(); populateDealSelect(); renderBlotter(); renderResetsTab(); updatePricerUI();
+        });
+      }));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function runDailyBatch(dateStr, vt, taibor, onlySelected = false) {
+      const targets = onlySelected ? deals.filter(d => d.id === selectedDealId) : deals.filter(d => d.status === 'Active');
+      const trsModel = document.getElementById('selTrsModel').value;
+      const internalCurve = parseFloat(document.getElementById('inpInternalCurve').value) || 2.05;
+      const autoSettle = document.getElementById('chkAutoSettleTrs').checked;
+
+      targets.forEach(d => {
+        const res = evaluateDeal(d, dateStr, vt, taibor, 0, false, 0, trsModel, internalCurve, autoSettle);
+        const rec = {
+          date: dateStr, dealId: d.id, bondPrice: vt, taibor: taibor,
+          clientPct: Number((res.clientPriceRatio * 100).toFixed(4)),
+          clientMtm: Math.round(res.clientMtm),
+          trsExposure: Math.round(res.trsExposure),
+          trsTotalEquity: Math.round(res.trsTotalEquity),
+          status: res.koTriggered ? 'KO Triggered!' : d.status
+        };
+        const idx = mtmHistory.findIndex(h => h.date === dateStr && h.dealId === d.id);
+        if (idx >= 0) mtmHistory[idx] = rec; else mtmHistory.push(rec);
+      });
+      mtmHistory.sort((a, b) => a.date.localeCompare(b.date));
+      saveState(); renderDailyHistory();
+      showToast(`\u5df2\u6210\u529f\u8a08\u7b97\u4e26\u5beb\u5165 ${dateStr} \u5171 ${targets.length} \u7b46\u6bcf\u65e5 MTM`);
+    }
+
+    function renderDailyHistory() {
+      const tbody = document.getElementById('dailyHistoryBody');
+      tbody.innerHTML = '';
+      [...mtmHistory].sort((a, b) => b.date.localeCompare(a.date)).forEach(h => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2 px-3 tabular-nums">${h.date}</td>
+          <td class="py-2 px-3 font-semibold">${h.dealId}</td>
+          <td class="py-2 px-3 text-right tabular-nums">${h.bondPrice.toFixed(2)}</td>
+          <td class="py-2 px-3 text-right tabular-nums">${h.taibor.toFixed(4)}%</td>
+          <td class="py-2 px-3 text-right tabular-nums">${h.clientPct.toFixed(2)}%</td>
+          <td class="py-2 px-3 text-right tabular-nums text-blue-700 font-semibold">${h.clientMtm.toLocaleString()}</td>
+          <td class="py-2 px-3 text-right tabular-nums text-emerald-700 font-semibold">${h.trsExposure >= 0 ? '+' : ''}${h.trsExposure.toLocaleString()}</td>
+          <td class="py-2 px-3 text-right tabular-nums">${h.trsTotalEquity.toLocaleString()}</td>
+          <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">${h.status}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const byDate = {};
+      mtmHistory.forEach(h => {
+        if (!byDate[h.date]) byDate[h.date] = { client: 0, trs: 0 };
+        byDate[h.date].client += h.clientMtm;
+        byDate[h.date].trs += h.trsTotalEquity;
+      });
+      const dates = Object.keys(byDate).sort();
+      const ctx = document.getElementById('historyChart').getContext('2d');
+      if (historyChart) historyChart.destroy();
+      historyChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: dates,
+          datasets: [
+            { label: '\u5ba2\u6236\u7aef\u7e3d MTM', data: dates.map(d => byDate[d].client), borderColor: '#2563eb', borderWidth: 2, tension: 0.2 },
+            { label: '\u4e0a\u624b TRS \u7e3d\u6b0a\u76ca', data: dates.map(d => byDate[d].trs), borderColor: '#059669', borderWidth: 2, tension: 0.2 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    // ==================== DEAL MODAL ====================
+    function openDealModal(idx = -1) {
+      document.getElementById('fldEditIndex').value = idx;
+      const d = idx >= 0 ? deals[idx] : DEFAULT_DEALS[0];
+      ensureDealSchedules(d);
+      document.getElementById('dealModalTitle').textContent = idx >= 0 ? `\u7de8\u8f2f\u96d9\u908a\u689d\u6b3e\uff1a${d.id}` : '\u65b0\u589e\u96d9\u908a\u4ea4\u6613';
+      document.getElementById('fldDealId').value = idx >= 0 ? d.id : `DEAL-${String(deals.length + 1).padStart(3, '0')}`;
+      document.getElementById('fldClientName').value = idx >= 0 ? d.clientName : '';
+      document.getElementById('fldStatus').value = d.status;
+      document.getElementById('fldBondName').value = d.bondName;
+      document.getElementById('fldBondIsin').value = d.bondIsin;
+      document.getElementById('fldCouponRate').value = d.couponRate;
+      document.getElementById('fldCouponMonthDay').value = d.couponMonthDay;
+      document.getElementById('fldTradeDate').value = d.tradeDate;
+      document.getElementById('fldEffectiveDate').value = d.effectiveDate;
+      document.getElementById('fldMaturityDate').value = d.maturityDate;
+      document.getElementById('fldClientNominal').value = d.clientNominal;
+      document.getElementById('fldParticipation').value = d.participation;
+      document.getElementById('fldInitCleanPrice').value = d.initCleanPrice;
+      document.getElementById('fldClientSpread').value = d.clientSpread;
+      document.getElementById('fldClientHiFloor').value = d.clientHiFloor;
+      document.getElementById('fldKoBarrier').value = d.koBarrier;
+      document.getElementById('fldEarlyTermFeePct').value = d.earlyTermFeePct;
+      document.getElementById('fldLockupDays').value = d.lockupDays;
+      document.getElementById('fldCounterparty').value = d.counterparty;
+      document.getElementById('fldTrsRefAmt').value = d.trsRefAmt;
+      document.getElementById('fldTrsInitDirtyPrice').value = d.trsInitDirtyPrice;
+      document.getElementById('fldTrsInitMarginPct').value = d.trsInitMarginPct;
+      document.getElementById('fldTrsScheduledTermDate').value = d.trsScheduledTermDate;
+      document.getElementById('fldTrsSpread').value = d.trsSpread;
+      document.getElementById('fldTrsRateType').value = d.trsRateType;
+      document.getElementById('fldTrsDayCount').value = String(d.trsDayCount);
+      document.getElementById('fldTrsBreakCostPct').value = d.trsBreakCostPct;
+      document.getElementById('fldTrsWhtPct').value = d.trsWhtPct;
+
+      document.getElementById('dealModal').classList.remove('hidden');
+      document.getElementById('dealModal').classList.add('flex');
+    }
+
+    function closeDealModal() {
+      document.getElementById('dealModal').classList.add('hidden');
+      document.getElementById('dealModal').classList.remove('flex');
+    }
+
+    // ==================== EVENT WIRING ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      populateDealSelect();
+      updatePricerUI();
+      renderResetsTab();
+      renderBlotter();
+      renderDailyHistory();
+      if (window.lucide) lucide.createIcons();
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+          btn.classList.add('active');
+          document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+          if (btn.dataset.tab === 'resets') renderResetsTab();
+          if (btn.dataset.tab === 'blotter') renderBlotter();
+          if (btn.dataset.tab === 'daily') renderDailyHistory();
+        });
+      });
+
+      document.getElementById('pricerDealSelect').addEventListener('change', e => {
+        selectedDealId = e.target.value;
+        document.getElementById('resetsDealSelect').value = selectedDealId;
+        updatePricerUI();
+      });
+      document.getElementById('resetsDealSelect').addEventListener('change', e => {
+        selectedDealId = e.target.value;
+        document.getElementById('pricerDealSelect').value = selectedDealId;
+        renderResetsTab();
+        updatePricerUI();
+      });
+
+      document.getElementById('inpBondPrice').addEventListener('input', e => {
+        document.getElementById('rngBondPrice').value = e.target.value;
+        updatePricerUI();
+      });
+      document.getElementById('rngBondPrice').addEventListener('input', e => {
+        document.getElementById('inpBondPrice').value = e.target.value;
+        updatePricerUI();
+      });
+      ['inpValDate', 'inpTaibor', 'inpPriorND', 'chkIncludeBreakCost', 'inpTrsUnwindAdj', 'selTrsModel', 'inpInternalCurve', 'chkAutoSettleTrs'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          updatePricerUI();
+          if (id === 'inpValDate' || id === 'chkAutoSettleTrs') renderResetsTab();
+        });
+      });
+
+      document.querySelectorAll('.quick-date-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const deal = deals.find(d => d.id === selectedDealId) || deals[0];
+          document.getElementById('inpValDate').value = addDays(deal.effectiveDate, parseInt(btn.dataset.days, 10));
+          renderResetsTab();
+          updatePricerUI();
+        });
+      });
+
+      document.getElementById('btnEditSelectedDeal').addEventListener('click', () => {
+        const idx = deals.findIndex(d => d.id === selectedDealId);
+        if (idx >= 0) openDealModal(idx);
+      });
+
+      document.getElementById('btnSaveTodayFromPricer').addEventListener('click', () => {
+        runDailyBatch(document.getElementById('inpValDate').value, parseFloat(document.getElementById('inpBondPrice').value) || 100, parseFloat(document.getElementById('inpTaibor').value) || 1.68, true);
+      });
+
+      document.getElementById('btnRebuildSchedules').addEventListener('click', () => {
+        const deal = deals.find(d => d.id === selectedDealId) || deals[0];
+        const t = parseFloat(document.getElementById('inpTaibor').value) || 1.68;
+        deal.clientResets = buildClientResetsFromEffective(deal, t);
+        deal.trsSettlements = buildTrsSettlementsFromEffective(deal, t);
+        saveState();
+        renderResetsTab();
+        updatePricerUI();
+        showToast(`\u5df2\u4f9d\u751f\u6548\u65e5 ${deal.effectiveDate} \u91cd\u5efa\u5b63\u5ea6\u8207 TRS \u4ea4\u5272\u8868`);
+      });
+
+      document.getElementById('btnAddClientReset').addEventListener('click', () => {
+        const deal = deals.find(d => d.id === selectedDealId) || deals[0];
+        const last = deal.clientResets[deal.clientResets.length - 1];
+        const start = last ? last.endDate : deal.effectiveDate;
+        deal.clientResets.push({ label: `Q${deal.clientResets.length + 1}`, startDate: start, endDate: addMonthsClamped(start, 3), taiborPct: parseFloat(document.getElementById('inpTaibor').value) || 1.68 });
+        saveState(); renderResetsTab(); updatePricerUI();
+      });
+
+      document.getElementById('btnAddTrsSettlement').addEventListener('click', () => {
+        const deal = deals.find(d => d.id === selectedDealId) || deals[0];
+        const last = deal.trsSettlements[deal.trsSettlements.length - 1];
+        const start = last ? last.payDate : deal.effectiveDate;
+        deal.trsSettlements.push({ label: `TRS-Q${deal.trsSettlements.length + 1}`, startDate: start, payDate: addMonthsClamped(start, 3), taiborPct: parseFloat(document.getElementById('inpTaibor').value) || 1.68, settled: false });
+        saveState(); renderResetsTab(); updatePricerUI();
+      });
+
+      ['fldClientNominal', 'fldParticipation'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          const nom = parseFloat(document.getElementById('fldClientNominal').value) || 0;
+          const p = parseFloat(document.getElementById('fldParticipation').value) || 0;
+          document.getElementById('fldTrsRefAmt').value = Math.round(nom * (p / 100));
+        });
+      });
+
+      document.getElementById('btnOpenNewDealModal').addEventListener('click', () => openDealModal(-1));
+      document.getElementById('btnCloseDealModal').addEventListener('click', closeDealModal);
+      document.getElementById('btnCancelDealModal').addEventListener('click', closeDealModal);
+
+      document.getElementById('dealForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const idx = parseInt(document.getElementById('fldEditIndex').value, 10);
+        const existing = idx >= 0 ? deals[idx] : {};
+        const newDeal = {
+          id: document.getElementById('fldDealId').value.trim(),
+          clientName: document.getElementById('fldClientName').value.trim(),
+          status: document.getElementById('fldStatus').value,
+          bondName: document.getElementById('fldBondName').value.trim(),
+          bondIsin: document.getElementById('fldBondIsin').value.trim(),
+          couponRate: parseFloat(document.getElementById('fldCouponRate').value) || 0,
+          couponMonthDay: document.getElementById('fldCouponMonthDay').value.trim() || '06-10',
+          tradeDate: document.getElementById('fldTradeDate').value,
+          effectiveDate: document.getElementById('fldEffectiveDate').value,
+          maturityDate: document.getElementById('fldMaturityDate').value,
+          clientNominal: parseFloat(document.getElementById('fldClientNominal').value) || 0,
+          participation: parseFloat(document.getElementById('fldParticipation').value) || 100,
+          initCleanPrice: parseFloat(document.getElementById('fldInitCleanPrice').value) || 100,
+          clientSpread: parseFloat(document.getElementById('fldClientSpread').value) || 0,
+          clientHiFloor: parseFloat(document.getElementById('fldClientHiFloor').value) || 0,
+          koBarrier: parseFloat(document.getElementById('fldKoBarrier').value) || 0,
+          earlyTermFeePct: parseFloat(document.getElementById('fldEarlyTermFeePct').value) || 0,
+          lockupDays: parseInt(document.getElementById('fldLockupDays').value, 10) || 0,
+          counterparty: document.getElementById('fldCounterparty').value.trim(),
+          trsRefAmt: parseFloat(document.getElementById('fldTrsRefAmt').value) || 0,
+          trsInitDirtyPrice: parseFloat(document.getElementById('fldTrsInitDirtyPrice').value) || 100,
+          trsInitMarginPct: parseFloat(document.getElementById('fldTrsInitMarginPct').value) || 0,
+          trsScheduledTermDate: document.getElementById('fldTrsScheduledTermDate').value,
+          trsSpread: parseFloat(document.getElementById('fldTrsSpread').value) || 0,
+          trsRateType: document.getElementById('fldTrsRateType').value,
+          trsDayCount: parseInt(document.getElementById('fldTrsDayCount').value, 10) || 365,
+          trsBreakCostPct: parseFloat(document.getElementById('fldTrsBreakCostPct').value) || 0,
+          trsWhtPct: parseFloat(document.getElementById('fldTrsWhtPct').value) || 0,
+          clientResets: existing.clientResets,
+          trsSettlements: existing.trsSettlements
+        };
+        const t = parseFloat(document.getElementById('inpTaibor').value) || 1.68;
+        if (!Array.isArray(newDeal.clientResets) || existing.effectiveDate !== newDeal.effectiveDate || existing.maturityDate !== newDeal.maturityDate) {
+          newDeal.clientResets = buildClientResetsFromEffective(newDeal, t);
+        }
+        if (!Array.isArray(newDeal.trsSettlements) || existing.effectiveDate !== newDeal.effectiveDate || existing.trsScheduledTermDate !== newDeal.trsScheduledTermDate) {
+          newDeal.trsSettlements = buildTrsSettlementsFromEffective(newDeal, t);
+        }
+        if (idx >= 0) deals[idx] = newDeal; else deals.push(newDeal);
+        selectedDealId = newDeal.id;
+        saveState(); populateDealSelect(); renderBlotter(); renderResetsTab(); updatePricerUI(); closeDealModal();
+        showToast(`\u5df2\u5132\u5b58\u96d9\u908a\u689d\u6b3e\u4e26\u81ea\u52d5\u5c0d\u9f4a\u5b63\u5ea6\u671f\u7a0b\uff1a${newDeal.id}`);
+      });
+
+      document.getElementById('btnRunEodBatch').addEventListener('click', () => {
+        runDailyBatch(document.getElementById('eodDate').value, parseFloat(document.getElementById('eodBondPrice').value) || 100, parseFloat(document.getElementById('eodTaibor').value) || 1.68, false);
+      });
+
+      document.getElementById('btnConfirmCancel').addEventListener('click', closeConfirm);
+      document.getElementById('btnConfirmOk').addEventListener('click', () => { if (confirmCallback) confirmCallback(); closeConfirm(); });
+      document.getElementById('btnClearHistory').addEventListener('click', () => {
+        openConfirm('\u6e05\u9664\u6b77\u53f2\u7d00\u9304', '\u78ba\u5b9a\u8981\u6e05\u9664\u6240\u6709\u6bcf\u65e5 MTM \u6b77\u53f2\u7d00\u9304\u55ce\uff1f', () => { mtmHistory = []; saveState(); renderDailyHistory(); });
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        const header = '\u8a55\u50f9\u65e5\u671f,\u4ea4\u6613\u7de8\u865f,\u50b5\u5238\u5831\u50f9Vt,3M_TAIBOR(%),\u5ba2\u6236MTM(%),\u5ba2\u6236MTM(TWD),TRS_Exposure(TWD),TRS\u7e3d\u6b0a\u76ca(TWD),\u72c0\u614b\n';
+        const rows = mtmHistory.map(h => `${h.date},${h.dealId},${h.bondPrice},${h.taibor},${h.clientPct},${h.clientMtm},${h.trsExposure},${h.trsTotalEquity},${h.status}`).join('\n');
+        const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = `Quant_Bilateral_MTM_${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('btnExportAllJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({ deals, mtmHistory }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = `Quant_Bilateral_Backup_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('inputImportJson').addEventListener('change', e => {
+        const file = e.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (Array.isArray(parsed.deals)) deals = parsed.deals;
+            if (Array.isArray(parsed.mtmHistory)) mtmHistory = parsed.mtmHistory;
+            deals.forEach(d => ensureDealSchedules(d));
+            selectedDealId = deals[0]?.id || 'DEAL-001';
+            saveState(); populateDealSelect(); updatePricerUI(); renderResetsTab(); renderBlotter(); renderDailyHistory();
+            showToast('\u5df2\u6210\u529f\u532f\u5165\u5e33\u7c3f\u5099\u4efd');
+          } catch (err) { showToast('JSON \u683c\u5f0f\u932f\u8aa4', 'error'); }
+        };
+        reader.readAsText(file); e.target.value = '';
+      });
+
+      document.getElementById('btnResetDemo').addEventListener('click', () => {
+        openConfirm('\u91cd\u7f6e\u7bc4\u4f8b\u8cc7\u6599', '\u78ba\u5b9a\u8981\u9084\u539f\u70ba\u9810\u8a2d\u4ea4\u6613\u8cc7\u6599\u55ce\uff1f', () => {
+          deals = JSON.parse(JSON.stringify(DEFAULT_DEALS));
+          mtmHistory = JSON.parse(JSON.stringify(DEFAULT_HISTORY));
+          deals.forEach(d => ensureDealSchedules(d));
+          selectedDealId = deals[0].id;
+          saveState(); populateDealSelect(); updatePricerUI(); renderResetsTab(); renderBlotter(); renderDailyHistory();
+          showToast('\u5df2\u91cd\u7f6e\u70ba\u9810\u8a2d\u8cc7\u6599');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

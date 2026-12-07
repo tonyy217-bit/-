@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣大老二 — 單機撲克對戰</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body { font-family: "Inter", "Noto Sans TC", system-ui, sans-serif; user-select: none; }
+    .card-btn { transition: transform 0.14s ease, box-shadow 0.14s ease; }
+    .card-btn.selected { transform: translateY(-14px); box-shadow: 0 10px 20px rgba(250, 204, 21, 0.35); border-color: #facc15; }
+  </style>
+</head>
+<body class="bg-emerald-950 text-slate-100 min-h-screen flex flex-col items-center py-4 px-3">
+  <header class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-2 mb-3">
+    <div>
+      <h1 class="text-xl sm:text-2xl font-bold text-amber-300">台灣大老二</h1>
+      <p id="statusBar" class="text-xs sm:text-sm text-emerald-200">點擊「新局」或直接選牌出牌（♣3 先出）</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="sortBtn" class="px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-xs sm:text-sm">排序：點數</button>
+      <button id="muteBtn" class="px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-xs sm:text-sm">音效：開</button>
+      <button id="newGameBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm">新局</button>
+    </div>
+  </header>
+
+  <main class="w-full max-w-4xl flex-1 flex flex-col justify-between gap-4">
+    <!-- Opponents -->
+    <div class="grid grid-cols-3 gap-2 sm:gap-4 text-center">
+      <div id="opp1" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2.5">
+        <div class="text-xs text-emerald-300">電腦 西家</div>
+        <div id="opp1Count" class="text-lg font-bold text-white mt-0.5">13 張</div>
+        <div id="opp1Action" class="text-xs text-amber-300 h-4 mt-0.5"></div>
+      </div>
+      <div id="opp2" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2.5">
+        <div class="text-xs text-emerald-300">電腦 北家</div>
+        <div id="opp2Count" class="text-lg font-bold text-white mt-0.5">13 張</div>
+        <div id="opp2Action" class="text-xs text-amber-300 h-4 mt-0.5"></div>
+      </div>
+      <div id="opp3" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2.5">
+        <div class="text-xs text-emerald-300">電腦 東家</div>
+        <div id="opp3Count" class="text-lg font-bold text-white mt-0.5">13 張</div>
+        <div id="opp3Action" class="text-xs text-amber-300 h-4 mt-0.5"></div>
+      </div>
+    </div>
+
+    <!-- Table Center -->
+    <section class="rounded-2xl bg-emerald-900/50 border border-emerald-700/60 p-4 min-h-[150px] flex flex-col items-center justify-center shadow-inner">
+      <div id="tableLabel" class="text-xs text-emerald-300 mb-2">桌面尚無出牌</div>
+      <div id="tableCards" class="flex flex-wrap justify-center gap-2 min-h-[76px] items-center"></div>
+      <div id="winnerBanner" class="hidden mt-3 px-4 py-2 rounded-xl bg-amber-400/20 border border-amber-300 text-amber-200 font-bold text-sm"></div>
+    </section>
+
+    <!-- Player Controls & Hand -->
+    <section class="rounded-2xl bg-emerald-900/60 border border-emerald-800 p-3 sm:p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span id="playerTurnBadge" class="text-xs sm:text-sm font-semibold text-amber-300">你的手牌</span>
+        <div class="flex flex-wrap gap-2">
+          <button id="hintBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-medium">提示</button>
+          <button id="clearBtn" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm">重選</button>
+          <button id="passBtn" class="px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-600 text-white text-xs sm:text-sm font-medium">Pass</button>
+          <button id="playBtn" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm">出牌</button>
+        </div>
+      </div>
+      <div id="playerHand" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 pt-3 pb-1"></div>
+    </section>
+  </main>
+
+  <script>
+    // Rank: 3=0 .. K=10, A=11, 2=12 ; Suit: ♣=0, ♦=1, ♥=2, ♠=3
+    const RANKS = ['3','4','5','6','7','8','9','10','J','Q','K','A','2'];
+    const SUITS = ['♣','♦','♥','♠'];
+    let hands = [[], [], [], []];
+    let selectedIds = new Set();
+    let currentTurn = 0;
+    let lastPlay = null; // { player, type, power, cards }
+    let passCount = 0;
+    let mustIncludeClub3 = true;
+    let gameOver = false;
+    let sortBySuit = false;
+    let muted = false;
+    let audioCtx = null;
+
+    function playSound(freq, dur = 0.07) {
+      if (muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'triangle'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function cardPower(c) { return c.r * 4 + c.s; }
+
+    function makeDeck() {
+      const deck = [];
+      let id = 0;
+      for (let r = 0; r < 13; r++) {
+        for (let s = 0; s < 4; s++) {
+          deck.push({ id: id++, r, s, label: SUITS[s] + RANKS[r] });
+        }
+      }
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      return deck;
+    }
+
+    function sortHand(hand) {
+      hand.sort((a, b) => sortBySuit ? (a.s - b.s || a.r - b.r) : (a.r - b.r || a.s - b.s));
+    }
+
+    // Hand evaluation: returns { type, rankLevel, power } or null
+    // type: 1=single, 2=pair, 51=straight, 52=fullhouse, 53=fourkind, 54=straightflush
+    function evalCombo(cards) {
+      const n = cards.length;
+      const sc = cards.slice().sort((a, b) => cardPower(a) - cardPower(b));
+      if (n === 1) return { type: 'single', level: 1, power: cardPower(sc[0]) };
+      if (n === 2 && sc[0].r === sc[1].r) return { type: 'pair', level: 2, power: cardPower(sc[1]) };
+      if (n !== 5) return null;
+
+      const counts = {};
+      for (const c of sc) counts[c.r] = (counts[c.r] || 0) + 1;
+      const freqs = Object.entries(counts).map(([r, cnt]) => ({ r: Number(r), cnt })).sort((a, b) => b.cnt - a.cnt || b.r - a.r);
+
+      const isFlush = sc.every(c => c.s === sc[0].s);
+      // Straight check (ranks 0..12; 2 cannot be in middle, allow A-2-3-4-5 or 2-3-4-5-6 or standard consecutive)
+      let isStraight = true;
+      for (let i = 1; i < 5; i++) {
+        if (sc[i].r !== sc[i - 1].r + 1) { isStraight = false; break; }
+      }
+      // 2-3-4-5-6 (r: 0,1,2,3,12) or A-2-3-4-5 (0,1,2,11,12)
+      let straightHigh = cardPower(sc[4]);
+      if (!isStraight) {
+        const rs = sc.map(c => c.r).join(',');
+        if (rs === '0,1,2,3,12') { isStraight = true; straightHigh = cardPower(sc[4]); }
+        else if (rs === '0,1,2,11,12') { isStraight = true; straightHigh = cardPower(sc[4]); }
+      }
+
+      if (isStraight && isFlush) return { type: 'straightflush', level: 54, power: straightHigh };
+      if (freqs[0].cnt === 4) {
+        const quadCard = sc.filter(c => c.r === freqs[0].r).pop();
+        return { type: 'fourkind', level: 53, power: cardPower(quadCard) };
+      }
+      if (freqs[0].cnt === 3 && freqs[1].cnt === 2) {
+        const tripCard = sc.filter(c => c.r === freqs[0].r).pop();
+        return { type: 'fullhouse', level: 52, power: cardPower(tripCard) };
+      }
+      if (isStraight) return { type: 'straight', level: 51, power: straightHigh };
+      return null;
+    }
+
+    function canBeat(combo, target) {
+      if (!combo) return false;
+      if (!target) return true;
+      if (combo.level >= 51 && target.level >= 51) {
+        if (combo.level !== target.level) return combo.level > target.level;
+        return combo.power > target.power;
+      }
+      return combo.level === target.level && combo.power > target.power;
+    }
+
+    function findValidPlays(hand, target, reqClub3) {
+      const results = [];
+      const tryAdd = (cards) => {
+        if (reqClub3 && !cards.some(c => c.r === 0 && c.s === 0)) return;
+        const ev = evalCombo(cards);
+        if (ev && canBeat(ev, target)) results.push({ cards, ev });
+      };
+
+      if (!target || target.level === 1) {
+        for (const c of hand) tryAdd([c]);
+      }
+      if (!target || target.level === 2) {
+        for (let i = 0; i < hand.length; i++) {
+          for (let j = i + 1; j < hand.length; j++) {
+            if (hand[i].r === hand[j].r) tryAdd([hand[i], hand[j]]);
+          }
+        }
+      }
+      if (!target || target.level >= 51) {
+        // Group by rank for full house / four of a kind, and find straights
+        const byRank = {};
+        for (const c of hand) (byRank[c.r] = byRank[c.r] || []).push(c);
+        const trips = Object.values(byRank).filter(g => g.length >= 3);
+        const pairs = Object.values(byRank).filter(g => g.length >= 2);
+        const quads = Object.values(byRank).filter(g => g.length === 4);
+
+        for (const t of trips) {
+          for (const p of pairs) {
+            if (t[0].r !== p[0].r) tryAdd([...t.slice(0, 3), ...p.slice(0, 2)]);
+          }
+        }
+        for (const q of quads) {
+          for (const c of hand) {
+            if (c.r !== q[0].r) { tryAdd([...q, c]); break; }
+          }
+        }
+        // Straights
+        for (let start = 0; start <= 8; start++) {
+          if (byRank[start] && byRank[start+1] && byRank[start+2] && byRank[start+3] && byRank[start+4]) {
+            tryAdd([byRank[start][0], byRank[start+1][0], byRank[start+2][0], byRank[start+3][0], byRank[start+4][0]]);
+          }
+        }
+      }
+      results.sort((a, b) => a.ev.level - b.ev.level || a.ev.power - b.ev.power);
+      return results;
+    }
+
+    function startGame() {
+      const deck = makeDeck();
+      hands = [deck.slice(0,13), deck.slice(13,26), deck.slice(26,39), deck.slice(39,52)];
+      hands.forEach(sortHand);
+      selectedIds.clear();
+      lastPlay = null;
+      passCount = 0;
+      mustIncludeClub3 = true;
+      gameOver = false;
+      document.getElementById('winnerBanner').classList.add('hidden');
+      for (let i = 1; i <= 3; i++) document.getElementById(`opp${i}Action`).textContent = '';
+
+      currentTurn = hands.findIndex(h => h.some(c => c.r === 0 && c.s === 0));
+      render();
+      if (currentTurn !== 0) setTimeout(aiTurn, 550);
+    }
+
+    function playCards(player, cards, ev) {
+      const ids = new Set(cards.map(c => c.id));
+      hands[player] = hands[player].filter(c => !ids.has(c.id));
+      lastPlay = { player, ...ev, cards };
+      passCount = 0;
+      mustIncludeClub3 = false;
+      playSound(480, 0.08);
+
+      if (player > 0) document.getElementById(`opp${player}Action`).textContent = `出 ${cards.map(c => c.label).join(' ')}`;
+
+      if (hands[player].length === 0) {
+        gameOver = true;
+        const names = ['你', '電腦 西家', '電腦 北家', '電腦 東家'];
+        const wb = document.getElementById('winnerBanner');
+        wb.textContent = `${names[player]} 贏得本局！`;
+        wb.classList.remove('hidden');
+        playSound(720, 0.25);
+        render();
+        return;
+      }
+
+      currentTurn = (player + 1) % 4;
+      render();
+      if (currentTurn !== 0) setTimeout(aiTurn, 600);
+    }
+
+    function passTurn(player) {
+      passCount++;
+      playSound(240, 0.06);
+      if (player > 0) document.getElementById(`opp${player}Action`).textContent = 'Pass';
+      if (passCount >= 3) {
+        lastPlay = null;
+        passCount = 0;
+      }
+      currentTurn = (player + 1) % 4;
+      render();
+      if (currentTurn !== 0) setTimeout(aiTurn, 550);
+    }
+
+    function aiTurn() {
+      if (gameOver || currentTurn === 0) return;
+      const target = lastPlay && lastPlay.player !== currentTurn ? lastPlay : null;
+      const valid = findValidPlays(hands[currentTurn], target, mustIncludeClub3);
+      if (valid.length > 0) {
+        // Prefer 5-card combos when leading
+        const pick = !target ? (valid.find(v => v.ev.level >= 51) || valid[0]) : valid[0];
+        playCards(currentTurn, pick.cards, pick.ev);
+      } else {
+        passTurn(currentTurn);
+      }
+    }
+
+    function renderCardEl(c, interactive = false) {
+      const el = document.createElement('button');
+      const isRed = c.s === 1 || c.s === 2;
+      el.className = `card-btn w-11 sm:w-14 h-16 sm:h-20 rounded-lg bg-white border-2 border-slate-300 flex flex-col items-center justify-center font-bold shadow ${isRed ? 'text-rose-600' : 'text-slate-900'} ${selectedIds.has(c.id) ? 'selected' : ''}`;
+      el.innerHTML = `<span class="text-xs sm:text-sm leading-none">${SUITS[c.s]}</span><span class="text-sm sm:text-base leading-tight">${RANKS[c.r]}</span>`;
+      if (interactive) {
+        el.addEventListener('click', () => {
+          if (selectedIds.has(c.id)) selectedIds.delete(c.id);
+          else selectedIds.add(c.id);
+          playSound(380, 0.03);
+          render();
+        });
+      } else {
+        el.disabled = true;
+      }
+      return el;
+    }
+
+    function render() {
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById(`opp${i}Count`).textContent = `${hands[i].length} 張`;
+        const box = document.getElementById(`opp${i}`);
+        box.classList.toggle('ring-2', currentTurn === i && !gameOver);
+        box.classList.toggle('ring-amber-400', currentTurn === i && !gameOver);
+      }
+
+      const tableCards = document.getElementById('tableCards');
+      tableCards.innerHTML = '';
+      if (lastPlay) {
+        const names = ['你', '電腦 西家', '電腦 北家', '電腦 東家'];
+        document.getElementById('tableLabel').textContent = `${names[lastPlay.player]} 出牌`;
+        lastPlay.cards.forEach(c => tableCards.appendChild(renderCardEl(c, false)));
+      } else {
+        document.getElementById('tableLabel').textContent = mustIncludeClub3 ? '首家必須出含 ♣3 的牌型' : '自由出牌權（可出任意合法牌型）';
+      }
+
+      const handDiv = document.getElementById('playerHand');
+      handDiv.innerHTML = '';
+      sortHand(hands[0]);
+      hands[0].forEach(c => handDiv.appendChild(renderCardEl(c, currentTurn === 0 && !gameOver)));
+
+      const myTurn = currentTurn === 0 && !gameOver;
+      document.getElementById('playerTurnBadge').textContent = myTurn ? '輪到你出牌！' : (gameOver ? '本局結束' : '等待其他玩家…');
+      document.getElementById('playBtn').disabled = !myTurn;
+      document.getElementById('passBtn').disabled = !myTurn || !lastPlay || lastPlay.player === 0;
+      document.getElementById('hintBtn').disabled = !myTurn;
+      document.getElementById('statusBar').textContent = myTurn ? '請選擇要出的牌或按提示' : '電腦出牌中…';
+    }
+
+    document.getElementById('playBtn').addEventListener('click', () => {
+      if (currentTurn !== 0 || gameOver) return;
+      const chosen = hands[0].filter(c => selectedIds.has(c.id));
+      if (chosen.length === 0) return;
+      if (mustIncludeClub3 && !chosen.some(c => c.r === 0 && c.s === 0)) {
+        document.getElementById('statusBar').textContent = '首手必須包含 ♣3！';
+        return;
+      }
+      const ev = evalCombo(chosen);
+      const target = lastPlay && lastPlay.player !== 0 ? lastPlay : null;
+      if (!ev || !canBeat(ev, target)) {
+        document.getElementById('statusBar').textContent = '牌型不合法或點數不夠大！';
+        return;
+      }
+      selectedIds.clear();
+      playCards(0, chosen, ev);
+    });
+
+    document.getElementById('passBtn').addEventListener('click', () => {
+      if (currentTurn !== 0 || gameOver || !lastPlay || lastPlay.player === 0) return;
+      selectedIds.clear();
+      passTurn(0);
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      selectedIds.clear();
+      render();
+    });
+
+    document.getElementById('hintBtn').addEventListener('click', () => {
+      if (currentTurn !== 0 || gameOver) return;
+      const target = lastPlay && lastPlay.player !== 0 ? lastPlay : null;
+      const valid = findValidPlays(hands[0], target, mustIncludeClub3);
+      selectedIds.clear();
+      if (valid.length > 0) {
+        valid[0].cards.forEach(c => selectedIds.add(c.id));
+      } else {
+        document.getElementById('statusBar').textContent = '沒有可壓過的牌，請按 Pass。';
+      }
+      render();
+    });
+
+    document.getElementById('sortBtn').addEventListener('click', (e) => {
+      sortBySuit = !sortBySuit;
+      e.target.textContent = `排序：${sortBySuit ? '花色' : '點數'}`;
+      render();
+    });
+
+    document.getElementById('muteBtn').addEventListener('click', (e) => {
+      muted = !muted;
+      e.target.textContent = `音效：${muted ? '關' : '開'}`;
+    });
+
+    document.getElementById('newGameBtn').addEventListener('click', startGame);
+    window.onload = startGame;
+  </script>
+</body>
+</html>

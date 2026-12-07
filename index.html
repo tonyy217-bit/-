@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>網頁遊戲與量化評價模型作品集</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body { font-family: "Inter", "Noto Sans TC", system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-6 py-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium mb-3">
+        GitHub Pages 靜態網頁合集（已去識別化）
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">網頁遊戲與量化評價模型作品集</h1>
+      <p class="mt-2 text-slate-400 text-sm sm:text-base">
+        收錄 3 款純前端單機對戰遊戲與 4 套去識別化結構型商品評價／文件自動化工具，開啟瀏覽器即可使用。
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-10 space-y-12">
+    <section>
+      <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        經典單機網頁遊戲
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <a href="chinese-chess.html" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-amber-500/60 hover:bg-slate-900 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Board Game / AI</span>
+            <span class="text-slate-500 group-hover:text-amber-400 transition">開始 →</span>
+          </div>
+          <h3 class="mt-2 text-lg font-bold text-white">中國象棋</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+            支援人機對戰（Alpha-Beta AI）與雙人同機對弈，含完整規則檢查、悔棋與落子音效。
+          </p>
+        </a>
+
+        <a href="big-two.html" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-amber-500/60 hover:bg-slate-900 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Poker / 4 Players</span>
+            <span class="text-slate-500 group-hover:text-emerald-400 transition">開始 →</span>
+          </div>
+          <h3 class="mt-2 text-lg font-bold text-white">台灣大老二</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+            四人對戰撲克（1 人對 3 家 AI），支援單張、對子、順子、葫蘆、鐵支與同花順，附合法出牌提示。
+          </p>
+        </a>
+
+        <a href="mahjong-16.html" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-amber-500/60 hover:bg-slate-900 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">Mahjong / 16 Tiles</span>
+            <span class="text-slate-500 group-hover:text-rose-400 transition">開始 →</span>
+          </div>
+          <h3 class="mt-2 text-lg font-bold text-white">台灣 16 張麻將</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+            完整 144 張含花牌，支援自動補花、吃／碰／胡／自摸與台數結算，隨時單機開局。
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        結構型商品評價與避險模型
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <a href="fcn-eli-valuation.html" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-emerald-500/60 hover:bg-slate-900 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Equity / Monte Carlo</span>
+            <span class="text-slate-500 group-hover:text-emerald-400 transition">開啟 →</span>
+          </div>
+          <h3 class="mt-2 text-lg font-bold text-white">TWD / USD Basket ELI &amp; FCN 評價工具</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+            多標的蒙地卡羅模擬（Cholesky + Local Vol Smile）、KO 逐月遞減、AKI/EKI 切換、逐檔 Delta/Gamma/Vega 避險與中台 MtM 追蹤。
+          </p>
+        </a>
+
+        <a href="ir-valuation.html" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-emerald-500/60 hover:bg-slate-900 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Interest Rate / Bermudan</span>
+            <span class="text-slate-500 group-hover:text-sky-400 transition">開啟 →</span>
+          </div>
+          <h3 class="mt-2 text-lg font-bold text-white">利率型結構型商品評價與風險模型</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+            支援 DRA、DRA+OUT、INV、INV+OUT 等利率區間與反浮動結構，即時連動條件敘述與 Swaption 波動度曲面校準。
+          </p>
+        </a>
+
+        <a href="trs-bilateral-mtm.html" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-emerald-500/60 hover:bg-slate-900 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Fixed Income / TRS</span>
+            <span class="text-slate-500 group-hover:text-amber-400 transition">開啟 →</span>
+          </div>
+          <h3 class="mt-2 text-lg font-bold text-white">結構型債券 &amp; TRS 雙邊 MTM 評價系統</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+            整合客戶端季度 TAIBOR 重設與上手 TRS 交割期程（Front Stub 畸零期對齊），提供雙邊評價差異檢核與中台管理。
+          </p>
+        </a>
+
+        <a href="prospectus-generator.html" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-emerald-500/60 hover:bg-slate-900 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">Document Automation</span>
+            <span class="text-slate-500 group-hover:text-rose-400 transition">開啟 →</span>
+          </div>
+          <h3 class="mt-2 text-lg font-bold text-white">結構型商品產品說明書產生器</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+            內建六大商品架構與自訂範本匯入（支援變數與公式自動解析），即時連動情境試算圖表並匯出 Word / PDF。
+          </p>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

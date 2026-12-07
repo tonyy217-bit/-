@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中國象棋 — 人機對戰／雙人對弈</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body { font-family: "Inter", "Noto Sans TC", system-ui, sans-serif; user-select: none; }
+    canvas { touch-action: manipulation; }
+  </style>
+</head>
+<body class="bg-stone-900 text-stone-100 min-h-screen flex flex-col items-center py-4 px-3">
+  <header class="w-full max-w-2xl flex flex-wrap items-center justify-between gap-2 mb-3">
+    <div>
+      <h1 class="text-xl sm:text-2xl font-bold text-amber-300 tracking-wide">中國象棋</h1>
+      <p id="statusText" class="text-xs sm:text-sm text-stone-300 mt-0.5">紅方先手</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <select id="modeSelect" class="bg-stone-800 border border-stone-700 text-stone-100 text-xs sm:text-sm rounded-lg px-2.5 py-1.5">
+        <option value="ai">人機對戰（你執紅）</option>
+        <option value="pvp">雙人對弈（同機）</option>
+      </select>
+      <button id="undoBtn" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs sm:text-sm">悔棋</button>
+      <button id="resetBtn" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-stone-950 font-semibold text-xs sm:text-sm">新局</button>
+      <button id="muteBtn" class="px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-xs sm:text-sm">音效：開</button>
+    </div>
+  </header>
+
+  <main class="w-full max-w-2xl flex flex-col items-center">
+    <div id="boardWrap" class="w-full max-w-[520px] bg-amber-950/60 p-2 sm:p-3 rounded-2xl border border-amber-800/60 shadow-2xl">
+      <canvas id="boardCanvas" class="w-full block rounded-xl cursor-pointer"></canvas>
+    </div>
+    <div id="banner" class="hidden mt-3 px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 text-sm font-semibold"></div>
+  </main>
+
+  <script>
+    const ROWS = 10, COLS = 9;
+    const RED = 1, BLACK = -1;
+    const NAMES = {
+      'K': '帥', 'A': '仕', 'E': '相', 'H': '傌', 'R': '俥', 'C': '炮', 'P': '兵',
+      'k': '將', 'a': '士', 'e': '象', 'h': '馬', 'r': '車', 'c': '砲', 'p': '卒'
+    };
+    const VALUES = { k: 10000, r: 900, c: 450, h: 400, e: 200, a: 200, p: 100 };
+
+    let board = [];
+    let turn = RED;
+    let selected = null;
+    let legalMovesForSelected = [];
+    let history = [];
+    let lastMove = null;
+    let gameOver = false;
+    let muted = false;
+    let aiThinking = false;
+    let audioCtx = null;
+
+    const canvas = document.getElementById('boardCanvas');
+    const ctx = canvas.getContext('2d');
+    const statusText = document.getElementById('statusText');
+    const banner = document.getElementById('banner');
+    const modeSelect = document.getElementById('modeSelect');
+
+    function playTone(freq, dur = 0.08, type = 'triangle') {
+      if (muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function initBoard() {
+      const setup = [
+        ['r','h','e','a','k','a','e','h','r'],
+        [null,null,null,null,null,null,null,null,null],
+        [null,'c',null,null,null,null,null,'c',null],
+        ['p',null,'p',null,'p',null,'p',null,'p'],
+        [null,null,null,null,null,null,null,null,null],
+        [null,null,null,null,null,null,null,null,null],
+        ['P',null,'P',null,'P',null,'P',null,'P'],
+        [null,'C',null,null,null,null,null,'C',null],
+        [null,null,null,null,null,null,null,null,null],
+        ['R','H','E','A','K','A','E','H','R']
+      ];
+      board = setup.map(r => r.slice());
+      turn = RED;
+      selected = null;
+      legalMovesForSelected = [];
+      history = [];
+      lastMove = null;
+      gameOver = false;
+      aiThinking = false;
+      banner.classList.add('hidden');
+      updateStatus();
+      drawBoard();
+    }
+
+    function sideOf(piece) {
+      if (!piece) return 0;
+      return piece === piece.toUpperCase() ? RED : BLACK;
+    }
+
+    function inBounds(r, c) {
+      return r >= 0 && r < ROWS && c >= 0 && c < COLS;
+    }
+
+    function cloneBoard(b) {
+      return b.map(r => r.slice());
+    }
+
+    function getPseudoMoves(b, r, c) {
+      const p = b[r][c];
+      if (!p) return [];
+      const side = sideOf(p);
+      const t = p.toLowerCase();
+      const moves = [];
+      const add = (nr, nc) => {
+        if (!inBounds(nr, nc)) return;
+        if (sideOf(b[nr][nc]) !== side) moves.push([nr, nc]);
+      };
+
+      if (t === 'k') {
+        const minR = side === RED ? 7 : 0, maxR = side === RED ? 9 : 2;
+        for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+          const nr = r + dr, nc = c + dc;
+          if (nr >= minR && nr <= maxR && nc >= 3 && nc <= 5) add(nr, nc);
+        }
+        // Flying general
+        const step = side === RED ? -1 : 1;
+        for (let nr = r + step; inBounds(nr, c); nr += step) {
+          if (b[nr][c]) {
+            if (b[nr][c].toLowerCase() === 'k') moves.push([nr, c]);
+            break;
+          }
+        }
+      } else if (t === 'a') {
+        const minR = side === RED ? 7 : 0, maxR = side === RED ? 9 : 2;
+        for (const [dr, dc] of [[1,1],[1,-1],[-1,1],[-1,-1]]) {
+          const nr = r + dr, nc = c + dc;
+          if (nr >= minR && nr <= maxR && nc >= 3 && nc <= 5) add(nr, nc);
+        }
+      } else if (t === 'e') {
+        for (const [dr, dc] of [[2,2],[2,-2],[-2,2],[-2,-2]]) {
+          const nr = r + dr, nc = c + dc;
+          const er = r + dr / 2, ec = c + dc / 2;
+          if (!inBounds(nr, nc)) continue;
+          if (side === RED && nr < 5) continue;
+          if (side === BLACK && nr > 4) continue;
+          if (!b[er][ec]) add(nr, nc);
+        }
+      } else if (t === 'h') {
+        const dirs = [
+          [-2,-1,-1,0], [-2,1,-1,0], [2,-1,1,0], [2,1,1,0],
+          [-1,-2,0,-1], [1,-2,0,-1], [-1,2,0,1], [1,2,0,1]
+        ];
+        for (const [dr, dc, lr, lc] of dirs) {
+          if (inBounds(r + lr, c + lc) && !b[r + lr][c + lc]) add(r + dr, c + dc);
+        }
+      } else if (t === 'r') {
+        for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+          let nr = r + dr, nc = c + dc;
+          while (inBounds(nr, nc)) {
+            if (!b[nr][nc]) {
+              moves.push([nr, nc]);
+            } else {
+              if (sideOf(b[nr][nc]) !== side) moves.push([nr, nc]);
+              break;
+            }
+            nr += dr; nc += dc;
+          }
+        }
+      } else if (t === 'c') {
+        for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+          let nr = r + dr, nc = c + dc, jumped = false;
+          while (inBounds(nr, nc)) {
+            if (!jumped) {
+              if (!b[nr][nc]) moves.push([nr, nc]);
+              else jumped = true;
+            } else {
+              if (b[nr][nc]) {
+                if (sideOf(b[nr][nc]) !== side) moves.push([nr, nc]);
+                break;
+              }
+            }
+            nr += dr; nc += dc;
+          }
+        }
+      } else if (t === 'p') {
+        const fwd = side === RED ? -1 : 1;
+        add(r + fwd, c);
+        const crossed = side === RED ? r <= 4 : r >= 5;
+        if (crossed) {
+          add(r, c - 1);
+          add(r, c + 1);
+        }
+      }
+      return moves;
+    }
+
+    function findKing(b, side) {
+      const target = side === RED ? 'K' : 'k';
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (b[r][c] === target) return [r, c];
+        }
+      }
+      return null;
+    }
+
+    function isInCheck(b, side) {
+      const king = findKing(b, side);
+      if (!king) return true;
+      const [kr, kc] = king;
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (sideOf(b[r][c]) === -side) {
+            const pm = getPseudoMoves(b, r, c);
+            if (pm.some(([mr, mc]) => mr === kr && mc === kc)) return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function getLegalMoves(b, r, c) {
+      const side = sideOf(b[r][c]);
+      if (!side) return [];
+      const pm = getPseudoMoves(b, r, c);
+      return pm.filter(([nr, nc]) => {
+        const nb = cloneBoard(b);
+        nb[nr][nc] = nb[r][c];
+        nb[r][c] = null;
+        return !isInCheck(nb, side);
+      });
+    }
+
+    function getAllLegalMoves(b, side) {
+      const all = [];
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (sideOf(b[r][c]) === side) {
+            for (const [nr, nc] of getLegalMoves(b, r, c)) {
+              all.push([r, c, nr, nc]);
+            }
+          }
+        }
+      }
+      return all;
+    }
+
+    function evaluateBoard(b) {
+      let score = 0;
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const p = b[r][c];
+          if (!p) continue;
+          const s = sideOf(p);
+          let val = VALUES[p.toLowerCase()] || 0;
+          if (p.toLowerCase() === 'p') {
+            const crossed = s === RED ? r <= 4 : r >= 5;
+            if (crossed) val += 70;
+          }
+          if (p.toLowerCase() === 'h' || p.toLowerCase() === 'c') {
+            val += (4 - Math.abs(4 - c)) * 6;
+          }
+          score += s * val;
+        }
+      }
+      return score; // Positive favors RED, negative favors BLACK
+    }
+
+    function minimax(b, depth, alpha, beta, maximizingRed) {
+      if (depth === 0) return [evaluateBoard(b), null];
+      const side = maximizingRed ? RED : BLACK;
+      const moves = getAllLegalMoves(b, side);
+      if (moves.length === 0) {
+        return [maximizingRed ? -99999 - depth : 99999 + depth, null];
+      }
+      // Order captures first
+      moves.sort((a, m2) => (b[m2[2]][m2[3]] ? 1 : 0) - (b[a[2]][a[3]] ? 1 : 0));
+
+      let bestMove = moves[0];
+      if (maximizingRed) {
+        let maxEval = -Infinity;
+        for (const m of moves) {
+          const nb = cloneBoard(b);
+          nb[m[2]][m[3]] = nb[m[0]][m[1]];
+          nb[m[0]][m[1]] = null;
+          const [ev] = minimax(nb, depth - 1, alpha, beta, false);
+          if (ev > maxEval) { maxEval = ev; bestMove = m; }
+          alpha = Math.max(alpha, ev);
+          if (beta <= alpha) break;
+        }
+        return [maxEval, bestMove];
+      } else {
+        let minEval = Infinity;
+        for (const m of moves) {
+          const nb = cloneBoard(b);
+          nb[m[2]][m[3]] = nb[m[0]][m[1]];
+          nb[m[0]][m[1]] = null;
+          const [ev] = minimax(nb, depth - 1, alpha, beta, true);
+          if (ev < minEval) { minEval = ev; bestMove = m; }
+          beta = Math.min(beta, ev);
+          if (beta <= alpha) break;
+        }
+        return [minEval, bestMove];
+      }
+    }
+
+    function executeMove(r1, c1, r2, c2) {
+      history.push({ board: cloneBoard(board), turn, lastMove });
+      const captured = board[r2][c2];
+      board[r2][c2] = board[r1][c1];
+      board[r1][c1] = null;
+      lastMove = [r1, c1, r2, c2];
+      selected = null;
+      legalMovesForSelected = [];
+      turn = -turn;
+
+      if (captured) playTone(320, 0.11, 'square');
+      else playTone(520, 0.06, 'triangle');
+
+      const nextMoves = getAllLegalMoves(board, turn);
+      const inChk = isInCheck(board, turn);
+      if (nextMoves.length === 0) {
+        gameOver = true;
+        const winner = turn === RED ? '黑方' : '紅方';
+        banner.textContent = `將死！${winner}獲勝！`;
+        banner.classList.remove('hidden');
+        playTone(660, 0.25, 'sine');
+      } else if (inChk) {
+        playTone(780, 0.16, 'sawtooth');
+      }
+
+      updateStatus(inChk);
+      drawBoard();
+
+      if (!gameOver && modeSelect.value === 'ai' && turn === BLACK) {
+        aiThinking = true;
+        updateStatus(inChk);
+        setTimeout(() => {
+          const [, best] = minimax(board, 3, -Infinity, Infinity, false);
+          aiThinking = false;
+          if (best) executeMove(best[0], best[1], best[2], best[3]);
+        }, 80);
+      }
+    }
+
+    function updateStatus(inChk = false) {
+      if (gameOver) {
+        statusText.textContent = '對局結束';
+        return;
+      }
+      const who = turn === RED ? '紅方' : '黑方';
+      const chk = inChk ? '（將軍！）' : '';
+      const ai = aiThinking ? ' 電腦思考中…' : '';
+      statusText.textContent = `輪到 ${who}${chk}${ai}`;
+    }
+
+    function sizeCanvas() {
+      const w = canvas.parentElement.clientWidth - (window.innerWidth < 640 ? 16 : 24);
+      const dpr = window.devicePixelRatio || 1;
+      const h = Math.round(w * 10 / 9);
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawBoard() {
+      const w = parseFloat(canvas.style.width) || 480;
+      const h = parseFloat(canvas.style.height) || 533;
+      const pad = w * 0.065;
+      const cw = (w - pad * 2) / 8;
+      const ch = (h - pad * 2) / 9;
+
+      // Board wood
+      ctx.fillStyle = '#e6c187';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = '#5c3a16';
+      ctx.lineWidth = 1.4;
+
+      // Grid lines
+      for (let r = 0; r < ROWS; r++) {
+        ctx.beginPath();
+        ctx.moveTo(pad, pad + r * ch);
+        ctx.lineTo(pad + 8 * cw, pad + r * ch);
+        ctx.stroke();
+      }
+      for (let c = 0; c < COLS; c++) {
+        if (c === 0 || c === 8) {
+          ctx.beginPath();
+          ctx.moveTo(pad + c * cw, pad);
+          ctx.lineTo(pad + c * cw, pad + 9 * ch);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(pad + c * cw, pad);
+          ctx.lineTo(pad + c * cw, pad + 4 * ch);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(pad + c * cw, pad + 5 * ch);
+          ctx.lineTo(pad + c * cw, pad + 9 * ch);
+          ctx.stroke();
+        }
+      }
+
+      // Palaces
+      const drawX = (r1, c1, r2, c2) => {
+        ctx.beginPath();
+        ctx.moveTo(pad + c1 * cw, pad + r1 * ch);
+        ctx.lineTo(pad + c2 * cw, pad + r2 * ch);
+        ctx.stroke();
+      };
+      drawX(0, 3, 2, 5); drawX(0, 5, 2, 3);
+      drawX(7, 3, 9, 5); drawX(7, 5, 9, 3);
+
+      // River text
+      ctx.fillStyle = '#6b4218';
+      ctx.font = `bold ${Math.round(cw * 0.42)}px "Noto Serif TC", serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('楚 河', pad + 2 * cw, pad + 4.5 * ch);
+      ctx.fillText('漢 界', pad + 6 * cw, pad + 4.5 * ch);
+
+      // Last move highlight
+      if (lastMove) {
+        const [r1, c1, r2, c2] = lastMove;
+        ctx.strokeStyle = 'rgba(217, 119, 6, 0.75)';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(pad + c1 * cw - cw * 0.42, pad + r1 * ch - ch * 0.42, cw * 0.84, ch * 0.84);
+        ctx.strokeRect(pad + c2 * cw - cw * 0.42, pad + r2 * ch - ch * 0.42, cw * 0.84, ch * 0.84);
+      }
+
+      // Legal move dots
+      for (const [mr, mc] of legalMovesForSelected) {
+        ctx.beginPath();
+        ctx.arc(pad + mc * cw, pad + mr * ch, board[mr][mc] ? cw * 0.44 : cw * 0.14, 0, Math.PI * 2);
+        if (board[mr][mc]) {
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.9)';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.85)';
+          ctx.fill();
+        }
+      }
+
+      // Pieces
+      const radius = Math.min(cw, ch) * 0.42;
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const p = board[r][c];
+          if (!p) continue;
+          const x = pad + c * cw, y = pad + r * ch;
+          const isSel = selected && selected[0] === r && selected[1] === c;
+
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = isSel ? '#fef08a' : '#f7ebd2';
+          ctx.fill();
+          ctx.lineWidth = isSel ? 3 : 2;
+          ctx.strokeStyle = sideOf(p) === RED ? '#b91c1c' : '#1f2937';
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(x, y, radius * 0.82, 0, Math.PI * 2);
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = sideOf(p) === RED ? 'rgba(185,28,28,0.45)' : 'rgba(31,41,55,0.45)';
+          ctx.stroke();
+
+          ctx.fillStyle = sideOf(p) === RED ? '#b91c1c' : '#111827';
+          ctx.font = `bold ${Math.round(radius * 1.15)}px "Noto Serif TC", "DFKai-SB", serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(NAMES[p], x, y + 1);
+        }
+      }
+    }
+
+    canvas.addEventListener('click', (e) => {
+      if (gameOver || aiThinking) return;
+      if (modeSelect.value === 'ai' && turn === BLACK) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const w = rect.width, h = rect.height;
+      const pad = w * 0.065;
+      const cw = (w - pad * 2) / 8;
+      const ch = (h - pad * 2) / 9;
+      const c = Math.round((x - pad) / cw);
+      const r = Math.round((y - pad) / ch);
+      if (!inBounds(r, c)) return;
+
+      if (selected && legalMovesForSelected.some(([mr, mc]) => mr === r && mc === c)) {
+        executeMove(selected[0], selected[1], r, c);
+        return;
+      }
+      if (sideOf(board[r][c]) === turn) {
+        selected = [r, c];
+        legalMovesForSelected = getLegalMoves(board, r, c);
+        playTone(420, 0.04, 'sine');
+        drawBoard();
+      } else {
+        selected = null;
+        legalMovesForSelected = [];
+        drawBoard();
+      }
+    });
+
+    document.getElementById('undoBtn').addEventListener('click', () => {
+      if (aiThinking || history.length === 0) return;
+      let steps = modeSelect.value === 'ai' && turn === RED && history.length >= 2 ? 2 : 1;
+      while (steps > 0 && history.length > 0) {
+        const prev = history.pop();
+        board = prev.board;
+        turn = prev.turn;
+        lastMove = prev.lastMove;
+        steps--;
+      }
+      selected = null;
+      legalMovesForSelected = [];
+      gameOver = false;
+      banner.classList.add('hidden');
+      updateStatus(isInCheck(board, turn));
+      drawBoard();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', initBoard);
+    modeSelect.addEventListener('change', initBoard);
+    document.getElementById('muteBtn').addEventListener('click', (e) => {
+      muted = !muted;
+      e.target.textContent = `音效：${muted ? '關' : '開'}`;
+    });
+
+    window.addEventListener('resize', () => { sizeCanvas(); drawBoard(); });
+    window.onload = () => { sizeCanvas(); initBoard(); };
+  </script>
+</body>
+</html>
