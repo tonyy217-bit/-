@@ -216,10 +216,14 @@
     function canBeat(combo, target) {
       if (!combo) return false;
       if (!target) return true;
-      if (combo.level >= 51 && target.level >= 51) {
+      // 鐵支(53)與同花順(54)為怪物牌，可壓任何單張、對子、順子、葫蘆；同花順大於鐵支
+      if (combo.level >= 53) {
+        if (target.level < 53) return true;
         if (combo.level !== target.level) return combo.level > target.level;
         return combo.power > target.power;
       }
+      if (target.level >= 53) return false;
+      // 一般牌型：單張壓單張、對子壓對子、順子只能壓順子、葫蘆只能壓葫蘆
       return combo.level === target.level && combo.power > target.power;
     }
 
@@ -234,18 +238,47 @@
       if (!target || target.level === 2) {
         for (let i = 0; i < hand.length; i++) for (let j = i + 1; j < hand.length; j++) if (hand[i].r === hand[j].r) tryAdd([hand[i], hand[j]]);
       }
-      if (!target || target.level >= 51) {
-        const byRank = {};
-        for (const c of hand) (byRank[c.r] = byRank[c.r] || []).push(c);
-        const trips = Object.values(byRank).filter(g => g.length >= 3);
-        const pairs = Object.values(byRank).filter(g => g.length >= 2);
-        const quads = Object.values(byRank).filter(g => g.length === 4);
+      // 五張牌型（順子、葫蘆、鐵支、同花順）：因鐵支與同花順可全壓任何牌型，隨時都要檢查
+      const byRank = {};
+      for (const c of hand) (byRank[c.r] = byRank[c.r] || []).push(c);
+      const trips = Object.values(byRank).filter(g => g.length >= 3);
+      const pairs = Object.values(byRank).filter(g => g.length >= 2);
+      const quads = Object.values(byRank).filter(g => g.length === 4);
+
+      if (!target || target.level === 52) {
         for (const t of trips) for (const p of pairs) if (t[0].r !== p[0].r) tryAdd([...t.slice(0, 3), ...p.slice(0, 2)]);
-        for (const q of quads) for (const c of hand) if (c.r !== q[0].r) { tryAdd([...q, c]); break; }
+      }
+      // 鐵支可壓所有非同花順／更大鐵支
+      for (const q of quads) {
+        for (const c of hand) if (c.r !== q[0].r) { tryAdd([...q, c]); break; }
+      }
+      // 同花順可壓所有牌型（依花色分組檢查）
+      const bySuit = [[], [], [], []];
+      for (const c of hand) bySuit[c.s].push(c);
+      for (let s = 0; s < 4; s++) {
+        const sc = bySuit[s].sort((a, b) => a.r - b.r);
+        const byR = {};
+        for (const c of sc) byR[c.r] = c;
+        for (let start = 0; start <= 8; start++) {
+          if (byR[start] && byR[start+1] && byR[start+2] && byR[start+3] && byR[start+4]) {
+            tryAdd([byR[start], byR[start+1], byR[start+2], byR[start+3], byR[start+4]]);
+          }
+        }
+        if (byR[0] && byR[1] && byR[2] && byR[3] && byR[12]) tryAdd([byR[0], byR[1], byR[2], byR[3], byR[12]]);
+        if (byR[0] && byR[1] && byR[2] && byR[11] && byR[12]) tryAdd([byR[0], byR[1], byR[2], byR[11], byR[12]]);
+      }
+      // 一般順子（僅自由出牌或壓順子時檢查）
+      if (!target || target.level === 51) {
         for (let start = 0; start <= 8; start++) {
           if (byRank[start] && byRank[start+1] && byRank[start+2] && byRank[start+3] && byRank[start+4]) {
             tryAdd([byRank[start][0], byRank[start+1][0], byRank[start+2][0], byRank[start+3][0], byRank[start+4][0]]);
           }
+        }
+        if (byRank[0] && byRank[1] && byRank[2] && byRank[3] && byRank[12]) {
+          tryAdd([byRank[0][0], byRank[1][0], byRank[2][0], byRank[3][0], byRank[12][0]]);
+        }
+        if (byRank[0] && byRank[1] && byRank[2] && byRank[11] && byRank[12]) {
+          tryAdd([byRank[0][0], byRank[1][0], byRank[2][0], byRank[11][0], byRank[12][0]]);
         }
       }
       results.sort((a, b) => a.ev.level - b.ev.level || a.ev.power - b.ev.power);
@@ -363,12 +396,126 @@
       if (seats[currentTurn].isAI) setTimeout(aiTurn, 550);
     }
 
+    function highestUnplayedPower(mySeatIdx) {
+      let maxP = -1;
+      for (let i = 0; i < 4; i++) {
+        if (i === mySeatIdx) continue;
+        for (const c of hands[i]) {
+          const pw = cardPower(c);
+          if (pw > maxP) maxP = pw;
+        }
+      }
+      return maxP;
+    }
+
+    function chooseSmartAIPlay(seatIdx, target) {
+      const hand = hands[seatIdx];
+      const valid = findValidPlays(hand, target, mustIncludeClub3);
+      if (valid.length === 0) return null;
+
+      // 1. 只要有一手能直接出完獲勝，立刻出牌
+      const winNow = valid.find(v => v.cards.length === hand.length);
+      if (winNow) return winNow;
+
+      // 統計對手剩餘張數（判斷是否有人快贏）
+      const nextSeat = (seatIdx + 1) % 4;
+      const nextCount = hands[nextSeat].length;
+      const minOppCount = Math.min(...[0, 1, 2, 3].filter(i => i !== seatIdx).map(i => hands[i].length));
+      const oppMaxPower = highestUnplayedPower(seatIdx);
+
+      // 統計自己手牌各點數張數（避免隨便拆對子／三條／老二）
+      const rankCount = {};
+      for (const c of hand) rankCount[c.r] = (rankCount[c.r] || 0) + 1;
+
+      const usesDeuce = (v) => v.cards.some(c => c.r === 12);
+      const usesHigh = (v) => v.cards.some(c => c.r >= 11); // A or 2
+      const breaksPairOrTrip = (v) => v.ev.level === 1 && rankCount[v.cards[0].r] >= 2;
+      const leavesGuaranteedWin = (v) => {
+        const ids = new Set(v.cards.map(c => c.id));
+        const rem = hand.filter(c => !ids.has(c.id));
+        if (rem.length === 0) return true;
+        const remEv = evalCombo(rem);
+        // 如果這手牌是全場最大（能穩拿主導權），而且剩下的牌剛好一手可出完 -> 必勝路線！
+        const isBoss = (v.ev.level === 1 && v.ev.power > oppMaxPower) || (v.ev.level === 2 && v.cards[0].r === 12);
+        return isBoss && !!remEv;
+      };
+
+      // 2. 檢查是否有「必勝兩手收尾」：先打大牌搶回發牌權，下一手直接全出完
+      const winningLine = valid.find(leavesGuaranteedWin);
+      if (winningLine) return winningLine;
+
+      // 3. 自由出牌權（領出）策略
+      if (!target) {
+        // 如果下家只剩 1 張牌，優先出五張或對子；逼不得已出單張時要「頂大牌」防下家溜走
+        if (nextCount === 1) {
+          const multi = valid.filter(v => v.ev.level >= 2 && !usesDeuce(v));
+          if (multi.length > 0) return multi[0];
+          const anyMulti = valid.filter(v => v.ev.level >= 2);
+          if (anyMulti.length > 0) return anyMulti[0];
+          const singles = valid.filter(v => v.ev.level === 1);
+          if (singles.length > 0) return singles[singles.length - 1];
+        }
+
+        // 一般領出：先打不含老二／A 的小五張（順子／葫蘆），再打小對子，最後打不拆對的小單張
+        const cleanFive = valid.find(v => v.ev.level >= 51 && !usesDeuce(v));
+        if (cleanFive) return cleanFive;
+
+        const cleanPair = valid.find(v => v.ev.level === 2 && v.cards[0].r <= 9);
+        if (cleanPair) return cleanPair;
+
+        const cleanSingle = valid.find(v => v.ev.level === 1 && !breaksPairOrTrip(v) && v.cards[0].r <= 9);
+        if (cleanSingle) return cleanSingle;
+
+        // 剩餘不多時積極清小牌
+        const nonDeuce = valid.find(v => !usesDeuce(v));
+        return nonDeuce || valid[0];
+      }
+
+      // 4. 跟牌／壓牌策略：評估局勢，不能無腦一直壓牌！
+      const danger = minOppCount <= 2;
+      const nearWin = hand.length <= 4;
+
+      // 若有對手只剩 1~2 張（快贏了），積極用大牌頂住
+      if (danger) {
+        if (target.level === 1 && nextCount === 1) {
+          return valid[valid.length - 1]; // 頂最大單張
+        }
+        return valid[0];
+      }
+
+      // 找出「不拆對、不用老二」的便宜壓法
+      const cheapClean = valid.find(v => v.ev.level < 53 && !usesDeuce(v) && !breaksPairOrTrip(v));
+      if (cheapClean) {
+        // 如果手牌還很多（>=7張），對手出到 K/A 以上且沒人快贏，不必急著拿 A/K 硬拚，有 45% 機率戰術 Pass 留牌
+        if (hand.length >= 7 && minOppCount >= 4 && cheapClean.cards[0].r >= 10 && target.level === 1) {
+          if (Math.random() < 0.45) return null;
+        }
+        return cheapClean;
+      }
+
+      // 如果只剩「要動用老二（2）」或「要拆對子」才能壓：
+      if (nearWin) {
+        // 自己快贏了（<=4張），值得用老二搶牌權
+        return valid[0];
+      }
+
+      // 沒人快贏、自己牌還多（>=5張）：不要浪費老二或拆掉好牌型去硬壓小牌 -> 選擇 Pass！
+      if (minOppCount >= 4 && hand.length >= 5) {
+        return null;
+      }
+
+      // 中局階段（有人剩 3 張）：若對手已經出到 A 以上或五張牌型，才考慮動用大牌壓制
+      if (target.level === 1 && target.power < 40 && usesHigh(valid[0])) {
+        return null;
+      }
+      return valid[0];
+    }
+
     function aiTurn() {
       if (netMode === 'guest' || gameOver || !seats[currentTurn].isAI) return;
       const target = lastPlay && lastPlay.player !== currentTurn ? lastPlay : null;
-      const valid = findValidPlays(hands[currentTurn], target, mustIncludeClub3);
-      if (valid.length > 0) {
-        const pick = !target ? (valid.find(v => v.ev.level >= 51) || valid[0]) : valid[0];
+      const pick = chooseSmartAIPlay(currentTurn, target);
+      if (pick) {
         applyPlay(currentTurn, pick.cards, pick.ev);
       } else {
         applyPass(currentTurn);
