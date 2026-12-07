@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台灣 16 張麻將 — 單機／線上多人對戰</title>
+  <title>台灣 16 張麻將 — 單機／雲端連線對戰</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     body { font-family: "Inter", "Noto Sans TC", system-ui, sans-serif; user-select: none; }
     .tile-btn { transition: transform 0.12s ease; }
@@ -26,10 +25,10 @@
     </div>
   </header>
 
-  <!-- P2P Multiplayer Panel -->
-  <section id="lobbyPanel" class="hidden w-full max-w-5xl mb-3 rounded-2xl bg-slate-900/90 border border-sky-500/40 p-4 shadow-xl">
+  <!-- Firebase Cloud Lobby -->
+  <section id="lobbyPanel" class="hidden w-full max-w-5xl mb-3 rounded-2xl bg-slate-900/95 border border-sky-500/40 p-4 shadow-xl">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-      <h2 class="text-sm sm:text-base font-bold text-sky-300">P2P 真人連線麻將廳（免伺服器｜不足 4 人 AI 自動補位）</h2>
+      <h2 class="text-sm sm:text-base font-bold text-sky-300">雲端真人連線麻將廳（Firebase 即時同步｜支援斷線重連與 AI 補位）</h2>
       <button id="closeLobbyBtn" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800">收起</button>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
@@ -48,7 +47,7 @@
         </div>
       </div>
       <div class="rounded-xl bg-slate-800/70 p-3 space-y-2">
-        <div class="text-xs text-slate-300 font-semibold">2. 加入朋友房間</div>
+        <div class="text-xs text-slate-300 font-semibold">2. 加入朋友房間（斷線重連直接再點加入）</div>
         <div class="flex gap-2">
           <input id="joinCodeInput" type="text" maxlength="8" placeholder="輸入 6 碼房號" class="flex-1 uppercase bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono" />
           <button id="joinBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">加入</button>
@@ -102,10 +101,10 @@
   </main>
 
   <script>
+    const DB_URL = 'https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app';
     const Z_NAMES = ['','東','南','西','北','中','發','白'];
     const F_NAMES = ['','春','夏','秋','冬','梅','蘭','竹','菊'];
     const NUM_CN = ['','一','二','三','四','五','六','七','八','九'];
-    const PREFIX = 'twgame-mj-';
 
     let wall = [];
     let hands = [[],[],[],[]];
@@ -114,25 +113,37 @@
     let river = [];
     let turn = 0;
     let lastDiscard = null;
-    let pendingClaim = null; // { discarder, tile, optionsBySeat: { seat: [...] }, waitingSeats: Set }
+    let pendingClaim = null; // { discarder, tile, optionsBySeat: { seat: [...] }, waitingSeats: [...] }
     let gameOver = false;
     let resultMessage = '';
     let muted = false;
     let audioCtx = null;
 
-    // Multiplayer
+    // Cloud Multiplayer
     let netMode = 'solo';
     let mySeat = 0;
-    let peer = null;
-    let hostConn = null;
-    let guestConns = {};
-    let seats = [
-      { isAI: false, name: '你（東／莊家）', connected: true },
-      { isAI: true, name: '電腦 南家', connected: false },
-      { isAI: true, name: '電腦 北家', connected: false },
-      { isAI: true, name: '電腦 西家', connected: false }
-    ];
+    let roomCode = '';
+    let myToken = '';
+    let pollTimer = null;
+    let sseSource = null;
+    let processedActions = new Set();
     let guestState = null;
+    let seats = [
+      { isAI: false, name: '你（東／莊家）', token: '' },
+      { isAI: true, name: '電腦 南家', token: '' },
+      { isAI: true, name: '電腦 北家', token: '' },
+      { isAI: true, name: '電腦 西家', token: '' }
+    ];
+
+    try {
+      myToken = localStorage.getItem('twgame_player_token');
+      if (!myToken) {
+        myToken = 'p_' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('twgame_player_token', myToken);
+      }
+    } catch (e) {
+      myToken = 'p_' + Math.random().toString(36).slice(2, 10);
+    }
 
     function playTone(freq, dur = 0.06) {
       if (muted) return;
@@ -242,41 +253,45 @@
       return null;
     }
 
-    function broadcastState() {
+    function roomUrl(path = '') {
+      return `${DB_URL}/rooms/mj_${roomCode}${path}.json`;
+    }
+
+    async function syncStateToCloud() {
       if (netMode !== 'host') return;
-      const counts = hands.map(h => h.length);
-      for (const [sStr, conn] of Object.entries(guestConns)) {
-        const s = Number(sStr);
-        if (conn && conn.open) {
-          conn.send({
-            type: 'STATE',
-            mySeat: s,
-            hand: hands[s],
-            counts,
+      try {
+        await fetch(roomUrl('/state'), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            hands,
+            counts: hands.map(h => h.length),
             melds,
             flowers,
             river,
             wallCount: wall.length,
             turn,
             lastDiscard,
-            myClaims: pendingClaim ? (pendingClaim.optionsBySeat[s] || []) : [],
+            optionsBySeat: pendingClaim ? pendingClaim.optionsBySeat : {},
             gameOver,
             resultMessage,
-            seats: seats.map(x => ({ isAI: x.isAI, name: x.name }))
-          });
-        }
-      }
+            seats,
+            updatedAt: Date.now()
+          })
+        });
+      } catch (e) {}
     }
 
     function startDeal(isMulti = false) {
       if (!isMulti) {
+        stopCloudListeners();
         netMode = 'solo';
         mySeat = 0;
         seats = [
-          { isAI: false, name: '你（東／莊家）', connected: true },
-          { isAI: true, name: '電腦 南家', connected: false },
-          { isAI: true, name: '電腦 北家', connected: false },
-          { isAI: true, name: '電腦 西家', connected: false }
+          { isAI: false, name: '你（東／莊家）', token: myToken },
+          { isAI: true, name: '電腦 南家', token: '' },
+          { isAI: true, name: '電腦 北家', token: '' },
+          { isAI: true, name: '電腦 西家', token: '' }
         ];
       }
       wall = buildWall();
@@ -289,11 +304,9 @@
       gameOver = false;
       resultMessage = '';
 
-      for (let i = 0; i < 16; i++) {
-        for (let p = 0; p < 4; p++) {
-          const t = drawFromWall(p);
-          if (t) hands[p].push(t);
-        }
+      for (let i = 0; i < 16; i++) for (let p = 0; p < 4; p++) {
+        const t = drawFromWall(p);
+        if (t) hands[p].push(t);
       }
       hands.forEach(sortHand);
       beginTurn(0);
@@ -303,25 +316,16 @@
       if (gameOver) return;
       turn = p;
       const t = drawFromWall(p);
-      if (!t) {
-        endGame('牌牆已摸完，流局！');
-        return;
-      }
+      if (!t) { endGame('牌牆已摸完，流局！'); return; }
       hands[p].push(t);
-      broadcastState();
+      syncStateToCloud();
       render();
-
-      if (seats[p].isAI) {
-        setTimeout(() => aiDiscard(p), 420);
-      }
+      if (seats[p].isAI) setTimeout(() => aiDiscard(p), 420);
     }
 
     function aiDiscard(p) {
       if (netMode === 'guest' || gameOver || !seats[p].isAI) return;
-      if (canWin(hands[p])) {
-        declareWin(p, true);
-        return;
-      }
+      if (canWin(hands[p])) { declareWin(p, true); return; }
       sortHand(hands[p]);
       const counts = {};
       hands[p].forEach(t => counts[t] = (counts[t] || 0) + 1);
@@ -356,19 +360,19 @@
       playTone(460, 0.05);
 
       const optionsBySeat = {};
-      const waitingSeats = new Set();
+      const waitingSeats = [];
       for (let s = 0; s < 4; s++) {
         if (s === p || seats[s].isAI) continue;
         const opts = computeClaimOptions(s, p, tile);
         if (opts.length > 0) {
           optionsBySeat[s] = opts;
-          waitingSeats.add(s);
+          waitingSeats.push(s);
         }
       }
 
-      if (waitingSeats.size > 0) {
+      if (waitingSeats.length > 0) {
         pendingClaim = { discarder: p, tile, optionsBySeat, waitingSeats };
-        broadcastState();
+        syncStateToCloud();
         render();
         return;
       }
@@ -378,16 +382,16 @@
     }
 
     function resolveClaim(seat, cmd) {
-      if (!pendingClaim || !pendingClaim.waitingSeats.has(seat)) return;
+      if (!pendingClaim || !pendingClaim.waitingSeats.includes(seat)) return;
       const { discarder, tile } = pendingClaim;
       if (cmd.action === 'PASS') {
-        pendingClaim.waitingSeats.delete(seat);
+        pendingClaim.waitingSeats = pendingClaim.waitingSeats.filter(x => x !== seat);
         delete pendingClaim.optionsBySeat[seat];
-        if (pendingClaim.waitingSeats.size === 0) {
+        if (pendingClaim.waitingSeats.length === 0) {
           pendingClaim = null;
           beginTurn((discarder + 1) % 4);
         } else {
-          broadcastState();
+          syncStateToCloud();
           render();
         }
         return;
@@ -406,7 +410,7 @@
         river.pop();
         turn = seat;
         playTone(620, 0.09);
-        broadcastState();
+        syncStateToCloud();
         render();
         return;
       }
@@ -418,7 +422,7 @@
         river.pop();
         turn = seat;
         playTone(580, 0.09);
-        broadcastState();
+        syncStateToCloud();
         render();
       }
     }
@@ -433,13 +437,20 @@
       gameOver = true;
       pendingClaim = null;
       resultMessage = msg;
-      broadcastState();
+      syncStateToCloud();
       render();
     }
 
-    function sendMyAction(msg) {
-      if (netMode === 'guest') hostConn.send(msg);
-      else if (msg.type === 'DISCARD') {
+    async function sendMyAction(msg) {
+      if (netMode === 'guest') {
+        try {
+          await fetch(roomUrl('/actions'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ seat: mySeat, token: myToken, ...msg })
+          });
+        } catch (e) {}
+      } else if (msg.type === 'DISCARD') {
         const idx = hands[mySeat].indexOf(msg.tile);
         if (idx !== -1) {
           hands[mySeat].splice(idx, 1);
@@ -458,9 +469,7 @@
       el.className = `tile-btn w-10 sm:w-11 h-14 sm:h-16 rounded-lg bg-amber-50 border-2 border-amber-200 shadow flex items-center justify-center font-bold text-sm sm:text-base ${tileColor(t)}`;
       el.textContent = tileLabel(t);
       if (clickable) {
-        el.addEventListener('click', () => {
-          sendMyAction({ type: 'DISCARD', tile: t });
-        });
+        el.addEventListener('click', () => sendMyAction({ type: 'DISCARD', tile: t }));
       } else {
         el.disabled = true;
       }
@@ -494,15 +503,17 @@
       for (let off = 1; off <= 3; off++) {
         const sIdx = (mySeat + off) % 4;
         document.getElementById(`opp${off}Name`).textContent = st.seats[sIdx].name;
-        document.getElementById(`opp${off}Info`).textContent = `${st.counts[sIdx]} 張｜花 ${st.flowers[sIdx].length}`;
-        document.getElementById(`opp${off}Melds`).textContent = st.melds[sIdx].map(m => m.tiles.map(tileLabel).join('')).join(' ');
+        const mList = (st.melds && st.melds[sIdx]) || [];
+        const fList = (st.flowers && st.flowers[sIdx]) || [];
+        document.getElementById(`opp${off}Info`).textContent = `${st.counts[sIdx]} 張｜花 ${fList.length}`;
+        document.getElementById(`opp${off}Melds`).textContent = mList.map(m => m.tiles.map(tileLabel).join('')).join(' ');
         document.getElementById(`opp${off}Box`).classList.toggle('ring-2', st.turn === sIdx && !st.gameOver);
         document.getElementById(`opp${off}Box`).classList.toggle('ring-amber-400', st.turn === sIdx && !st.gameOver);
       }
 
       const riverDiv = document.getElementById('riverDiv');
       riverDiv.innerHTML = '';
-      st.river.forEach((item, idx) => {
+      (st.river || []).forEach((item, idx) => {
         const el = document.createElement('span');
         const isLast = idx === st.river.length - 1;
         el.className = `px-1.5 py-1 rounded bg-amber-50 text-xs font-bold border ${isLast ? 'border-amber-400 ring-2 ring-amber-400' : 'border-amber-200'} ${tileColor(item.tile)}`;
@@ -519,9 +530,11 @@
         rb.classList.add('hidden');
       }
 
+      const myF = (st.flowers && st.flowers[mySeat]) || [];
+      const myM = (st.melds && st.melds[mySeat]) || [];
       document.getElementById('myNameBadge').textContent = st.seats[mySeat].name;
-      document.getElementById('myFlowers').textContent = st.flowers[mySeat].length ? `花牌：${st.flowers[mySeat].map(tileLabel).join(' ')}` : '';
-      document.getElementById('myMelds').textContent = st.melds[mySeat].length ? `副露：${st.melds[mySeat].map(m => m.tiles.map(tileLabel).join('')).join(' ｜ ')}` : '';
+      document.getElementById('myFlowers').textContent = myF.length ? `花牌：${myF.map(tileLabel).join(' ')}` : '';
+      document.getElementById('myMelds').textContent = myM.length ? `副露：${myM.map(m => m.tiles.map(tileLabel).join('')).join(' ｜ ')}` : '';
 
       const actionBar = document.getElementById('actionBar');
       actionBar.innerHTML = '';
@@ -566,13 +579,11 @@
 
     document.getElementById('newBtn').addEventListener('click', () => {
       if (netMode === 'host') startDeal(true);
-      else if (netMode === 'solo') startDeal(false);
+      else startDeal(false);
     });
     document.getElementById('muteBtn').addEventListener('click', (e) => {
       muted = !muted; e.target.textContent = `音效：${muted ? '關' : '開'}`;
     });
-
-    // Multiplayer Lobby
     document.getElementById('multiBtn').addEventListener('click', () => document.getElementById('lobbyPanel').classList.toggle('hidden'));
     document.getElementById('closeLobbyBtn').addEventListener('click', () => document.getElementById('lobbyPanel').classList.add('hidden'));
 
@@ -583,74 +594,107 @@
       return s;
     }
 
-    document.getElementById('hostBtn').addEventListener('click', () => {
-      if (typeof Peer === 'undefined') {
-        document.getElementById('netStatus').textContent = '連線元件載入失敗，請檢查網路。';
-        return;
-      }
-      if (peer) peer.destroy();
+    function stopCloudListeners() {
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      if (sseSource) { sseSource.close(); sseSource = null; }
+    }
+
+    async function fetchRoomSnapshot() {
+      if (!roomCode) return;
+      try {
+        const res = await fetch(roomUrl());
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data) return;
+
+        if (netMode === 'host') {
+          if (data.seats) { seats = data.seats; renderSeatsLobby(); }
+          if (data.actions) {
+            for (const [aid, act] of Object.entries(data.actions)) {
+              if (processedActions.has(aid)) continue;
+              processedActions.add(aid);
+              fetch(roomUrl(`/actions/${aid}`), { method: 'DELETE' }).catch(() => {});
+              if (!act) continue;
+              if (act.type === 'DISCARD' && act.seat === turn && !pendingClaim) {
+                const s = act.seat;
+                const idx = hands[s].indexOf(act.tile);
+                if (idx !== -1 && hands[s].length % 3 === 2) {
+                  hands[s].splice(idx, 1);
+                  sortHand(hands[s]);
+                  handleDiscard(s, act.tile);
+                }
+              } else if (act.type === 'ZIMO' && act.seat === turn && canWin(hands[act.seat])) {
+                declareWin(act.seat, true);
+              } else if (act.type === 'CLAIM') {
+                resolveClaim(act.seat, act.cmd);
+              }
+            }
+          }
+        } else if (netMode === 'guest') {
+          if (data.seats) { seats = data.seats; renderSeatsLobby(); }
+          if (data.state) {
+            const st = data.state;
+            guestState = {
+              hand: (st.hands && st.hands[mySeat]) ? st.hands[mySeat] : [],
+              counts: st.counts || [16,16,16,16],
+              melds: st.melds || [[],[],[],[]],
+              flowers: st.flowers || [[],[],[],[]],
+              river: st.river || [],
+              wallCount: st.wallCount || 0,
+              turn: st.turn,
+              lastDiscard: st.lastDiscard || null,
+              myClaims: (st.optionsBySeat && st.optionsBySeat[mySeat]) ? st.optionsBySeat[mySeat] : [],
+              gameOver: st.gameOver,
+              resultMessage: st.resultMessage || '',
+              seats: st.seats || seats
+            };
+            seats = guestState.seats;
+            document.getElementById('lobbyPanel').classList.add('hidden');
+            render();
+          }
+        }
+      } catch (e) {}
+    }
+
+    function startCloudSync() {
+      stopCloudListeners();
+      try {
+        sseSource = new EventSource(roomUrl());
+        sseSource.addEventListener('put', () => fetchRoomSnapshot());
+        sseSource.addEventListener('patch', () => fetchRoomSnapshot());
+      } catch (e) {}
+      pollTimer = setInterval(fetchRoomSnapshot, 1500);
+    }
+
+    document.getElementById('hostBtn').addEventListener('click', async () => {
       const code = randomCode();
       const nick = document.getElementById('nickInput').value.trim() || '莊家(房主)';
+      roomCode = code;
       netMode = 'host';
       mySeat = 0;
-      guestConns = {};
+      processedActions.clear();
       seats = [
-        { isAI: false, name: nick, connected: true },
-        { isAI: true, name: '電腦 南家', connected: false },
-        { isAI: true, name: '電腦 北家', connected: false },
-        { isAI: true, name: '電腦 西家', connected: false }
+        { isAI: false, name: nick, token: myToken },
+        { isAI: true, name: '電腦 南家', token: '' },
+        { isAI: true, name: '電腦 北家', token: '' },
+        { isAI: true, name: '電腦 西家', token: '' }
       ];
-      document.getElementById('netStatus').textContent = '正在建立房間…';
-      peer = new Peer(PREFIX + code);
-      peer.on('open', () => {
+      document.getElementById('netStatus').textContent = '正在建立雲端麻將房…';
+      try {
+        const res = await fetch(roomUrl(), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ seats, createdAt: Date.now() })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         document.getElementById('roomCodeText').textContent = code;
         document.getElementById('hostInfo').classList.remove('hidden');
-        document.getElementById('netStatus').textContent = '房間已開啟，等待牌友加入';
+        document.getElementById('netStatus').textContent = '雲端麻將房已建立，可邀請牌友！';
         renderSeatsLobby();
-      });
-      peer.on('connection', (conn) => {
-        conn.on('data', (msg) => {
-          if (msg.type === 'JOIN') {
-            const freeSeat = seats.findIndex((s, i) => i > 0 && s.isAI);
-            if (freeSeat === -1) { conn.send({ type: 'FULL' }); return; }
-            seats[freeSeat] = { isAI: false, name: msg.name || `牌友 ${freeSeat + 1}`, connected: true };
-            guestConns[freeSeat] = conn;
-            conn.seatIndex = freeSeat;
-            renderSeatsLobby();
-            conn.send({ type: 'JOINED', mySeat: freeSeat, seats: seats.map(x => ({ isAI: x.isAI, name: x.name })) });
-            broadcastState();
-          } else if (msg.type === 'DISCARD' && conn.seatIndex === turn && !pendingClaim) {
-            const s = conn.seatIndex;
-            const idx = hands[s].indexOf(msg.tile);
-            if (idx !== -1 && hands[s].length % 3 === 2) {
-              hands[s].splice(idx, 1);
-              sortHand(hands[s]);
-              handleDiscard(s, msg.tile);
-            }
-          } else if (msg.type === 'ZIMO' && conn.seatIndex === turn && canWin(hands[conn.seatIndex])) {
-            declareWin(conn.seatIndex, true);
-          } else if (msg.type === 'CLAIM') {
-            resolveClaim(conn.seatIndex, msg.cmd);
-          }
-        });
-        conn.on('close', () => {
-          if (conn.seatIndex !== undefined) {
-            const idx = conn.seatIndex;
-            seats[idx] = { isAI: true, name: `電腦(代打 ${idx + 1})`, connected: false };
-            delete guestConns[idx];
-            renderSeatsLobby();
-            if (pendingClaim && pendingClaim.waitingSeats.has(idx)) {
-              resolveClaim(idx, { action: 'PASS' });
-            } else {
-              broadcastState();
-              if (!gameOver && turn === idx) setTimeout(() => aiDiscard(idx), 500);
-            }
-          }
-        });
-      });
-      peer.on('error', (err) => {
-        document.getElementById('netStatus').textContent = `連線錯誤：${err.type}`;
-      });
+        startCloudSync();
+      } catch (e) {
+        document.getElementById('netStatus').textContent = '建立房間失敗，請檢查網路連線。';
+      }
     });
 
     document.getElementById('startMultiBtn').addEventListener('click', () => {
@@ -661,8 +705,7 @@
     });
 
     document.getElementById('copyLinkBtn').addEventListener('click', () => {
-      const code = document.getElementById('roomCodeText').textContent;
-      const url = `${location.origin}${location.pathname}?room=${code}`;
+      const url = `${location.origin}${location.pathname}?room=${roomCode}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(() => {
           document.getElementById('netStatus').textContent = '已複製邀請連結，貼給牌友即可上桌！';
@@ -675,43 +718,41 @@
       }
     });
 
-    function joinRoom(code) {
-      if (typeof Peer === 'undefined') {
-        document.getElementById('netStatus').textContent = '連線元件載入失敗。';
-        return;
-      }
-      if (peer) peer.destroy();
+    async function joinRoom(code) {
+      roomCode = code;
       const nick = document.getElementById('nickInput').value.trim() || '牌友';
-      netMode = 'guest';
-      document.getElementById('netStatus').textContent = `正在連線至房間 ${code}…`;
-      peer = new Peer();
-      peer.on('open', () => {
-        hostConn = peer.connect(PREFIX + code);
-        hostConn.on('open', () => hostConn.send({ type: 'JOIN', name: nick }));
-        hostConn.on('data', (msg) => {
-          if (msg.type === 'FULL') {
+      document.getElementById('netStatus').textContent = `正在連線至雲端麻將房 ${code}…`;
+      try {
+        const res = await fetch(roomUrl());
+        const data = await res.json();
+        if (!data || !data.seats) {
+          document.getElementById('netStatus').textContent = `找不到房間 ${code}，請確認房號。`;
+          return;
+        }
+        seats = data.seats;
+        let seatIdx = seats.findIndex(s => s.token === myToken);
+        if (seatIdx === -1) {
+          seatIdx = seats.findIndex((s, i) => i > 0 && s.isAI);
+          if (seatIdx === -1) {
             document.getElementById('netStatus').textContent = '牌桌已滿！';
-          } else if (msg.type === 'JOINED') {
-            mySeat = msg.mySeat;
-            seats = msg.seats;
-            document.getElementById('netStatus').textContent = `已入座（座位 ${mySeat + 1}），等待莊家開局`;
-            renderSeatsLobby();
-          } else if (msg.type === 'STATE') {
-            mySeat = msg.mySeat;
-            guestState = msg;
-            seats = msg.seats;
-            document.getElementById('lobbyPanel').classList.add('hidden');
-            render();
+            return;
           }
-        });
-        hostConn.on('close', () => {
-          document.getElementById('netStatus').textContent = '與房主斷線，請重新整理或改玩單機。';
-          document.getElementById('lobbyPanel').classList.remove('hidden');
-        });
-      });
-      peer.on('error', (err) => {
-        document.getElementById('netStatus').textContent = `找不到房間或連線失敗（${err.type}）`;
-      });
+          seats[seatIdx] = { isAI: false, name: nick, token: myToken };
+          await fetch(roomUrl(`/seats/${seatIdx}`), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(seats[seatIdx])
+          });
+        }
+        netMode = seatIdx === 0 ? 'host' : 'guest';
+        mySeat = seatIdx;
+        document.getElementById('netStatus').textContent = `已入座（座位 ${mySeat + 1}），等待莊家開局`;
+        renderSeatsLobby();
+        startCloudSync();
+        fetchRoomSnapshot();
+      } catch (e) {
+        document.getElementById('netStatus').textContent = '連線失敗，請稍後重試。';
+      }
     }
 
     document.getElementById('joinBtn').addEventListener('click', () => {
@@ -719,10 +760,13 @@
       if (code.length >= 4) joinRoom(code);
     });
 
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && roomCode) fetchRoomSnapshot();
+    });
+
     window.onload = () => {
       startDeal(false);
-      const params = new URLSearchParams(location.search);
-      const r = params.get('room');
+      const r = new URLSearchParams(location.search).get('room');
       if (r) {
         document.getElementById('lobbyPanel').classList.remove('hidden');
         document.getElementById('joinCodeInput').value = r.toUpperCase();
