@@ -17,7 +17,7 @@
       </div>
       <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">網頁遊戲、量化評價模型與每週研究週報</h1>
       <p class="mt-2 text-slate-400 text-sm sm:text-base">
-        收錄 3 大每週市場研究週報專區（跨市場股市、外匯選擇權 &amp; 美台利率市場）、5 款純前端網頁遊戲，以及 4 套去識別化結構型商品評價／文件自動化工具。
+        收錄 4 大每週市場研究週報專區（跨市場股市、外匯選擇權、美台利率市場 &amp; 大宗商品）、5 款純前端網頁遊戲，以及 4 套去識別化結構型商品評價／文件自動化工具。
       </p>
     </div>
   </header>
@@ -136,6 +136,29 @@
           </div>
           <h3 class="mt-2.5 text-base font-bold text-white leading-snug">【每週美台利率市場分析週報】美債熊平、USD SOFR Swap 負利差與台債／TWD IRS 研判</h3>
           <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">FOMC 12/9 升息機率逾 94% 使美債 2s10s 縮至 +21 bps、10Y SOFR Swap Spread 維持負利差；台債 10Y 報 1.90%，靜待 12/17 台灣央行升息考驗。</p>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="text-lg font-semibold text-slate-200 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          每週大宗商品市場分析週報專區（黃金、原油 &amp; 工業金屬）
+        </h2>
+        <a id="commodities-archive-link" href="weekly-commodities.html" class="text-xs sm:text-sm font-medium text-amber-400 hover:text-amber-300 transition">
+          進入完整專區（1 期）→
+        </a>
+      </div>
+      <p class="text-xs text-rose-300/90 bg-rose-500/10 border border-rose-500/25 rounded-lg px-3 py-2 mb-4">⚠️ 警語：本專區所有報告資訊均為 AI 創造生成，AI 可能會出錯，內容僅供參考，不構成投資建議。</p>
+      <div id="commodities-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a href="weekly-commodities.html#2026-12-08" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-amber-500/60 hover:bg-slate-900 transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-amber-500/15 text-amber-300 border-amber-500/30">2026/12/08・FOMC 前夕・供需與地緣拉鋸</span>
+            <span class="text-slate-500 group-hover:text-amber-400 text-xs transition shrink-0">閱讀 →</span>
+          </div>
+          <h3 class="mt-2.5 text-base font-bold text-white leading-snug">【每週大宗商品市場分析報告】黃金 $3,800 拉鋸、Brent 跌破 $90 與銅價去槓桿研判</h3>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">央行購金撐起金價但 ETF 流出壓抑 $3,800 突破；沙國大砍亞洲油價貼水至 2003 年來最大使 Brent 跌破 $90；銅價單月修正 12% 後籌碼趨於乾淨。</p>
         </a>
       </div>
     </section>
@@ -285,6 +308,7 @@
         if (data.stocks) renderCards("stocks-cards-grid", "stocks-archive-link", "weekly-stocks.html", "border-sky-500/60", Object.values(data.stocks));
         if (data.fx) renderCards("fx-cards-grid", "fx-archive-link", "weekly-fx.html", "border-violet-500/60", Object.values(data.fx));
         if (data.rates) renderCards("rates-cards-grid", "rates-archive-link", "weekly-rates.html", "border-emerald-500/60", Object.values(data.rates));
+        if (data.commodities) renderCards("commodities-cards-grid", "commodities-archive-link", "weekly-commodities.html", "border-amber-500/60", Object.values(data.commodities));
       } catch (_) {}
     })();
   </script>
