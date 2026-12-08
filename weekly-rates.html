@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每週美台利率市場分析週報專區</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body { font-family: "Inter", "Noto Sans TC", system-ui, -apple-system, sans-serif; }
+    .report-body h2 { font-size: 1.35rem; font-weight: 700; color: #f8fafc; margin-bottom: 0.75rem; }
+    .report-body h3 { font-size: 1.08rem; font-weight: 700; color: #34d399; margin-top: 1.5rem; margin-bottom: 0.65rem; border-left: 3px solid #10b981; padding-left: 0.65rem; }
+    .report-body p { color: #cbd5e1; line-height: 1.75; margin-bottom: 0.75rem; font-size: 0.95rem; }
+    .report-body ul { list-style: disc; padding-left: 1.35rem; margin-bottom: 1rem; color: #cbd5e1; font-size: 0.94rem; }
+    .report-body li { margin-bottom: 0.45rem; line-height: 1.7; }
+    .report-body b, .report-body strong { color: #f1f5f9; }
+    .report-body a { color: #38bdf8; text-decoration: underline; text-underline-offset: 2px; }
+    .report-body a:hover { color: #7dd3fc; }
+    .report-body table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.25rem; font-size: 0.88rem; }
+    .report-body th, .report-body td { border: 1px solid #334155; padding: 0.6rem 0.75rem; text-align: left; }
+    .report-body th { background-color: #1e293b; color: #e2e8f0; font-weight: 600; }
+    .report-body td { color: #cbd5e1; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <a href="index.html" class="text-xs font-medium text-emerald-400 hover:text-emerald-300 transition">← 返回首頁</a>
+        <h1 class="mt-2 text-2xl font-bold text-white flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          每週美台利率市場分析週報專區
+        </h1>
+        <p class="mt-1 text-sm text-slate-400">涵蓋美國公債殖利率曲線、USD SOFR IRS、台灣公債與新台幣 TAIBOR IRS / NDIRS 深度研判</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-8 space-y-6">
+    <p class="text-xs text-rose-300/90 bg-rose-500/10 border border-rose-500/25 rounded-lg px-3.5 py-2.5">
+      ⚠️ 警語：本專區所有報告資訊均為 AI 創造生成，AI 可能會出錯，內容僅供參考，不構成任何投資或避險建議。
+    </p>
+
+    <div id="rates-list" class="space-y-6">
+      <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-6 text-sm text-slate-400">
+        正在從資料庫載入最新利率市場週報...
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (async function loadRatesReports() {
+      const container = document.getElementById("rates-list");
+      const esc = s => String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      try {
+        const res = await fetch("https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app/weekly_reports/rates.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("Network error");
+        const data = await res.json();
+        const items = data ? Object.values(data).filter(x => x && x.id).sort((a, b) => String(b.id).localeCompare(String(a.id))) : [];
+        if (!items.length) {
+          container.innerHTML = `<div class="rounded-xl border border-slate-800 bg-slate-900/70 p-6 text-sm text-slate-400">目前尚無利率週報資料。</div>`;
+          return;
+        }
+        container.innerHTML = items.map(r => `
+          <article id="${esc(r.id)}" class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 sm:p-8 scroll-mt-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-4 border-b border-slate-800">
+              <span class="text-xs font-bold px-3 py-1 rounded-full border ${esc(r.badge_class || 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30')}">
+                ${esc(r.date_label || r.id)}・${esc(r.badge || '每週利率週報')}
+              </span>
+              <span class="text-xs text-slate-500">ID: ${esc(r.id)}</span>
+            </div>
+            <div class="report-body">${r.html || ''}</div>
+          </article>
+        `).join("");
+
+        if (location.hash) {
+          const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      } catch (err) {
+        container.innerHTML = `<div class="rounded-xl border border-rose-500/30 bg-rose-500/10 p-6 text-sm text-rose-300">載入失敗，請稍後重新整理頁面。</div>`;
+      }
+    })();
+  </script>
+</body>
+</html>
