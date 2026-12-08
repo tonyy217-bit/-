@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣十三支 — 智慧理牌／多人雲端連線</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body { font-family: "Inter", "Noto Sans TC", system-ui, sans-serif; user-select: none; }
+    .card-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      touch-action: manipulation;
+    }
+    .card-btn:hover:not(:disabled) { transform: translateY(-4px); }
+    .card-selected {
+      transform: translateY(-10px) !important;
+      box-shadow: 0 0 0 3px #fbbf24, 0 8px 18px rgba(0, 0, 0, 0.45) !important;
+    }
+    .mini-card {
+      width: 34px; height: 48px;
+    }
+    @media (min-width: 640px) {
+      .mini-card { width: 42px; height: 58px; }
+    }
+  </style>
+</head>
+<body class="bg-emerald-950 text-slate-100 min-h-screen flex flex-col items-center py-4 px-2 sm:px-3">
+  <header class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-2 mb-3">
+    <div class="flex items-center gap-2.5">
+      <a href="index.html" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-emerald-100 text-xs font-medium shrink-0">← 回主頁</a>
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold text-amber-300">台灣十三支</h1>
+        <p id="statusMsg" class="text-xs sm:text-sm text-emerald-200">準備發牌</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-900 border border-emerald-700 text-xs">
+        <span class="text-emerald-200">每水</span>
+        <input id="ptPerWaterInput" type="number" min="1" max="10000" value="10" class="w-12 bg-emerald-950 border border-emerald-700 rounded px-1 py-0.5 text-center text-amber-300 font-bold" />
+        <span class="text-emerald-200">分</span>
+      </div>
+      <button id="multiBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs">多人連線</button>
+      <button id="muteBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-xs">音效：開</button>
+      <button id="newBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm">單機新局</button>
+    </div>
+  </header>
+
+  <!-- Firebase Cloud Lobby -->
+  <section id="lobbyPanel" class="hidden w-full max-w-5xl mb-3 rounded-2xl bg-slate-900/95 border border-sky-500/40 p-4 shadow-xl">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h2 class="text-sm sm:text-base font-bold text-sky-300">雲端真人連線十三支廳（Firebase 即時同步｜支援斷線重連與 AI 補位）</h2>
+      <button id="closeLobbyBtn" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800">收起</button>
+    </div>
+    <div class="mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-slate-800/90 border border-amber-500/40 p-2.5">
+      <label for="nickInput" class="text-xs font-bold text-amber-300 shrink-0">你的名字：</label>
+      <input id="nickInput" type="text" maxlength="12" placeholder="輸入你的玩家名稱（單機與連線都會顯示）" class="flex-1 min-w-[160px] bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+      <div class="rounded-xl bg-slate-800/70 p-3 space-y-2">
+        <div class="text-xs text-slate-300 font-semibold">1. 建立房間（當房主）</div>
+        <div class="flex gap-2">
+          <button id="hostBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">建立房間</button>
+        </div>
+        <div id="hostInfo" class="hidden text-xs text-emerald-300 space-y-1.5 pt-1">
+          <div>房號：<span id="roomCodeText" class="font-mono font-bold text-amber-300 text-sm"></span></div>
+          <div class="flex flex-wrap gap-2">
+            <button id="copyLinkBtn" class="px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white text-xs">複製邀請連結</button>
+            <button id="startMultiBtn" class="px-3 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">開始發牌（目前 1 位真人）</button>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-xl bg-slate-800/70 p-3 space-y-2">
+        <div class="text-xs text-slate-300 font-semibold">2. 加入朋友房間（斷線重連直接再點加入）</div>
+        <div class="flex gap-2">
+          <input id="joinCodeInput" type="text" maxlength="8" placeholder="輸入 6 碼房號" class="flex-1 uppercase bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono" />
+          <button id="joinBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">加入</button>
+        </div>
+        <div id="netStatus" class="text-xs text-slate-400">目前為單機模式</div>
+      </div>
+    </div>
+    <div id="seatList" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+  </section>
+
+  <main class="w-full max-w-5xl flex-1 flex flex-col gap-3">
+    <!-- Scoreboard & Readiness -->
+    <div id="playersBar" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
+
+    <!-- Arrangement View -->
+    <section id="arrangeView" class="space-y-3">
+      <!-- Special Hand Banner -->
+      <div id="specialBanner" class="hidden rounded-xl bg-amber-500/20 border border-amber-400 p-3 flex flex-wrap items-center justify-between gap-2">
+        <div id="specialText" class="text-sm font-bold text-amber-200"></div>
+        <button id="claimSpecialBtn" class="px-4 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm">直接特殊牌型報到！</button>
+      </div>
+
+      <!-- 3 Lanes -->
+      <div class="rounded-2xl bg-emerald-900/60 border border-emerald-700/70 p-3 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs text-emerald-200">
+            規則：<strong>尾墩 ≥ 中墩 ≥ 頭墩</strong>（點選下方手牌後，點各墩即可放入；點墩內牌可退回）
+          </div>
+          <div id="foulBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">請擺放 13 張牌</div>
+        </div>
+
+        <!-- Front (3) -->
+        <div data-lane="front" class="lane-box rounded-xl bg-emerald-950/70 border border-emerald-700/80 p-2.5 cursor-pointer hover:border-amber-400/70 transition">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="font-bold text-amber-300">頭墩（3 張） <span id="frontCount" class="text-emerald-300 font-normal">0/3</span></span>
+            <span id="frontRank" class="px-2 py-0.5 rounded bg-emerald-900 text-emerald-200 text-[11px]">未完成</span>
+          </div>
+          <div id="frontCards" class="flex flex-wrap gap-1.5 min-h-[60px] items-center"></div>
+        </div>
+
+        <!-- Middle (5) -->
+        <div data-lane="mid" class="lane-box rounded-xl bg-emerald-950/70 border border-emerald-700/80 p-2.5 cursor-pointer hover:border-amber-400/70 transition">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="font-bold text-sky-300">中墩（5 張） <span id="midCount" class="text-emerald-300 font-normal">0/5</span></span>
+            <span id="midRank" class="px-2 py-0.5 rounded bg-emerald-900 text-emerald-200 text-[11px]">未完成</span>
+          </div>
+          <div id="midCards" class="flex flex-wrap gap-1.5 min-h-[60px] items-center"></div>
+        </div>
+
+        <!-- Back (5) -->
+        <div data-lane="back" class="lane-box rounded-xl bg-emerald-950/70 border border-emerald-700/80 p-2.5 cursor-pointer hover:border-amber-400/70 transition">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="font-bold text-rose-300">尾墩（5 張） <span id="backCount" class="text-emerald-300 font-normal">0/5</span></span>
+            <span id="backRank" class="px-2 py-0.5 rounded bg-emerald-900 text-emerald-200 text-[11px]">未完成</span>
+          </div>
+          <div id="backCards" class="flex flex-wrap gap-1.5 min-h-[60px] items-center"></div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap gap-2">
+            <button id="autoBtn" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">✨ 智慧自動理牌</button>
+            <button id="swapMidBackBtn" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-emerald-100 text-xs font-semibold">⇅ 中尾互換</button>
+            <button id="clearBtn" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100 text-xs font-semibold">清空重擺</button>
+            <button id="sortModeBtn" class="px-3 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-emerald-100 text-xs">排序：點數</button>
+          </div>
+          <button id="submitBtn" disabled class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-extrabold text-sm shadow-lg">確認出牌比大小</button>
+        </div>
+      </div>
+
+      <!-- Staging Hand Tray -->
+      <div class="rounded-2xl bg-emerald-900/70 border border-emerald-800 p-3 sm:p-4">
+        <div class="flex items-center justify-between text-xs text-emerald-200 mb-2">
+          <span>待擺放手牌（<span id="trayCount">13</span> 張）</span>
+          <span class="text-emerald-300">可多選後一次點上方墩位放入</span>
+        </div>
+        <div id="trayCards" class="flex flex-wrap gap-1.5 justify-center min-h-[68px] items-center"></div>
+      </div>
+    </section>
+
+    <!-- Showdown View -->
+    <section id="showdownView" class="hidden space-y-3">
+      <div id="roundSummaryBanner" class="rounded-2xl bg-amber-500/15 border border-amber-400/70 p-4 text-sm text-amber-100"></div>
+      <div id="showdownGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      <div id="pairwiseLog" class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5 text-xs text-slate-300 space-y-1.5"></div>
+      <div class="flex justify-center pt-1">
+        <button id="nextRoundBtn" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg">再來一局</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DB_URL = 'https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const SUITS = ['♣', '♦', '♥', '♠'];
+    const SUIT_COLOR = ['#1e293b', '#dc2626', '#dc2626', '#1e293b'];
+    const RANK_STR = { 2:'2',3:'3',4:'4',5:'5',6:'6',7:'7',8:'8',9:'9',10:'10',11:'J',12:'Q',13:'K',14:'A' };
+    const HAND_NAMES = ['烏龍','一對','兩對','三條','順子','同花','葫蘆','鐵支','同花順'];
+
+    let netMode = 'solo'; // 'solo' | 'host' | 'guest'
+    let mySeat = 0;
+    let roomCode = '';
+    let myToken = '';
+    let pollTimer = null;
+    let sseSource = null;
+    let processedActions = new Set();
+
+    let seats = [
+      { isAI: false, name: '你（玩家 1）', token: '' },
+      { isAI: true, name: '電腦 阿明', token: '' },
+      { isAI: true, name: '電腦 小華', token: '' },
+      { isAI: true, name: '電腦 老王', token: '' }
+    ];
+    let scores = [0, 0, 0, 0];
+    let ptPerWater = 10;
+    let phase = 'arrange'; // 'arrange' | 'showdown'
+    let roundId = 1;
+    let dealtHands = [[], [], [], []]; // 13 cards each (host holds all; guest holds own)
+    let submissions = [null, null, null, null]; // { front, mid, back, special }
+    let showdownResult = null;
+
+    // Local arrangement state
+    let localRoundId = 0;
+    let tray = [];
+    let lanes = { front: [], mid: [], back: [] };
+    let selectedIds = new Set();
+    let sortMode = 'rank'; // 'rank' | 'suit'
+    let muted = false;
+    let audioCtx = null;
+
+    try {
+      myToken = localStorage.getItem('twgame_player_token');
+      if (!myToken) {
+        myToken = 'p_' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('twgame_player_token', myToken);
+      }
+    } catch (e) {
+      myToken = 'p_' + Math.random().toString(36).slice(2, 10);
+    }
+
+    function playTone(freq, dur = 0.06) {
+      if (muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'triangle'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.09, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    // Card representation: integer 0..51 -> rank = Math.floor(c/4)+2 (2..14), suit = c%4 (0..3)
+    function cardRank(c) { return Math.floor(c / 4) + 2; }
+    function cardSuit(c) { return c % 4; }
+    function sortCards(arr, mode = sortMode) {
+      arr.sort((a, b) => {
+        if (mode === 'suit') {
+          const sd = cardSuit(b) - cardSuit(a);
+          if (sd !== 0) return sd;
+          return cardRank(b) - cardRank(a);
+        }
+        const rd = cardRank(b) - cardRank(a);
+        if (rd !== 0) return rd;
+        return cardSuit(b) - cardSuit(a);
+      });
+    }
+
+    function buildDeck() {
+      const d = Array.from({ length: 52 }, (_, i) => i);
+      for (let i = d.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [d[i], d[j]] = [d[j], d[i]];
+      }
+      return d;
+    }
+
+    // Evaluate 5-card or 3-card poker hand
+    // Returns { cat: 0..8, tie: [ranks...], name: string }
+    function evalHand(cards) {
+      const n = cards.length;
+      const ranks = cards.map(cardRank).sort((a, b) => b - a);
+      const suits = cards.map(cardSuit);
+      const counts = {};
+      ranks.forEach(r => counts[r] = (counts[r] || 0) + 1);
+      const groups = Object.entries(counts)
+        .map(([r, c]) => ({ r: Number(r), c }))
+        .sort((a, b) => b.c - a.c || b.r - a.r);
+
+      if (n === 3) {
+        if (groups[0].c === 3) return { cat: 3, tie: [groups[0].r], name: `三條 ${RANK_STR[groups[0].r]}` };
+        if (groups[0].c === 2) return { cat: 1, tie: [groups[0].r, groups[1].r], name: `一對 ${RANK_STR[groups[0].r]}` };
+        return { cat: 0, tie: ranks, name: `烏龍 ${RANK_STR[ranks[0]]}` };
+      }
+
+      const isFlush = suits.every(s => s === suits[0]);
+      const uniq = [...new Set(ranks)];
+      let isStraight = false, straightHigh = 0;
+      if (uniq.length === 5) {
+        if (uniq[0] - uniq[4] === 4) { isStraight = true; straightHigh = uniq[0]; }
+        else if (uniq[0] === 14 && uniq[1] === 5 && uniq[4] === 2) { isStraight = true; straightHigh = 5; }
+      }
+
+      if (isFlush && isStraight) return { cat: 8, tie: [straightHigh], name: `同花順 ${RANK_STR[straightHigh]}` };
+      if (groups[0].c === 4) return { cat: 7, tie: [groups[0].r, groups[1].r], name: `鐵支 ${RANK_STR[groups[0].r]}` };
+      if (groups[0].c === 3 && groups[1].c === 2) return { cat: 6, tie: [groups[0].r, groups[1].r], name: `葫蘆 ${RANK_STR[groups[0].r]}` };
+      if (isFlush) return { cat: 5, tie: ranks, name: `同花 ${RANK_STR[ranks[0]]}` };
+      if (isStraight) return { cat: 4, tie: [straightHigh], name: `順子 ${RANK_STR[straightHigh]}` };
+      if (groups[0].c === 3) return { cat: 3, tie: [groups[0].r, ...groups.slice(1).map(g => g.r)], name: `三條 ${RANK_STR[groups[0].r]}` };
+      if (groups[0].c === 2 && groups[1].c === 2) return { cat: 2, tie: [groups[0].r, groups[1].r, groups[2].r], name: `兩對 ${RANK_STR[groups[0].r]}${RANK_STR[groups[1].r]}` };
+      if (groups[0].c === 2) return { cat: 1, tie: [groups[0].r, ...groups.slice(1).map(g => g.r)], name: `一對 ${RANK_STR[groups[0].r]}` };
+      return { cat: 0, tie: ranks, name: `烏龍 ${RANK_STR[ranks[0]]}` };
+    }
+
+    function cmpEval(a, b) {
+      if (a.cat !== b.cat) return a.cat > b.cat ? 1 : -1;
+      const len = Math.max(a.tie.length, b.tie.length);
+      for (let i = 0; i < len; i++) {
+        const av = a.tie[i] || 0, bv = b.tie[i] || 0;
+        if (av !== bv) return av > bv ? 1 : -1;
+      }
+      return 0;
+    }
+
+    function isValidArrangement(front, mid, back) {
+      if (front.length !== 3 || mid.length !== 5 || back.length !== 5) return false;
+      const ef = evalHand(front), em = evalHand(mid), eb = evalHand(back);
+      return cmpEval(eb, em) >= 0 && cmpEval(em, ef) >= 0;
+    }
+
+    // Detect Taiwan 13-card special hands
+    function detectSpecial(cards13) {
+      if (!cards13 || cards13.length !== 13) return null;
+      const ranks = cards13.map(cardRank);
+      const rankSet = new Set(ranks);
+      if (rankSet.size === 13) return { code: 'DRAGON', name: '一條龍（A-K）', water: 13 };
+
+      const counts = {};
+      ranks.forEach(r => counts[r] = (counts[r] || 0) + 1);
+      const pairCount = Object.values(counts).reduce((s, c) => s + Math.floor(c / 2), 0);
+      if (pairCount === 6) return { code: 'SIX_PAIRS', name: '六對半', water: 3 };
+
+      // Check Three Flushes (suit distribution can partition into 5, 5, 3)
+      const bySuit = [[], [], [], []];
+      cards13.forEach(c => bySuit[cardSuit(c)].push(c));
+      const lens = bySuit.map(a => a.length).filter(x => x > 0).sort((a, b) => b - a);
+      const validFlushShape =
+        (lens.length === 1) ||
+        (lens.length === 2 && ((lens[0] === 10 && lens[1] === 3) || (lens[0] === 8 && lens[1] === 5))) ||
+        (lens.length === 3 && lens[0] === 5 && lens[1] === 5 && lens[2] === 3);
+      if (validFlushShape) return { code: 'THREE_FLUSHES', name: '三同花', water: 3 };
+
+      return null;
+    }
+
+    // Fast strong auto-arranger for 13 cards (tries combinations of 5-card back & mid)
+    function autoArrange(cards13) {
+      const sorted = cards13.slice();
+      sortCards(sorted, 'rank');
+
+      // Generate candidate 5-card combos (exhaustive C(13,5)=1287 is super fast in JS!)
+      const n = 13;
+      let bestScore = -1e9;
+      let best = null;
+
+      function scoreCombo(e, lane) {
+        if (lane === 'back') return e.cat * 100 + (e.tie[0] || 0) * 2 + (e.cat >= 7 ? 300 : 0);
+        if (lane === 'mid') return e.cat * 130 + (e.tie[0] || 0) * 2 + (e.cat >= 6 ? 250 : 0);
+        return e.cat * 180 + (e.tie[0] || 0) * 3 + (e.cat === 3 ? 400 : 0);
+      }
+
+      // First find top 45 back candidates
+      const backCands = [];
+      for (let a = 0; a < n - 4; a++)
+        for (let b = a + 1; b < n - 3; b++)
+          for (let c = b + 1; c < n - 2; c++)
+            for (let d = c + 1; d < n - 1; d++)
+              for (let e = d + 1; e < n; e++) {
+                const hand = [sorted[a], sorted[b], sorted[c], sorted[d], sorted[e]];
+                const ev = evalHand(hand);
+                const sc = ev.cat * 1000 + (ev.tie[0] || 0) * 20 + (ev.tie[1] || 0);
+                backCands.push({ idx: [a,b,c,d,e], hand, ev, sc });
+              }
+      backCands.sort((x, y) => y.sc - x.sc);
+      const topBack = backCands.slice(0, 40);
+
+      for (const bc of topBack) {
+        const used = new Set(bc.idx);
+        const rem = [];
+        for (let i = 0; i < n; i++) if (!used.has(i)) rem.push(sorted[i]);
+        // C(8,5) = 56 mid combos
+        for (let a = 0; a < 4; a++)
+          for (let b = a + 1; b < 5; b++)
+            for (let c = b + 1; c < 6; c++)
+              for (let d = c + 1; d < 7; d++)
+                for (let e = d + 1; e < 8; e++) {
+                  const mid = [rem[a], rem[b], rem[c], rem[d], rem[e]];
+                  const em = evalHand(mid);
+                  if (cmpEval(bc.ev, em) < 0) continue;
+                  const mSet = new Set([a,b,c,d,e]);
+                  const front = [];
+                  for (let k = 0; k < 8; k++) if (!mSet.has(k)) front.push(rem[k]);
+                  const ef = evalHand(front);
+                  if (cmpEval(em, ef) < 0) continue;
+                  const total = scoreCombo(bc.ev, 'back') + scoreCombo(em, 'mid') + scoreCombo(ef, 'front');
+                  if (total > bestScore) {
+                    bestScore = total;
+                    best = { front, mid, back: bc.hand };
+                  }
+                }
+      }
+
+      if (!best) {
+        return { front: sorted.slice(10, 13), mid: sorted.slice(5, 10), back: sorted.slice(0, 5) };
+      }
+      return best;
+    }
+
+    function laneBonusWater(ev, lane) {
+      if (lane === 'front' && ev.cat === 3) return 3; // 衝三
+      if (lane === 'mid') {
+        if (ev.cat === 8) return 10; // 中墩同花順
+        if (ev.cat === 7) return 8;  // 中墩鐵支
+        if (ev.cat === 6) return 2;  // 中墩葫蘆
+      }
+      if (lane === 'back') {
+        if (ev.cat === 8) return 5;  // 尾墩同花順
+        if (ev.cat === 7) return 4;  // 尾墩鐵支
+      }
+      return 1;
+    }
+
+    function computeShowdown() {
+      const netWater = [0, 0, 0, 0];
+      const logs = [];
+      const scoopsByPlayer = [0, 0, 0, 0];
+      const evals = submissions.map(s => {
+        if (s.special) return { special: s.special };
+        return {
+          front: evalHand(s.front),
+          mid: evalHand(s.mid),
+          back: evalHand(s.back)
+        };
+      });
+
+      const pairDelta = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+
+      for (let i = 0; i < 4; i++) {
+        for (let j = i + 1; j < 4; j++) {
+          const si = submissions[i], sj = submissions[j];
+          if (si.special || sj.special) {
+            const wi = si.special ? si.special.water : 0;
+            const wj = sj.special ? sj.special.water : 0;
+            const diff = wi - wj;
+            pairDelta[i][j] = diff;
+            pairDelta[j][i] = -diff;
+            logs.push(`⭐ ${seats[i].name} vs ${seats[j].name}：特殊牌型結算（${diff >= 0 ? '+' : ''}${diff} 水）`);
+            continue;
+          }
+          const ei = evals[i], ej = evals[j];
+          let wSum = 0, winsI = 0, winsJ = 0;
+          const details = [];
+          for (const [lane, label] of [['front', '頭'], ['mid', '中'], ['back', '尾']]) {
+            const cmp = cmpEval(ei[lane], ej[lane]);
+            if (cmp > 0) {
+              const pts = laneBonusWater(ei[lane], lane);
+              wSum += pts; winsI++;
+              details.push(`${label}:${seats[i].name}+${pts}`);
+            } else if (cmp < 0) {
+              const pts = laneBonusWater(ej[lane], lane);
+              wSum -= pts; winsJ++;
+              details.push(`${label}:${seats[j].name}+${pts}`);
+            } else {
+              details.push(`${label}:平`);
+            }
+          }
+          let tag = '';
+          if (winsI === 3) { wSum *= 2; scoopsByPlayer[i]++; tag = ` 🔫 ${seats[i].name}打槍(×2)`; }
+          else if (winsJ === 3) { wSum *= 2; scoopsByPlayer[j]++; tag = ` 🔫 ${seats[j].name}打槍(×2)`; }
+          pairDelta[i][j] = wSum;
+          pairDelta[j][i] = -wSum;
+          logs.push(`${seats[i].name} vs ${seats[j].name}（${details.join(' / ')}）${tag} → ${wSum >= 0 ? '+' : ''}${wSum} 水`);
+        }
+      }
+
+      // Check Home Run (全壘打: scooped all 3 opponents)
+      for (let i = 0; i < 4; i++) {
+        if (scoopsByPlayer[i] === 3) {
+          for (let j = 0; j < 4; j++) {
+            if (j === i) continue;
+            pairDelta[i][j] *= 2;
+            pairDelta[j][i] *= 2;
+          }
+          logs.push(`🏆 ${seats[i].name} 達成【全壘打】！對全部三家分數再翻倍 (×2)！`);
+        }
+      }
+
+      for (let i = 0; i < 4; i++) {
+        for (let j = 0; j < 4; j++) netWater[i] += pairDelta[i][j];
+      }
+
+      ptPerWater = Math.max(1, Number(document.getElementById('ptPerWaterInput').value) || 10);
+      const roundPts = netWater.map(w => w * ptPerWater);
+      for (let i = 0; i < 4; i++) scores[i] += roundPts[i];
+
+      showdownResult = { netWater, roundPts, logs, scoopsByPlayer, evals };
+      phase = 'showdown';
+      playTone(760, 0.22);
+      syncStateToCloud();
+      render();
+    }
+
+    function roomUrl(path = '') { return `${DB_URL}/rooms/t13_${roomCode}${path}.json`; }
+
+    async function syncStateToCloud() {
+      if (netMode !== 'host') return;
+      try {
+        await fetch(roomUrl('/state'), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phase, roundId, dealtHands,
+            submittedFlags: submissions.map(s => !!s),
+            submissions: phase === 'showdown' ? submissions : [null, null, null, null],
+            showdownResult: phase === 'showdown' ? showdownResult : null,
+            scores, ptPerWater, seats, updatedAt: Date.now()
+          })
+        });
+      } catch (e) {}
+    }
+
+    function startDeal(isMulti = false) {
+      if (!isMulti) {
+        stopCloudListeners();
+        netMode = 'solo';
+        mySeat = 0;
+        const nick = document.getElementById('nickInput').value.trim() || '你（玩家 1）';
+        seats = [
+          { isAI: false, name: nick, token: myToken },
+          { isAI: true, name: '電腦 阿明', token: '' },
+          { isAI: true, name: '電腦 小華', token: '' },
+          { isAI: true, name: '電腦 老王', token: '' }
+        ];
+      }
+      const deck = buildDeck();
+      dealtHands = [deck.slice(0, 13), deck.slice(13, 26), deck.slice(26, 39), deck.slice(39, 52)];
+      submissions = [null, null, null, null];
+      showdownResult = null;
+      phase = 'arrange';
+      roundId++;
+
+      // AI players auto-arrange immediately
+      for (let s = 0; s < 4; s++) {
+        if (seats[s].isAI) {
+          const sp = detectSpecial(dealtHands[s]);
+          if (sp) submissions[s] = { front: dealtHands[s].slice(0,3), mid: dealtHands[s].slice(3,8), back: dealtHands[s].slice(8,13), special: sp };
+          else {
+            const arr = autoArrange(dealtHands[s]);
+            submissions[s] = { ...arr, special: null };
+          }
+        }
+      }
+
+      initLocalArrange(dealtHands[mySeat], roundId);
+      syncStateToCloud();
+      render();
+    }
+
+    function initLocalArrange(myCards, rId) {
+      localRoundId = rId;
+      tray = (myCards || []).slice();
+      sortCards(tray, sortMode);
+      lanes = { front: [], mid: [], back: [] };
+      selectedIds.clear();
+    }
+
+    async function submitMyHand(specialObj = null) {
+      let payload;
+      if (specialObj) {
+        const all13 = [...tray, ...lanes.front, ...lanes.mid, ...lanes.back];
+        payload = { front: all13.slice(0, 3), mid: all13.slice(3, 8), back: all13.slice(8, 13), special: specialObj };
+      } else {
+        if (!isValidArrangement(lanes.front, lanes.mid, lanes.back)) return;
+        payload = { front: lanes.front.slice(), mid: lanes.mid.slice(), back: lanes.back.slice(), special: null };
+      }
+      playTone(620, 0.09);
+
+      if (netMode === 'guest') {
+        submissions[mySeat] = payload;
+        render();
+        try {
+          await fetch(roomUrl('/actions'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type: 'SUBMIT', seat: mySeat, roundId, payload })
+          });
+        } catch (e) {}
+      } else {
+        submissions[mySeat] = payload;
+        if (submissions.every(Boolean)) computeShowdown();
+        else { syncStateToCloud(); render(); }
+      }
+    }
+
+    function makeCardEl(c, size = 'normal', selected = false, onClick = null) {
+      const r = RANK_STR[cardRank(c)], s = SUITS[cardSuit(c)], col = SUIT_COLOR[cardSuit(c)];
+      const el = document.createElement('button');
+      el.type = 'button';
+      if (size === 'mini') {
+        el.className = 'mini-card rounded-md bg-white border border-slate-300 shadow flex flex-col items-center justify-center leading-none font-bold pointer-events-none';
+        el.innerHTML = `<span style="color:${col}" class="text-xs sm:text-sm">${r}</span><span style="color:${col}" class="text-xs sm:text-sm">${s}</span>`;
+      } else {
+        el.className = `card-btn w-11 sm:w-12 h-14 sm:h-16 rounded-lg bg-white border-2 border-slate-200 shadow-md flex flex-col items-center justify-between py-1 px-1 ${selected ? 'card-selected' : ''}`;
+        el.innerHTML = `<span style="color:${col}" class="text-xs sm:text-sm font-extrabold self-start leading-none">${r}</span><span style="color:${col}" class="text-base sm:text-lg leading-none">${s}</span><span style="color:${col}" class="text-[10px] font-bold self-end leading-none opacity-70">${r}</span>`;
+        if (onClick) el.addEventListener('click', onClick);
+        else el.disabled = true;
+      }
+      return el;
+    }
+
+    function renderPlayersBar() {
+      const bar = document.getElementById('playersBar');
+      bar.innerHTML = '';
+      seats.forEach((s, idx) => {
+        const isMe = idx === mySeat;
+        const done = !!submissions[idx];
+        const sc = scores[idx] || 0;
+        const div = document.createElement('div');
+        div.className = `rounded-xl p-2 border ${isMe ? 'bg-emerald-900/90 border-amber-400/70' : 'bg-emerald-900/60 border-emerald-800'}`;
+        div.innerHTML = `
+          <div class="text-xs font-bold ${isMe ? 'text-amber-300' : 'text-emerald-200'} truncate">${s.name}</div>
+          <div class="text-xs font-mono mt-0.5 ${sc >= 0 ? 'text-emerald-300' : 'text-rose-300'}">累計：${sc >= 0 ? '+' + sc : sc}</div>
+          <div class="text-[11px] mt-0.5 ${done ? 'text-amber-300 font-semibold' : 'text-slate-400'}">${phase === 'showdown' ? '比牌完成' : (done ? '已擺好 ✓' : '理牌中…')}</div>
+        `;
+        bar.appendChild(div);
+      });
+    }
+
+    function renderArrange() {
+      const mySubmitted = !!submissions[mySeat];
+      const all13 = [...tray, ...lanes.front, ...lanes.mid, ...lanes.back];
+      const special = detectSpecial(all13);
+      const spBanner = document.getElementById('specialBanner');
+      if (special && !mySubmitted) {
+        document.getElementById('specialText').textContent = `✨ 偵測到特殊牌型：${special.name}（每家 +${special.water} 水）`;
+        spBanner.classList.remove('hidden');
+      } else {
+        spBanner.classList.add('hidden');
+      }
+
+      for (const [key, limit, labelId, boxId] of [
+        ['front', 3, 'frontRank', 'frontCards'],
+        ['mid', 5, 'midRank', 'midCards'],
+        ['back', 5, 'backRank', 'backCards']
+      ]) {
+        sortCards(lanes[key], 'rank');
+        document.getElementById(`${key}Count`).textContent = `${lanes[key].length}/${limit}`;
+        const box = document.getElementById(boxId);
+        box.innerHTML = '';
+        lanes[key].forEach(c => {
+          box.appendChild(makeCardEl(c, 'normal', false, mySubmitted ? null : (ev) => {
+            ev.stopPropagation();
+            lanes[key] = lanes[key].filter(x => x !== c);
+            tray.push(c);
+            sortCards(tray, sortMode);
+            playTone(380, 0.04);
+            renderArrange();
+          }));
+        });
+        const badge = document.getElementById(labelId);
+        if (lanes[key].length === limit) {
+          const ev = evalHand(lanes[key]);
+          badge.textContent = ev.name;
+          badge.className = 'px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-200 text-[11px] font-bold';
+        } else {
+          badge.textContent = `還差 ${limit - lanes[key].length} 張`;
+          badge.className = 'px-2 py-0.5 rounded bg-emerald-900 text-emerald-300 text-[11px]';
+        }
+      }
+
+      // Tray
+      document.getElementById('trayCount').textContent = tray.length;
+      const trayDiv = document.getElementById('trayCards');
+      trayDiv.innerHTML = '';
+      tray.forEach(c => {
+        trayDiv.appendChild(makeCardEl(c, 'normal', selectedIds.has(c), mySubmitted ? null : () => {
+          if (selectedIds.has(c)) selectedIds.delete(c);
+          else selectedIds.add(c);
+          playTone(480, 0.04);
+          renderArrange();
+        }));
+      });
+
+      // Validation badge & submit button
+      const foulBadge = document.getElementById('foulBadge');
+      const submitBtn = document.getElementById('submitBtn');
+      const full = lanes.front.length === 3 && lanes.mid.length === 5 && lanes.back.length === 5;
+      if (mySubmitted) {
+        foulBadge.textContent = '已送出，等待其他玩家完成理牌…';
+        foulBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40';
+        submitBtn.disabled = true;
+      } else if (!full) {
+        foulBadge.textContent = `尚餘 ${tray.length} 張未擺放`;
+        foulBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300';
+        submitBtn.disabled = true;
+      } else if (isValidArrangement(lanes.front, lanes.mid, lanes.back)) {
+        foulBadge.textContent = '✓ 牌型合法（尾 ≥ 中 ≥ 頭）';
+        foulBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        submitBtn.disabled = false;
+      } else {
+        foulBadge.textContent = '⚠ 倒水（烏龍）！請調整讓 尾墩 ≥ 中墩 ≥ 頭墩';
+        foulBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        submitBtn.disabled = true;
+      }
+
+      document.getElementById('autoBtn').disabled = mySubmitted;
+      document.getElementById('swapMidBackBtn').disabled = mySubmitted;
+      document.getElementById('clearBtn').disabled = mySubmitted;
+    }
+
+    function renderShowdown() {
+      const sr = showdownResult;
+      if (!sr) return;
+      const myW = sr.netWater[mySeat], myP = sr.roundPts[mySeat];
+      document.getElementById('roundSummaryBanner').innerHTML = `
+        <div class="font-extrabold text-base text-amber-300 mb-1">第 ${roundId - 1} 局比牌結算（每水 ${ptPerWater} 分）</div>
+        <div>你的本局戰績：<strong class="${myW >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${myW >= 0 ? '+' + myW : myW} 水（${myP >= 0 ? '+' + myP : myP} 分）</strong></div>
+      `;
+
+      const grid = document.getElementById('showdownGrid');
+      grid.innerHTML = '';
+      for (let i = 0; i < 4; i++) {
+        const sub = submissions[i];
+        const w = sr.netWater[i], pts = sr.roundPts[i];
+        const card = document.createElement('div');
+        card.className = `rounded-2xl p-3.5 border ${i === mySeat ? 'bg-emerald-900/80 border-amber-400/70' : 'bg-emerald-900/50 border-emerald-800'}`;
+        const scoopBadge = sr.scoopsByPlayer[i] === 3
+          ? '<span class="ml-1.5 px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[11px] font-extrabold">🏆 全壘打</span>'
+          : (sr.scoopsByPlayer[i] > 0 ? `<span class="ml-1.5 px-2 py-0.5 rounded bg-rose-500 text-white text-[11px] font-bold">🔫 打槍×${sr.scoopsByPlayer[i]}</span>` : '');
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <div class="font-bold text-sm text-white">${seats[i].name}${scoopBadge}</div>
+            <div class="text-xs font-mono font-bold ${w >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${w >= 0 ? '+' + w : w} 水（${pts >= 0 ? '+' + pts : pts} 分）</div>
+          </div>
+        `;
+
+        if (sub.special) {
+          const spDiv = document.createElement('div');
+          spDiv.className = 'mb-2 px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-bold';
+          spDiv.textContent = `✨ 特殊牌型報到：${sub.special.name}`;
+          card.appendChild(spDiv);
+        }
+
+        for (const [laneKey, laneName] of [['front', '頭墩'], ['mid', '中墩'], ['back', '尾墩']]) {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 py-1 border-t border-emerald-800/70';
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-1 flex-wrap';
+          const lbl = document.createElement('span');
+          lbl.className = 'text-[11px] text-emerald-300 w-8 shrink-0';
+          lbl.textContent = laneName;
+          left.appendChild(lbl);
+          (sub[laneKey] || []).forEach(c => left.appendChild(makeCardEl(c, 'mini')));
+          const right = document.createElement('span');
+          right.className = 'text-[11px] text-amber-200 font-semibold shrink-0';
+          right.textContent = sub.special ? '' : (sr.evals[i] && sr.evals[i][laneKey] ? sr.evals[i][laneKey].name : '');
+          row.appendChild(left);
+          row.appendChild(right);
+          card.appendChild(row);
+        }
+        grid.appendChild(card);
+      }
+
+      const logDiv = document.getElementById('pairwiseLog');
+      logDiv.innerHTML = '<div class="font-bold text-amber-300 mb-1">逐家比牌明細</div>' + sr.logs.map(l => `<div>• ${l}</div>`).join('');
+      document.getElementById('nextRoundBtn').classList.toggle('hidden', netMode === 'guest');
+    }
+
+    function render() {
+      renderSeatsLobby();
+      renderPlayersBar();
+      const arrangeView = document.getElementById('arrangeView');
+      const showdownView = document.getElementById('showdownView');
+      if (phase === 'showdown') {
+        arrangeView.classList.add('hidden');
+        showdownView.classList.remove('hidden');
+        renderShowdown();
+        document.getElementById('statusMsg').textContent = '比牌完成！可點擊「再來一局」繼續';
+      } else {
+        showdownView.classList.add('hidden');
+        arrangeView.classList.remove('hidden');
+        renderArrange();
+        document.getElementById('statusMsg').textContent = submissions[mySeat] ? '已送出牌型，等待其他玩家理牌…' : '請將 13 張牌擺成頭(3)、中(5)、尾(5)墩';
+      }
+    }
+
+    // Lane click handlers (place selected cards into clicked lane)
+    document.querySelectorAll('.lane-box').forEach(box => {
+      box.addEventListener('click', () => {
+        if (submissions[mySeat] || selectedIds.size === 0) return;
+        const lane = box.dataset.lane;
+        const limit = lane === 'front' ? 3 : 5;
+        const space = limit - lanes[lane].length;
+        if (space <= 0) return;
+        const toMove = tray.filter(c => selectedIds.has(c)).slice(0, space);
+        if (!toMove.length) return;
+        const moveSet = new Set(toMove);
+        tray = tray.filter(c => !moveSet.has(c));
+        lanes[lane].push(...toMove);
+        toMove.forEach(c => selectedIds.delete(c));
+        playTone(540, 0.05);
+        renderArrange();
+      });
+    });
+
+    document.getElementById('autoBtn').addEventListener('click', () => {
+      if (submissions[mySeat]) return;
+      const all13 = [...tray, ...lanes.front, ...lanes.mid, ...lanes.back];
+      if (all13.length !== 13) return;
+      const arr = autoArrange(all13);
+      lanes = { front: arr.front, mid: arr.mid, back: arr.back };
+      tray = [];
+      selectedIds.clear();
+      playTone(660, 0.08);
+      renderArrange();
+    });
+
+    document.getElementById('swapMidBackBtn').addEventListener('click', () => {
+      if (submissions[mySeat]) return;
+      const tmp = lanes.mid;
+      lanes.mid = lanes.back;
+      lanes.back = tmp;
+      playTone(500, 0.05);
+      renderArrange();
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      if (submissions[mySeat]) return;
+      tray = [...tray, ...lanes.front, ...lanes.mid, ...lanes.back];
+      sortCards(tray, sortMode);
+      lanes = { front: [], mid: [], back: [] };
+      selectedIds.clear();
+      playTone(360, 0.05);
+      renderArrange();
+    });
+
+    document.getElementById('sortModeBtn').addEventListener('click', (e) => {
+      sortMode = sortMode === 'rank' ? 'suit' : 'rank';
+      e.target.textContent = `排序：${sortMode === 'rank' ? '點數' : '花色'}`;
+      sortCards(tray, sortMode);
+      renderArrange();
+    });
+
+    document.getElementById('submitBtn').addEventListener('click', () => submitMyHand(null));
+    document.getElementById('claimSpecialBtn').addEventListener('click', () => {
+      const all13 = [...tray, ...lanes.front, ...lanes.mid, ...lanes.back];
+      const sp = detectSpecial(all13);
+      if (sp) submitMyHand(sp);
+    });
+
+    document.getElementById('newBtn').addEventListener('click', () => {
+      if (netMode === 'host') startDeal(true);
+      else startDeal(false);
+    });
+    document.getElementById('nextRoundBtn').addEventListener('click', () => {
+      if (netMode === 'host') startDeal(true);
+      else startDeal(false);
+    });
+    document.getElementById('ptPerWaterInput').addEventListener('change', (e) => {
+      ptPerWater = Math.max(1, Number(e.target.value) || 10);
+      e.target.value = ptPerWater;
+      if (netMode === 'host') syncStateToCloud();
+    });
+    document.getElementById('muteBtn').addEventListener('click', (e) => { muted = !muted; e.target.textContent = `音效：${muted ? '關' : '開'}`; });
+    document.getElementById('multiBtn').addEventListener('click', () => document.getElementById('lobbyPanel').classList.toggle('hidden'));
+    document.getElementById('closeLobbyBtn').addEventListener('click', () => document.getElementById('lobbyPanel').classList.add('hidden'));
+
+    // Multiplayer Lobby & Sync
+    function randomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let s = ''; for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+      return s;
+    }
+
+    function stopCloudListeners() {
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      if (sseSource) { sseSource.close(); sseSource = null; }
+    }
+
+    async function kickSeat(idx) {
+      if (netMode !== 'host' || idx <= 0 || idx >= seats.length) return;
+      const aiNames = ['房主', '電腦 阿明', '電腦 小華', '電腦 老王'];
+      seats[idx] = { isAI: true, name: aiNames[idx], token: '' };
+      if (phase === 'arrange' && dealtHands[idx] && dealtHands[idx].length === 13 && !submissions[idx]) {
+        const sp = detectSpecial(dealtHands[idx]);
+        submissions[idx] = sp
+          ? { front: dealtHands[idx].slice(0,3), mid: dealtHands[idx].slice(3,8), back: dealtHands[idx].slice(8,13), special: sp }
+          : { ...autoArrange(dealtHands[idx]), special: null };
+      }
+      renderSeatsLobby();
+      const hCnt = seats.filter(s => !s.isAI).length;
+      document.getElementById('startMultiBtn').textContent = `開始發牌（目前 ${hCnt} 位真人）`;
+      try {
+        await fetch(roomUrl(`/seats/${idx}`), {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(seats[idx])
+        });
+        if (phase === 'arrange' && submissions.every(Boolean)) computeShowdown();
+        else await syncStateToCloud();
+      } catch (e) {}
+    }
+
+    function renderSeatsLobby() {
+      const list = document.getElementById('seatList');
+      list.innerHTML = '';
+      seats.forEach((s, idx) => {
+        const div = document.createElement('div');
+        div.className = `rounded-lg p-2 border flex items-center justify-between gap-1 ${s.isAI ? 'bg-slate-800/50 border-slate-700 text-slate-400' : 'bg-emerald-900/50 border-emerald-500/50 text-emerald-200'}`;
+        const info = document.createElement('div');
+        info.className = 'min-w-0';
+        info.innerHTML = `<div class="font-bold">座位 ${idx + 1}</div><div class="truncate">${s.name}</div>`;
+        div.appendChild(info);
+        if (netMode === 'host' && idx > 0 && !s.isAI) {
+          const kickBtn = document.createElement('button');
+          kickBtn.className = 'shrink-0 px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold';
+          kickBtn.textContent = '踢除';
+          kickBtn.addEventListener('click', () => kickSeat(idx));
+          div.appendChild(kickBtn);
+        }
+        list.appendChild(div);
+      });
+    }
+
+    async function fetchRoomSnapshot() {
+      if (!roomCode) return;
+      try {
+        const res = await fetch(roomUrl());
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data) return;
+
+        if (netMode === 'host') {
+          if (data.seats) {
+            seats = data.seats;
+            renderSeatsLobby();
+            const hCnt = seats.filter(s => !s.isAI).length;
+            document.getElementById('startMultiBtn').textContent = `開始發牌（目前 ${hCnt} 位真人）`;
+          }
+          if (data.actions) {
+            for (const [aid, act] of Object.entries(data.actions)) {
+              if (processedActions.has(aid)) continue;
+              processedActions.add(aid);
+              fetch(roomUrl(`/actions/${aid}`), { method: 'DELETE' }).catch(() => {});
+              if (!act || act.type !== 'SUBMIT') continue;
+              if (act.roundId === roundId && phase === 'arrange' && act.seat >= 0 && act.seat < 4) {
+                submissions[act.seat] = act.payload;
+                if (submissions.every(Boolean)) computeShowdown();
+                else { syncStateToCloud(); render(); }
+              }
+            }
+          }
+        } else if (netMode === 'guest') {
+          if (data.seats) {
+            seats = data.seats;
+            if (seats[mySeat] && seats[mySeat].token !== myToken) {
+              stopCloudListeners();
+              netMode = 'solo'; roomCode = '';
+              document.getElementById('lobbyPanel').classList.remove('hidden');
+              document.getElementById('netStatus').textContent = '你已被房主移出房間。';
+              renderSeatsLobby();
+              return;
+            }
+            renderSeatsLobby();
+          }
+          if (data.state) {
+            const st = data.state;
+            seats = st.seats || seats;
+            scores = st.scores || [0,0,0,0];
+            ptPerWater = st.ptPerWater || 10;
+            document.getElementById('ptPerWaterInput').value = ptPerWater;
+            phase = st.phase || 'arrange';
+            roundId = st.roundId || 1;
+            dealtHands = st.dealtHands || dealtHands;
+
+            if (phase === 'showdown') {
+              submissions = st.submissions || submissions;
+              showdownResult = st.showdownResult;
+            } else {
+              const flags = st.submittedFlags || [false,false,false,false];
+              submissions = flags.map((f, i) => (i === mySeat && submissions[mySeat] && localRoundId === roundId) ? submissions[mySeat] : (f ? { ready: true } : null));
+              if (localRoundId !== roundId && dealtHands[mySeat] && dealtHands[mySeat].length === 13) {
+                initLocalArrange(dealtHands[mySeat], roundId);
+                submissions[mySeat] = null;
+              }
+            }
+            document.getElementById('lobbyPanel').classList.add('hidden');
+            render();
+          }
+        }
+      } catch (e) {}
+    }
+
+    function startCloudSync() {
+      stopCloudListeners();
+      try {
+        sseSource = new EventSource(roomUrl());
+        sseSource.addEventListener('put', () => fetchRoomSnapshot());
+        sseSource.addEventListener('patch', () => fetchRoomSnapshot());
+      } catch (e) {}
+      pollTimer = setInterval(fetchRoomSnapshot, 1500);
+    }
+
+    document.getElementById('hostBtn').addEventListener('click', async () => {
+      const code = randomCode();
+      const nick = document.getElementById('nickInput').value.trim() || '房主';
+      roomCode = code; netMode = 'host'; mySeat = 0; processedActions.clear();
+      scores = [0, 0, 0, 0];
+      seats = [
+        { isAI: false, name: nick, token: myToken },
+        { isAI: true, name: '電腦 阿明', token: '' },
+        { isAI: true, name: '電腦 小華', token: '' },
+        { isAI: true, name: '電腦 老王', token: '' }
+      ];
+      document.getElementById('netStatus').textContent = '正在建立雲端十三支房…';
+      try {
+        const res = await fetch(roomUrl(), {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ seats, createdAt: Date.now() })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        document.getElementById('roomCodeText').textContent = code;
+        document.getElementById('hostInfo').classList.remove('hidden');
+        document.getElementById('netStatus').textContent = '房間已開好！請等牌友入座後再按「開始發牌」。';
+        document.getElementById('startMultiBtn').textContent = '開始發牌（目前 1 位真人）';
+        document.getElementById('newBtn').textContent = '重新發牌';
+        renderSeatsLobby(); startCloudSync();
+      } catch (e) { document.getElementById('netStatus').textContent = '建立房間失敗，請檢查網路連線。'; }
+    });
+
+    document.getElementById('startMultiBtn').addEventListener('click', () => {
+      if (netMode === 'host') { startDeal(true); document.getElementById('lobbyPanel').classList.add('hidden'); }
+    });
+
+    document.getElementById('copyLinkBtn').addEventListener('click', () => {
+      const url = `${location.origin}${location.pathname}?room=${roomCode}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => { document.getElementById('netStatus').textContent = '已複製邀請連結！'; }).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        document.getElementById('netStatus').textContent = '已複製邀請連結！';
+      }
+    });
+
+    async function joinRoom(code) {
+      roomCode = code;
+      const nick = document.getElementById('nickInput').value.trim() || '牌友';
+      document.getElementById('netStatus').textContent = `正在連線至十三支房 ${code}…`;
+      try {
+        const res = await fetch(roomUrl());
+        const data = await res.json();
+        if (!data || !data.seats) { document.getElementById('netStatus').textContent = `找不到房間 ${code}。`; return; }
+        seats = data.seats;
+        let seatIdx = seats.findIndex(s => s.token === myToken);
+        if (seatIdx === -1) {
+          seatIdx = seats.findIndex((s, i) => i > 0 && s.isAI);
+          if (seatIdx === -1) { document.getElementById('netStatus').textContent = '牌桌已滿！'; return; }
+          seats[seatIdx] = { isAI: false, name: nick, token: myToken };
+          await fetch(roomUrl(`/seats/${seatIdx}`), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(seats[seatIdx]) });
+        }
+        netMode = seatIdx === 0 ? 'host' : 'guest';
+        mySeat = seatIdx;
+        document.getElementById('netStatus').textContent = `已入座（座位 ${mySeat + 1}），等待房主按「開始發牌」…`;
+        renderSeatsLobby(); startCloudSync(); fetchRoomSnapshot();
+      } catch (e) { document.getElementById('netStatus').textContent = '連線失敗，請稍後重試。'; }
+    }
+
+    document.getElementById('joinBtn').addEventListener('click', () => {
+      const code = document.getElementById('joinCodeInput').value.trim().toUpperCase();
+      if (code.length >= 4) joinRoom(code);
+    });
+
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && roomCode) fetchRoomSnapshot(); });
+
+    window.onload = () => {
+      try {
+        const savedNick = localStorage.getItem('twgame_player_nick');
+        if (savedNick) document.getElementById('nickInput').value = savedNick;
+      } catch (e) {}
+      document.getElementById('nickInput').addEventListener('input', (e) => {
+        try { localStorage.setItem('twgame_player_nick', e.target.value.trim()); } catch (err) {}
+      });
+      startDeal(false);
+      const r = new URLSearchParams(location.search).get('room');
+      if (r) {
+        const code = r.toUpperCase();
+        document.getElementById('lobbyPanel').classList.remove('hidden');
+        document.getElementById('joinCodeInput').value = code;
+        document.getElementById('netStatus').textContent = `已帶入房號 ${code}，請先輸入你的名字後按「加入」！`;
+        document.getElementById('nickInput').focus();
+      }
+    };
+  </script>
+</body>
+</html>
