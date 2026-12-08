@@ -3,173 +3,251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>網頁遊戲、量化評價模型與每週研究週報</title>
+  <title>研究週報、網頁遊戲與衍商評價平台</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     body { font-family: "Inter", "Noto Sans TC", system-ui, -apple-system, sans-serif; }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen">
-  <header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur">
-    <div class="max-w-5xl mx-auto px-6 py-8">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium mb-3">
-        GitHub Pages 靜態網頁合集（已去識別化）
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 bg-slate-900/75 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium mb-2">
+          GitHub Pages 靜態網頁合集（已去識別化）
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white cursor-pointer" onclick="navigateTo('home')">
+          研究週報、網頁遊戲與衍商評價平台
+        </h1>
       </div>
-      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">網頁遊戲、量化評價模型與每週研究週報</h1>
-      <p class="mt-2 text-slate-400 text-sm sm:text-base">
-        收錄 4 大每週市場研究週報專區（跨市場股市、外匯選擇權、美台利率市場 &amp; 大宗商品）、5 款純前端網頁遊戲，以及 4 套去識別化結構型商品評價／文件自動化工具。
-      </p>
+
+      <!-- 頂部三大區塊快速切換 -->
+      <nav class="flex items-center gap-2 text-xs sm:text-sm">
+        <button onclick="navigateTo('home')" id="nav-home" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-white font-medium transition">
+          首頁總覽
+        </button>
+        <button onclick="navigateTo('reports')" id="nav-reports" class="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-sky-500/50 transition">
+          研究報告
+        </button>
+        <button onclick="navigateTo('games')" id="nav-games" class="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-amber-500/50 transition">
+          網頁遊戲
+        </button>
+        <button onclick="navigateTo('derivatives')" id="nav-derivatives" class="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-emerald-500/50 transition">
+          衍商評價
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-6 py-10 space-y-12">
-    <section>
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-lg font-semibold text-slate-200 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-          每週跨市場投資決策週報專區（美日台股市 &amp; AI 專題）
-        </h2>
-        <a id="stocks-archive-link" href="weekly-stocks.html" class="text-xs sm:text-sm font-medium text-sky-400 hover:text-sky-300 transition">
-          進入完整專區（4 期）→
-        </a>
+  <main class="max-w-5xl w-full mx-auto px-6 py-10 flex-1">
+    <!-- ==================== 1. 首頁：三大主區塊 ==================== -->
+    <section id="view-home" class="space-y-8">
+      <div class="space-y-2">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">請選擇要進入的專區</h2>
+        <p class="text-sm text-slate-400">依照「研究報告」、「網頁遊戲」、「衍商評價」三大主軸分類，點選卡片即可進入對應子分類與完整清單。</p>
       </div>
-      <p class="text-xs text-rose-300/90 bg-rose-500/10 border border-rose-500/25 rounded-lg px-3 py-2 mb-4">⚠️ 警語：本專區所有報告資訊均為 AI 創造生成，AI 可能會出錯，內容僅供參考，不構成投資建議。</p>
-      <div id="stocks-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <a href="weekly-stocks.html#2026-12-07" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-sky-500/60 hover:bg-slate-900 transition">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-amber-500/15 text-amber-300 border-amber-500/30">2026/12/07・總經研判・AI 變現專題</span>
-            <span class="text-slate-500 group-hover:text-sky-400 text-xs transition shrink-0">閱讀 →</span>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- 入口一：研究報告 -->
+        <button onclick="navigateTo('reports')" class="group text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:border-sky-500/70 hover:shadow-lg hover:shadow-sky-500/10 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-2xl">📊</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">4 大分類週報</span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-sky-300 transition">研究報告</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+              整合跨市場股市與 AI 專題、外匯選擇權策略、美台公債／IRS 利率分析及大宗商品週報，自動同步最新期數。
+            </p>
           </div>
-          <h3 class="mt-2.5 text-base font-bold text-white leading-snug">美日台總經深度研判與 AI 變現危機專題</h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">美日台利率匯率與指數結構強弱排序，深度剖析 OpenAI 營收警訊、雲端巨頭現金流與 AI 產業鏈分化。</p>
-        </a>
-        <a href="weekly-stocks.html#2026-11-30" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-sky-500/60 hover:bg-slate-900 transition">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-sky-500/15 text-sky-300 border-sky-500/30">2026/11/30・總經研判・AI 現金流專題</span>
-            <span class="text-slate-500 group-hover:text-sky-400 text-xs transition shrink-0">閱讀 →</span>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+            <span>股市・外匯・利率・商品</span>
+            <span class="text-sky-400 font-semibold group-hover:translate-x-0.5 transition">進入分類 →</span>
           </div>
-          <h3 class="mt-2.5 text-base font-bold text-white leading-snug">美日台總經深度研判與 AI 巨頭現金流專題</h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">感恩節週三地股市強彈後之估值與利率檢視，全面剖析四大雲端巨頭自由現金流首度轉負的產業影響。</p>
-        </a>
-        <a href="weekly-stocks.html#2026-11-23" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-sky-500/60 hover:bg-slate-900 transition">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-rose-500/15 text-rose-300 border-rose-500/30">2026/11/23・偏空警報・風險指標</span>
-            <span class="text-slate-500 group-hover:text-sky-400 text-xs transition shrink-0">閱讀 →</span>
+        </button>
+
+        <!-- 入口二：網頁遊戲 -->
+        <button onclick="navigateTo('games')" class="group text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:border-amber-500/70 hover:shadow-lg hover:shadow-amber-500/10 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-2xl">🎮</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">5 款經典遊戲</span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition">網頁遊戲</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+              純前端開發，支援單機 AI 對戰與線上多人開房，收錄中國象棋、大老二、16 張麻將、環島大富翁與小瑪莉水果台。
+            </p>
           </div>
-          <h3 class="mt-2.5 text-base font-bold text-white leading-snug">全球 AI 殺盤與市場偏空警報！總經研判與止跌觀察指標</h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">VIX 飆升至 35.89、台股融資斷頭潮，整理美日台三地衝擊結構與四大止跌築底觀察指標。</p>
-        </a>
-        <a href="weekly-stocks.html#2026-11-16" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-sky-500/60 hover:bg-slate-900 transition">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">2026/11/16・高檔輪動・總經分析</span>
-            <span class="text-slate-500 group-hover:text-sky-400 text-xs transition shrink-0">閱讀 →</span>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+            <span>棋類・撲克麻將・街機</span>
+            <span class="text-amber-400 font-semibold group-hover:translate-x-0.5 transition">進入分類 →</span>
           </div>
-          <h3 class="mt-2.5 text-base font-bold text-white leading-snug">美日台總經市場分析與高檔結構輪動觀察</h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">三地股市終止連四黑強彈，解析美債殖利率重返 5.15%、板塊廣度擴散與 AI 硬體供應鏈輪動。</p>
-        </a>
+        </button>
+
+        <!-- 入口三：衍商評價 -->
+        <button onclick="navigateTo('derivatives')" class="group text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:border-emerald-500/70 hover:shadow-lg hover:shadow-emerald-500/10 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl">📈</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">4 套量化工具</span>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition">衍商評價</h3>
+            <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+              去識別化結構型商品量化模型與中台自動化系統，涵蓋股權 ELI/FCN、利率 Bermudan、TRS 雙邊 MTM 與說明書產生器。
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+            <span>股權・利率・TRS・文件</span>
+            <span class="text-emerald-400 font-semibold group-hover:translate-x-0.5 transition">進入分類 →</span>
+          </div>
+        </button>
       </div>
     </section>
 
-    <section>
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-lg font-semibold text-slate-200 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-violet-400"></span>
-          每週外匯與選擇權策略報告專區（匯市強弱勢 &amp; 1Y 策略）
-        </h2>
-        <a id="fx-archive-link" href="weekly-fx.html" class="text-xs sm:text-sm font-medium text-violet-400 hover:text-violet-300 transition">
-          進入完整專區（4 期）→
-        </a>
+    <!-- ==================== 2. 報告分類頁 ==================== -->
+    <section id="view-reports" class="hidden space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <button onclick="navigateTo('home')" class="text-xs font-medium text-sky-400 hover:text-sky-300 transition">← 返回三大主區</button>
+          <h2 class="mt-1.5 text-2xl font-bold text-white flex items-center gap-2.5">
+            <span>📊</span> 每週市場研究報告
+          </h2>
+        </div>
+        <!-- 子分類篩選 -->
+        <div class="flex flex-wrap gap-2 text-xs sm:text-sm" id="report-filters">
+          <button onclick="filterReports('all')" data-filter="all" class="px-3 py-1.5 rounded-full border border-sky-500/60 bg-sky-500/20 text-sky-200 font-medium transition">全部報告</button>
+          <button onclick="filterReports('stocks')" data-filter="stocks" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-sky-500/40 transition">跨市場股市</button>
+          <button onclick="filterReports('fx')" data-filter="fx" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-violet-500/40 transition">外匯選擇權</button>
+          <button onclick="filterReports('rates')" data-filter="rates" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-emerald-500/40 transition">美台利率市場</button>
+          <button onclick="filterReports('commodities')" data-filter="commodities" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-amber-500/40 transition">大宗商品</button>
+        </div>
       </div>
-      <p class="text-xs text-rose-300/90 bg-rose-500/10 border border-rose-500/25 rounded-lg px-3 py-2 mb-4">⚠️ 警語：本專區所有報告資訊均為 AI 創造生成，AI 可能會出錯，內容僅供參考，不構成投資建議。</p>
-      <div id="fx-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <a href="weekly-fx.html#2026-12-07" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-violet-500/60 hover:bg-slate-900 transition">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-violet-500/15 text-violet-300 border-violet-500/30">2026/12/07・超級央行週・動態調整</span>
-            <span class="text-slate-500 group-hover:text-violet-400 text-xs transition shrink-0">閱讀 →</span>
-          </div>
-          <h3 class="mt-2.5 text-base font-bold text-white leading-snug">超級央行週前強弱勢分析及依波動率動態調整之 1Y 選擇權策略</h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">USD/JPY 站上 160.80、USD/TWD 突破 33.07，依近 30 日 HV 動態校準五大幣別 Strike / EKI / AKO。</p>
-        </a>
-        <a href="weekly-fx.html#2026-11-30" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-violet-500/60 hover:bg-slate-900 transition">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-sky-500/15 text-sky-300 border-sky-500/30">2026/11/30・美國 PCE・澳日通膨</span>
-            <span class="text-slate-500 group-hover:text-violet-400 text-xs transition shrink-0">閱讀 →</span>
-          </div>
-          <h3 class="mt-2.5 text-base font-bold text-white leading-snug">美國 PCE 與澳日通膨後強弱勢分析及 1Y 選擇權策略</h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">美國核心 PCE 升至 3.3%、澳洲 CPI 躍升至 4.9%，結合 V-Lab GARCH 波動率調整五大幣別策略。</p>
-        </a>
-        <a href="weekly-fx.html#2026-11-23" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-violet-500/60 hover:bg-slate-900 transition">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-amber-500/15 text-amber-300 border-amber-500/30">2026/11/23・FOMC 鷹派・ZAR 飆波</span>
-            <span class="text-slate-500 group-hover:text-violet-400 text-xs transition shrink-0">閱讀 →</span>
-          </div>
-          <h3 class="mt-2.5 text-base font-bold text-white leading-snug">Fed 鷹派紀要與 SARB 決策後強弱勢分析及 1Y 選擇權策略</h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">SARB 4 比 3 按兵不動引爆 USD/ZAR 急漲 3.15%（1Y Vol 飆至 14.86%），動態拉寬 EKI 防線。</p>
-        </a>
-        <a href="weekly-fx.html#2026-11-09" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-violet-500/60 hover:bg-slate-900 transition">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">2026/11/09・美非農超預期・RBA 升息</span>
-            <span class="text-slate-500 group-hover:text-violet-400 text-xs transition shrink-0">閱讀 →</span>
-          </div>
-          <h3 class="mt-2.5 text-base font-bold text-white leading-snug">非農與 RBA 升息後強弱勢分析及依波動率動態調整之 1Y 選擇權策略</h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">美國 10 月非農大增 16.5 萬人、RBA 升息至 4.85%，AUD 與 ZAR 波動率跳升下之 1Y 選擇權佈局。</p>
-        </a>
+
+      <p class="text-xs text-rose-300/90 bg-rose-500/10 border border-rose-500/25 rounded-lg px-3.5 py-2.5">
+        ⚠️ 警語：本專區所有報告資訊均為 AI 創造生成，AI 可能會出錯，內容僅供參考，不構成投資建議。
+      </p>
+
+      <!-- 股市週報 -->
+      <div class="report-group space-y-4" data-category="stocks">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-semibold text-slate-200 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+            每週跨市場投資決策週報（美日台股市 &amp; AI 專題）
+          </h3>
+          <a id="stocks-archive-link" href="weekly-stocks.html" class="text-xs sm:text-sm font-medium text-sky-400 hover:text-sky-300 transition">進入完整專區（4 期）→</a>
+        </div>
+        <div id="stocks-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a href="weekly-stocks.html#2026-12-07" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-sky-500/60 hover:bg-slate-900 transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-amber-500/15 text-amber-300 border-amber-500/30">2026/12/07・總經研判・AI 變現專題</span>
+              <span class="text-slate-500 group-hover:text-sky-400 text-xs transition shrink-0">閱讀 →</span>
+            </div>
+            <h4 class="mt-2.5 text-base font-bold text-white leading-snug">美日台總經深度研判與 AI 變現危機專題</h4>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">美日台利率匯率與指數結構強弱排序，深度剖析 OpenAI 營收警訊、雲端巨頭現金流與 AI 產業鏈分化。</p>
+          </a>
+          <a href="weekly-stocks.html#2026-11-30" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-sky-500/60 hover:bg-slate-900 transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-sky-500/15 text-sky-300 border-sky-500/30">2026/11/30・總經研判・AI 現金流專題</span>
+              <span class="text-slate-500 group-hover:text-sky-400 text-xs transition shrink-0">閱讀 →</span>
+            </div>
+            <h4 class="mt-2.5 text-base font-bold text-white leading-snug">美日台總經深度研判與 AI 巨頭現金流專題</h4>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">感恩節週三地股市強彈後之估值與利率檢視，全面剖析四大雲端巨頭自由現金流首度轉負的產業影響。</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- 外匯週報 -->
+      <div class="report-group space-y-4" data-category="fx">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-semibold text-slate-200 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-violet-400"></span>
+            每週外匯與選擇權策略報告（匯市強弱勢 &amp; 1Y 策略）
+          </h3>
+          <a id="fx-archive-link" href="weekly-fx.html" class="text-xs sm:text-sm font-medium text-violet-400 hover:text-violet-300 transition">進入完整專區（4 期）→</a>
+        </div>
+        <div id="fx-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a href="weekly-fx.html#2026-12-07" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-violet-500/60 hover:bg-slate-900 transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-violet-500/15 text-violet-300 border-violet-500/30">2026/12/07・超級央行週・動態調整</span>
+              <span class="text-slate-500 group-hover:text-violet-400 text-xs transition shrink-0">閱讀 →</span>
+            </div>
+            <h4 class="mt-2.5 text-base font-bold text-white leading-snug">超級央行週前強弱勢分析及依波動率動態調整之 1Y 選擇權策略</h4>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">USD/JPY 站上 160.80、USD/TWD 突破 33.07，依近 30 日 HV 動態校準五大幣別 Strike / EKI / AKO。</p>
+          </a>
+          <a href="weekly-fx.html#2026-11-30" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-violet-500/60 hover:bg-slate-900 transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-sky-500/15 text-sky-300 border-sky-500/30">2026/11/30・美國 PCE・澳日通膨</span>
+              <span class="text-slate-500 group-hover:text-violet-400 text-xs transition shrink-0">閱讀 →</span>
+            </div>
+            <h4 class="mt-2.5 text-base font-bold text-white leading-snug">美國 PCE 與澳日通膨後強弱勢分析及 1Y 選擇權策略</h4>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">美國核心 PCE 升至 3.3%、澳洲 CPI 躍升至 4.9%，結合 V-Lab GARCH 波動率調整五大幣別策略。</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- 利率週報 -->
+      <div class="report-group space-y-4" data-category="rates">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-semibold text-slate-200 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            每週美台利率市場分析週報（美台公債 &amp; IRS 市場）
+          </h3>
+          <a id="rates-archive-link" href="weekly-rates.html" class="text-xs sm:text-sm font-medium text-emerald-400 hover:text-emerald-300 transition">進入完整專區（1 期）→</a>
+        </div>
+        <div id="rates-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a href="weekly-rates.html#2026-12-08" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-emerald-500/60 hover:bg-slate-900 transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">2026/12/08・FOMC 前夕・台美升息考驗</span>
+              <span class="text-slate-500 group-hover:text-emerald-400 text-xs transition shrink-0">閱讀 →</span>
+            </div>
+            <h4 class="mt-2.5 text-base font-bold text-white leading-snug">【每週美台利率市場分析週報】美債熊平、USD SOFR Swap 負利差與台債／TWD IRS 研判</h4>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">FOMC 12/9 升息機率逾 94% 使美債 2s10s 縮至 +21 bps、10Y SOFR Swap Spread 維持負利差；台債 10Y 報 1.90%，靜待 12/17 台灣央行升息考驗。</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- 大宗商品週報 -->
+      <div class="report-group space-y-4" data-category="commodities">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-semibold text-slate-200 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            每週大宗商品市場分析週報（黃金、原油 &amp; 工業金屬）
+          </h3>
+          <a id="commodities-archive-link" href="weekly-commodities.html" class="text-xs sm:text-sm font-medium text-amber-400 hover:text-amber-300 transition">進入完整專區（1 期）→</a>
+        </div>
+        <div id="commodities-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a href="weekly-commodities.html#2026-12-08" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-amber-500/60 hover:bg-slate-900 transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-amber-500/15 text-amber-300 border-amber-500/30">2026/12/08・FOMC 前夕・供需與地緣拉鋸</span>
+              <span class="text-slate-500 group-hover:text-amber-400 text-xs transition shrink-0">閱讀 →</span>
+            </div>
+            <h4 class="mt-2.5 text-base font-bold text-white leading-snug">【每週大宗商品市場分析報告】黃金 $3,800 拉鋸、Brent 跌破 $90 與銅價去槓桿研判</h4>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">央行購金撐起金價但 ETF 流出壓抑 $3,800 突破；沙國大砍亞洲油價貼水至 2003 年來最大使 Brent 跌破 $90；銅價單月修正 12% 後籌碼趨於乾淨。</p>
+          </a>
+        </div>
       </div>
     </section>
 
-    <section>
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-lg font-semibold text-slate-200 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          每週美台利率市場分析週報專區（美台公債 &amp; IRS 市場）
-        </h2>
-        <a id="rates-archive-link" href="weekly-rates.html" class="text-xs sm:text-sm font-medium text-emerald-400 hover:text-emerald-300 transition">
-          進入完整專區（1 期）→
-        </a>
+    <!-- ==================== 3. 遊戲分類頁 ==================== -->
+    <section id="view-games" class="hidden space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <button onclick="navigateTo('home')" class="text-xs font-medium text-amber-400 hover:text-amber-300 transition">← 返回三大主區</button>
+          <h2 class="mt-1.5 text-2xl font-bold text-white flex items-center gap-2.5">
+            <span>🎮</span> 經典網頁遊戲
+          </h2>
+        </div>
+        <!-- 遊戲分類篩選 -->
+        <div class="flex flex-wrap gap-2 text-xs sm:text-sm" id="game-filters">
+          <button onclick="filterGames('all')" data-filter="all" class="px-3 py-1.5 rounded-full border border-amber-500/60 bg-amber-500/20 text-amber-200 font-medium transition">全部遊戲</button>
+          <button onclick="filterGames('board')" data-filter="board" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-amber-500/40 transition">棋類／大富翁</button>
+          <button onclick="filterGames('card')" data-filter="card" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-emerald-500/40 transition">撲克／麻將</button>
+          <button onclick="filterGames('arcade')" data-filter="arcade" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-purple-500/40 transition">街機電玩</button>
+        </div>
       </div>
-      <p class="text-xs text-rose-300/90 bg-rose-500/10 border border-rose-500/25 rounded-lg px-3 py-2 mb-4">⚠️ 警語：本專區所有報告資訊均為 AI 創造生成，AI 可能會出錯，內容僅供參考，不構成投資建議。</p>
-      <div id="rates-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <a href="weekly-rates.html#2026-12-08" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-emerald-500/60 hover:bg-slate-900 transition">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">2026/12/08・FOMC 前夕・台美升息考驗</span>
-            <span class="text-slate-500 group-hover:text-emerald-400 text-xs transition shrink-0">閱讀 →</span>
-          </div>
-          <h3 class="mt-2.5 text-base font-bold text-white leading-snug">【每週美台利率市場分析週報】美債熊平、USD SOFR Swap 負利差與台債／TWD IRS 研判</h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">FOMC 12/9 升息機率逾 94% 使美債 2s10s 縮至 +21 bps、10Y SOFR Swap Spread 維持負利差；台債 10Y 報 1.90%，靜待 12/17 台灣央行升息考驗。</p>
-        </a>
-      </div>
-    </section>
 
-    <section>
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-lg font-semibold text-slate-200 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-          每週大宗商品市場分析週報專區（黃金、原油 &amp; 工業金屬）
-        </h2>
-        <a id="commodities-archive-link" href="weekly-commodities.html" class="text-xs sm:text-sm font-medium text-amber-400 hover:text-amber-300 transition">
-          進入完整專區（1 期）→
-        </a>
-      </div>
-      <p class="text-xs text-rose-300/90 bg-rose-500/10 border border-rose-500/25 rounded-lg px-3 py-2 mb-4">⚠️ 警語：本專區所有報告資訊均為 AI 創造生成，AI 可能會出錯，內容僅供參考，不構成投資建議。</p>
-      <div id="commodities-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <a href="weekly-commodities.html#2026-12-08" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-amber-500/60 hover:bg-slate-900 transition">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-amber-500/15 text-amber-300 border-amber-500/30">2026/12/08・FOMC 前夕・供需與地緣拉鋸</span>
-            <span class="text-slate-500 group-hover:text-amber-400 text-xs transition shrink-0">閱讀 →</span>
-          </div>
-          <h3 class="mt-2.5 text-base font-bold text-white leading-snug">【每週大宗商品市場分析報告】黃金 $3,800 拉鋸、Brent 跌破 $90 與銅價去槓桿研判</h3>
-          <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">央行購金撐起金價但 ETF 流出壓抑 $3,800 突破；沙國大砍亞洲油價貼水至 2003 年來最大使 Brent 跌破 $90；銅價單月修正 12% 後籌碼趨於乾淨。</p>
-        </a>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-        經典網頁遊戲
-      </h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <a href="chinese-chess.html" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-amber-500/60 hover:bg-slate-900 transition">
+        <a href="chinese-chess.html" data-category="board" class="game-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-amber-500/60 hover:bg-slate-900 transition">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Board Game / AI &amp; 線上對戰</span>
             <span class="text-slate-500 group-hover:text-amber-400 transition">開始 →</span>
@@ -180,7 +258,7 @@
           </p>
         </a>
 
-        <a href="big-two.html" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-amber-500/60 hover:bg-slate-900 transition">
+        <a href="big-two.html" data-category="card" class="game-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-emerald-500/60 hover:bg-slate-900 transition">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Poker / 多人連線</span>
             <span class="text-slate-500 group-hover:text-emerald-400 transition">開始 →</span>
@@ -191,7 +269,7 @@
           </p>
         </a>
 
-        <a href="mahjong-16.html" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-amber-500/60 hover:bg-slate-900 transition">
+        <a href="mahjong-16.html" data-category="card" class="game-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-rose-500/60 hover:bg-slate-900 transition">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">Mahjong / 多人連線</span>
             <span class="text-slate-500 group-hover:text-rose-400 transition">開始 →</span>
@@ -202,7 +280,7 @@
           </p>
         </a>
 
-        <a href="monopoly.html" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-amber-500/60 hover:bg-slate-900 transition">
+        <a href="monopoly.html" data-category="board" class="game-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-sky-500/60 hover:bg-slate-900 transition">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Board Game / 台灣環島</span>
             <span class="text-slate-500 group-hover:text-sky-400 transition">開始 →</span>
@@ -213,10 +291,10 @@
           </p>
         </a>
 
-        <a href="slot-machine.html" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-amber-500/60 hover:bg-slate-900 transition">
+        <a href="slot-machine.html" data-category="arcade" class="game-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-purple-500/60 hover:bg-slate-900 transition">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-purple-400">Arcade / 小瑪莉麻仔台</span>
-            <span class="text-slate-500 group-hover:text-amber-400 transition">開始 →</span>
+            <span class="text-slate-500 group-hover:text-purple-400 transition">開始 →</span>
           </div>
           <h3 class="mt-2 text-lg font-bold text-white">經典小瑪莉水果台</h3>
           <p class="mt-2 text-sm text-slate-400 leading-relaxed">
@@ -226,13 +304,27 @@
       </div>
     </section>
 
-    <section>
-      <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        結構型商品評價與避險模型
-      </h2>
+    <!-- ==================== 4. 衍商評價分類頁 ==================== -->
+    <section id="view-derivatives" class="hidden space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <button onclick="navigateTo('home')" class="text-xs font-medium text-emerald-400 hover:text-emerald-300 transition">← 返回三大主區</button>
+          <h2 class="mt-1.5 text-2xl font-bold text-white flex items-center gap-2.5">
+            <span>📈</span> 結構型商品評價與避險模型
+          </h2>
+        </div>
+        <!-- 衍商工具分類篩選 -->
+        <div class="flex flex-wrap gap-2 text-xs sm:text-sm" id="deriv-filters">
+          <button onclick="filterDerivs('all')" data-filter="all" class="px-3 py-1.5 rounded-full border border-emerald-500/60 bg-emerald-500/20 text-emerald-200 font-medium transition">全部工具</button>
+          <button onclick="filterDerivs('equity')" data-filter="equity" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-emerald-500/40 transition">股權評價</button>
+          <button onclick="filterDerivs('ir')" data-filter="ir" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-sky-500/40 transition">利率模型</button>
+          <button onclick="filterDerivs('trs')" data-filter="trs" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-amber-500/40 transition">TRS 雙邊 MTM</button>
+          <button onclick="filterDerivs('docs')" data-filter="docs" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-rose-500/40 transition">文件自動化</button>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <a href="fcn-eli-valuation.html" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-emerald-500/60 hover:bg-slate-900 transition">
+        <a href="fcn-eli-valuation.html" data-category="equity" class="deriv-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-emerald-500/60 hover:bg-slate-900 transition">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Equity / Monte Carlo</span>
             <span class="text-slate-500 group-hover:text-emerald-400 transition">開啟 →</span>
@@ -243,7 +335,7 @@
           </p>
         </a>
 
-        <a href="ir-valuation.html" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-emerald-500/60 hover:bg-slate-900 transition">
+        <a href="ir-valuation.html" data-category="ir" class="deriv-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-sky-500/60 hover:bg-slate-900 transition">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Interest Rate / Bermudan</span>
             <span class="text-slate-500 group-hover:text-sky-400 transition">開啟 →</span>
@@ -254,7 +346,7 @@
           </p>
         </a>
 
-        <a href="trs-bilateral-mtm.html" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-emerald-500/60 hover:bg-slate-900 transition">
+        <a href="trs-bilateral-mtm.html" data-category="trs" class="deriv-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-amber-500/60 hover:bg-slate-900 transition">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Fixed Income / TRS</span>
             <span class="text-slate-500 group-hover:text-amber-400 transition">開啟 →</span>
@@ -265,7 +357,7 @@
           </p>
         </a>
 
-        <a href="prospectus-generator.html" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-emerald-500/60 hover:bg-slate-900 transition">
+        <a href="prospectus-generator.html" data-category="docs" class="deriv-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-rose-500/60 hover:bg-slate-900 transition">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">Document Automation</span>
             <span class="text-slate-500 group-hover:text-rose-400 transition">開啟 →</span>
@@ -280,6 +372,60 @@
   </main>
 
   <script>
+    const VIEWS = ["home", "reports", "games", "derivatives"];
+
+    function navigateTo(view, updateHash = true) {
+      if (!VIEWS.includes(view)) view = "home";
+      VIEWS.forEach(v => {
+        const el = document.getElementById("view-" + v);
+        if (el) el.classList.toggle("hidden", v !== view);
+        const navBtn = document.getElementById("nav-" + v);
+        if (navBtn) {
+          if (v === view) {
+            navBtn.className = "px-3 py-1.5 rounded-lg border border-slate-600 bg-slate-800 text-white font-semibold transition";
+          } else {
+            navBtn.className = "px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white transition";
+          }
+        }
+      });
+      if (updateHash) {
+        const targetHash = view === "home" ? "" : "#" + view;
+        if (location.hash !== targetHash) {
+          history.pushState(null, "", targetHash || location.pathname);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function applyFilter(groupId, itemSelector, activeClasses, filter) {
+      document.querySelectorAll(`#${groupId} button`).forEach(btn => {
+        const isSelected = btn.dataset.filter === filter;
+        btn.className = isSelected
+          ? `px-3 py-1.5 rounded-full border font-medium transition ${activeClasses}`
+          : "px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:text-white transition";
+      });
+      document.querySelectorAll(itemSelector).forEach(el => {
+        el.classList.toggle("hidden", filter !== "all" && el.dataset.category !== filter);
+      });
+    }
+
+    function filterReports(cat) {
+      applyFilter("report-filters", ".report-group", "border-sky-500/60 bg-sky-500/20 text-sky-200", cat);
+    }
+    function filterGames(cat) {
+      applyFilter("game-filters", ".game-card", "border-amber-500/60 bg-amber-500/20 text-amber-200", cat);
+    }
+    function filterDerivs(cat) {
+      applyFilter("deriv-filters", ".deriv-card", "border-emerald-500/60 bg-emerald-500/20 text-emerald-200", cat);
+    }
+
+    function syncFromHash() {
+      const h = (location.hash || "").replace("#", "");
+      navigateTo(VIEWS.includes(h) ? h : "home", false);
+    }
+    window.addEventListener("hashchange", syncFromHash);
+    syncFromHash();
+
     (async function syncHomeWeeklyReports() {
       const esc = s => String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       function renderCards(gridId, linkId, pageHref, accentHover, items) {
@@ -295,7 +441,7 @@
               <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${esc(r.badge_class || 'bg-sky-500/15 text-sky-300 border-sky-500/30')}">${esc(r.date_label || r.id)}・${esc(r.badge || '每週週報')}</span>
               <span class="text-slate-500 text-xs transition shrink-0">閱讀 →</span>
             </div>
-            <h3 class="mt-2.5 text-base font-bold text-white leading-snug">${esc(r.title || '')}</h3>
+            <h4 class="mt-2.5 text-base font-bold text-white leading-snug">${esc(r.title || '')}</h4>
             <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">${esc(r.summary || '')}</p>
           </a>
         `).join("");
