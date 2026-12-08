@@ -2125,6 +2125,7 @@
       }
 
       const map = new Map();
+      const ohlc = new Map();
       // Fetch sequentially with slight delay or parallel per month
       const results = await Promise.all(
         monthParams.map(async (ym) => {
@@ -2139,14 +2140,20 @@
         if (json && json.stat === 'OK' && Array.isArray(json.data)) {
           for (const row of json.data) {
             const iso = rocDateToISO(row[0]);
+            const open = Number(String(row[3] || '').replace(/,/g, ''));
+            const high = Number(String(row[4] || '').replace(/,/g, ''));
+            const low = Number(String(row[5] || '').replace(/,/g, ''));
             const close = Number(String(row[6] || '').replace(/,/g, ''));
             if (iso && Number.isFinite(close) && close > 0) {
               map.set(iso, close);
+              if (Number.isFinite(open) && open > 0 && Number.isFinite(high) && high > 0 && Number.isFinite(low) && low > 0 && high >= low) {
+                ohlc.set(iso, { open, high, low, close });
+              }
             }
           }
         }
       }
-      return { source: 'TWSE \u8B49\u4EA4\u6240', prices: map };
+      return { source: 'TWSE \u8B49\u4EA4\u6240', prices: map, ohlc };
     }
 
     function isUSTicker(ticker) {
@@ -2180,15 +2187,22 @@
       if (!resp.ok) throw new Error(`FinMind HTTP ${resp.status}`);
       const json = await resp.json();
       const map = new Map();
+      const ohlc = new Map();
       if (json && json.status === 200 && Array.isArray(json.data)) {
         for (const row of json.data) {
+          const open = Number(row.open);
+          const high = Number(row.max ?? row.high);
+          const low = Number(row.min ?? row.low);
           const close = Number(row.close);
           if (row.date && Number.isFinite(close) && close > 0) {
             map.set(row.date, close);
+            if (Number.isFinite(open) && open > 0 && Number.isFinite(high) && high > 0 && Number.isFinite(low) && low > 0 && high >= low) {
+              ohlc.set(row.date, { open, high, low, close });
+            }
           }
         }
       }
-      return { source: 'FinMind (\u6AC3\u8CB7/\u53F0\u80A1\u88DC\u5145)', prices: map };
+      return { source: 'FinMind (\u6AC3\u8CB7/\u53F0\u80A1\u88DC\u5145)', prices: map, ohlc };
     }
 
     async function fetchStockHistory(ticker, monthsBack) {
@@ -2213,10 +2227,14 @@
           if (twseRes.prices.size >= 15) {
             // Filter to exact lookback window
             const filtered = new Map();
+            const filteredOhlc = new Map();
             for (const [d, p] of twseRes.prices.entries()) {
-              if (d >= startISO) filtered.set(d, p);
+              if (d >= startISO) {
+                filtered.set(d, p);
+                if (twseRes.ohlc && twseRes.ohlc.has(d)) filteredOhlc.set(d, twseRes.ohlc.get(d));
+              }
             }
-            if (filtered.size >= 15) return { source: twseRes.source, prices: filtered };
+            if (filtered.size >= 15) return { source: twseRes.source, prices: filtered, ohlc: filteredOhlc };
           }
         } catch (err) {
           // Fall through to FinMind
@@ -2286,12 +2304,45 @@
           return Math.sqrt(variance);
         });
 
+        const GK_COEF = 2 * Math.LN2 - 1;
+        const volNotes = [];
+        const isTWBasket = state.assets.every(a => !isUSTicker(a.ticker));
+
         for (let i = 0; i < n; i++) {
+          const isTW = !isUSTicker(state.assets[i].ticker);
+          const ohlcMap = histories[i].ohlc;
+          if (isTW && ohlcMap && ohlcMap.size >= 15) {
+            let gkSum = 0;
+            let gkCnt = 0;
+            for (const d of commonDates) {
+              const bar = ohlcMap.get(d);
+              if (bar && bar.open > 0 && bar.high > 0 && bar.low > 0 && bar.close > 0 && bar.high >= bar.low) {
+                const hl = Math.log(bar.high / bar.low);
+                const co = Math.log(bar.close / bar.open);
+                gkSum += 0.5 * hl * hl - GK_COEF * co * co;
+                gkCnt++;
+              }
+            }
+            if (gkCnt >= 15) {
+              const gkAnnPct = Math.sqrt(Math.max(0, gkSum / gkCnt) * 252) * 100;
+              const adjVolPct = gkAnnPct * 0.85; // Garman-Klass 扣除 15%
+              state.assets[i].vol = Number(adjVolPct.toFixed(2));
+              volNotes[i] = `Garman-Klass ${gkAnnPct.toFixed(2)}% → 扣15%後 ${state.assets[i].vol.toFixed(2)}%`;
+              continue;
+            }
+          }
           const hvPct = stds[i] * Math.sqrt(252) * 100;
-          state.assets[i].vol = Number(hvPct.toFixed(2));
+          if (isTW) {
+            const adjVolPct = hvPct * 0.85;
+            state.assets[i].vol = Number(adjVolPct.toFixed(2));
+            volNotes[i] = `HV ${hvPct.toFixed(2)}% → 扣15%後 ${state.assets[i].vol.toFixed(2)}%`;
+          } else {
+            state.assets[i].vol = Number(hvPct.toFixed(2));
+            volNotes[i] = `波動率 ${state.assets[i].vol.toFixed(2)}%`;
+          }
         }
 
-        // Compute Pearson correlation matrix
+        // Compute Pearson correlation matrix (台股相關係數 +0.15)
         const newCorr = Array.from({ length: n }, () => Array(n).fill(1.0));
         const mLen = logReturns[0].length;
         for (let i = 0; i < n; i++) {
@@ -2303,7 +2354,8 @@
             cov /= Math.max(1, mLen - 1);
             const denom = stds[i] * stds[j];
             let rho = denom > 0 ? cov / denom : 0;
-            rho = Math.max(-0.95, Math.min(0.99, Number(rho.toFixed(2))));
+            const addTwCorr = (!isUSTicker(state.assets[i].ticker) && !isUSTicker(state.assets[j].ticker)) ? 0.15 : 0;
+            rho = Math.max(-0.95, Math.min(0.99, Number((rho + addTwCorr).toFixed(2))));
             newCorr[i][j] = rho;
             newCorr[j][i] = rho;
           }
@@ -2316,8 +2368,8 @@
         const firstDate = commonDates[0];
         const lastDate = commonDates[commonDates.length - 1];
         const summaryLines = state.assets.map((a, idx) =>
-          `${extractStockCode(a.ticker)} (${histories[idx].source})\uFF1A\u6536\u76E4 ${histories[idx].prices.get(lastDate).toFixed(2)}\u3001\u6CE2\u52D5\u7387 ${a.vol.toFixed(2)}%`
-        ).join('<br/>');
+          `${extractStockCode(a.ticker)} (${histories[idx].source})\uFF1A\u6536\u76E4 ${histories[idx].prices.get(lastDate).toFixed(2)}\u3001${volNotes[idx]}`
+        ).join('<br/>') + (isTWBasket ? '<br/><span class="text-emerald-700 font-medium">※ 台股相關係數矩陣已於歷史值基礎上 +0.15（上限 0.99）套用計算</span>' : '');
 
         statusEl.className = 'text-[11px] text-emerald-900 bg-white rounded p-2.5 border border-emerald-300 space-y-1';
         statusEl.innerHTML = `<div class="font-semibold">\u5DF2\u66F4\u65B0 (${firstDate} ~ ${lastDate}\uFF0C\u5171 ${commonDates.length} \u500B\u4EA4\u6613\u65E5)\uFF1A</div><div>${summaryLines}</div>`;
