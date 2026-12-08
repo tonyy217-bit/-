@@ -13,8 +13,15 @@
   <header class="border-b border-slate-800 bg-slate-900/75 backdrop-blur sticky top-0 z-20">
     <div class="max-w-5xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium mb-2">
-          GitHub Pages 靜態網頁合集（已去識別化）
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
+            GitHub Pages 靜態網頁合集（已去識別化）
+          </div>
+          <div id="visitorBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs font-medium">
+            <span>👁️ 總瀏覽：<strong id="totalViewsNum" class="font-mono text-white">--</strong> 人次</span>
+            <span class="opacity-40">|</span>
+            <span>今日：<strong id="todayViewsNum" class="font-mono text-amber-300">--</strong></span>
+          </div>
         </div>
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white cursor-pointer" onclick="navigateTo('home')">
           研究週報、網頁遊戲與衍商評價平台
@@ -466,6 +473,43 @@
         if (data.fx) renderCards("fx-cards-grid", "fx-archive-link", "weekly-fx.html", "border-violet-500/60", Object.values(data.fx));
         if (data.rates) renderCards("rates-cards-grid", "rates-archive-link", "weekly-rates.html", "border-emerald-500/60", Object.values(data.rates));
         if (data.commodities) renderCards("commodities-cards-grid", "commodities-archive-link", "weekly-commodities.html", "border-amber-500/60", Object.values(data.commodities));
+      } catch (_) {}
+    })();
+  </script>
+
+  <script>
+    (async function trackSiteViews() {
+      const STATS_BASE = "https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app/site_stats";
+      const now = new Date();
+      const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const sessionKey = "site_visit_counted_" + todayKey;
+      const totalEl = document.getElementById("totalViewsNum");
+      const todayEl = document.getElementById("todayViewsNum");
+
+      try {
+        let alreadyCounted = false;
+        try { alreadyCounted = !!sessionStorage.getItem(sessionKey); } catch (_) {}
+
+        if (!alreadyCounted) {
+          const patchPayload = {
+            total_views: { ".sv": { increment: 1 } }
+          };
+          patchPayload["daily_" + todayKey] = { ".sv": { increment: 1 } };
+          await fetch(STATS_BASE + ".json", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(patchPayload)
+          });
+          try { sessionStorage.setItem(sessionKey, "1"); } catch (_) {}
+        }
+
+        const res = await fetch(STATS_BASE + ".json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = (await res.json()) || {};
+        const total = Number(data.total_views || 0);
+        const today = Number(data["daily_" + todayKey] || 0);
+        if (totalEl) totalEl.textContent = total.toLocaleString();
+        if (todayEl) todayEl.textContent = today.toLocaleString();
       } catch (_) {}
     })();
   </script>

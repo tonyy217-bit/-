@@ -174,7 +174,13 @@
     ];
 
     const TOKEN_COLORS = ['bg-amber-400 text-slate-950', 'bg-rose-500 text-white', 'bg-sky-400 text-slate-950', 'bg-emerald-400 text-slate-950'];
-    const DEFAULT_AI_NAMES = ['你', '電腦 紅', '電腦 藍', '電腦 綠'];
+        const AVATAR_SVGS = [
+      `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#1e293b"/><circle cx="32" cy="58" r="20" fill="#f59e0b"/><circle cx="32" cy="30" r="15" fill="#fde68a"/><path d="M17 26 C18 12 46 12 47 26 C43 20 21 20 17 26 Z" fill="#0f172a"/><rect x="20" y="25" width="10" height="6" rx="2" fill="#020617"/><rect x="34" y="25" width="10" height="6" rx="2" fill="#020617"/><line x1="30" y1="28" x2="34" y2="28" stroke="#020617" stroke-width="2"/><path d="M27 37 Q32 41 37 37" stroke="#92400e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#0f172a"/><circle cx="15" cy="20" r="7" fill="#7c2d12"/><circle cx="49" cy="20" r="7" fill="#7c2d12"/><circle cx="32" cy="58" r="20" fill="#38bdf8"/><circle cx="32" cy="31" r="15" fill="#fed7aa"/><path d="M17 28 C18 14 46 14 47 28 C42 22 22 22 17 28 Z" fill="#7c2d12"/><circle cx="26" cy="30" r="2.2" fill="#1e293b"/><circle cx="38" cy="30" r="2.2" fill="#1e293b"/><circle cx="22" cy="34" r="2.5" fill="#fb7185" opacity="0.55"/><circle cx="42" cy="34" r="2.5" fill="#fb7185" opacity="0.55"/><path d="M27 37 Q32 42 37 37" stroke="#be123c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#064e3b"/><circle cx="32" cy="58" r="20" fill="#10b981"/><circle cx="32" cy="31" r="15" fill="#fde68a"/><path d="M17 27 C17 13 47 13 47 27 L45 23 L19 23 Z" fill="#334155"/><circle cx="26" cy="30" r="4.5" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="38" cy="30" r="4.5" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="30.5" y1="30" x2="33.5" y2="30" stroke="#1e293b" stroke-width="2"/><circle cx="26" cy="30" r="1.6" fill="#0f172a"/><circle cx="38" cy="30" r="1.6" fill="#0f172a"/><path d="M28 38 Q32 41 36 38" stroke="#78350f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#3b0764"/><circle cx="32" cy="58" r="20" fill="#f43f5e"/><circle cx="32" cy="32" r="15" fill="#fdba74"/><path d="M16 25 Q32 13 48 25 Z" fill="#dc2626"/><rect x="16" y="23" width="32" height="4" rx="2" fill="#facc15"/><circle cx="26" cy="31" r="2.1" fill="#1e293b"/><circle cx="38" cy="31" r="2.1" fill="#1e293b"/><path d="M23 38 Q27 34 32 37 Q37 34 41 38 Q37 41 32 39 Q27 41 23 38 Z" fill="#451a03"/></svg>`
+    ];
+    const DEFAULT_AI_NAMES = ['你', '阿明', '小華', '老王'];
 
     let players = [];
     let owners = {};
@@ -199,9 +205,9 @@
     let processedActions = new Set();
     let seats = [
       { isAI: false, name: '房主', token: '' },
-      { isAI: true, name: '電腦 紅', token: '' },
-      { isAI: true, name: '電腦 藍', token: '' },
-      { isAI: true, name: '電腦 綠', token: '' }
+      { isAI: true, name: '阿明', token: '' },
+      { isAI: true, name: '小華', token: '' },
+      { isAI: true, name: '老王', token: '' }
     ];
 
     try {
@@ -610,7 +616,7 @@
 
     async function kickSeat(idx) {
       if (netMode !== 'host' || idx <= 0 || idx >= seats.length) return;
-      const aiNames = ['你', '電腦 紅', '電腦 藍', '電腦 綠'];
+      const aiNames = ['你', '阿明', '小華', '老王'];
       seats[idx] = { isAI: true, name: aiNames[idx] || ('電腦 ' + (idx + 1)), token: '' };
       if (typeof players !== 'undefined' && players[idx]) {
         players[idx].isAI = true;
@@ -730,8 +736,9 @@
         const meTag = p.id === mySeat ? ' (你)' : '';
         card.innerHTML = `
           <div class="flex items-center justify-between">
-            <span class="font-bold text-xs sm:text-sm flex items-center gap-1.5">
-              <span class="w-3 h-3 rounded-full inline-block ${TOKEN_COLORS[p.id]}"></span>${p.name}${meTag}
+            <span class="font-bold text-xs sm:text-sm flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full overflow-hidden ring-2 ${['ring-amber-400','ring-rose-500','ring-sky-400','ring-emerald-400'][p.id]} bg-slate-900 shrink-0 inline-block">${AVATAR_SVGS[p.id % 4]}</span>
+              <span class="w-2.5 h-2.5 rounded-full inline-block ${TOKEN_COLORS[p.id]}"></span>${p.name}${meTag}
             </span>
             <span class="text-xs font-mono font-bold text-emerald-300">${p.bankrupt ? '已破產' : '$' + p.cash.toLocaleString()}</span>
           </div>
@@ -856,9 +863,9 @@
       processedActions.clear();
       seats = [
         { isAI: false, name: nick, token: myToken },
-        { isAI: true, name: '電腦 紅', token: '' },
-        { isAI: true, name: '電腦 藍', token: '' },
-        { isAI: true, name: '電腦 綠', token: '' }
+        { isAI: true, name: '阿明', token: '' },
+        { isAI: true, name: '小華', token: '' },
+        { isAI: true, name: '老王', token: '' }
       ];
       document.getElementById('netStatus').textContent = '正在建立雲端房間…';
       try {

@@ -67,6 +67,22 @@
   </section>
 
   <main class="w-full max-w-2xl flex flex-col items-center">
+    <div class="w-full max-w-[520px] grid grid-cols-2 gap-2.5 mb-2.5">
+      <div id="redCard" class="rounded-xl bg-stone-800/80 border border-rose-500/40 px-3 py-2 flex items-center gap-2.5">
+        <div id="redAvatar" class="w-9 h-9 rounded-full overflow-hidden ring-2 ring-rose-400 bg-stone-950 shrink-0"></div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold text-rose-400">紅方（先手）</div>
+          <div id="redNameLabel" class="text-xs sm:text-sm font-bold text-white truncate">紅方</div>
+        </div>
+      </div>
+      <div id="blackCard" class="rounded-xl bg-stone-800/80 border border-stone-700 px-3 py-2 flex items-center gap-2.5">
+        <div id="blackAvatar" class="w-9 h-9 rounded-full overflow-hidden ring-2 ring-amber-400 bg-stone-950 shrink-0"></div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold text-amber-300">黑方（後手）</div>
+          <div id="blackNameLabel" class="text-xs sm:text-sm font-bold text-white truncate">棋聖老王 (AI)</div>
+        </div>
+      </div>
+    </div>
     <div id="boardWrap" class="w-full max-w-[520px] bg-amber-950/60 p-2 sm:p-3 rounded-2xl border border-amber-800/60 shadow-2xl">
       <canvas id="boardCanvas" class="w-full block rounded-xl cursor-pointer"></canvas>
     </div>
@@ -147,7 +163,33 @@
 
     // Cloud Multiplayer
     let onlineSide = 0; // 0 = offline, RED = host, BLACK = guest
-    let redName = '紅方', blackName = '黑方';
+    let redName = '紅方', blackName = '棋聖老王 (AI)';
+    const CHESS_AVATARS = [
+      `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#450a0a"/><circle cx="32" cy="58" r="20" fill="#dc2626"/><circle cx="32" cy="30" r="15" fill="#fde68a"/><path d="M17 26 C18 12 46 12 47 26 C43 20 21 20 17 26 Z" fill="#0f172a"/><rect x="20" y="25" width="10" height="6" rx="2" fill="#020617"/><rect x="34" y="25" width="10" height="6" rx="2" fill="#020617"/><line x1="30" y1="28" x2="34" y2="28" stroke="#020617" stroke-width="2"/><path d="M27 37 Q32 41 37 37" stroke="#92400e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#1c1917"/><circle cx="32" cy="58" r="20" fill="#44403c"/><circle cx="32" cy="32" r="15" fill="#fdba74"/><path d="M16 25 Q32 13 48 25 Z" fill="#0f172a"/><rect x="16" y="23" width="32" height="4" rx="2" fill="#f59e0b"/><circle cx="26" cy="31" r="2.1" fill="#1e293b"/><circle cx="38" cy="31" r="2.1" fill="#1e293b"/><path d="M23 38 Q27 34 32 37 Q37 34 41 38 Q37 41 32 39 Q27 41 23 38 Z" fill="#292524"/></svg>`
+    ];
+    function updateChessPlayerBar() {
+      const rAv = document.getElementById('redAvatar');
+      const bAv = document.getElementById('blackAvatar');
+      if (rAv && !rAv.innerHTML) rAv.innerHTML = CHESS_AVATARS[0];
+      if (bAv && !bAv.innerHTML) bAv.innerHTML = CHESS_AVATARS[1];
+      const nick = (document.getElementById('nickInput') && document.getElementById('nickInput').value.trim()) || '';
+      const modeVal = document.getElementById('modeSelect') ? document.getElementById('modeSelect').value : 'ai';
+      const rDisp = (netMode !== 'offline') ? redName : (nick || '紅方');
+      const bDisp = (netMode !== 'offline') ? blackName : (modeVal === 'ai' ? '棋聖老王 (AI)' : '黑方');
+      const rLbl = document.getElementById('redNameLabel');
+      const bLbl = document.getElementById('blackNameLabel');
+      if (rLbl) rLbl.textContent = rDisp;
+      if (bLbl) bLbl.textContent = bDisp;
+      const rc = document.getElementById('redCard');
+      const bc = document.getElementById('blackCard');
+      if (rc && bc) {
+        rc.classList.toggle('ring-2', turn === RED && !gameOver);
+        rc.classList.toggle('ring-rose-400', turn === RED && !gameOver);
+        bc.classList.toggle('ring-2', turn === BLACK && !gameOver);
+        bc.classList.toggle('ring-amber-400', turn === BLACK && !gameOver);
+      }
+    }
     let roomCode = '';
     let myToken = '';
     let pollTimer = null;
@@ -495,6 +537,7 @@
     }
 
     function updateStatus(inChk = false) {
+      updateChessPlayerBar();
       if (gameOver) { statusText.textContent = '對局結束'; return; }
       const who = turn === RED ? '紅方' : '黑方';
       const chk = inChk ? '（將軍！）' : '';
@@ -739,6 +782,7 @@
         if (savedNick) document.getElementById('nickInput').value = savedNick;
       } catch (e) {}
       document.getElementById('nickInput').addEventListener('input', (e) => {
+        updateChessPlayerBar();
         try { localStorage.setItem('twgame_player_nick', e.target.value.trim()); } catch (err) {}
       });
       const r = new URLSearchParams(location.search).get('room');

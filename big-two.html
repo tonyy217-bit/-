@@ -73,19 +73,19 @@
   <main class="w-full max-w-4xl flex-1 flex flex-col justify-between gap-4">
     <div class="grid grid-cols-3 gap-2 sm:gap-4 text-center">
       <div id="opp1" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2.5">
-        <div id="opp1Name" class="text-xs text-emerald-300">電腦 西家</div>
+        <div class="flex items-center justify-center gap-1.5"><span id="opp1Avatar" class="w-7 h-7 rounded-full overflow-hidden ring-2 ring-emerald-600 bg-slate-900 shrink-0 inline-block"></span><span id="opp1Name" class="text-xs text-emerald-300 font-bold truncate">阿明</span></div>
         <div id="opp1Count" class="text-lg font-bold text-white mt-0.5">13 張</div>
         <div id="opp1Score" class="text-xs font-mono text-emerald-300">分數：0</div>
         <div id="opp1Action" class="text-xs text-amber-300 h-4 mt-0.5 truncate"></div>
       </div>
       <div id="opp2" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2.5">
-        <div id="opp2Name" class="text-xs text-emerald-300">電腦 北家</div>
+        <div class="flex items-center justify-center gap-1.5"><span id="opp2Avatar" class="w-7 h-7 rounded-full overflow-hidden ring-2 ring-emerald-600 bg-slate-900 shrink-0 inline-block"></span><span id="opp2Name" class="text-xs text-emerald-300 font-bold truncate">小華</span></div>
         <div id="opp2Count" class="text-lg font-bold text-white mt-0.5">13 張</div>
         <div id="opp2Score" class="text-xs font-mono text-emerald-300">分數：0</div>
         <div id="opp2Action" class="text-xs text-amber-300 h-4 mt-0.5 truncate"></div>
       </div>
       <div id="opp3" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2.5">
-        <div id="opp3Name" class="text-xs text-emerald-300">電腦 東家</div>
+        <div class="flex items-center justify-center gap-1.5"><span id="opp3Avatar" class="w-7 h-7 rounded-full overflow-hidden ring-2 ring-emerald-600 bg-slate-900 shrink-0 inline-block"></span><span id="opp3Name" class="text-xs text-emerald-300 font-bold truncate">老王</span></div>
         <div id="opp3Count" class="text-lg font-bold text-white mt-0.5">13 張</div>
         <div id="opp3Score" class="text-xs font-mono text-emerald-300">分數：0</div>
         <div id="opp3Action" class="text-xs text-amber-300 h-4 mt-0.5 truncate"></div>
@@ -100,7 +100,7 @@
 
     <section class="rounded-2xl bg-emerald-900/60 border border-emerald-800 p-3 sm:p-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div class="flex items-center gap-2"><span id="playerTurnBadge" class="text-xs sm:text-sm font-semibold text-amber-300">你的手牌</span><span id="myScoreBadge" class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700 text-xs font-mono text-amber-300">分數：0</span></div>
+        <div class="flex items-center gap-2"><span id="myAvatar" class="w-7 h-7 rounded-full overflow-hidden ring-2 ring-amber-400 bg-slate-900 shrink-0 inline-block align-middle mr-1.5"></span><span id="playerTurnBadge" class="text-xs sm:text-sm font-semibold text-amber-300">你的手牌</span><span id="myScoreBadge" class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700 text-xs font-mono text-amber-300">分數：0</span></div>
         <div class="flex flex-wrap gap-2">
           <button id="hintBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-medium">提示</button>
           <button id="clearBtn" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm">重選</button>
@@ -114,6 +114,12 @@
 
   <script>
     const DB_URL = 'https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const AVATAR_SVGS = [
+      `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#1e293b"/><circle cx="32" cy="58" r="20" fill="#f59e0b"/><circle cx="32" cy="30" r="15" fill="#fde68a"/><path d="M17 26 C18 12 46 12 47 26 C43 20 21 20 17 26 Z" fill="#0f172a"/><rect x="20" y="25" width="10" height="6" rx="2" fill="#020617"/><rect x="34" y="25" width="10" height="6" rx="2" fill="#020617"/><line x1="30" y1="28" x2="34" y2="28" stroke="#020617" stroke-width="2"/><path d="M27 37 Q32 41 37 37" stroke="#92400e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#0f172a"/><circle cx="15" cy="20" r="7" fill="#7c2d12"/><circle cx="49" cy="20" r="7" fill="#7c2d12"/><circle cx="32" cy="58" r="20" fill="#38bdf8"/><circle cx="32" cy="31" r="15" fill="#fed7aa"/><path d="M17 28 C18 14 46 14 47 28 C42 22 22 22 17 28 Z" fill="#7c2d12"/><circle cx="26" cy="30" r="2.2" fill="#1e293b"/><circle cx="38" cy="30" r="2.2" fill="#1e293b"/><circle cx="22" cy="34" r="2.5" fill="#fb7185" opacity="0.55"/><circle cx="42" cy="34" r="2.5" fill="#fb7185" opacity="0.55"/><path d="M27 37 Q32 42 37 37" stroke="#be123c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#064e3b"/><circle cx="32" cy="58" r="20" fill="#10b981"/><circle cx="32" cy="31" r="15" fill="#fde68a"/><path d="M17 27 C17 13 47 13 47 27 L45 23 L19 23 Z" fill="#334155"/><circle cx="26" cy="30" r="4.5" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="38" cy="30" r="4.5" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="30.5" y1="30" x2="33.5" y2="30" stroke="#1e293b" stroke-width="2"/><circle cx="26" cy="30" r="1.6" fill="#0f172a"/><circle cx="38" cy="30" r="1.6" fill="#0f172a"/><path d="M28 38 Q32 41 36 38" stroke="#78350f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#3b0764"/><circle cx="32" cy="58" r="20" fill="#f43f5e"/><circle cx="32" cy="32" r="15" fill="#fdba74"/><path d="M16 25 Q32 13 48 25 Z" fill="#dc2626"/><rect x="16" y="23" width="32" height="4" rx="2" fill="#facc15"/><circle cx="26" cy="31" r="2.1" fill="#1e293b"/><circle cx="38" cy="31" r="2.1" fill="#1e293b"/><path d="M23 38 Q27 34 32 37 Q37 34 41 38 Q37 41 32 39 Q27 41 23 38 Z" fill="#451a03"/></svg>`
+    ];
     const RANKS = ['3','4','5','6','7','8','9','10','J','Q','K','A','2'];
     const SUITS = ['♣','♦','♥','♠'];
 
@@ -143,9 +149,9 @@
     let guestCounts = [13, 13, 13, 13];
     let seats = [
       { isAI: false, name: (document.getElementById('nickInput') && document.getElementById('nickInput').value.trim()) || '你', token: '' },
-      { isAI: true, name: '電腦 西家', token: '' },
-      { isAI: true, name: '電腦 北家', token: '' },
-      { isAI: true, name: '電腦 東家', token: '' }
+      { isAI: true, name: '阿明', token: '' },
+      { isAI: true, name: '小華', token: '' },
+      { isAI: true, name: '老王', token: '' }
     ];
     let seatActions = ['', '', '', ''];
 
@@ -325,9 +331,9 @@
         mySeat = 0;
         seats = [
           { isAI: false, name: (document.getElementById('nickInput') && document.getElementById('nickInput').value.trim()) || '你', token: myToken },
-          { isAI: true, name: '電腦 西家', token: '' },
-          { isAI: true, name: '電腦 北家', token: '' },
-          { isAI: true, name: '電腦 東家', token: '' }
+          { isAI: true, name: '阿明', token: '' },
+          { isAI: true, name: '小華', token: '' },
+          { isAI: true, name: '老王', token: '' }
         ];
       }
       const deck = makeDeck();
@@ -545,7 +551,7 @@
 
     async function kickSeat(idx) {
       if (netMode !== 'host' || idx <= 0 || idx >= seats.length) return;
-      const aiNames = ['你', '電腦 西家', '電腦 北家', '電腦 東家'];
+      const aiNames = ['你', '阿明', '小華', '老王'];
       seats[idx] = { isAI: true, name: aiNames[idx] || ('電腦 ' + (idx + 1)), token: '' };
       if (typeof players !== 'undefined' && players[idx]) {
         players[idx].isAI = true;
@@ -593,6 +599,7 @@
       for (let offset = 1; offset <= 3; offset++) {
         const sIdx = (mySeat + offset) % 4;
         document.getElementById(`opp${offset}Name`).textContent = seats[sIdx].name;
+        const avEl = document.getElementById(`opp${offset}Avatar`); if (avEl) avEl.innerHTML = AVATAR_SVGS[sIdx % 4];
         const cnt = netMode === 'guest' ? guestCounts[sIdx] : hands[sIdx].length;
         document.getElementById(`opp${offset}Count`).textContent = `${cnt} 張`;
         const scVal = scores[sIdx] || 0;
@@ -628,6 +635,7 @@
       myHand.forEach(c => handDiv.appendChild(renderCardEl(c, myTurn)));
 
       const mySc = scores[mySeat] || 0;
+      const myAv = document.getElementById('myAvatar'); if (myAv) myAv.innerHTML = AVATAR_SVGS[mySeat % 4];
       document.getElementById('myScoreBadge').textContent = `分數：${mySc >= 0 ? '+' + mySc : mySc}`;
       document.getElementById('playerTurnBadge').textContent = myTurn ? `輪到你出牌（${seats[mySeat].name}）` : (gameOver ? '本局結束' : `等待 ${seats[currentTurn].name} 出牌…`);
       document.getElementById('playBtn').disabled = !myTurn;
@@ -807,9 +815,9 @@
       processedActions.clear();
       seats = [
         { isAI: false, name: nick, token: myToken },
-        { isAI: true, name: '電腦 西家', token: '' },
-        { isAI: true, name: '電腦 北家', token: '' },
-        { isAI: true, name: '電腦 東家', token: '' }
+        { isAI: true, name: '阿明', token: '' },
+        { isAI: true, name: '小華', token: '' },
+        { isAI: true, name: '老王', token: '' }
       ];
       document.getElementById('netStatus').textContent = '正在建立雲端房間…';
       try {
