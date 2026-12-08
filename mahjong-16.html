@@ -13,9 +13,12 @@
 </head>
 <body class="bg-emerald-950 text-slate-100 min-h-screen flex flex-col items-center py-4 px-2 sm:px-3">
   <header class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-2 mb-3">
-    <div>
+    <div class="flex items-center gap-2.5">
+      <a href="index.html" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-emerald-100 text-xs font-medium shrink-0">← 回主頁</a>
+      <div>
       <h1 class="text-xl sm:text-2xl font-bold text-amber-300">台灣 16 張麻將</h1>
       <p id="statusMsg" class="text-xs sm:text-sm text-emerald-200">準備開局</p>
+      </div>
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <span id="wallCount" class="px-2.5 py-1 rounded-lg bg-emerald-900 border border-emerald-700 text-xs">剩餘牌牆：0</span>
@@ -128,6 +131,8 @@
     let turn = 0;
     let lastDiscard = null;
     let pendingClaim = null;
+    let afterKong = false;
+    let kongCount = 0;
     let gameOver = false;
     let resultMessage = '';
     let scores = [0, 0, 0, 0];
@@ -223,6 +228,25 @@
             <path d="M14 27 Q20 24 25 29" stroke="#fef08a" stroke-width="2" fill="none"/>
           </svg>`;
         }
+        if (n === 8) {
+          // Authentic 8-Bamboo: M-shape on top + W-shape on bottom (8 green bamboo sticks)
+          const bLine = (x1, y1, x2, y2, col = '#15803d') => {
+            const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+            const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+            const nx = (-dy / len) * 2.1, ny = (dx / len) * 2.1;
+            return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="3.6" stroke-linecap="round"/><line x1="${mx-nx}" y1="${my-ny}" x2="${mx+nx}" y2="${my+ny}" stroke="#fef9c3" stroke-width="1.2"/>`;
+          };
+          return `<svg viewBox="0 0 40 56" class="w-full h-full">
+            ${bLine(8, 8, 8, 24)}
+            ${bLine(10, 9, 19, 23)}
+            ${bLine(30, 9, 21, 23)}
+            ${bLine(32, 8, 32, 24)}
+            ${bLine(8, 32, 8, 48)}
+            ${bLine(10, 47, 19, 33)}
+            ${bLine(30, 47, 21, 33)}
+            ${bLine(32, 32, 32, 48)}
+          </svg>`;
+        }
         const stick = (x, y, h, col) => `<rect x="${x-2}" y="${y}" width="4" height="${h}" rx="1.8" fill="${col}"/><line x1="${x-2.4}" y1="${y+h/2}" x2="${x+2.4}" y2="${y+h/2}" stroke="#fef9c3" stroke-width="1.2"/>`;
         const rows = {
           2: [[20,10,16,'#15803d'],[20,30,16,'#15803d']],
@@ -231,7 +255,6 @@
           5: [[11,10,15,'#15803d'],[29,10,15,'#1d4ed8'],[20,20,16,'#dc2626'],[11,31,15,'#1d4ed8'],[29,31,15,'#15803d']],
           6: [[11,10,16,'#15803d'],[20,10,16,'#15803d'],[29,10,16,'#15803d'],[11,30,16,'#15803d'],[20,30,16,'#15803d'],[29,30,16,'#15803d']],
           7: [[20,6,12,'#dc2626'],[11,21,13,'#15803d'],[20,21,13,'#1d4ed8'],[29,21,13,'#15803d'],[11,37,13,'#15803d'],[20,37,13,'#1d4ed8'],[29,37,13,'#15803d']],
-          8: [[10,10,14,'#15803d'],[17,10,14,'#15803d'],[23,10,14,'#15803d'],[30,10,14,'#15803d'],[10,32,14,'#15803d'],[17,32,14,'#15803d'],[23,32,14,'#15803d'],[30,32,14,'#15803d']],
           9: [[10,8,12,'#dc2626'],[20,8,12,'#15803d'],[30,8,12,'#1d4ed8'],[10,22,12,'#dc2626'],[20,22,12,'#15803d'],[30,22,12,'#1d4ed8'],[10,36,12,'#dc2626'],[20,36,12,'#15803d'],[30,36,12,'#1d4ed8']]
         };
         return `<svg viewBox="0 0 40 56" class="w-full h-full">${rows[n].map(([x,y,h,c]) => stick(x,y,h,c)).join('')}</svg>`;
@@ -307,6 +330,8 @@
       let tai = 0; const details = [];
       if (player === 0) { tai += 1; details.push('莊家 1台'); }
       if (isZimo) { tai += 1; details.push('自摸 1台'); }
+      if (isZimo && afterKong) { tai += 1; details.push('槓上開花 1台'); }
+      if (isZimo && playableWallCount() === 0) { tai += 1; details.push('海底撈月 1台'); }
       if (melds[player].every(m => m.type === 'ankong')) { tai += 1; details.push('門清 1台'); }
       if (flowers[player].length > 0) { tai += flowers[player].length; details.push(`花牌 ${flowers[player].length}台`); }
       const allTiles = [...hands[player], ...melds[player].flatMap(m => m.tiles)];
@@ -317,8 +342,16 @@
       return { tai: Math.max(1, tai), details: details.length ? details : ['平胡/底台 1台'] };
     }
 
+    function deadWallSize() {
+      return Math.max(0, 16 - kongCount);
+    }
+
+    function playableWallCount() {
+      return Math.max(0, wall.length - deadWallSize());
+    }
+
     function drawFromWall(player) {
-      while (wall.length > 0) {
+      while (wall.length > deadWallSize()) {
         const t = wall.pop();
         if (t[0] === 'f') { flowers[player].push(t); continue; }
         return t;
@@ -336,7 +369,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             hands, counts: hands.map(h => h.length), melds, flowers, river,
-            wallCount: wall.length, turn, lastDiscard,
+            wallCount: playableWallCount(), deadWall: deadWallSize(), kongCount, turn, lastDiscard,
             optionsBySeat: pendingClaim ? pendingClaim.optionsBySeat : {},
             gameOver, resultMessage, scores, basePt, taiPt, seats, updatedAt: Date.now()
           })
@@ -358,7 +391,7 @@
       }
       wall = buildWall();
       hands = [[],[],[],[]]; melds = [[],[],[],[]]; flowers = [[],[],[],[]];
-      river = []; lastDiscard = null; pendingClaim = null; gameOver = false; resultMessage = '';
+      river = []; lastDiscard = null; pendingClaim = null; afterKong = false; kongCount = 0; gameOver = false; resultMessage = '';
       for (let i = 0; i < 16; i++) for (let p = 0; p < 4; p++) {
         const t = drawFromWall(p);
         if (t) hands[p].push(t);
@@ -369,18 +402,74 @@
 
     function beginTurn(p) {
       if (gameOver) return;
+      afterKong = false;
       turn = p;
       const t = drawFromWall(p);
-      if (!t) { endGame('牌牆已摸完，流局！'); return; }
+      if (!t) { endGame(`已摸至海底保留牌（剩餘 ${deadWallSize()} 張），流局（臭莊）！`); return; }
       hands[p].push(t);
       syncStateToCloud();
       render();
       if (seats[p].isAI) setTimeout(() => aiDiscard(p), 420);
     }
 
+    function getSelfKongOptions(hand, playerMelds) {
+      const opts = [];
+      const counts = {};
+      hand.forEach(t => counts[t] = (counts[t] || 0) + 1);
+      for (const [t, c] of Object.entries(counts)) {
+        if (c === 4) opts.push({ type: 'ANKONG', tile: t, label: `暗槓 ${tileLabel(t)}` });
+      }
+      for (const m of (playerMelds || [])) {
+        if (m.type === 'pong' && m.tiles && m.tiles.length === 3 && hand.includes(m.tiles[0])) {
+          opts.push({ type: 'ADDKONG', tile: m.tiles[0], label: `加槓 ${tileLabel(m.tiles[0])}` });
+        }
+      }
+      return opts;
+    }
+
+    function drawReplacementAfterKong(seat) {
+      turn = seat;
+      afterKong = true;
+      const t = drawFromWall(seat);
+      if (!t) { endGame(`已摸至海底保留牌（剩餘 ${deadWallSize()} 張），流局（臭莊）！`); return; }
+      hands[seat].push(t);
+      syncStateToCloud();
+      render();
+      if (seats[seat].isAI) setTimeout(() => aiDiscard(seat), 420);
+    }
+
+    function executeSelfKong(seat, kongType, tile) {
+      if (gameOver || seat !== turn || pendingClaim || hands[seat].length % 3 !== 2 || playableWallCount() <= 0) return;
+      if (kongType === 'ANKONG') {
+        if (hands[seat].filter(x => x === tile).length < 4) return;
+        let rem = 0;
+        hands[seat] = hands[seat].filter(x => { if (x === tile && rem < 4) { rem++; return false; } return true; });
+        melds[seat].push({ type: 'ankong', tiles: [tile, tile, tile, tile] });
+      } else if (kongType === 'ADDKONG') {
+        const m = melds[seat].find(x => x.type === 'pong' && x.tiles[0] === tile);
+        const idx = hands[seat].indexOf(tile);
+        if (!m || idx === -1) return;
+        hands[seat].splice(idx, 1);
+        m.type = 'kong';
+        m.tiles.push(tile);
+      } else {
+        return;
+      }
+      kongCount++;
+      playTone(680, 0.12);
+      drawReplacementAfterKong(seat);
+    }
+
     function aiDiscard(p) {
       if (netMode === 'guest' || gameOver || !seats[p].isAI) return;
       if (canWin(hands[p])) { declareWin(p, true); return; }
+      if (playableWallCount() > 0) {
+        const kOpts = getSelfKongOptions(hands[p], melds[p]);
+        if (kOpts.length > 0) {
+          executeSelfKong(p, kOpts[0].type, kOpts[0].tile);
+          return;
+        }
+      }
       sortHand(hands[p]);
       const counts = {};
       hands[p].forEach(t => counts[t] = (counts[t] || 0) + 1);
@@ -394,6 +483,7 @@
     function computeClaimOptions(seat, discarder, tile) {
       const opts = [];
       if (canWin([...hands[seat], tile])) opts.push({ action: 'HU', label: `胡 ${tileLabel(tile)}`, cls: 'bg-rose-600 text-white font-bold' });
+      if (hands[seat].filter(x => x === tile).length >= 3 && playableWallCount() > 0) opts.push({ action: 'KONG', label: `槓 ${tileLabel(tile)}`, cls: 'bg-purple-600 hover:bg-purple-500 text-white font-bold' });
       if (hands[seat].filter(x => x === tile).length >= 2) opts.push({ action: 'PONG', label: `碰 ${tileLabel(tile)}`, cls: 'bg-amber-500 text-slate-950 font-bold' });
       if ((discarder + 1) % 4 === seat && 'mps'.includes(tile[0])) {
         const s = tile[0], n = Number(tile.slice(1));
@@ -404,6 +494,7 @@
     }
 
     function handleDiscard(p, tile) {
+      afterKong = false;
       river.push({ player: p, tile });
       lastDiscard = { player: p, tile };
       playTone(460, 0.05);
@@ -433,6 +524,12 @@
         return;
       }
       if (cmd.action === 'HU') { pendingClaim = null; hands[seat].push(tile); declareWin(seat, false); return; }
+      if (cmd.action === 'KONG') {
+        pendingClaim = null; let rem = 0;
+        hands[seat] = hands[seat].filter(x => { if (x === tile && rem < 3) { rem++; return false; } return true; });
+        melds[seat].push({ type: 'kong', tiles: [tile, tile, tile, tile] });
+        river.pop(); kongCount++; playTone(680, 0.12); drawReplacementAfterKong(seat); return;
+      }
       if (cmd.action === 'PONG') {
         pendingClaim = null; let rem = 0;
         hands[seat] = hands[seat].filter(x => { if (x === tile && rem < 2) { rem++; return false; } return true; });
@@ -492,6 +589,7 @@
         const idx = hands[mySeat].indexOf(msg.tile);
         if (idx !== -1) { hands[mySeat].splice(idx, 1); sortHand(hands[mySeat]); handleDiscard(mySeat, msg.tile); }
       } else if (msg.type === 'ZIMO') declareWin(mySeat, true);
+      else if (msg.type === 'ANKONG' || msg.type === 'ADDKONG') executeSelfKong(mySeat, msg.type, msg.tile);
       else if (msg.type === 'CLAIM') resolveClaim(mySeat, msg.cmd);
     }
 
@@ -554,12 +652,12 @@
       renderSeatsLobby();
       const st = netMode === 'guest' && guestState ? guestState : {
         hand: hands[mySeat], counts: hands.map(h => h.length), melds, flowers, river,
-        wallCount: wall.length, turn, lastDiscard,
+        wallCount: playableWallCount(), deadWall: deadWallSize(), kongCount, turn, lastDiscard,
         myClaims: pendingClaim ? (pendingClaim.optionsBySeat[mySeat] || []) : [],
         gameOver, resultMessage, scores, basePt, taiPt, seats
       };
 
-      document.getElementById('wallCount').textContent = `剩餘牌牆：${st.wallCount}`;
+      document.getElementById('wallCount').textContent = `可摸：${st.wallCount} 張（海底留 ${st.deadWall ?? 16} 張）`;
       for (let off = 1; off <= 3; off++) {
         const sIdx = (mySeat + off) % 4;
         document.getElementById(`opp${off}Name`).textContent = st.seats[sIdx].name;
@@ -568,7 +666,7 @@
         document.getElementById(`opp${off}Info`).textContent = `${st.counts[sIdx]} 張｜花 ${fList.length}`;
         const oSc = (st.scores && st.scores[sIdx]) || 0;
         document.getElementById(`opp${off}Score`).textContent = `分數：${oSc >= 0 ? '+' + oSc : oSc}`;
-        document.getElementById(`opp${off}Melds`).textContent = mList.map(m => m.tiles.map(tileLabel).join('')).join(' ');
+        document.getElementById(`opp${off}Melds`).textContent = mList.map(m => m.type === 'ankong' ? '[暗槓]' : (m.type === 'kong' ? `[槓]${tileLabel(m.tiles[0])}` : m.tiles.map(tileLabel).join(''))).join(' ');
         document.getElementById(`opp${off}Box`).classList.toggle('ring-2', st.turn === sIdx && !st.gameOver);
         document.getElementById(`opp${off}Box`).classList.toggle('ring-amber-400', st.turn === sIdx && !st.gameOver);
       }
@@ -595,7 +693,7 @@
       const mySc = (st.scores && st.scores[mySeat]) || 0;
       document.getElementById('myScoreBadge').textContent = `分數：${mySc >= 0 ? '+' + mySc : mySc}`;
       document.getElementById('myFlowers').textContent = myF.length ? `花牌：${myF.map(tileLabel).join(' ')}` : '';
-      document.getElementById('myMelds').textContent = myM.length ? `副露：${myM.map(m => m.tiles.map(tileLabel).join('')).join(' ｜ ')}` : '';
+      document.getElementById('myMelds').textContent = myM.length ? `副露：${myM.map(m => m.type === 'ankong' ? `[暗槓]${tileLabel(m.tiles[0])}` : (m.type === 'kong' ? `[槓]${tileLabel(m.tiles[0])}` : m.tiles.map(tileLabel).join(''))).join(' ｜ ')}` : '';
 
       const actionBar = document.getElementById('actionBar');
       actionBar.innerHTML = '';
@@ -617,13 +715,28 @@
         passBtn.addEventListener('click', () => sendMyAction({ type: 'CLAIM', cmd: { action: 'PASS' } }));
         actionBar.appendChild(passBtn);
         actionBar.classList.remove('hidden');
-      } else if (isMyTurnDiscard && canWin(myHand)) {
-        const zimoBtn = document.createElement('button');
-        zimoBtn.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm bg-amber-500 text-slate-950 font-bold';
-        zimoBtn.textContent = '自摸胡牌！';
-        zimoBtn.addEventListener('click', () => sendMyAction({ type: 'ZIMO' }));
-        actionBar.appendChild(zimoBtn);
-        actionBar.classList.remove('hidden');
+      } else if (isMyTurnDiscard) {
+        const canZimoNow = canWin(myHand);
+        const selfKongs = st.wallCount > 0 ? getSelfKongOptions(myHand, myM) : [];
+        if (canZimoNow || selfKongs.length > 0) {
+          if (canZimoNow) {
+            const zimoBtn = document.createElement('button');
+            zimoBtn.className = 'px-4 py-1.5 rounded-lg text-xs sm:text-sm bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold';
+            zimoBtn.textContent = '自摸胡牌！';
+            zimoBtn.addEventListener('click', () => sendMyAction({ type: 'ZIMO' }));
+            actionBar.appendChild(zimoBtn);
+          }
+          selfKongs.forEach(k => {
+            const kBtn = document.createElement('button');
+            kBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm bg-purple-600 hover:bg-purple-500 text-white font-bold';
+            kBtn.textContent = k.label;
+            kBtn.addEventListener('click', () => sendMyAction({ type: k.type, tile: k.tile }));
+            actionBar.appendChild(kBtn);
+          });
+          actionBar.classList.remove('hidden');
+        } else {
+          actionBar.classList.add('hidden');
+        }
       } else {
         actionBar.classList.add('hidden');
       }
@@ -633,7 +746,7 @@
       myHand.forEach(t => myHandDiv.appendChild(makeTileEl(t, isMyTurnDiscard)));
 
       if (st.gameOver) document.getElementById('statusMsg').textContent = '本局結束';
-      else if (st.myClaims.length > 0) document.getElementById('statusMsg').textContent = `有玩家打出 ${tileLabel(st.lastDiscard.tile)}，請選擇吃／碰／胡或過`;
+      else if (st.myClaims.length > 0) document.getElementById('statusMsg').textContent = `有玩家打出 ${tileLabel(st.lastDiscard.tile)}，請選擇吃／碰／槓／胡或過`;
       else if (isMyTurnDiscard) document.getElementById('statusMsg').textContent = '輪到你出牌，請點選一張牌打出';
       else document.getElementById('statusMsg').textContent = `等待 ${st.seats[st.turn].name} 出牌…`;
     }
@@ -690,6 +803,8 @@
                 if (idx !== -1 && hands[s].length % 3 === 2) { hands[s].splice(idx, 1); sortHand(hands[s]); handleDiscard(s, act.tile); }
               } else if (act.type === 'ZIMO' && act.seat === turn && canWin(hands[act.seat])) {
                 declareWin(act.seat, true);
+              } else if ((act.type === 'ANKONG' || act.type === 'ADDKONG') && act.seat === turn && !pendingClaim) {
+                executeSelfKong(act.seat, act.type, act.tile);
               } else if (act.type === 'CLAIM') {
                 resolveClaim(act.seat, act.cmd);
               }
@@ -717,7 +832,7 @@
               melds: st.melds || [[],[],[],[]],
               flowers: st.flowers || [[],[],[],[]],
               river: st.river || [],
-              wallCount: st.wallCount || 0,
+              wallCount: st.wallCount || 0, deadWall: st.deadWall ?? 16, kongCount: st.kongCount || 0,
               turn: st.turn, lastDiscard: st.lastDiscard || null,
               myClaims: (st.optionsBySeat && st.optionsBySeat[mySeat]) ? st.optionsBySeat[mySeat] : [],
               gameOver: st.gameOver, resultMessage: st.resultMessage || '', scores: st.scores || [0,0,0,0], basePt: st.basePt ?? 30, taiPt: st.taiPt ?? 10, seats: st.seats || seats
