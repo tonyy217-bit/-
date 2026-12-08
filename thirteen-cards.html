@@ -22,6 +22,33 @@
     @media (min-width: 640px) {
       .mini-card { width: 42px; height: 58px; }
     }
+    @keyframes wgRecoil {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-8px) rotate(-6deg); }
+      55% { transform: translateX(3px) rotate(2deg); }
+    }
+    @keyframes wgStream {
+      0% { transform: scaleX(0); opacity: 0.3; }
+      20% { transform: scaleX(1); opacity: 1; }
+      80% { transform: scaleX(1); opacity: 0.95; }
+      100% { transform: scaleX(1.05); opacity: 0; }
+    }
+    @keyframes wgDrop {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.2); opacity: 0; }
+    }
+    @keyframes wgShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-7px, -3px) rotate(-8deg); }
+      30% { transform: translate(7px, 2px) rotate(8deg); }
+      45% { transform: translate(-6px, 3px) rotate(-6deg); }
+      60% { transform: translate(6px, -2px) rotate(6deg); }
+      75% { transform: translate(-4px, 1px) rotate(-3deg); }
+    }
+    .anim-recoil { animation: wgRecoil 0.45s ease-in-out infinite; }
+    .anim-stream { transform-origin: left center; animation: wgStream 0.65s ease-out infinite; }
+    .anim-shake { animation: wgShake 0.45s ease-in-out infinite; }
+    .wg-drop { position: absolute; animation: wgDrop 0.65s ease-out infinite; }
   </style>
 </head>
 <body class="bg-emerald-950 text-slate-100 min-h-screen flex flex-col items-center py-4 px-2 sm:px-3">
@@ -155,12 +182,73 @@
     <section id="showdownView" class="hidden space-y-3">
       <div id="roundSummaryBanner" class="rounded-2xl bg-amber-500/15 border border-amber-400/70 p-4 text-sm text-amber-100"></div>
       <div id="showdownGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-      <div id="pairwiseLog" class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5 text-xs text-slate-300 space-y-1.5"></div>
-      <div class="flex justify-center pt-1">
+      <div id="stepControls" class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <button id="nextStepBtn" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg">比下一墩：中墩 →</button>
+        <button id="skipToSettleBtn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold">直接結算分數</button>
+      </div>
+      <div id="pairwiseLog" class="hidden rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5 text-xs text-slate-300 space-y-1.5"></div>
+      <div id="nextRoundWrap" class="hidden flex justify-center pt-1">
         <button id="nextRoundBtn" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg">再來一局</button>
       </div>
     </section>
   </main>
+
+  <!-- Water Gun Scoop Animation Overlay -->
+  <div id="waterGunOverlay" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-gradient-to-b from-sky-950 to-slate-950 border-2 border-sky-400/70 shadow-2xl p-5 text-center relative overflow-hidden">
+      <div id="wgTitle" class="text-xl sm:text-2xl font-extrabold text-amber-300 drop-shadow mb-1">💦 打槍啦！分數 ×2！</div>
+      <div id="wgSubtitle" class="text-xs sm:text-sm text-sky-200 mb-5"></div>
+
+      <div class="relative flex items-center justify-between gap-2 px-2 sm:px-5 py-4 min-h-[140px]">
+        <!-- Shooter -->
+        <div class="flex flex-col items-center z-10 w-24 shrink-0">
+          <div id="wgShooterAvatar" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full ring-4 ring-amber-400 bg-slate-900 overflow-hidden shadow-lg"></div>
+          <div id="wgShooterName" class="mt-1.5 text-xs font-bold text-amber-300 truncate max-w-full"></div>
+        </div>
+
+        <!-- Water Gun + Jet Stream -->
+        <div class="flex-1 relative flex items-center h-20">
+          <!-- Cute Colorful Water Gun SVG -->
+          <div class="anim-recoil w-16 sm:w-20 shrink-0 -ml-2 z-20">
+            <svg viewBox="0 0 90 60" class="w-full h-auto drop-shadow-lg">
+              <!-- Water tank -->
+              <rect x="18" y="8" width="34" height="16" rx="8" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+              <path d="M22 15 Q35 12 48 16" stroke="#bae6fd" stroke-width="2" fill="none"/>
+              <!-- Gun body -->
+              <rect x="14" y="22" width="52" height="16" rx="5" fill="#f59e0b" stroke="#fef3c7" stroke-width="2"/>
+              <!-- Nozzle -->
+              <rect x="66" y="25" width="16" height="10" rx="3" fill="#ef4444"/>
+              <rect x="80" y="27" width="6" height="6" rx="2" fill="#facc15"/>
+              <!-- Handle & Trigger -->
+              <path d="M20 38 L14 54 L26 54 L31 38 Z" fill="#0284c7"/>
+              <path d="M35 38 L38 46 L44 46 L42 38" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <!-- Water Jet Stream -->
+          <div class="flex-1 h-8 relative flex items-center -ml-1">
+            <div class="anim-stream w-full h-3.5 rounded-full bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-200 shadow-[0_0_16px_#38bdf8]"></div>
+            <div class="anim-stream w-full h-1.5 rounded-full bg-white/80 absolute top-1/2 -translate-y-1/2"></div>
+          </div>
+        </div>
+
+        <!-- Target with Splash Droplets -->
+        <div class="flex flex-col items-center z-10 w-24 shrink-0 relative">
+          <div class="relative anim-shake">
+            <div id="wgTargetAvatar" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full ring-4 ring-sky-400 bg-slate-900 overflow-hidden shadow-lg"></div>
+            <span class="wg-drop text-xl" style="top:-6px;left:6px;--dx:-22px;--dy:-24px;">💦</span>
+            <span class="wg-drop text-lg" style="top:10px;right:-8px;--dx:24px;--dy:-18px;animation-delay:0.15s;">💧</span>
+            <span class="wg-drop text-xl" style="bottom:0;left:-8px;--dx:-20px;--dy:20px;animation-delay:0.3s;">💦</span>
+            <span class="wg-drop text-lg" style="bottom:-4px;right:4px;--dx:22px;--dy:18px;animation-delay:0.45s;">💧</span>
+          </div>
+          <div id="wgTargetName" class="mt-1.5 text-xs font-bold text-sky-300 truncate max-w-full"></div>
+        </div>
+      </div>
+
+      <div class="mt-3 flex justify-center gap-2">
+        <button id="wgSkipBtn" class="px-4 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold">關閉動畫</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const DB_URL = 'https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app';
@@ -168,6 +256,70 @@
     const SUIT_COLOR = ['#1e293b', '#dc2626', '#dc2626', '#1e293b'];
     const RANK_STR = { 2:'2',3:'3',4:'4',5:'5',6:'6',7:'7',8:'8',9:'9',10:'10',11:'J',12:'Q',13:'K',14:'A' };
     const HAND_NAMES = ['烏龍','一對','兩對','三條','順子','同花','葫蘆','鐵支','同花順'];
+    const AVATAR_SVGS = [
+      // Seat 0: 墨鏡賭神
+      `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#1e293b"/><circle cx="32" cy="58" r="20" fill="#f59e0b"/><circle cx="32" cy="30" r="15" fill="#fde68a"/><path d="M17 26 C18 12 46 12 47 26 C43 20 21 20 17 26 Z" fill="#0f172a"/><rect x="20" y="25" width="10" height="6" rx="2" fill="#020617"/><rect x="34" y="25" width="10" height="6" rx="2" fill="#020617"/><line x1="30" y1="28" x2="34" y2="28" stroke="#020617" stroke-width="2"/><path d="M27 37 Q32 41 37 37" stroke="#92400e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+      // Seat 1: 元氣少女
+      `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#0f172a"/><circle cx="15" cy="20" r="7" fill="#7c2d12"/><circle cx="49" cy="20" r="7" fill="#7c2d12"/><circle cx="32" cy="58" r="20" fill="#38bdf8"/><circle cx="32" cy="31" r="15" fill="#fed7aa"/><path d="M17 28 C18 14 46 14 47 28 C42 22 22 22 17 28 Z" fill="#7c2d12"/><circle cx="26" cy="30" r="2.2" fill="#1e293b"/><circle cx="38" cy="30" r="2.2" fill="#1e293b"/><circle cx="22" cy="34" r="2.5" fill="#fb7185" opacity="0.55"/><circle cx="42" cy="34" r="2.5" fill="#fb7185" opacity="0.55"/><path d="M27 37 Q32 42 37 37" stroke="#be123c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+      // Seat 2: 文青眼鏡
+      `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#064e3b"/><circle cx="32" cy="58" r="20" fill="#10b981"/><circle cx="32" cy="31" r="15" fill="#fde68a"/><path d="M17 27 C17 13 47 13 47 27 L45 23 L19 23 Z" fill="#334155"/><circle cx="26" cy="30" r="4.5" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="38" cy="30" r="4.5" fill="none" stroke="#1e293b" stroke-width="2"/><line x1="30.5" y1="30" x2="33.5" y2="30" stroke="#1e293b" stroke-width="2"/><circle cx="26" cy="30" r="1.6" fill="#0f172a"/><circle cx="38" cy="30" r="1.6" fill="#0f172a"/><path d="M28 38 Q32 41 36 38" stroke="#78350f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+      // Seat 3: 鬍子大叔
+      `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" fill="#3b0764"/><circle cx="32" cy="58" r="20" fill="#f43f5e"/><circle cx="32" cy="32" r="15" fill="#fdba74"/><path d="M16 25 Q32 13 48 25 Z" fill="#dc2626"/><rect x="16" y="23" width="32" height="4" rx="2" fill="#facc15"/><circle cx="26" cy="31" r="2.1" fill="#1e293b"/><circle cx="38" cy="31" r="2.1" fill="#1e293b"/><path d="M23 38 Q27 34 32 37 Q37 34 41 38 Q37 41 32 39 Q27 41 23 38 Z" fill="#451a03"/></svg>`
+    ];
+
+    let wgTimer = null;
+    let lastAnimatedRound = 0;
+
+    function playWaterGunSound() {
+      if (muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        // White-noise water spray burst
+        const bufSize = Math.floor(audioCtx.sampleRate * 0.45);
+        const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const filt = audioCtx.createBiquadFilter();
+        filt.type = 'bandpass';
+        filt.frequency.setValueAtTime(1400, now);
+        filt.frequency.exponentialRampToValueAtTime(520, now + 0.45);
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+        src.connect(filt); filt.connect(gain); gain.connect(audioCtx.destination);
+        src.start(now);
+      } catch (e) {}
+    }
+
+    function playScoopAnimations(pairs, scoopsByPlayer) {
+      if (!pairs || !pairs.length) return;
+      if (wgTimer) { clearTimeout(wgTimer); wgTimer = null; }
+      const overlay = document.getElementById('waterGunOverlay');
+      let idx = 0;
+      function showNext() {
+        if (idx >= pairs.length) {
+          overlay.classList.add('hidden');
+          return;
+        }
+        const { shooter, target } = pairs[idx];
+        const isHR = scoopsByPlayer && scoopsByPlayer[shooter] === 3;
+        document.getElementById('wgTitle').textContent = isHR ? '🏆💦 全壘打水槍連射！分數 ×4！' : '💦 打槍啦！分數 ×2！';
+        document.getElementById('wgSubtitle').textContent = `${seats[shooter].name} 三墩全勝，朝 ${seats[target].name} 狂射水槍！（${idx + 1}/${pairs.length}）`;
+        document.getElementById('wgShooterAvatar').innerHTML = AVATAR_SVGS[shooter % 4];
+        document.getElementById('wgShooterName').textContent = seats[shooter].name;
+        document.getElementById('wgTargetAvatar').innerHTML = AVATAR_SVGS[target % 4];
+        document.getElementById('wgTargetName').textContent = seats[target].name;
+        overlay.classList.remove('hidden');
+        playWaterGunSound();
+        idx++;
+        wgTimer = setTimeout(showNext, 1850);
+      }
+      showNext();
+    }
+
 
     let netMode = 'solo'; // 'solo' | 'host' | 'guest'
     let mySeat = 0;
@@ -193,6 +345,8 @@
 
     // Local arrangement state
     let localRoundId = 0;
+    let revealStep = 1; // 1=頭墩, 2=中墩, 3=尾墩, 4=結算分數
+    let revealRoundId = 0;
     let tray = [];
     let lanes = { front: [], mid: [], back: [] };
     let selectedIds = new Set();
@@ -407,6 +561,7 @@
       const netWater = [0, 0, 0, 0];
       const logs = [];
       const scoopsByPlayer = [0, 0, 0, 0];
+      const scoopPairs = [];
       const evals = submissions.map(s => {
         if (s.special) return { special: s.special };
         return {
@@ -417,6 +572,8 @@
       });
 
       const pairDelta = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+      const laneWater = [[0,0,0,0], [0,0,0,0], [0,0,0,0]]; // 0=front, 1=mid, 2=back
+      const prevScores = scores.slice();
 
       for (let i = 0; i < 4; i++) {
         for (let j = i + 1; j < 4; j++) {
@@ -433,23 +590,25 @@
           const ei = evals[i], ej = evals[j];
           let wSum = 0, winsI = 0, winsJ = 0;
           const details = [];
-          for (const [lane, label] of [['front', '頭'], ['mid', '中'], ['back', '尾']]) {
+          [['front', '頭', 0], ['mid', '中', 1], ['back', '尾', 2]].forEach(([lane, label, li]) => {
             const cmp = cmpEval(ei[lane], ej[lane]);
             if (cmp > 0) {
               const pts = laneBonusWater(ei[lane], lane);
               wSum += pts; winsI++;
+              laneWater[li][i] += pts; laneWater[li][j] -= pts;
               details.push(`${label}:${seats[i].name}+${pts}`);
             } else if (cmp < 0) {
               const pts = laneBonusWater(ej[lane], lane);
               wSum -= pts; winsJ++;
+              laneWater[li][i] -= pts; laneWater[li][j] += pts;
               details.push(`${label}:${seats[j].name}+${pts}`);
             } else {
               details.push(`${label}:平`);
             }
-          }
+          });
           let tag = '';
-          if (winsI === 3) { wSum *= 2; scoopsByPlayer[i]++; tag = ` 🔫 ${seats[i].name}打槍(×2)`; }
-          else if (winsJ === 3) { wSum *= 2; scoopsByPlayer[j]++; tag = ` 🔫 ${seats[j].name}打槍(×2)`; }
+          if (winsI === 3) { wSum *= 2; scoopsByPlayer[i]++; scoopPairs.push({ shooter: i, target: j }); tag = ` 💦 ${seats[i].name}打槍(×2)`; }
+          else if (winsJ === 3) { wSum *= 2; scoopsByPlayer[j]++; scoopPairs.push({ shooter: j, target: i }); tag = ` 💦 ${seats[j].name}打槍(×2)`; }
           pairDelta[i][j] = wSum;
           pairDelta[j][i] = -wSum;
           logs.push(`${seats[i].name} vs ${seats[j].name}（${details.join(' / ')}）${tag} → ${wSum >= 0 ? '+' : ''}${wSum} 水`);
@@ -476,9 +635,11 @@
       const roundPts = netWater.map(w => w * ptPerWater);
       for (let i = 0; i < 4; i++) scores[i] += roundPts[i];
 
-      showdownResult = { netWater, roundPts, logs, scoopsByPlayer, evals };
+      showdownResult = { netWater, roundPts, logs, scoopsByPlayer, scoopPairs, evals, laneWater, prevScores };
       phase = 'showdown';
-      playTone(760, 0.22);
+      revealStep = 1;
+      revealRoundId = roundId;
+      playTone(620, 0.14);
       syncStateToCloud();
       render();
     }
@@ -597,13 +758,18 @@
       seats.forEach((s, idx) => {
         const isMe = idx === mySeat;
         const done = !!submissions[idx];
-        const sc = scores[idx] || 0;
+        const sc = (phase === 'showdown' && revealStep < 4 && showdownResult && showdownResult.prevScores) ? (showdownResult.prevScores[idx] || 0) : (scores[idx] || 0);
         const div = document.createElement('div');
         div.className = `rounded-xl p-2 border ${isMe ? 'bg-emerald-900/90 border-amber-400/70' : 'bg-emerald-900/60 border-emerald-800'}`;
         div.innerHTML = `
-          <div class="text-xs font-bold ${isMe ? 'text-amber-300' : 'text-emerald-200'} truncate">${s.name}</div>
-          <div class="text-xs font-mono mt-0.5 ${sc >= 0 ? 'text-emerald-300' : 'text-rose-300'}">累計：${sc >= 0 ? '+' + sc : sc}</div>
-          <div class="text-[11px] mt-0.5 ${done ? 'text-amber-300 font-semibold' : 'text-slate-400'}">${phase === 'showdown' ? '比牌完成' : (done ? '已擺好 ✓' : '理牌中…')}</div>
+          <div class="flex items-center gap-2 text-left">
+            <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 ring-2 ${isMe ? 'ring-amber-400' : 'ring-emerald-600'} bg-slate-900">${AVATAR_SVGS[idx % 4]}</div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold ${isMe ? 'text-amber-300' : 'text-emerald-200'} truncate">${s.name}</div>
+              <div class="text-[11px] font-mono ${sc >= 0 ? 'text-emerald-300' : 'text-rose-300'}">累計：${sc >= 0 ? '+' + sc : sc}</div>
+              <div class="text-[10px] ${done ? 'text-amber-300 font-semibold' : 'text-slate-400'}">${phase === 'showdown' ? (revealStep < 4 ? ['','第 1 墩比牌中','第 2 墩比牌中','第 3 墩比牌中'][revealStep] : '結算完成') : (done ? '已擺好 ✓' : '理牌中…')}</div>
+            </div>
+          </div>
         `;
         bar.appendChild(div);
       });
@@ -691,63 +857,169 @@
       document.getElementById('clearBtn').disabled = mySubmitted;
     }
 
+    function makeCardBackEl() {
+      const el = document.createElement('span');
+      el.className = 'mini-card rounded-md bg-gradient-to-br from-sky-800 to-indigo-950 border border-sky-400/50 shadow flex items-center justify-center text-sky-300/70 text-sm font-bold';
+      el.textContent = '❖';
+      return el;
+    }
+
     function renderShowdown() {
       const sr = showdownResult;
       if (!sr) return;
-      const myW = sr.netWater[mySeat], myP = sr.roundPts[mySeat];
-      document.getElementById('roundSummaryBanner').innerHTML = `
-        <div class="font-extrabold text-base text-amber-300 mb-1">第 ${roundId - 1} 局比牌結算（每水 ${ptPerWater} 分）</div>
-        <div>你的本局戰績：<strong class="${myW >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${myW >= 0 ? '+' + myW : myW} 水（${myP >= 0 ? '+' + myP : myP} 分）</strong></div>
-      `;
+      if (revealRoundId !== roundId) {
+        revealRoundId = roundId;
+        revealStep = 1;
+      }
+
+      const stepTitles = [
+        '',
+        '第一輪比牌：四家開【頭墩（3 張）】',
+        '第二輪比牌：四家開【中墩（5 張）】',
+        '第三輪比牌：四家開【尾墩（5 張）】',
+        `第 ${roundId - 1} 局最終結算（每水 ${ptPerWater} 分）`
+      ];
+
+      const banner = document.getElementById('roundSummaryBanner');
+      const pills = [1, 2, 3, 4].map(st => {
+        const names = ['', '1.頭墩', '2.中墩', '3.尾墩', '4.結算'];
+        const active = st === revealStep;
+        const done = st < revealStep;
+        return `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${active ? 'bg-amber-400 text-slate-950' : (done ? 'bg-emerald-500/25 text-emerald-300' : 'bg-slate-800 text-slate-400')}">${names[st]}</span>`;
+      }).join(' ');
+
+      if (revealStep < 4) {
+        const lw = (sr.laneWater && sr.laneWater[revealStep - 1]) ? sr.laneWater[revealStep - 1][mySeat] : 0;
+        banner.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <div class="font-extrabold text-base text-amber-300">${stepTitles[revealStep]}</div>
+            <div class="flex gap-1.5">${pills}</div>
+          </div>
+          <div class="text-xs sm:text-sm text-emerald-100">本墩你的水數：<strong class="${lw >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${lw >= 0 ? '+' + lw : lw} 水</strong>（三墩比完後統一結算打槍、全壘打與總分數）</div>
+        `;
+      } else {
+        const myW = sr.netWater[mySeat], myP = sr.roundPts[mySeat];
+        banner.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <div class="font-extrabold text-base text-amber-300">${stepTitles[4]}</div>
+            <div class="flex gap-1.5">${pills}</div>
+          </div>
+          <div>你的本局最終戰績：<strong class="${myW >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${myW >= 0 ? '+' + myW : myW} 水（${myP >= 0 ? '+' + myP : myP} 分）</strong></div>
+        `;
+      }
 
       const grid = document.getElementById('showdownGrid');
       grid.innerHTML = '';
+      const laneDefs = [
+        ['front', '頭墩', 1, 3],
+        ['mid', '中墩', 2, 5],
+        ['back', '尾墩', 3, 5]
+      ];
+
       for (let i = 0; i < 4; i++) {
         const sub = submissions[i];
-        const w = sr.netWater[i], pts = sr.roundPts[i];
         const card = document.createElement('div');
         card.className = `rounded-2xl p-3.5 border ${i === mySeat ? 'bg-emerald-900/80 border-amber-400/70' : 'bg-emerald-900/50 border-emerald-800'}`;
-        const scoopBadge = sr.scoopsByPlayer[i] === 3
-          ? '<span class="ml-1.5 px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[11px] font-extrabold">🏆 全壘打</span>'
-          : (sr.scoopsByPlayer[i] > 0 ? `<span class="ml-1.5 px-2 py-0.5 rounded bg-rose-500 text-white text-[11px] font-bold">🔫 打槍×${sr.scoopsByPlayer[i]}</span>` : '');
 
+        let headerRight = '';
+        let scoopBadge = '';
+        if (revealStep === 4) {
+          const w = sr.netWater[i], pts = sr.roundPts[i];
+          headerRight = `<div class="text-xs font-mono font-bold ${w >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${w >= 0 ? '+' + w : w} 水（${pts >= 0 ? '+' + pts : pts} 分）</div>`;
+          scoopBadge = sr.scoopsByPlayer[i] === 3
+            ? '<span class="ml-1.5 px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[11px] font-extrabold">🏆 全壘打</span>'
+            : (sr.scoopsByPlayer[i] > 0 ? `<span class="ml-1.5 px-2 py-0.5 rounded bg-rose-500 text-white text-[11px] font-bold">🔫 打槍×${sr.scoopsByPlayer[i]}</span>` : '');
+        } else {
+          let runningW = 0;
+          for (let s = 0; s < revealStep; s++) {
+            if (sr.laneWater && sr.laneWater[s]) runningW += (sr.laneWater[s][i] || 0);
+          }
+          const curW = (sr.laneWater && sr.laneWater[revealStep - 1]) ? (sr.laneWater[revealStep - 1][i] || 0) : 0;
+          headerRight = sub.special
+            ? '<div class="text-xs font-bold text-amber-300">✨ 特殊牌型</div>'
+            : `<div class="text-xs font-mono font-bold ${curW >= 0 ? 'text-emerald-300' : 'text-rose-300'}">本墩 ${curW >= 0 ? '+' + curW : curW} 水｜暫計 ${runningW >= 0 ? '+' + runningW : runningW} 水</div>`;
+        }
+
+        const wasScooped = revealStep === 4 && (sr.scoopPairs || []).some(sp => sp.target === i);
         card.innerHTML = `
-          <div class="flex items-center justify-between mb-2">
-            <div class="font-bold text-sm text-white">${seats[i].name}${scoopBadge}</div>
-            <div class="text-xs font-mono font-bold ${w >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${w >= 0 ? '+' + w : w} 水（${pts >= 0 ? '+' + pts : pts} 分）</div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-9 h-9 rounded-full overflow-hidden shrink-0 ring-2 ${wasScooped ? 'ring-sky-400' : (i === mySeat ? 'ring-amber-400' : 'ring-emerald-700')} bg-slate-900 relative">${AVATAR_SVGS[i % 4]}${wasScooped ? '<span class="absolute -bottom-0.5 -right-0.5 text-xs">💦</span>' : ''}</div>
+              <div class="font-bold text-sm text-white truncate">${seats[i].name}${scoopBadge}</div>
+            </div>
+            ${headerRight}
           </div>
         `;
 
-        if (sub.special) {
+        if (sub.special && revealStep === 4) {
           const spDiv = document.createElement('div');
           spDiv.className = 'mb-2 px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-bold';
           spDiv.textContent = `✨ 特殊牌型報到：${sub.special.name}`;
           card.appendChild(spDiv);
         }
 
-        for (const [laneKey, laneName] of [['front', '頭墩'], ['mid', '中墩'], ['back', '尾墩']]) {
+        laneDefs.forEach(([laneKey, laneName, stepNum, cardCnt]) => {
+          const revealed = revealStep >= stepNum && (!sub.special || revealStep === 4);
+          const isCurrent = revealStep === stepNum;
           const row = document.createElement('div');
-          row.className = 'flex items-center justify-between gap-2 py-1 border-t border-emerald-800/70';
+          row.className = `flex items-center justify-between gap-2 py-1.5 px-1.5 rounded-lg border-t border-emerald-800/70 ${isCurrent ? 'bg-amber-400/10 ring-1 ring-amber-400/50' : ''}`;
           const left = document.createElement('div');
           left.className = 'flex items-center gap-1 flex-wrap';
           const lbl = document.createElement('span');
-          lbl.className = 'text-[11px] text-emerald-300 w-8 shrink-0';
+          lbl.className = `text-[11px] w-8 shrink-0 font-semibold ${isCurrent ? 'text-amber-300' : 'text-emerald-300'}`;
           lbl.textContent = laneName;
           left.appendChild(lbl);
-          (sub[laneKey] || []).forEach(c => left.appendChild(makeCardEl(c, 'mini')));
+
+          if (revealed) {
+            (sub[laneKey] || []).forEach(c => left.appendChild(makeCardEl(c, 'mini')));
+          } else {
+            for (let k = 0; k < cardCnt; k++) left.appendChild(makeCardBackEl());
+          }
+
           const right = document.createElement('span');
-          right.className = 'text-[11px] text-amber-200 font-semibold shrink-0';
-          right.textContent = sub.special ? '' : (sr.evals[i] && sr.evals[i][laneKey] ? sr.evals[i][laneKey].name : '');
+          right.className = 'text-[11px] font-semibold shrink-0 ' + (isCurrent ? 'text-amber-200' : 'text-slate-300');
+          if (!revealed) {
+            right.textContent = sub.special ? '特殊牌待開' : '未開牌';
+          } else if (sub.special) {
+            right.textContent = '';
+          } else {
+            const laneW = (sr.laneWater && sr.laneWater[stepNum - 1]) ? sr.laneWater[stepNum - 1][i] : 0;
+            const rankTxt = (sr.evals[i] && sr.evals[i][laneKey]) ? sr.evals[i][laneKey].name : '';
+            right.textContent = `${rankTxt} (${laneW >= 0 ? '+' + laneW : laneW})`;
+          }
           row.appendChild(left);
           row.appendChild(right);
           card.appendChild(row);
-        }
+        });
         grid.appendChild(card);
       }
 
+      const stepControls = document.getElementById('stepControls');
+      const nextStepBtn = document.getElementById('nextStepBtn');
       const logDiv = document.getElementById('pairwiseLog');
-      logDiv.innerHTML = '<div class="font-bold text-amber-300 mb-1">逐家比牌明細</div>' + sr.logs.map(l => `<div>• ${l}</div>`).join('');
-      document.getElementById('nextRoundBtn').classList.toggle('hidden', netMode === 'guest');
+      const nextRoundWrap = document.getElementById('nextRoundWrap');
+
+      if (revealStep < 4) {
+        stepControls.classList.remove('hidden');
+        nextStepBtn.textContent = revealStep === 1 ? '比下一墩：中墩 →' : (revealStep === 2 ? '比下一墩：尾墩 →' : '結算本局分數 →');
+        logDiv.classList.add('hidden');
+        nextRoundWrap.classList.add('hidden');
+      } else {
+        stepControls.classList.add('hidden');
+        const hasScoops = sr.scoopPairs && sr.scoopPairs.length > 0;
+        const replayHtml = hasScoops ? `<button type="button" id="replayWgBtn" class="ml-2 px-2.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold">💦 重播打水槍動畫</button>` : '';
+        logDiv.innerHTML = `<div class="font-bold text-amber-300 mb-1 flex items-center justify-between"><span>逐家比牌明細</span>${replayHtml}</div>` + sr.logs.map(l => `<div>• ${l}</div>`).join('');
+        logDiv.classList.remove('hidden');
+        if (hasScoops) {
+          const rb = document.getElementById('replayWgBtn');
+          if (rb) rb.addEventListener('click', () => playScoopAnimations(sr.scoopPairs, sr.scoopsByPlayer));
+          if (lastAnimatedRound !== roundId) {
+            lastAnimatedRound = roundId;
+            playScoopAnimations(sr.scoopPairs, sr.scoopsByPlayer);
+          }
+        }
+        nextRoundWrap.classList.toggle('hidden', netMode === 'guest');
+      }
     }
 
     function render() {
@@ -759,7 +1031,7 @@
         arrangeView.classList.add('hidden');
         showdownView.classList.remove('hidden');
         renderShowdown();
-        document.getElementById('statusMsg').textContent = '比牌完成！可點擊「再來一局」繼續';
+        document.getElementById('statusMsg').textContent = revealStep < 4 ? ['','四家開頭墩比牌中…','四家開中墩比牌中…','四家開尾墩比牌中…'][revealStep] : '比牌結算完成！可點擊「再來一局」繼續';
       } else {
         showdownView.classList.add('hidden');
         arrangeView.classList.remove('hidden');
@@ -835,6 +1107,22 @@
     document.getElementById('newBtn').addEventListener('click', () => {
       if (netMode === 'host') startDeal(true);
       else startDeal(false);
+    });
+    document.getElementById('nextStepBtn').addEventListener('click', () => {
+      if (phase !== 'showdown') return;
+      revealStep = Math.min(4, revealStep + 1);
+      playTone(revealStep === 4 ? 780 : 600 + revealStep * 45, revealStep === 4 ? 0.22 : 0.1);
+      render();
+    });
+    document.getElementById('wgSkipBtn').addEventListener('click', () => {
+      if (wgTimer) { clearTimeout(wgTimer); wgTimer = null; }
+      document.getElementById('waterGunOverlay').classList.add('hidden');
+    });
+    document.getElementById('skipToSettleBtn').addEventListener('click', () => {
+      if (phase !== 'showdown') return;
+      revealStep = 4;
+      playTone(780, 0.22);
+      render();
     });
     document.getElementById('nextRoundBtn').addEventListener('click', () => {
       if (netMode === 'host') startDeal(true);
