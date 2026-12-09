@@ -436,6 +436,7 @@
     let kongCount = 0;
     let dealerSeat = 0;
     let dealerStreak = 0;
+    let roundCount = 0;
     let diceFacesArr = [1, 2, 3];
     let isRollingDice = false;
     let nextRoundTimerMj = null;
@@ -727,7 +728,7 @@
         stopCloudListeners();
         netMode = 'solo';
         mySeat = 0;
-        if (!wasSolo) { dealerSeat = 0; dealerStreak = 0; }
+        if (!wasSolo) { dealerSeat = 0; dealerStreak = 0; roundCount = 0; }
         seats = [
           { isAI: false, name: (document.getElementById('nickInput') && document.getElementById('nickInput').value.trim()) || '你', token: myToken },
           { isAI: true, name: '阿明', token: '' },
@@ -735,6 +736,22 @@
           { isAI: true, name: '老王', token: '' }
         ];
       }
+      roundCount += 1;
+      const d1 = 1 + Math.floor(Math.random() * 6);
+      const d2 = 1 + Math.floor(Math.random() * 6);
+      const d3 = 1 + Math.floor(Math.random() * 6);
+      diceFacesArr = [d1, d2, d3];
+      const totalDice = d1 + d2 + d3;
+      const isFirstRound = (roundCount === 1 && dealerStreak === 0);
+      if (isFirstRound) {
+        dealerSeat = (totalDice - 1) % 4;
+      }
+      const openDir = SEAT_WINDS[(totalDice - 1) % 4];
+      diceRollText = isFirstRound
+        ? `🎲 骰出 ${d1}+${d2}+${d3} = ${totalDice} 點 → 由【${seats[dealerSeat].name}】坐東（第一局莊家）！`
+        : `🎲 ${d1}+${d2}+${d3} = ${totalDice} 點（${openDir}家開門）`;
+      seatingBannerText = `第 ${roundCount} 局｜東家（莊）：${seats[dealerSeat].name}${dealerStreak > 0 ? `（連${dealerStreak}莊）` : ''} ｜ 16 張排牌完成`;
+
       wall = buildWall();
       hands = [[],[],[],[]]; melds = [[],[],[],[]]; flowers = [[],[],[],[]];
       river = []; lastDiscard = null; pendingClaim = null; afterKong = false; kongCount = 0; gameOver = false; resultMessage = '';
@@ -744,14 +761,6 @@
         if (t) hands[p].push(t);
       }
       hands.forEach(sortHand);
-      const d1 = 1 + Math.floor(Math.random() * 6);
-      const d2 = 1 + Math.floor(Math.random() * 6);
-      const d3 = 1 + Math.floor(Math.random() * 6);
-      diceFacesArr = [d1, d2, d3];
-      const totalDice = d1 + d2 + d3;
-      const openDir = SEAT_WINDS[(totalDice - 1) % 4];
-      diceRollText = `🎲 ${d1}+${d2}+${d3} = ${totalDice} 點（${openDir}家開門）`;
-      seatingBannerText = `莊家：${seats[dealerSeat].name}${dealerStreak > 0 ? `（連${dealerStreak}莊）` : ''} ｜ 16 張抓位排牌完成`;
       if (nextRoundTimerMj) { clearInterval(nextRoundTimerMj); nextRoundTimerMj = null; }
       if (diceSpinInterval) { clearInterval(diceSpinInterval); diceSpinInterval = null; }
       isRollingDice = true;
@@ -1112,7 +1121,7 @@
         if (st.isRollingDice) {
           dOverlay.classList.remove('hidden');
           const dArr = st.diceFacesArr || [1, 2, 3];
-          document.getElementById('diceOverlayTitle').textContent = `🎲 ${st.seats[dSeat].name} 擲骰開門${dStreak > 0 ? `（連 ${dStreak} 莊）` : ''}...`;
+          document.getElementById('diceOverlayTitle').textContent = (roundCount === 1 && dStreak === 0) ? '🎲 第一局丟骰子決定誰坐東（莊家）...' : `🎲 ${st.seats[dSeat].name} 擲骰開門${dStreak > 0 ? `（連 ${dStreak} 莊）` : ''}...`;
           document.getElementById('diceFaces').innerHTML = dArr.map(v => dieSVG(v, true)).join('');
           document.getElementById('diceOverlaySub').textContent = st.diceRollText || '';
         } else {

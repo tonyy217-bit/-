@@ -90,7 +90,7 @@
         transform: translate(-50%, -50%);
       }
     }
-    /* 全螢幕或手機橫向：精緻小巧的橢圓牌桌（置中縮窄、細邊框不外溢），所有其他玩家穩穩坐在桌子內側不重疊 */
+    /* 全螢幕或手機橫向：底池與公牌同列並排、縮小牌面、確保上下完全不裁切 */
     html.is-fs, html.is-fs body {
       height: 100dvh !important;
       max-height: 100dvh !important;
@@ -99,47 +99,47 @@
     html.is-fs header { padding: 2px 8px !important; }
     html.is-fs header p { display: none !important; }
     html.is-fs #tableView {
-      height: calc(100dvh - 38px) !important;
-      padding: 2px 8px !important;
-      gap: 4px !important;
+      height: calc(100dvh - 34px) !important;
+      padding: 2px 6px !important;
+      gap: 2px !important;
       overflow: hidden !important;
     }
-    html.is-fs #tableView > div:first-child { padding: 2px 8px !important; font-size: 10px !important; flex-shrink: 0 !important; }
-    html.is-fs #tableView > div:nth-child(2) { flex: 1 !important; min-height: 0 !important; gap: 4px !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; }
+    html.is-fs #tableView > div:first-child { padding: 1px 8px !important; font-size: 10px !important; flex-shrink: 0 !important; }
+    html.is-fs #tableView > div:nth-child(2) { flex: 1 !important; min-height: 0 !important; gap: 3px !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; }
     html.is-fs .mobile-hide-landscape { display: none !important; }
     html.is-fs .arena-wrapper {
       flex: 1 !important;
       min-height: 0 !important;
-      overflow: hidden !important;
       margin: 0 auto !important;
-      padding: 2px 0 !important;
+      padding: 0 !important;
       width: 100% !important;
       max-width: 620px !important;
       display: flex !important;
       flex-direction: column !important;
       justify-content: center !important;
       align-items: center !important;
+      overflow: visible !important;
     }
     html.is-fs .felt-desktop {
       width: 100% !important;
       height: auto !important;
       min-height: 0 !important;
-      border-radius: 36px !important;
-      padding: 6px 12px !important;
+      border-radius: 26px !important;
+      padding: 4px 10px !important;
       display: flex !important;
       flex-direction: column !important;
       align-items: center !important;
       justify-content: center !important;
       gap: 4px !important;
-      border: 4px solid #5c2d16 !important;
-      outline: 2px solid #d97706 !important;
-      box-shadow: inset 0 0 28px rgba(0,0,0,0.55), 0 6px 16px rgba(0,0,0,0.65) !important;
+      border: 3px solid #5c2d16 !important;
+      outline: 1.5px solid #d97706 !important;
+      box-shadow: inset 0 0 22px rgba(0,0,0,0.55), 0 4px 12px rgba(0,0,0,0.65) !important;
     }
     html.is-fs .opponents-layer {
       position: static !important;
       display: grid !important;
       grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-      gap: 4px !important;
+      gap: 3px !important;
       width: 100% !important;
       z-index: 20 !important;
     }
@@ -147,14 +147,27 @@
       position: static !important;
       transform: none !important;
       width: 100% !important;
-      padding: 2px 4px !important;
-      background: rgba(2, 6, 23, 0.78) !important;
-      line-height: 1.15 !important;
+      padding: 2px 3px !important;
+      background: rgba(2, 6, 23, 0.8) !important;
+      line-height: 1.08 !important;
     }
-    html.is-fs .seat-pod .poker-card.xs { width: 18px !important; height: 24px !important; }
-    html.is-fs .poker-card { width: 32px !important; height: 44px !important; padding: 2px 2.5px !important; }
-    html.is-fs .poker-card .card-suit-big { font-size: 11px !important; }
-    html.is-fs #communityCards > div.border-dashed { width: 32px !important; height: 44px !important; }
+    html.is-fs .seat-pod .mb-1 { margin-bottom: 1px !important; }
+    html.is-fs .seat-pod .poker-card.xs { width: 15px !important; height: 21px !important; }
+    html.is-fs .seat-pod .text-\[11px\] { font-size: 9px !important; }
+    html.is-fs .seat-pod .text-\[10px\] { font-size: 8.5px !important; }
+    html.is-fs #potAndBoardRow {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 10px !important;
+      width: 100% !important;
+    }
+    html.is-fs .poker-card { width: 26px !important; height: 37px !important; padding: 1.5px 2px !important; border-radius: 5px !important; }
+    html.is-fs .poker-card .card-rank-top { font-size: 8.5px !important; line-height: 1 !important; }
+    html.is-fs .poker-card .card-rank-top span { font-size: 8px !important; }
+    html.is-fs .poker-card .card-suit-big { font-size: 11px !important; margin-top: 0 !important; }
+    html.is-fs #communityCards > div.border-dashed { width: 26px !important; height: 37px !important; border-radius: 5px !important; }
     html.is-fs #bottomControlsGrid {
       display: grid !important;
       grid-template-columns: 5fr 7fr !important;
@@ -163,10 +176,13 @@
       position: relative !important;
       z-index: 30 !important;
     }
-    html.is-fs #mySeatPanel { padding: 4px 8px !important; gap: 6px !important; }
-    html.is-fs #myHoleCards .poker-card { width: 38px !important; height: 52px !important; }
-    html.is-fs #actionPanel { padding: 4px 6px !important; gap: 3px !important; }
-    html.is-fs #actionPanel button { padding: 4px 4px !important; font-size: 11px !important; }
+    html.is-fs #mySeatPanel { padding: 3px 8px !important; gap: 6px !important; }
+    html.is-fs #myHoleCards .poker-card { width: 32px !important; height: 45px !important; }
+    html.is-fs #myHoleCards .poker-card .card-rank-top { font-size: 10px !important; }
+    html.is-fs #myHoleCards .poker-card .card-suit-big { font-size: 14px !important; }
+    html.is-fs #actionPanel { padding: 3px 6px !important; gap: 3px !important; }
+    html.is-fs #actionPanel button { padding: 3px 4px !important; font-size: 10.5px !important; }
+    html.is-fs #raiseControls { gap: 3px !important; font-size: 10px !important; }
 
     @media (orientation: landscape) and (max-height: 540px) {
       html, body {
@@ -177,46 +193,46 @@
       header { padding: 2px 8px !important; }
       header p { display: none !important; }
       #tableView {
-        height: calc(100dvh - 38px) !important;
-        padding: 2px 8px !important;
-        gap: 3px !important;
+        height: calc(100dvh - 34px) !important;
+        padding: 2px 6px !important;
+        gap: 2px !important;
         overflow: hidden !important;
       }
-      #tableView > div:first-child { padding: 2px 8px !important; font-size: 10px !important; flex-shrink: 0 !important; }
+      #tableView > div:first-child { padding: 1px 8px !important; font-size: 10px !important; flex-shrink: 0 !important; }
       #tableView > div:nth-child(2) { flex: 1 !important; min-height: 0 !important; gap: 3px !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; }
       .arena-wrapper {
         flex: 1 !important;
         min-height: 0 !important;
-        overflow: hidden !important;
         margin: 0 auto !important;
-        padding: 2px 0 !important;
+        padding: 0 !important;
         width: 100% !important;
         max-width: 600px !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: center !important;
         align-items: center !important;
+        overflow: visible !important;
       }
       .felt-desktop {
         width: 100% !important;
         height: auto !important;
         min-height: 0 !important;
-        border-radius: 32px !important;
-        padding: 5px 10px !important;
+        border-radius: 24px !important;
+        padding: 4px 10px !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
         justify-content: center !important;
-        gap: 3px !important;
+        gap: 4px !important;
         border: 3px solid #5c2d16 !important;
         outline: 1.5px solid #d97706 !important;
-        box-shadow: inset 0 0 24px rgba(0,0,0,0.55), 0 4px 12px rgba(0,0,0,0.65) !important;
+        box-shadow: inset 0 0 20px rgba(0,0,0,0.55), 0 4px 12px rgba(0,0,0,0.65) !important;
       }
       .opponents-layer {
         position: static !important;
         display: grid !important;
         grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-        gap: 4px !important;
+        gap: 3px !important;
         width: 100% !important;
         z-index: 20 !important;
       }
@@ -225,13 +241,26 @@
         transform: none !important;
         width: 100% !important;
         padding: 2px 3px !important;
-        background: rgba(2, 6, 23, 0.78) !important;
-        line-height: 1.12 !important;
+        background: rgba(2, 6, 23, 0.8) !important;
+        line-height: 1.08 !important;
       }
-      .seat-pod .poker-card.xs { width: 17px !important; height: 23px !important; }
-      .poker-card { width: 30px !important; height: 42px !important; padding: 1.5px 2px !important; }
-      .poker-card .card-suit-big { font-size: 11px !important; }
-      #communityCards > div.border-dashed { width: 30px !important; height: 42px !important; }
+      .seat-pod .mb-1 { margin-bottom: 1px !important; }
+      .seat-pod .poker-card.xs { width: 15px !important; height: 21px !important; }
+      .seat-pod .text-\[11px\] { font-size: 9px !important; }
+      .seat-pod .text-\[10px\] { font-size: 8.5px !important; }
+      #potAndBoardRow {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        width: 100% !important;
+      }
+      .poker-card { width: 26px !important; height: 37px !important; padding: 1.5px 2px !important; border-radius: 5px !important; }
+      .poker-card .card-rank-top { font-size: 8.5px !important; line-height: 1 !important; }
+      .poker-card .card-rank-top span { font-size: 8px !important; }
+      .poker-card .card-suit-big { font-size: 11px !important; margin-top: 0 !important; }
+      #communityCards > div.border-dashed { width: 26px !important; height: 37px !important; border-radius: 5px !important; }
       #bottomControlsGrid {
         display: grid !important;
         grid-template-columns: 5fr 7fr !important;
@@ -240,10 +269,13 @@
         position: relative !important;
         z-index: 30 !important;
       }
-      #mySeatPanel { padding: 4px 8px !important; gap: 6px !important; }
-      #myHoleCards .poker-card { width: 36px !important; height: 50px !important; }
-      #actionPanel { padding: 4px 6px !important; gap: 3px !important; }
-      #actionPanel button { padding: 4px 4px !important; font-size: 11px !important; }
+      #mySeatPanel { padding: 3px 8px !important; gap: 6px !important; }
+      #myHoleCards .poker-card { width: 32px !important; height: 45px !important; }
+      #myHoleCards .poker-card .card-rank-top { font-size: 10px !important; }
+      #myHoleCards .poker-card .card-suit-big { font-size: 14px !important; }
+      #actionPanel { padding: 3px 6px !important; gap: 3px !important; }
+      #actionPanel button { padding: 3px 4px !important; font-size: 10.5px !important; }
+      #raiseControls { gap: 3px !important; font-size: 10px !important; }
       .mobile-hide-landscape { display: none !important; }
     }
   </style>
@@ -456,18 +488,20 @@
         <!-- Center Felt Table: Opponents Sit Inside Table on Fullscreen/Landscape, or Perimeter on Desktop -->
         <div class="felt-table felt-desktop rounded-[34px] px-3 py-3 flex flex-col items-center justify-center gap-2 min-h-[160px] z-10">
           <div id="opponentsRow" class="opponents-layer grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-1.5 w-full"></div>
-          <!-- Pot Display -->
-          <div class="flex flex-wrap items-center justify-center gap-1.5">
-            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-950/80 border border-amber-400/50 shadow-lg">
-              <span class="text-amber-400 text-xs">🪙</span>
-              <span class="text-[11px] text-slate-300">底池</span>
-              <span id="lblPot" class="text-sm sm:text-base font-black text-amber-300 tabular-nums">0</span>
+          <div id="potAndBoardRow" class="flex flex-col items-center justify-center gap-2">
+            <!-- Pot Display -->
+            <div class="flex flex-wrap items-center justify-center gap-1.5 shrink-0">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/80 border border-amber-400/50 shadow-lg">
+                <span class="text-amber-400 text-xs">🪙</span>
+                <span class="text-[11px] text-slate-300">底池</span>
+                <span id="lblPot" class="text-xs sm:text-sm font-black text-amber-300 tabular-nums">0</span>
+              </div>
+              <div id="lblSidePots" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-slate-950/70 text-slate-200 border border-slate-700/70"></div>
             </div>
-            <div id="lblSidePots" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-slate-950/70 text-slate-200 border border-slate-700/70"></div>
-          </div>
 
-          <!-- Community Cards (5 slots) -->
-          <div id="communityCards" class="flex items-center justify-center gap-1 sm:gap-2 flex-wrap"></div>
+            <!-- Community Cards (5 slots) -->
+            <div id="communityCards" class="flex items-center justify-center gap-1 sm:gap-2 flex-wrap"></div>
+          </div>
 
           <!-- Showdown / Winner Banner (Floating z-50 so it never pushes table height or gets blocked) -->
           <div id="showdownBanner" class="hidden fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[90%] max-w-md rounded-2xl bg-slate-950/95 backdrop-blur-md border-2 border-amber-400 px-4 py-3 text-center shadow-2xl space-y-1.5">
