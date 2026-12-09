@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台指交易模型｜小台指 MTX 波動率優化實盤系統</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: #020617;
+      color: #e2e8f0;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .tab-btn.active {
+      background-color: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #a7f3d0;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium shrink-0 transition">← 回主頁</a>
+        <div class="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center font-extrabold text-xs tracking-wider text-white shadow shrink-0">MTX</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">台指交易模型</h1>
+          <p class="text-[11px] sm:text-xs text-slate-400">小台指波動率優化實盤系統｜自動同步每日盤後收盤價</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="syncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs text-slate-300 tabular-nums">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> 同步最新盤後數據中…
+        </span>
+        <button id="btnSyncNow" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition">🔄 重新同步</button>
+      </div>
+    </div>
+    <!-- Tabs -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex flex-wrap gap-2">
+      <button data-tab="panel" class="tab-btn active px-3.5 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-xs sm:text-sm font-medium text-slate-300 transition">🎯 每日實盤下單面板</button>
+      <button data-tab="overview" class="tab-btn px-3.5 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-xs sm:text-sm font-medium text-slate-300 transition">📊 模型總覽與參數</button>
+      <button data-tab="annual" class="tab-btn px-3.5 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-xs sm:text-sm font-medium text-slate-300 transition">📅 年度績效 (2017–2026)</button>
+      <button data-tab="history" class="tab-btn px-3.5 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-xs sm:text-sm font-medium text-slate-300 transition">🧾 歷史訊號明細</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+
+    <!-- ==================== TAB 1: DAILY TRADING PANEL ==================== -->
+    <section id="tab-panel" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Inputs -->
+        <div class="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-900/75 p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-white">一、盤後／13:35 行情輸入</h2>
+              <p id="panelDataDateNote" class="text-xs text-slate-400 mt-0.5">預設帶入最新同步收盤資料</p>
+            </div>
+            <button id="btnLoadLatest" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-emerald-300 transition">帶入最新收盤</button>
+          </div>
+
+          <div class="flex items-center gap-2 rounded-xl bg-slate-950/70 border border-slate-800 p-2.5 text-xs">
+            <label class="flex items-center gap-2 cursor-pointer select-none text-slate-300">
+              <input type="checkbox" id="chkNewIntraday" class="rounded accent-emerald-500" />
+              <span>模擬「今日 13:35 新交易日」計算（以最新 4 日均量＋下方手填成交量計算）</span>
+            </label>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">目前期貨帳戶總權益（萬元）</label>
+              <input type="number" id="inpEquityWan" value="200" step="10" min="10" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-amber-300 font-semibold tabular-nums focus:border-emerald-500 focus:outline-none" />
+              <p class="text-[11px] text-slate-500 mt-0.5">依實際投入本金填寫（例：200 萬元；1x 下 4 萬點約可操作 1 口小台）</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">加權指數收盤價</label>
+                <input type="number" id="inpSpot" step="0.01" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white font-semibold tabular-nums focus:border-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">集中市場成交金額（百萬元）</label>
+                <input type="number" id="inpVol" step="1" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white font-semibold tabular-nums focus:border-emerald-500 focus:outline-none" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">台指期參考價（結算日填次月）</label>
+                <input type="number" id="inpFut" step="1" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white font-semibold tabular-nums focus:border-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">目前帳上持有小台口數（+多 / -空）</label>
+                <input type="number" id="inpCurPos" value="0" step="1" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-amber-300 font-semibold tabular-nums focus:border-emerald-500 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Order Instruction & Indicators -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Main Action Card -->
+          <div id="orderCard" class="rounded-2xl border border-emerald-500/40 bg-gradient-to-br from-slate-900 to-slate-950 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-white">二、13:45 前小台指 (MTX) 執行下單指令</h2>
+              <span id="orderSignalBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">--</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5">
+                <div class="text-[11px] text-slate-400">訊號觸發來源</div>
+                <div id="outReason" class="mt-1 text-sm font-bold text-white">--</div>
+                <div class="text-[10px] text-slate-500 mt-1">價差優先，其餘看均量</div>
+              </div>
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5">
+                <div class="text-[11px] text-slate-400">目標小台留倉口數</div>
+                <div id="outTargetPos" class="mt-1 text-xl font-extrabold tabular-nums text-white">--</div>
+                <div class="text-[10px] text-slate-500 mt-1">權益 × 動態槓桿 ÷ 名目</div>
+              </div>
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5">
+                <div class="text-[11px] text-slate-400">應執行委託</div>
+                <div id="outAction" class="mt-1 text-lg font-extrabold text-amber-300">--</div>
+                <div class="text-[10px] text-slate-500 mt-1">目標留倉 − 目前帳上</div>
+              </div>
+              <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5">
+                <div class="text-[11px] text-slate-400">預估本次換倉成本</div>
+                <div id="outTradeCost" class="mt-1 text-lg font-bold tabular-nums text-slate-200">--</div>
+                <div class="text-[10px] text-slate-500 mt-1">手續費 + 0.002% 期交稅</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Auto-calculated Indicators -->
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 space-y-3">
+            <h3 class="text-sm font-bold text-white">三、系統自動計算指標（連動歷史資料均量與 20 日波動率）</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+                <div class="text-[11px] text-slate-400">今日期現價差</div>
+                <div id="indSpread" class="mt-1 font-bold tabular-nums text-white">--</div>
+              </div>
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+                <div class="text-[11px] text-slate-400">動態正價差放空門檻</div>
+                <div id="indPosThresh" class="mt-1 font-bold tabular-nums text-amber-300">--</div>
+              </div>
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+                <div class="text-[11px] text-slate-400">5 日均量 / 量能判斷</div>
+                <div id="indVolJudge" class="mt-1 font-bold tabular-nums text-white">--</div>
+              </div>
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+                <div class="text-[11px] text-slate-400">最近 20 日日波動率</div>
+                <div id="indDailyVol" class="mt-1 font-bold tabular-nums text-sky-300">--</div>
+              </div>
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+                <div class="text-[11px] text-slate-400">最近 20 日年化波動率</div>
+                <div id="indAnnVol" class="mt-1 font-bold tabular-nums text-sky-300">--</div>
+              </div>
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+                <div class="text-[11px] text-slate-400">動態槓桿 / 一口小台名目</div>
+                <div id="indLevNom" class="mt-1 font-bold tabular-nums text-emerald-300">--</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent 10 days quick strip -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-white">近 10 個交易日盤後訊號紀錄</h3>
+          <span class="text-xs text-slate-400">每日收盤後由系統自動抓取證交所與期交所數據更新</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400">
+                <th class="py-2 px-3">日期</th>
+                <th class="py-2 px-3 text-right">加權指數</th>
+                <th class="py-2 px-3 text-right">成交金額(百萬)</th>
+                <th class="py-2 px-3 text-right">台指期</th>
+                <th class="py-2 px-3 text-right">期現價差</th>
+                <th class="py-2 px-3 text-right">動態門檻</th>
+                <th class="py-2 px-3 text-center">收盤訊號</th>
+                <th class="py-2 px-3">觸發來源</th>
+                <th class="py-2 px-3 text-right">單口淨點數</th>
+              </tr>
+            </thead>
+            <tbody id="recent10Body" class="divide-y divide-slate-800/70 tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: OVERVIEW & PARAMETERS ==================== -->
+    <section id="tab-overview" class="hidden space-y-6">
+      <!-- 4 KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+          <div class="text-xs text-slate-400">近 10 年期末資金</div>
+          <div id="kpiFinalCap" class="mt-1.5 text-2xl font-extrabold text-emerald-400 tabular-nums">--</div>
+          <div id="kpiInitCapSub" class="text-xs text-slate-500 mt-1">期初 5.00 百萬（小台實盤規格）</div>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+          <div class="text-xs text-slate-400">近 10 年年化報酬 (CAGR)</div>
+          <div id="kpiCagr" class="mt-1.5 text-2xl font-extrabold text-sky-400 tabular-nums">--</div>
+          <div id="kpiPeriodSub" class="text-xs text-slate-500 mt-1">2017/01/03 – --</div>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+          <div class="text-xs text-slate-400">固定 1 口小台累積淨點數</div>
+          <div id="kpiPts" class="mt-1.5 text-2xl font-extrabold text-amber-300 tabular-nums">--</div>
+          <div id="kpiPtsSub" class="text-xs text-slate-500 mt-1">每點 50 元（含手續費與期交稅）</div>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+          <div class="text-xs text-slate-400">最大回撤 (MDD) / Sharpe</div>
+          <div id="kpiMddSharpe" class="mt-1.5 text-2xl font-extrabold text-white tabular-nums">--</div>
+          <div id="kpiLatestSigSub" class="text-xs text-slate-500 mt-1">最新訊號：--</div>
+        </div>
+      </div>
+
+      <!-- Equity Curve -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-white">策略淨值曲線 vs. 加權指數（期初歸一化 = 1.0）</h2>
+            <p class="text-xs text-slate-400">含單邊手續費、0.002% 期交稅與每月第三個週三結算換倉成本</p>
+          </div>
+          <button id="btnToggleLog" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 transition">切換對數座標 (Log)</button>
+        </div>
+        <div class="h-72 sm:h-80">
+          <canvas id="equityChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Parameter Settings + Leverage Comparison -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white">模型參數設定（即時重算回測與下單面板）</h3>
+            <button id="btnResetParams" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition">恢復預設</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="text-slate-400 block mb-1">均量天數 (N)</label>
+              <input type="number" id="pN" value="5" min="2" max="60" step="1" class="param-inp w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-white tabular-nums" />
+            </div>
+            <div>
+              <label class="text-slate-400 block mb-1">正價差波動率倍數 (k)</label>
+              <input type="number" id="pK" value="0.40" min="0" max="5" step="0.05" class="param-inp w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-white tabular-nums" />
+            </div>
+            <div>
+              <label class="text-slate-400 block mb-1">逆價差做多門檻 Tn (%)</label>
+              <input type="number" id="pTn" value="0.00" min="0" max="5" step="0.05" class="param-inp w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-white tabular-nums" />
+            </div>
+            <div>
+              <label class="text-slate-400 block mb-1">基礎槓桿倍數</label>
+              <input type="number" id="pBaseLev" value="1.0" min="0.2" max="3" step="0.1" class="param-inp w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-white tabular-nums" />
+            </div>
+            <div>
+              <label class="text-slate-400 block mb-1">高波動加碼槓桿</label>
+              <input type="number" id="pAddLev" value="0.0" min="0" max="2" step="0.1" class="param-inp w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-white tabular-nums" />
+            </div>
+            <div>
+              <label class="text-slate-400 block mb-1">高波動年化觸發門檻 (%)</label>
+              <input type="number" id="pVolTh" value="20.0" min="5" max="100" step="1" class="param-inp w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-white tabular-nums" />
+            </div>
+            <div>
+              <label class="text-slate-400 block mb-1">小台單口手續費 (元)</label>
+              <input type="number" id="pFee" value="20" min="0" max="200" step="1" class="param-inp w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-white tabular-nums" />
+            </div>
+            <div>
+              <label class="text-slate-400 block mb-1">回測期初本金 (百萬元)</label>
+              <input type="number" id="pInitCap" value="5.0" min="1" max="100" step="0.5" class="param-inp w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-white tabular-nums" />
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-3">
+          <h3 class="text-sm font-bold text-white">不同槓桿配置回測比較（即時連動最新交易日）</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400">
+                  <th class="py-2 px-3">槓桿配置方案</th>
+                  <th class="py-2 px-3 text-right">期末淨值倍數</th>
+                  <th class="py-2 px-3 text-right">年化 CAGR</th>
+                  <th class="py-2 px-3 text-right">最大回撤 MDD</th>
+                  <th class="py-2 px-3 text-right">Sharpe</th>
+                  <th class="py-2 px-3 text-right">單口淨點數</th>
+                </tr>
+              </thead>
+              <tbody id="levCompareBody" class="divide-y divide-slate-800/70 tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ANNUAL PERFORMANCE ==================== -->
+    <section id="tab-annual" class="hidden space-y-6">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-3">
+        <h2 class="text-base font-bold text-white">各年度策略報酬率柱狀圖 (2017–2026)</h2>
+        <div class="h-64 sm:h-72">
+          <canvas id="annualChart"></canvas>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+        <h3 class="text-sm font-bold text-white mb-3">近 10 年年度績效彙總表</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400">
+                <th class="py-2 px-3">年度</th>
+                <th class="py-2 px-3">年底交易日</th>
+                <th class="py-2 px-3 text-right">期末資金(百萬)</th>
+                <th class="py-2 px-3 text-right">年度報酬率</th>
+                <th class="py-2 px-3 text-right">固定1口淨點數</th>
+                <th class="py-2 px-3 text-right">固定1口損益(萬)</th>
+                <th class="py-2 px-3 text-right">日勝率</th>
+                <th class="py-2 px-3 text-right">年底留倉口數</th>
+              </tr>
+            </thead>
+            <tbody id="annualBody" class="divide-y divide-slate-800/70 tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: HISTORY ==================== -->
+    <section id="tab-history" class="hidden space-y-4">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <h2 class="text-base font-bold text-white">歷史每日行情與模型訊號</h2>
+            <select id="selHistYear" class="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs text-slate-200">
+              <option value="recent60">最近 60 個交易日</option>
+            </select>
+          </div>
+          <button id="btnExportCsv" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-xs font-semibold text-emerald-300 transition">⬇️ 匯出完整歷史 CSV</button>
+        </div>
+        <div class="overflow-x-auto max-h-[600px]">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead class="sticky top-0 bg-slate-950 z-10">
+              <tr class="border-b border-slate-800 text-slate-400">
+                <th class="py-2 px-2.5">日期</th>
+                <th class="py-2 px-2.5 text-right">加權指數</th>
+                <th class="py-2 px-2.5 text-right">成交量(百萬)</th>
+                <th class="py-2 px-2.5 text-right">台指期</th>
+                <th class="py-2 px-2.5 text-right">次月</th>
+                <th class="py-2 px-2.5 text-right">期現價差</th>
+                <th class="py-2 px-2.5 text-right">動態門檻</th>
+                <th class="py-2 px-2.5 text-right">年化波動</th>
+                <th class="py-2 px-2.5 text-center">訊號</th>
+                <th class="py-2 px-2.5">觸發原因</th>
+                <th class="py-2 px-2.5 text-right">單口淨點數</th>
+                <th class="py-2 px-2.5 text-right">策略資金(百萬)</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody" class="divide-y divide-slate-800/60 tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-900 py-5 text-center text-xs text-slate-500">
+    台指交易模型（小台指 MTX 波動率優化實盤系統）｜歷史回測與盤後訊號僅供量化研究與個人紀錄參考，不構成投資建議。
+  </footer>
+
+  <script>
+    const FIREBASE_UPDATES_URL = "https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app/taiex_model/updates.json";
+    // Baseline raw rows: [date, spot, vol_millions, fut, nextFut]
+    const BASE_RAW_DATA = [["2016-11-25",9159.07,58802,9162.0,9141.0],["2016-11-28",9222.24,72592,9223.0,9203.0],["2016-11-29",9192.38,75711,9203.0,9181.0],["2016-11-30",9240.71,107649,9226.0,9206.0],["2016-12-01",9263.53,75156,9261.0,9241.0],["2016-12-02",9189.49,76298,9165.0,9143.0],["2016-12-05",9160.66,63593,9157.0,9134.0],["2016-12-06",9250.77,71426,9262.0,9241.0],["2016-12-07",9263.89,66725,9263.0,9246.0],["2016-12-08",9375.86,91035,9367.0,9348.0],["2016-12-09",9392.68,78069,9390.0,9372.0],["2016-12-12",9349.94,74176,9355.0,9339.0],["2016-12-13",9382.14,70198,9378.0,9364.0],["2016-12-14",9368.52,67480,9370.0,9351.0],["2016-12-15",9360.35,71904,9368.0,9354.0],["2016-12-16",9326.78,80406,9312.0,9300.0],["2016-12-19",9239.32,58091,9246.0,9233.0],["2016-12-20",9242.41,60343,9260.0,9254.0],["2016-12-21",9204.26,59332,9232.0,9224.0],["2016-12-22",9118.75,58286,9130.0,9119.0],["2016-12-23",9078.64,53372,9090.0,9080.0],["2016-12-26",9110.54,32303,9123.0,9111.0],["2016-12-27",9109.27,33729,9113.0,9100.0],["2016-12-28",9201.4,47788,9211.0,9196.0],["2016-12-29",9153.09,52766,9184.0,9173.0],["2016-12-30",9253.5,57441,9262.0,9252.0],["2017-01-03",9272.88,46114,9281.0,9268.0],["2017-01-04",9286.96,57299,9273.0,9261.0],["2017-01-05",9358.14,77571,9340.0,9327.0],["2017-01-06",9372.22,70913,9367.0,9354.0],["2017-01-09",9342.42,64709,9344.0,9335.0],["2017-01-10",9349.64,60598,9342.0,9333.0],["2017-01-11",9345.74,73941,9338.0,9327.0],["2017-01-12",9410.18,77844,9410.0,9403.0],["2017-01-13",9378.83,72910,9374.0,9370.0],["2017-01-16",9292.33,58355,9286.0,9286.0],["2017-01-17",9354.53,58879,9341.0,9333.0],["2017-01-18",9341.97,77678,9340.0,9318.0],["2017-01-19",9318.12,81678,9306.0,9296.0],["2017-01-20",9331.46,72733,9330.0,9320.0],["2017-01-23",9424.05,78443,9407.0,9396.0],["2017-01-24",9447.95,90356,9446.0,9435.0],["2017-02-02",9428.97,147931,9375.0,9365.0],["2017-02-03",9455.56,102336,9439.0,9429.0],["2017-02-06",9538.01,102353,9505.0,9493.0],["2017-02-07",9554.56,95710,9520.0,9512.0],["2017-02-08",9543.25,110729,9515.0,9506.0],["2017-02-09",9590.18,106237,9576.0,9562.0],["2017-02-10",9665.59,136812,9658.0,9649.0],["2017-02-13",9710.32,101178,9705.0,9690.0],["2017-02-14",9718.78,113724,9710.0,9700.0],["2017-02-15",9799.76,117918,9800.0,9802.0],["2017-02-16",9771.25,108303,9772.0,9756.0],["2017-02-17",9759.76,95179,9762.0,9750.0],["2017-02-18",9779.92,61981,9788.0,9772.0],["2017-02-20",9753.2,97818,9766.0,9753.0],["2017-02-21",9763.93,90064,9766.0,9755.0],["2017-02-22",9778.78,101275,9783.0,9771.0],["2017-02-23",9769.31,101066,9772.0,9760.0],["2017-02-24",9750.47,92653,9761.0,9751.0],["2017-03-01",9674.78,99916,9682.0,9673.0],["2017-03-02",9691.8,104160,9691.0,9680.0],["2017-03-03",9648.21,85467,9629.0,9617.0],["2017-03-06",9682.63,68845,9683.0,9668.0],["2017-03-07",9738.07,71772,9727.0,9714.0],["2017-03-08",9753.45,82580,9748.0,9734.0],["2017-03-09",9658.61,90358,9652.0,9640.0],["2017-03-10",9627.89,89769,9625.0,9615.0],["2017-03-13",9697.34,82908,9692.0,9683.0],["2017-03-14",9744.21,92252,9749.0,9742.0],["2017-03-15",9740.31,72565,9732.0,9726.0],["2017-03-16",9837.83,95551,9840.0,9828.0],["2017-03-17",9908.69,109555,9890.0,9877.0],["2017-03-20",9912.97,84501,9895.0,9885.0],["2017-03-21",9972.49,100310,9962.0,9950.0],["2017-03-22",9922.66,97449,9898.0,9884.0],["2017-03-23",9930.74,102316,9909.0,9899.0],["2017-03-24",9902.98,89295,9901.0,9888.0],["2017-03-27",9876.77,88438,9865.0,9854.0],["2017-03-28",9876.45,104679,9883.0,9872.0],["2017-03-29",9856.25,88748,9862.0,9850.0],["2017-03-30",9848.15,91751,9850.0,9839.0],["2017-03-31",9811.52,104067,9821.0,9811.0],["2017-04-05",9949.48,127812,9961.0,9951.0],["2017-04-06",9897.8,92190,9897.0,9889.0],["2017-04-07",9873.37,102974,9863.0,9851.0],["2017-04-10",9882.54,87324,9876.0,9868.0],["2017-04-11",9832.42,94531,9816.0,9810.0],["2017-04-12",9817.68,90024,9814.0,9807.0],["2017-04-13",9836.68,86708,9846.0,9838.0],["2017-04-14",9732.93,87187,9716.0,9708.0],["2017-04-17",9716.4,78207,9722.0,9713.0],["2017-04-18",9746.56,74133,9737.0,9726.0],["2017-04-19",9639.94,88231,9638.0,9625.0],["2017-04-20",9632.69,84242,9615.0,9603.0],["2017-04-21",9717.41,71142,9697.0,9683.0],["2017-04-24",9717.95,66654,9705.0,9690.0],["2017-04-25",9841.71,93438,9813.0,9800.0],["2017-04-26",9856.45,103340,9841.0,9827.0],["2017-04-27",9860.62,83500,9839.0,9827.0],["2017-04-28",9872.0,100340,9857.0,9843.0],["2017-05-02",9941.27,113399,9932.0,9917.0],["2017-05-03",9955.33,80924,9936.0,9923.0],["2017-05-04",9967.64,75709,9959.0,9944.0],["2017-05-05",9899.94,75879,9889.0,9872.0],["2017-05-08",9937.25,86015,9921.0,9907.0],["2017-05-09",9915.48,109939,9904.0,9892.0],["2017-05-10",9968.32,91685,9947.0,9936.0],["2017-05-11",10001.48,98481,9987.0,9976.0],["2017-05-12",9986.82,93149,9981.0,9969.0],["2017-05-15",10036.82,88455,10028.0,10014.0],["2017-05-16",10031.49,105306,10022.0,10009.0],["2017-05-17",10013.67,84228,10000.0,9979.0],["2017-05-18",9969.45,84074,9951.0,9758.0],["2017-05-19",9947.62,70709,9932.0,9741.0],["2017-05-22",9997.26,71864,9975.0,9780.0],["2017-05-23",10007.84,82269,9994.0,9803.0],["2017-05-24",10044.42,81917,10020.0,9826.0],["2017-05-25",10108.49,96386,10107.0,9912.0],["2017-05-26",10101.95,92756,10093.0,9902.0],["2017-05-31",10040.72,124561,10031.0,9847.0],["2017-06-01",10087.42,82752,10069.0,9884.0],["2017-06-02",10152.53,88417,10135.0,9950.0],["2017-06-03",10158.15,46104,10157.0,9970.0],["2017-06-05",10226.84,93903,10200.0,10016.0],["2017-06-06",10206.18,87145,10185.0,10004.0],["2017-06-07",10209.99,103836,10192.0,10010.0],["2017-06-08",10225.78,86075,10211.0,10032.0],["2017-06-09",10199.65,104458,10192.0,10012.0],["2017-06-12",10109.96,91468,10120.0,9940.0],["2017-06-13",10128.15,82706,10137.0,9956.0],["2017-06-14",10072.46,101456,10065.0,9885.0],["2017-06-15",10088.35,79322,10073.0,9892.0],["2017-06-16",10156.73,98019,10146.0,9971.0],["2017-06-19",10250.6,90700,10239.0,10067.0],["2017-06-20",10324.46,94891,10322.0,10163.0],["2017-06-21",10349.72,110616,10369.0,10178.0],["2017-06-22",10399.06,97969,10231.0,10131.0],["2017-06-23",10377.7,91395,10215.0,10109.0],["2017-06-26",10513.96,135027,10381.0,10284.0],["2017-06-27",10512.06,114683,10368.0,10269.0],["2017-06-28",10390.55,124947,10261.0,10156.0],["2017-06-29",10421.65,100489,10297.0,10193.0],["2017-06-30",10395.07,95305,10252.0,10150.0],["2017-07-03",10412.79,85666,10289.0,10186.0],["2017-07-04",10347.78,92728,10217.0,10113.0],["2017-07-05",10404.79,84960,10301.0,10195.0],["2017-07-06",10368.2,87545,10267.0,10163.0],["2017-07-07",10297.25,83792,10203.0,10100.0],["2017-07-10",10289.91,82622,10210.0,10106.0],["2017-07-11",10415.57,110479,10342.0,10237.0],["2017-07-12",10420.68,112289,10339.0,10230.0],["2017-07-13",10460.15,117504,10420.0,10307.0],["2017-07-14",10443.91,101305,10403.0,10293.0],["2017-07-17",10457.54,100190,10436.0,10320.0],["2017-07-18",10481.26,97242,10462.0,10344.0],["2017-07-19",10506.1,120096,10500.0,10386.0],["2017-07-20",10499.36,103520,10390.0,10364.0],["2017-07-21",10436.7,85632,10329.0,10300.0],["2017-07-24",10461.28,82965,10362.0,10331.0],["2017-07-25",10463.15,93217,10363.0,10333.0],["2017-07-26",10419.11,109733,10329.0,10300.0],["2017-07-27",10508.37,110444,10448.0,10415.0],["2017-07-28",10423.05,98797,10340.0,10308.0],["2017-07-31",10427.33,96854,10355.0,10323.0],["2017-08-01",10437.29,113019,10367.0,10335.0],["2017-08-02",10519.27,124516,10453.0,10419.0],["2017-08-03",10469.88,110863,10406.0,10375.0],["2017-08-04",10506.56,114387,10439.0,10404.0],["2017-08-07",10579.38,128044,10529.0,10494.0],["2017-08-08",10568.97,134259,10526.0,10487.0],["2017-08-09",10470.38,112648,10453.0,10416.0],["2017-08-10",10329.74,137041,10328.0,10290.0],["2017-08-11",10329.57,123089,10300.0,10260.0],["2017-08-14",10225.28,108747,10231.0,10178.0],["2017-08-15",10311.16,95343,10309.0,10251.0],["2017-08-16",10290.39,100488,10254.0,10224.0],["2017-08-17",10369.37,98970,10298.0,10280.0],["2017-08-18",10321.33,90157,10259.0,10243.0],["2017-08-21",10326.39,86463,10269.0,10249.0],["2017-08-22",10392.07,110915,10350.0,10326.0],["2017-08-23",10406.81,117048,10361.0,10336.0],["2017-08-24",10488.96,117767,10449.0,10424.0],["2017-08-25",10515.51,121553,10487.0,10463.0],["2017-08-28",10525.98,114730,10490.0,10466.0],["2017-08-29",10496.57,108694,10463.0,10441.0],["2017-08-30",10569.4,121498,10531.0,10510.0],["2017-08-31",10585.78,129489,10551.0,10530.0],["2017-09-01",10594.82,115512,10576.0,10556.0],["2017-09-04",10569.87,106969,10552.0,10534.0],["2017-09-05",10617.84,120738,10582.0,10564.0],["2017-09-06",10547.86,130345,10519.0,10502.0],["2017-09-07",10538.51,132970,10490.0,10472.0],["2017-09-08",10609.95,122809,10556.0,10535.0],["2017-09-11",10572.16,132729,10565.0,10541.0],["2017-09-12",10610.35,126291,10590.0,10568.0],["2017-09-13",10532.88,130258,10521.0,10497.0],["2017-09-14",10553.57,123688,10529.0,10503.0],["2017-09-15",10580.41,158750,10566.0,10543.0],["2017-09-18",10631.57,135735,10636.0,10616.0],["2017-09-19",10576.14,140826,10580.0,10554.0],["2017-09-20",10519.17,131845,10510.0,10513.0],["2017-09-21",10578.44,121796,10575.0,10558.0],["2017-09-22",10449.68,122302,10433.0,10415.0],["2017-09-25",10335.89,132130,10333.0,10316.0],["2017-09-26",10257.02,123611,10264.0,10243.0],["2017-09-27",10326.68,110709,10319.0,10303.0],["2017-09-28",10296.45,107640,10299.0,10282.0],["2017-09-29",10329.94,101797,10321.0,10301.0],["2017-09-30",10383.94,54279,10380.0,10362.0],["2017-10-02",10465.16,101571,10449.0,10433.0],["2017-10-03",10469.35,109420,10462.0,10447.0],["2017-10-05",10518.27,106537,10505.0,10490.0],["2017-10-06",10532.81,109117,10524.0,10507.0],["2017-10-11",10641.19,156056,10633.0,10615.0],["2017-10-12",10711.44,126235,10697.0,10682.0],["2017-10-13",10724.09,123503,10711.0,10698.0],["2017-10-16",10774.21,126832,10757.0,10744.0],["2017-10-17",10723.15,121201,10724.0,10716.0],["2017-10-18",10720.28,137887,10727.0,10723.0],["2017-10-19",10760.29,119854,10761.0,10752.0],["2017-10-20",10728.88,126370,10732.0,10722.0],["2017-10-23",10735.21,105642,10736.0,10727.0],["2017-10-24",10743.78,111986,10744.0,10735.0],["2017-10-25",10750.57,120240,10739.0,10729.0],["2017-10-26",10734.76,112492,10728.0,10717.0],["2017-10-27",10709.11,149097,10710.0,10700.0],["2017-10-30",10756.87,125070,10748.0,10734.0],["2017-10-31",10793.8,119065,10783.0,10770.0],["2017-11-01",10806.36,129427,10809.0,10797.0],["2017-11-02",10788.51,119937,10781.0,10767.0],["2017-11-03",10800.77,115901,10788.0,10776.0],["2017-11-06",10786.19,113506,10771.0,10759.0],["2017-11-07",10840.34,127711,10825.0,10809.0],["2017-11-08",10818.99,121301,10804.0,10792.0],["2017-11-09",10743.27,148811,10723.0,10707.0],["2017-11-10",10732.67,120388,10728.0,10722.0],["2017-11-13",10683.92,129786,10693.0,10688.0],["2017-11-14",10687.18,125450,10684.0,10673.0],["2017-11-15",10630.65,129464,10638.0,10604.0],["2017-11-16",10625.04,106258,10617.0,10603.0],["2017-11-17",10701.64,128444,10707.0,10693.0],["2017-11-20",10664.55,110549,10667.0,10655.0],["2017-11-21",10779.24,138857,10788.0,10772.0],["2017-11-22",10822.59,180092,10827.0,10815.0],["2017-11-23",10854.57,130566,10856.0,10843.0],["2017-11-24",10854.09,128775,10856.0,10842.0],["2017-11-27",10750.93,135372,10750.0,10736.0],["2017-11-28",10707.07,142468,10708.0,10695.0],["2017-11-29",10713.55,135642,10729.0,10716.0],["2017-11-30",10560.44,233551,10574.0,10564.0],["2017-12-01",10600.37,0,10604.0,10591.0],["2017-12-04",10651.11,0,10649.0,10636.0],["2017-12-05",10566.85,0,10573.0,10559.0],["2017-12-06",10393.92,0,10386.0,10370.0],["2017-12-07",10355.76,0,10360.0,10346.0],["2017-12-08",10398.62,0,10397.0,10383.0],["2017-12-11",10473.09,0,10479.0,10466.0],["2017-12-12",10443.28,0,10432.0,10422.0],["2017-12-13",10470.7,0,10449.0,10439.0],["2017-12-14",10538.01,0,10528.0,10512.0],["2017-12-15",10491.44,0,10485.0,10465.0],["2017-12-18",10506.52,0,10502.0,10490.0],["2017-12-19",10467.34,0,10459.0,10446.0],["2017-12-20",10504.52,0,10497.0,10509.0],["2017-12-21",10488.97,0,10497.0,10483.0],["2017-12-22",10537.27,0,10535.0,10519.0],["2017-12-25",10522.49,0,10526.0,10511.0],["2017-12-26",10421.91,0,10416.0,10403.0],["2017-12-27",10486.67,0,10476.0,10462.0],["2017-12-28",10567.64,0,10562.0,10545.0],["2017-12-29",10642.86,0,10636.0,10618.0],["2018-01-02",10710.73,104486,10709.0,10691.0],["2018-01-03",10801.57,141724,10789.0,10773.0],["2018-01-04",10848.63,143687,10837.0,10821.0],["2018-01-05",10879.8,144005,10857.0,10843.0],["2018-01-08",10915.75,139302,10886.0,10868.0],["2018-01-09",10914.89,133211,10881.0,10864.0],["2018-01-10",10831.09,139188,10809.0,10796.0],["2018-01-11",10810.06,124657,10801.0,10788.0],["2018-01-12",10883.96,128002,10876.0,10871.0],["2018-01-15",10956.31,127032,10955.0,10953.0],["2018-01-16",10986.11,132985,10983.0,10979.0],["2018-01-17",11004.8,148600,11020.0,10989.0],["2018-01-18",11071.57,152081,11054.0,11042.0],["2018-01-19",11150.85,137050,11139.0,11127.0],["2018-01-22",11231.46,150580,11222.0,11211.0],["2018-01-23",11253.11,164931,11225.0,11214.0],["2018-01-24",11152.16,148084,11126.0,11111.0],["2018-01-25",11165.95,163781,11154.0,11140.0],["2018-01-26",11147.1,138815,11146.0,11134.0],["2018-01-29",11221.81,132366,11196.0,11185.0],["2018-01-30",11076.78,139210,11064.0,11053.0],["2018-01-31",11103.79,135776,11098.0,11088.0],["2018-02-01",11160.25,122834,11160.0,11153.0],["2018-02-02",11126.23,121023,11116.0,11106.0],["2018-02-05",10946.25,130164,10928.0,10915.0],["2018-02-06",10404.0,242497,10399.0,10380.0],["2018-02-07",10551.54,175737,10517.0,10498.0],["2018-02-08",10528.52,121754,10518.0,10502.0],["2018-02-09",10371.75,151991,10353.0,10322.0],["2018-02-12",10421.09,110415,10410.0,10371.0],["2018-02-21",10714.44,155038,10705.0,10685.0],["2018-02-22",10662.38,128208,10626.0,10609.0],["2018-02-23",10794.55,127871,10781.0,10766.0],["2018-02-26",10836.7,122253,10822.0,10807.0],["2018-02-27",10815.47,139740,10791.0,10775.0],["2018-03-01",10785.79,131952,10735.0,10719.0],["2018-03-02",10698.17,111338,10681.0,10662.0],["2018-03-05",10642.9,113690,10635.0,10616.0],["2018-03-06",10784.34,112679,10787.0,10766.0],["2018-03-07",10745.32,123354,10712.0,10691.0],["2018-03-08",10823.24,121436,10829.0,10808.0],["2018-03-09",10864.82,125067,10865.0,10845.0],["2018-03-12",11002.1,141140,11024.0,11006.0],["2018-03-13",11095.63,134213,11100.0,11082.0],["2018-03-14",11038.8,120081,11031.0,11015.0],["2018-03-15",11018.45,112950,11041.0,11024.0],["2018-03-16",11027.7,168157,11018.0,10999.0],["2018-03-19",11046.9,112041,11028.0,11005.0],["2018-03-20",11010.84,111609,11012.0,10986.0],["2018-03-21",11011.07,132783,11044.0,11006.0],["2018-03-22",11005.84,149801,10989.0,10968.0],["2018-03-23",10823.33,149767,10734.0,10709.0],["2018-03-26",10840.05,120770,10840.0,10815.0],["2018-03-27",10986.79,131334,10989.0,10964.0],["2018-03-28",10865.66,117817,10820.0,10793.0],["2018-03-29",10845.92,117737,10840.0,10816.0],["2018-03-30",10906.22,115010,10919.0,10894.0],["2018-03-31",10919.49,76779,10926.0,10899.0],["2018-04-02",10888.27,103301,10865.0,10839.0],["2018-04-03",10821.53,117220,10784.0,10759.0],["2018-04-09",10893.53,132386,10904.0,10879.0],["2018-04-10",10927.18,144178,10949.0,10925.0],["2018-04-11",10974.02,130018,10979.0,10956.0],["2018-04-12",10955.29,110834,10943.0,10920.0],["2018-04-13",10965.39,125811,10955.0,10942.0],["2018-04-16",10954.55,127095,10943.0,10928.0],["2018-04-17",10810.45,153987,10806.0,10792.0],["2018-04-18",10847.89,148687,10845.0,10846.0],["2018-04-19",10971.22,155730,10969.0,10945.0],["2018-04-20",10779.38,158059,10788.0,10768.0],["2018-04-23",10697.13,137010,10694.0,10675.0],["2018-04-24",10579.5,160374,10583.0,10567.0],["2018-04-25",10559.97,136777,10535.0,10515.0],["2018-04-26",10488.58,141387,10476.0,10455.0],["2018-04-27",10553.43,120026,10561.0,10542.0],["2018-04-30",10657.88,119039,10655.0,10636.0],["2018-05-02",10618.81,129079,10609.0,10591.0],["2018-05-03",10514.18,124398,10506.0,10487.0],["2018-05-04",10529.37,120828,10523.0,10503.0],["2018-05-07",10604.91,126047,10595.0,10577.0],["2018-05-08",10691.38,133692,10669.0,10648.0],["2018-05-09",10703.35,135742,10704.0,10681.0],["2018-05-10",10760.21,139277,10763.0,10743.0],["2018-05-11",10858.98,165763,10861.0,10839.0],["2018-05-14",10952.39,145418,10958.0,10940.0],["2018-05-15",10874.73,154262,10869.0,10852.0],["2018-05-16",10897.57,139000,10872.0,10882.0],["2018-05-17",10833.81,133939,10826.0,10588.0],["2018-05-18",10830.84,127800,10820.0,10581.0],["2018-05-21",10966.2,127521,10965.0,10722.0],["2018-05-22",10938.73,134650,10922.0,10683.0],["2018-05-23",10886.18,139733,10858.0,10618.0],["2018-05-24",10936.93,127685,10917.0,10675.0],["2018-05-25",10942.3,128991,10932.0,10683.0],["2018-05-28",10987.77,141153,10983.0,10729.0],["2018-05-29",10964.12,140619,10928.0,10675.0],["2018-05-30",10821.17,163634,10775.0,10524.0],["2018-05-31",10874.96,239264,10867.0,10609.0],["2018-06-01",10949.08,141333,10915.0,10655.0],["2018-06-04",11109.5,157570,11085.0,10821.0],["2018-06-05",11100.11,164355,11069.0,10807.0],["2018-06-06",11201.83,173112,11200.0,10938.0],["2018-06-07",11251.75,190318,11227.0,10963.0],["2018-06-08",11156.42,162885,11125.0,10864.0],["2018-06-11",11149.23,156306,11128.0,10866.0],["2018-06-12",11144.79,183167,11141.0,10886.0],["2018-06-13",11173.21,179179,11146.0,10893.0],["2018-06-14",11013.98,166994,10985.0,10742.0],["2018-06-15",11087.47,193353,11055.0,10808.0],["2018-06-19",10904.19,172032,10874.0,10629.0],["2018-06-20",10927.44,181022,10936.0,10740.0],["2018-06-21",10941.07,138276,10706.0,10576.0],["2018-06-22",10899.28,151619,10655.0,10521.0],["2018-06-25",10786.46,126909,10584.0,10451.0],["2018-06-26",10742.17,143021,10592.0,10461.0],["2018-06-27",10701.03,149208,10554.0,10427.0],["2018-06-28",10654.28,133003,10523.0,10393.0],["2018-06-29",10836.91,141595,10677.0,10545.0],["2018-07-02",10777.94,144871,10611.0,10481.0],["2018-07-03",10715.72,172612,10622.0,10490.0],["2018-07-04",10721.87,123784,10618.0,10487.0],["2018-07-05",10611.81,132502,10500.0,10374.0],["2018-07-06",10608.57,161645,10539.0,10413.0],["2018-07-09",10720.28,140226,10661.0,10534.0],["2018-07-10",10756.89,127041,10709.0,10580.0],["2018-07-11",10676.84,132017,10617.0,10488.0],["2018-07-12",10738.38,132744,10740.0,10610.0],["2018-07-13",10864.54,145303,10848.0,10720.0],["2018-07-16",10817.45,126569,10815.0,10700.0],["2018-07-17",10778.99,135390,10768.0,10660.0],["2018-07-18",10842.46,165938,10844.0,10717.0],["2018-07-19",10835.38,144649,10721.0,10681.0],["2018-07-20",10932.11,167651,10824.0,10785.0],["2018-07-23",10946.89,150448,10830.0,10792.0],["2018-07-24",10995.39,146034,10871.0,10833.0],["2018-07-25",10965.79,124312,10865.0,10824.0],["2018-07-26",11010.61,134169,10915.0,10871.0],["2018-07-27",11075.78,126263,10992.0,10951.0],["2018-07-30",11033.54,126647,10940.0,10897.0],["2018-07-31",11057.51,159013,10989.0,10947.0],["2018-08-01",11098.13,145470,11047.0,11001.0],["2018-08-02",10929.77,142253,10871.0,10829.0],["2018-08-03",11012.43,137475,10970.0,10925.0],["2018-08-06",11024.1,116686,10982.0,10940.0],["2018-08-07",10983.44,120856,10968.0,10928.0],["2018-08-08",11075.25,142566,11049.0,11008.0],["2018-08-09",11028.07,126557,11017.0,10982.0],["2018-08-10",10983.68,125594,10959.0,10925.0],["2018-08-13",10748.92,159609,10757.0,10731.0],["2018-08-14",10824.23,138415,10820.0,10790.0],["2018-08-15",10716.75,135552,10737.0,10678.0],["2018-08-16",10683.9,141686,10690.0,10675.0],["2018-08-17",10690.96,128280,10662.0,10649.0],["2018-08-20",10699.05,114720,10671.0,10661.0],["2018-08-21",10792.2,113743,10767.0,10755.0],["2018-08-22",10804.2,98684,10764.0,10749.0],["2018-08-23",10863.13,101167,10842.0,10825.0],["2018-08-24",10809.35,97696,10788.0,10772.0],["2018-08-27",10902.21,106201,10886.0,10866.0],["2018-08-28",10989.55,129738,10954.0,10934.0],["2018-08-29",11099.57,120527,11044.0,11023.0],["2018-08-30",11093.75,115793,11023.0,11002.0],["2018-08-31",11063.94,121926,11022.0,11007.0],["2018-09-03",10964.22,0,10935.0,10919.0],["2018-09-04",11021.38,0,11002.0,10987.0],["2018-09-05",10995.13,0,10950.0,10936.0],["2018-09-06",10924.3,0,10901.0,10886.0],["2018-09-07",10846.99,0,10845.0,10833.0],["2018-09-10",10725.8,0,10734.0,10725.0],["2018-09-11",10752.3,0,10740.0,10736.0],["2018-09-12",10722.57,0,10726.0,10720.0],["2018-09-13",10727.23,0,10717.0,10712.0],["2018-09-14",10868.14,0,10881.0,10872.0],["2018-09-17",10828.61,0,10823.0,10820.0],["2018-09-18",10760.21,0,10781.0,10779.0],["2018-09-19",10857.27,0,10873.0,10876.0],["2018-09-20",10831.41,0,10848.0,10838.0],["2018-09-21",10972.41,0,10974.0,10963.0],["2018-09-25",10978.85,0,10981.0,10966.0],["2018-09-26",10974.19,0,10972.0,10962.0],["2018-09-27",11034.19,0,10982.0,10971.0],["2018-09-28",11006.34,0,10955.0,10945.0],["2018-10-01",11051.8,93894,11006.0,10993.0],["2018-10-02",10919.63,108518,10879.0,10868.0],["2018-10-03",10863.94,101058,10856.0,10845.0],["2018-10-04",10718.91,113255,10694.0,10689.0],["2018-10-05",10517.12,150513,10506.0,10502.0],["2018-10-08",10455.93,126874,10461.0,10453.0],["2018-10-09",10466.83,122748,10460.0,10459.0],["2018-10-11",9806.11,209450,9642.0,9623.0],["2018-10-12",10045.81,148226,9948.0,9926.0],["2018-10-15",9901.12,118262,9860.0,9843.0],["2018-10-16",9981.1,108949,9951.0,9909.0],["2018-10-17",9979.14,115453,9993.0,9972.0],["2018-10-18",9953.73,97721,9884.0,9868.0],["2018-10-19",9919.26,126618,9905.0,9889.0],["2018-10-22",9974.28,102262,9935.0,9925.0],["2018-10-23",9775.2,103403,9728.0,9716.0],["2018-10-24",9759.4,124922,9715.0,9703.0],["2018-10-25",9520.79,132318,9486.0,9473.0],["2018-10-26",9489.18,132856,9424.0,9410.0],["2018-10-29",9516.32,106914,9473.0,9460.0],["2018-10-30",9526.11,101211,9524.0,9512.0],["2018-10-31",9802.13,132007,9724.0,9714.0],["2018-11-01",9844.74,128963,9787.0,9776.0],["2018-11-02",9906.59,153949,9874.0,9861.0],["2018-11-05",9889.81,108897,9817.0,9802.0],["2018-11-06",9824.95,119196,9774.0,9760.0],["2018-11-07",9908.35,118542,9848.0,9830.0],["2018-11-08",9945.31,120543,9924.0,9904.0],["2018-11-09",9830.01,102758,9789.0,9771.0],["2018-11-12",9831.21,91773,9812.0,9794.0],["2018-11-13",9775.84,113499,9728.0,9709.0],["2018-11-14",9791.88,104728,9769.0,9746.0],["2018-11-15",9826.46,98471,9827.0,9804.0],["2018-11-16",9797.09,118255,9783.0,9768.0],["2018-11-19",9828.69,93255,9819.0,9800.0],["2018-11-20",9743.99,94009,9732.0,9711.0],["2018-11-21",9741.52,102767,9743.0,9729.0],["2018-11-22",9714.71,99886,9714.0,9697.0],["2018-11-23",9667.3,77557,9620.0,9608.0],["2018-11-26",9765.36,91105,9768.0,9754.0],["2018-11-27",9778.62,101892,9741.0,9725.0],["2018-11-28",9884.31,128735,9870.0,9853.0],["2018-11-29",9885.36,144250,9877.0,9861.0],["2018-11-30",9888.03,171330,9853.0,9839.0],["2018-12-03",10137.87,170730,10122.0,10106.0],["2018-12-04",10083.54,145776,10042.0,10028.0],["2018-12-05",9916.74,115520,9878.0,9865.0],["2018-12-06",9684.72,144303,9674.0,9658.0],["2018-12-07",9760.88,99264,9746.0,9728.0],["2018-12-10",9647.54,100498,9626.0,9610.0],["2018-12-11",9707.04,92803,9687.0,9665.0],["2018-12-12",9816.45,102401,9818.0,9796.0],["2018-12-13",9858.76,113888,9856.0,9840.0],["2018-12-14",9774.16,97548,9730.0,9712.0],["2018-12-17",9787.53,80679,9790.0,9772.0],["2018-12-18",9718.82,96717,9718.0,9692.0],["2018-12-19",9783.21,91300,9768.0,9750.0],["2018-12-20",9674.52,95626,9641.0,9624.0],["2018-12-21",9676.67,112465,9660.0,9640.0],["2018-12-22",9646.16,38713,9585.0,9571.0],["2018-12-24",9639.7,69037,9620.0,9602.0],["2018-12-25",9527.09,73621,9477.0,9461.0],["2018-12-26",9478.99,69621,9459.0,9443.0],["2018-12-27",9641.56,82031,9633.0,9612.0],["2018-12-28",9727.41,74821,9671.0,9650.0],["2019-01-02",9554.14,72548,9536.0,9513.0],["2019-01-03",9492.42,91094,9440.0,9421.0],["2019-01-04",9382.51,108008,9367.0,9344.0],["2019-01-07",9590.3,93583,9563.0,9542.0],["2019-01-08",9563.6,78624,9561.0,9541.0],["2019-01-09",9738.31,128771,9708.0,9690.0],["2019-01-10",9720.69,89312,9694.0,9678.0],["2019-01-11",9759.4,95336,9750.0,9737.0],["2019-01-14",9708.22,72774,9691.0,9678.0],["2019-01-15",9806.04,100503,9793.0,9794.0],["2019-01-16",9763.81,96069,9784.0,9764.0],["2019-01-17",9789.15,93111,9779.0,9767.0],["2019-01-18",9836.06,97921,9820.0,9809.0],["2019-01-21",9889.4,93904,9866.0,9853.0],["2019-01-22",9894.66,79011,9847.0,9834.0],["2019-01-23",9846.4,67550,9818.0,9809.0],["2019-01-24",9877.12,86042,9863.0,9848.0],["2019-01-25",9969.61,113789,9968.0,9955.0],["2019-01-28",10013.33,95630,9985.0,9975.0],["2019-01-29",9931.59,90337,9923.0,9910.0],["2019-01-30",9932.26,103215,9926.0,9915.0],["2019-02-11",10004.25,134792,9999.0,9989.0],["2019-02-12",10097.74,125127,10084.0,10075.0],["2019-02-13",10090.58,140519,10084.0,10079.0],["2019-02-14",10089.01,113623,10080.0,10071.0],["2019-02-15",10064.78,114028,10042.0,10038.0],["2019-02-18",10145.28,107918,10135.0,10132.0],["2019-02-19",10152.26,105313,10142.0,10145.0],["2019-02-20",10272.46,134467,10256.0,10249.0],["2019-02-21",10319.53,124999,10324.0,10310.0],["2019-02-22",10322.92,117574,10310.0,10299.0],["2019-02-25",10390.93,135427,10368.0,10356.0],["2019-02-26",10391.55,140714,10355.0,10345.0],["2019-02-27",10389.17,137561,10362.0,10352.0],["2019-03-04",10349.88,141140,10311.0,10303.0],["2019-03-05",10305.26,106044,10274.0,10268.0],["2019-03-06",10357.15,101392,10322.0,10312.0],["2019-03-07",10311.68,108824,10262.0,10253.0],["2019-03-08",10241.75,105783,10200.0,10194.0],["2019-03-11",10250.28,94175,10229.0,10220.0],["2019-03-12",10343.33,111136,10348.0,10341.0],["2019-03-13",10373.32,97360,10365.0,10358.0],["2019-03-14",10348.65,115597,10338.0,10332.0],["2019-03-15",10439.24,154554,10414.0,10407.0],["2019-03-18",10512.7,116799,10477.0,10474.0],["2019-03-19",10512.32,118590,10501.0,10495.0],["2019-03-20",10551.56,119306,10545.0,10514.0],["2019-03-21",10609.55,112872,10590.0,10580.0],["2019-03-22",10639.07,131795,10613.0,10605.0],["2019-03-25",10479.48,109523,10438.0,10430.0],["2019-03-26",10559.2,105336,10522.0,10515.0],["2019-03-27",10542.7,105486,10520.0,10510.0],["2019-03-28",10536.26,90628,10493.0,10483.0],["2019-03-29",10641.04,123799,10598.0,10587.0],["2019-04-01",10642.63,154423,10638.0,10629.0],["2019-04-02",10690.3,135411,10676.0,10666.0],["2019-04-03",10704.38,117965,10693.0,10688.0],["2019-04-08",10800.57,160156,10770.0,10761.0],["2019-04-09",10851.6,139655,10843.0,10836.0],["2019-04-10",10868.14,131467,10862.0,10856.0],["2019-04-11",10808.77,140397,10806.0,10804.0],["2019-04-12",10805.3,121020,10802.0,10802.0],["2019-04-15",10875.6,120261,10876.0,10879.0],["2019-04-16",10927.85,132927,10931.0,10923.0],["2019-04-17",10997.26,169231,11004.0,10994.0],["2019-04-18",10962.02,181195,10939.0,10931.0],["2019-04-19",10968.5,128772,10972.0,10966.0],["2019-04-22",10987.71,112072,10978.0,10971.0],["2019-04-23",11025.68,111934,11024.0,11014.0],["2019-04-24",11027.64,126240,11009.0,11001.0],["2019-04-25",11039.86,115604,11031.0,11023.0],["2019-04-26",10952.47,115751,10933.0,10927.0],["2019-04-29",10939.06,121165,10932.0,10928.0],["2019-04-30",10967.73,108628,10952.0,10946.0],["2019-05-02",11004.49,104260,10978.0,10974.0],["2019-05-03",11096.3,116072,11092.0,11087.0],["2019-05-06",10897.12,138859,10857.0,10854.0],["2019-05-07",10987.14,112797,10970.0,10965.0],["2019-05-08",10923.71,110641,10893.0,10887.0],["2019-05-09",10733.67,141862,10746.0,10742.0],["2019-05-10",10712.99,125460,10745.0,10743.0],["2019-05-13",10558.29,114276,10576.0,10577.0],["2019-05-14",10519.25,140099,10532.0,10525.0],["2019-05-15",10560.71,115662,10579.0,10583.0],["2019-05-16",10474.61,114790,10488.0,10269.0],["2019-05-17",10384.11,132152,10411.0,10190.0],["2019-05-20",10398.41,108641,10433.0,10212.0],["2019-05-21",10464.5,129860,10487.0,10269.0],["2019-05-22",10457.22,96098,10480.0,10255.0],["2019-05-23",10308.37,119229,10310.0,10090.0],["2019-05-24",10328.28,103058,10344.0,10120.0],["2019-05-27",10334.13,92744,10333.0,10106.0],["2019-05-28",10312.31,154868,10340.0,10114.0],["2019-05-29",10301.78,95441,10291.0,10067.0],["2019-05-30",10382.99,99248,10367.0,10141.0],["2019-05-31",10498.49,126396,10455.0,10230.0],["2019-06-03",10500.07,97423,10471.0,10248.0],["2019-06-04",10429.12,89545,10416.0,10193.0],["2019-06-05",10461.62,99779,10456.0,10233.0],["2019-06-06",10409.2,99333,10360.0,10139.0],["2019-06-10",10566.47,109287,10539.0,10315.0],["2019-06-11",10607.76,123164,10592.0,10364.0],["2019-06-12",10615.66,103154,10592.0,10365.0],["2019-06-13",10561.01,97958,10529.0,10311.0],["2019-06-14",10524.67,85539,10529.0,10315.0],["2019-06-17",10530.54,89501,10545.0,10331.0],["2019-06-18",10566.74,80983,10553.0,10338.0],["2019-06-19",10775.34,142307,10770.0,10585.0],["2019-06-20",10785.01,129171,10591.0,10462.0],["2019-06-21",10803.77,152620,10585.0,10458.0],["2019-06-24",10779.45,97540,10623.0,10495.0],["2019-06-25",10706.72,101432,10540.0,10416.0],["2019-06-26",10652.55,87514,10503.0,10375.0],["2019-06-27",10773.9,126742,10622.0,10492.0],["2019-06-28",10730.83,91418,10580.0,10452.0],["2019-07-01",10895.46,145664,10767.0,10636.0],["2019-07-02",10865.12,120716,10749.0,10616.0],["2019-07-03",10743.77,112714,10641.0,10506.0],["2019-07-04",10775.9,98158,10710.0,10572.0],["2019-07-05",10785.73,86511,10718.0,10582.0],["2019-07-08",10751.22,97082,10665.0,10530.0],["2019-07-09",10702.78,94204,10650.0,10516.0],["2019-07-10",10798.48,104197,10731.0,10594.0],["2019-07-11",10843.42,132057,10814.0,10680.0],["2019-07-12",10824.35,122217,10810.0,10679.0],["2019-07-15",10876.43,120542,10849.0,10716.0],["2019-07-16",10886.05,119695,10876.0,10727.0],["2019-07-17",10828.48,116341,10831.0,10666.0],["2019-07-18",10799.28,106206,10651.0,10627.0],["2019-07-19",10873.19,123567,10744.0,10718.0],["2019-07-22",10944.53,118654,10794.0,10770.0],["2019-07-23",10947.26,127879,10803.0,10780.0],["2019-07-24",10935.76,133129,10804.0,10781.0],["2019-07-25",10941.41,133886,10822.0,10797.0],["2019-07-26",10891.98,111795,10787.0,10761.0],["2019-07-29",10885.73,105525,10782.0,10758.0],["2019-07-30",10830.9,131410,10752.0,10728.0],["2019-07-31",10823.81,131643,10737.0,10714.0],["2019-08-01",10731.75,131059,10644.0,10618.0],["2019-08-02",10549.04,159939,10469.0,10445.0],["2019-08-05",10423.41,129391,10379.0,10348.0],["2019-08-06",10394.75,146038,10331.0,10299.0],["2019-08-07",10386.18,121766,10347.0,10316.0],["2019-08-08",10494.49,124082,10439.0,10405.0],["2019-08-12",10472.36,126686,10441.0,10406.0],["2019-08-13",10362.66,119358,10342.0,10311.0],["2019-08-14",10427.73,146153,10429.0,10394.0],["2019-08-15",10327.13,123133,10301.0,10267.0],["2019-08-16",10420.89,120048,10414.0,10375.0],["2019-08-19",10488.75,120477,10484.0,10445.0],["2019-08-20",10522.5,121492,10527.0,10487.0],["2019-08-21",10525.8,111080,10528.0,10492.0],["2019-08-22",10529.78,123271,10477.0,10444.0],["2019-08-23",10538.11,110008,10499.0,10466.0],["2019-08-26",10354.57,117050,10307.0,10280.0],["2019-08-27",10387.23,123691,10364.0,10332.0],["2019-08-28",10434.29,102093,10413.0,10380.0],["2019-08-29",10462.43,104249,10430.0,10399.0],["2019-08-30",10618.05,148217,10576.0,10544.0],["2019-09-02",10634.85,105849,10605.0,10570.0],["2019-09-03",10558.21,105577,10543.0,10511.0],["2019-09-04",10657.31,107093,10644.0,10613.0],["2019-09-05",10756.93,154662,10735.0,10703.0],["2019-09-06",10780.64,131307,10768.0,10737.0],["2019-09-09",10801.14,116733,10792.0,10762.0],["2019-09-10",10753.58,121338,10743.0,10713.0],["2019-09-11",10790.35,119938,10773.0,10750.0],["2019-09-12",10827.55,120873,10824.0,10801.0],["2019-09-16",10898.13,119576,10881.0,10844.0],["2019-09-17",10874.5,117547,10863.0,10839.0],["2019-09-18",10929.45,130465,10959.0,10895.0],["2019-09-19",10894.7,114671,10870.0,10855.0],["2019-09-20",10929.69,147980,10901.0,10886.0],["2019-09-23",10919.02,106841,10894.0,10877.0],["2019-09-24",10918.01,109708,10908.0,10890.0],["2019-09-25",10873.69,106259,10841.0,10822.0],["2019-09-26",10871.99,116019,10843.0,10825.0],["2019-09-27",10829.68,124772,10824.0,10804.0],["2019-10-01",10967.65,149849,10954.0,10936.0],["2019-10-02",10947.88,116951,10922.0,10906.0],["2019-10-03",10875.91,121716,10851.0,10834.0],["2019-10-04",10894.48,123565,10880.0,10863.0],["2019-10-07",10935.06,114385,10915.0,10894.0],["2019-10-08",11017.31,131020,11001.0,10981.0],["2019-10-09",10889.96,130465,10880.0,10864.0],["2019-10-14",11066.95,162700,11076.0,11055.0],["2019-10-15",11111.8,137604,11108.0,11087.0],["2019-10-16",11162.83,148047,11145.0,11131.0],["2019-10-17",11186.88,123697,11157.0,11139.0],["2019-10-18",11180.22,146373,11150.0,11131.0],["2019-10-21",11184.15,103208,11155.0,11136.0],["2019-10-22",11271.25,127442,11242.0,11220.0],["2019-10-23",11239.67,140828,11201.0,11178.0],["2019-10-24",11320.14,143341,11290.0,11268.0],["2019-10-25",11296.12,130442,11284.0,11262.0],["2019-10-28",11315.02,117562,11311.0,11292.0],["2019-10-29",11333.87,146744,11326.0,11302.0],["2019-10-30",11380.28,125157,11338.0,11316.0],["2019-10-31",11358.71,156079,11346.0,11324.0],["2019-11-01",11399.53,137456,11371.0,11351.0],["2019-11-04",11556.85,158495,11544.0,11523.0],["2019-11-05",11644.03,156219,11645.0,11624.0],["2019-11-06",11653.07,161159,11653.0,11629.0],["2019-11-07",11606.56,141648,11596.0,11577.0],["2019-11-08",11579.54,141593,11573.0,11552.0],["2019-11-11",11427.28,153910,11437.0,11419.0],["2019-11-12",11520.37,119563,11523.0,11505.0],["2019-11-13",11467.83,116677,11466.0,11448.0],["2019-11-14",11450.42,132213,11456.0,11440.0],["2019-11-15",11525.6,131945,11532.0,11519.0],["2019-11-18",11599.78,109866,11593.0,11585.0],["2019-11-19",11656.4,123621,11644.0,11640.0],["2019-11-20",11631.2,118274,11607.0,11601.0],["2019-11-21",11558.27,121873,11544.0,11511.0],["2019-11-22",11566.8,109457,11556.0,11524.0],["2019-11-25",11561.58,113533,11565.0,11536.0],["2019-11-26",11576.82,201968,11618.0,11586.0],["2019-11-27",11647.46,109927,11647.0,11619.0],["2019-11-28",11617.08,106271,11614.0,11586.0],["2019-11-29",11489.57,121432,11465.0,11438.0],["2019-12-02",11502.83,114882,11502.0,11471.0],["2019-12-03",11531.58,109780,11524.0,11495.0],["2019-12-04",11510.47,109493,11503.0,11473.0],["2019-12-05",11594.65,125131,11598.0,11570.0],["2019-12-06",11609.64,112574,11612.0,11587.0],["2019-12-09",11660.77,123787,11671.0,11645.0],["2019-12-10",11627.84,105488,11625.0,11602.0],["2019-12-11",11700.77,128994,11706.0,11679.0],["2019-12-12",11836.42,154407,11853.0,11829.0],["2019-12-13",11927.73,173186,11965.0,11948.0],["2019-12-16",11939.77,144849,11961.0,11947.0],["2019-12-17",12097.01,156573,12100.0,12090.0],["2019-12-18",12122.45,150630,12118.0,12094.0],["2019-12-19",12018.9,137759,12030.0,12018.0],["2019-12-20",11959.08,170595,11979.0,11967.0],["2019-12-23",12022.23,114311,12020.0,12007.0],["2019-12-24",11976.38,104133,11983.0,11973.0],["2019-12-25",12008.13,91223,12020.0,12007.0],["2019-12-26",12001.01,100794,12009.0,11995.0],["2019-12-27",12091.59,109060,12097.0,12085.0],["2019-12-30",12053.37,125544,12069.0,12059.0],["2019-12-31",11997.14,118037,11995.0,11985.0],["2020-01-02",12100.48,142715,12102.0,12092.0],["2020-01-03",12110.43,193760,12086.0,12075.0],["2020-01-06",11953.36,144304,11950.0,11937.0],["2020-01-07",11880.32,166421,11871.0,11860.0],["2020-01-08",11817.1,150679,11788.0,11773.0],["2020-01-09",11970.63,134260,11968.0,11958.0],["2020-01-10",12024.65,128936,12010.0,11997.0],["2020-01-13",12113.42,143489,12117.0,12096.0],["2020-01-14",12179.81,154164,12181.0,12155.0],["2020-01-15",12091.88,152559,12063.0,12056.0],["2020-01-16",12066.93,141203,12056.0,12041.0],["2020-01-17",12090.29,134195,12072.0,12053.0],["2020-01-20",12118.71,116199,12111.0,12093.0],["2020-01-30",11421.74,277631,11370.0,11357.0],["2020-01-31",11495.1,176694,11468.0,11448.0],["2020-02-03",11354.92,184492,11325.0,11305.0],["2020-02-04",11555.92,161728,11534.0,11510.0],["2020-02-05",11573.62,158156,11542.0,11523.0],["2020-02-06",11749.68,144679,11741.0,11720.0],["2020-02-07",11612.81,129884,11592.0,11574.0],["2020-02-10",11574.07,132003,11564.0,11547.0],["2020-02-11",11664.04,123195,11666.0,11645.0],["2020-02-12",11774.19,150442,11771.0,11748.0],["2020-02-13",11791.78,141066,11774.0,11754.0],["2020-02-14",11815.7,113097,11812.0,11790.0],["2020-02-17",11763.51,116030,11770.0,11751.0],["2020-02-18",11648.98,141307,11640.0,11629.0],["2020-02-19",11758.84,141750,11760.0,11762.0],["2020-02-20",11725.09,135314,11715.0,11684.0],["2020-02-21",11686.35,124945,11664.0,11634.0],["2020-02-24",11534.87,140297,11508.0,11478.0],["2020-02-25",11540.23,155487,11542.0,11510.0],["2020-02-26",11433.62,177077,11421.0,11389.0],["2020-02-27",11292.17,203460,11273.0,11244.0],["2020-03-02",11170.46,203207,11174.0,11146.0],["2020-03-03",11327.72,165019,11324.0,11292.0],["2020-03-04",11392.35,140735,11364.0,11332.0],["2020-03-05",11514.82,145958,11492.0,11458.0],["2020-03-06",11321.81,151478,11269.0,11235.0],["2020-03-09",10977.64,232671,10950.0,10912.0],["2020-03-10",11003.54,207754,10984.0,10936.0],["2020-03-11",10893.75,177658,10821.0,10772.0],["2020-03-12",10422.32,271171,10367.0,10302.0],["2020-03-13",10128.87,303652,10021.0,9944.0],["2020-03-16",9717.77,211161,9668.0,9556.0],["2020-03-17",9439.63,237969,9363.0,9190.0],["2020-03-18",9218.67,212305,9263.0,8919.0],["2020-03-19",8681.34,271179,8353.0,8285.0],["2020-03-20",9234.09,237074,9013.0,8972.0],["2020-03-23",8890.03,154052,8688.0,8630.0],["2020-03-24",9285.62,154893,9193.0,9135.0],["2020-03-25",9644.75,184586,9583.0,9516.0],["2020-03-26",9736.36,154235,9638.0,9575.0],["2020-03-27",9698.92,181694,9583.0,9527.0],["2020-03-30",9629.43,128515,9576.0,9504.0],["2020-03-31",9708.06,147168,9596.0,9530.0],["2020-04-01",9663.63,120543,9552.0,9486.0],["2020-04-06",9818.74,153194,9826.0,9764.0],["2020-04-07",9996.39,174156,9997.0,9943.0],["2020-04-08",10137.47,170686,10127.0,10075.0],["2020-04-09",10119.43,165338,10101.0,10031.0],["2020-04-10",10157.61,122337,10133.0,10046.0],["2020-04-13",10099.22,118924,10073.0,9941.0],["2020-04-14",10332.94,158015,10346.0,10261.0],["2020-04-15",10447.21,194915,10450.0,10322.0],["2020-04-16",10375.48,157665,10302.0,10233.0],["2020-04-17",10597.04,233225,10561.0,10499.0],["2020-04-20",10586.71,136537,10476.0,10414.0],["2020-04-21",10288.42,184802,10198.0,10132.0],["2020-04-22",10307.74,153403,10225.0,10158.0],["2020-04-23",10366.51,155989,10292.0,10224.0],["2020-04-24",10347.36,126360,10270.0,10199.0],["2020-04-27",10567.27,178798,10547.0,10486.0],["2020-04-28",10616.06,183488,10582.0,10520.0],["2020-04-29",10772.22,194425,10707.0,10646.0],["2020-04-30",10992.14,231771,10944.0,10880.0],["2020-05-04",10720.48,191091,10615.0,10551.0],["2020-05-05",10774.61,179303,10725.0,10651.0],["2020-05-06",10774.98,182669,10750.0,10665.0],["2020-05-07",10842.92,168678,10833.0,10752.0],["2020-05-08",10901.42,187830,10896.0,10809.0],["2020-05-11",11013.26,169831,10983.0,10903.0],["2020-05-12",10879.47,174438,10865.0,10789.0],["2020-05-13",10938.27,168205,10915.0,10839.0],["2020-05-14",10780.88,188104,10750.0,10672.0],["2020-05-15",10814.92,176429,10818.0,10751.0],["2020-05-18",10740.55,195171,10763.0,10696.0],["2020-05-19",10860.44,189283,10872.0,10809.0],["2020-05-20",10907.8,172538,10887.0,10853.0],["2020-05-21",11008.31,172218,10952.0,10803.0],["2020-05-22",10811.15,178399,10743.0,10586.0],["2020-05-25",10871.18,148793,10817.0,10660.0],["2020-05-26",10997.21,182416,10984.0,10823.0],["2020-05-27",11014.66,157944,10972.0,10823.0],["2020-05-28",10944.19,173085,10907.0,10754.0],["2020-05-29",10942.16,215604,10922.0,10766.0],["2020-06-01",11079.02,169564,11057.0,10909.0],["2020-06-02",11127.93,182409,11106.0,10958.0],["2020-06-03",11320.16,214595,11283.0,11128.0],["2020-06-04",11393.23,203656,11357.0,11207.0],["2020-06-05",11479.4,181156,11457.0,11304.0],["2020-06-08",11610.32,204483,11570.0,11415.0],["2020-06-09",11637.11,175552,11609.0,11439.0],["2020-06-10",11720.16,191957,11706.0,11535.0],["2020-06-11",11535.77,241096,11491.0,11306.0],["2020-06-12",11429.94,198491,11395.0,11208.0],["2020-06-15",11306.26,178404,11229.0,11025.0],["2020-06-16",11511.64,183112,11526.0,11329.0],["2020-06-17",11534.59,175690,11521.0,11358.0],["2020-06-18",11548.33,185906,11394.0,11234.0],["2020-06-19",11549.86,252382,11410.0,11248.0],["2020-06-22",11572.93,183482,11423.0,11247.0],["2020-06-23",11612.36,206507,11455.0,11282.0],["2020-06-24",11660.67,203294,11523.0,11352.0],["2020-06-29",11542.62,209325,11361.0,11196.0],["2020-06-30",11621.24,196560,11469.0,11299.0],["2020-07-01",11703.42,193056,11546.0,11375.0],["2020-07-02",11805.14,191310,11695.0,11522.0],["2020-07-03",11909.16,218880,11838.0,11658.0],["2020-07-06",12116.7,252079,12065.0,11906.0],["2020-07-07",12092.97,277507,12027.0,11867.0],["2020-07-08",12170.19,242676,12125.0,11964.0],["2020-07-09",12192.69,252728,12147.0,11980.0],["2020-07-10",12073.68,261020,11999.0,11830.0],["2020-07-13",12211.56,211132,12205.0,12030.0],["2020-07-14",12209.01,205370,12188.0,12033.0],["2020-07-15",12202.85,240427,12220.0,12081.0],["2020-07-16",12157.74,199619,12032.0,11989.0],["2020-07-17",12181.56,200271,12039.0,11994.0],["2020-07-20",12174.54,176439,12031.0,11987.0],["2020-07-21",12397.55,225623,12289.0,12241.0],["2020-07-22",12473.27,226257,12331.0,12278.0],["2020-07-23",12413.04,228150,12288.0,12236.0],["2020-07-24",12304.04,268423,12150.0,12095.0],["2020-07-27",12588.3,256612,12503.0,12444.0],["2020-07-28",12586.73,348923,12457.0,12398.0],["2020-07-29",12540.97,221221,12423.0,12372.0],["2020-07-30",12722.92,215707,12596.0,12537.0],["2020-07-31",12664.8,210436,12577.0,12520.0],["2020-08-03",12513.03,233305,12443.0,12388.0],["2020-08-04",12709.92,213563,12629.0,12571.0],["2020-08-05",12802.3,240824,12744.0,12686.0],["2020-08-06",12913.5,262093,12835.0,12780.0],["2020-08-07",12828.87,240197,12763.0,12704.0],["2020-08-10",12894.0,216322,12855.0,12798.0],["2020-08-11",12780.19,206668,12737.0,12682.0],["2020-08-12",12670.35,218949,12655.0,12601.0],["2020-08-13",12763.13,239493,12723.0,12665.0],["2020-08-14",12795.46,214586,12788.0,12733.0],["2020-08-17",12956.11,222859,12955.0,12899.0],["2020-08-18",12872.14,250451,12875.0,12831.0],["2020-08-19",12778.64,255584,12806.0,12750.0],["2020-08-20",12362.64,352467,12305.0,12256.0],["2020-08-21",12607.84,226382,12543.0,12495.0],["2020-08-24",12647.13,205947,12604.0,12555.0],["2020-08-25",12758.25,199608,12737.0,12686.0],["2020-08-26",12833.29,180172,12792.0,12748.0],["2020-08-27",12797.31,219151,12760.0,12711.0],["2020-08-28",12728.85,209654,12691.0,12643.0],["2020-08-31",12591.45,251604,12591.0,12546.0],["2020-09-01",12703.28,230690,12691.0,12644.0],["2020-09-02",12699.5,212373,12691.0,12644.0],["2020-09-03",12757.97,238406,12732.0,12682.0],["2020-09-04",12637.95,234170,12606.0,12557.0],["2020-09-07",12601.4,228208,12582.0,12528.0],["2020-09-08",12663.56,205877,12667.0,12615.0],["2020-09-09",12608.58,210165,12598.0,12537.0],["2020-09-10",12691.75,199825,12699.0,12630.0],["2020-09-11",12675.95,191927,12661.0,12600.0],["2020-09-14",12787.82,180018,12785.0,12718.0],["2020-09-15",12845.65,188894,12840.0,12779.0],["2020-09-16",12976.76,210539,12968.0,12905.0],["2020-09-17",12872.74,189514,12816.0,12778.0],["2020-09-18",12875.62,205194,12835.0,12792.0],["2020-09-21",12795.12,175367,12659.0,12615.0],["2020-09-22",12645.51,174265,12507.0,12460.0],["2020-09-23",12583.88,175526,12528.0,12480.0],["2020-09-24",12264.38,245937,12175.0,12131.0],["2020-09-25",12232.91,212269,12195.0,12149.0],["2020-09-28",12462.76,156018,12417.0,12370.0],["2020-09-29",12467.73,167366,12421.0,12371.0],["2020-09-30",12515.61,138726,12472.0,12423.0],["2020-10-05",12548.28,149122,12529.0,12484.0],["2020-10-06",12704.23,165855,12675.0,12626.0],["2020-10-07",12746.37,164997,12755.0,12705.0],["2020-10-08",12887.19,211109,12873.0,12821.0],["2020-10-12",12955.91,232573,12920.0,12863.0],["2020-10-13",12947.13,190973,12919.0,12853.0],["2020-10-14",12919.31,200703,12888.0,12817.0],["2020-10-15",12827.82,182308,12840.0,12764.0],["2020-10-16",12750.37,187445,12745.0,12672.0],["2020-10-19",12908.34,165106,12896.0,12833.0],["2020-10-20",12862.37,148198,12856.0,12778.0],["2020-10-21",12877.25,170080,12860.0,12806.0],["2020-10-22",12917.03,175346,12837.0,12778.0],["2020-10-23",12898.82,152625,12839.0,12776.0],["2020-10-26",12909.03,164887,12858.0,12796.0],["2020-10-27",12875.01,171091,12807.0,12742.0],["2020-10-28",12793.75,178393,12739.0,12679.0],["2020-10-29",12662.91,189181,12602.0,12540.0],["2020-10-30",12546.34,199921,12414.0,12352.0],["2020-11-02",12591.31,166403,12515.0,12453.0],["2020-11-03",12736.01,168038,12685.0,12618.0],["2020-11-04",12867.9,193636,12865.0,12798.0],["2020-11-05",12918.8,176325,12890.0,12825.0],["2020-11-06",12973.53,185205,12936.0,12868.0],["2020-11-09",13127.47,223244,13121.0,13050.0],["2020-11-10",13081.72,251582,13071.0,13004.0],["2020-11-11",13262.19,243188,13263.0,13199.0],["2020-11-12",13221.78,226313,13230.0,13180.0],["2020-11-13",13273.33,181096,13284.0,13241.0],["2020-11-16",13551.83,237135,13581.0,13510.0],["2020-11-17",13593.01,239483,13625.0,13581.0],["2020-11-18",13773.29,234580,13756.0,13717.0],["2020-11-19",13722.43,209775,13740.0,13670.0],["2020-11-20",13716.44,221195,13736.0,13665.0],["2020-11-23",13878.01,239256,13875.0,13801.0],["2020-11-24",13807.13,266723,13804.0,13735.0],["2020-11-25",13738.83,268504,13709.0,13628.0],["2020-11-26",13845.66,221494,13841.0,13752.0],["2020-11-27",13867.09,240858,13878.0,13790.0],["2020-11-30",13722.89,409686,13722.0,13635.0],["2020-12-01",13885.67,261391,13877.0,13796.0],["2020-12-02",13989.14,290212,13956.0,13873.0],["2020-12-03",13977.09,270572,13986.0,13900.0],["2020-12-04",14132.44,290631,14138.0,14038.0],["2020-12-07",14256.6,335390,14225.0,14121.0],["2020-12-08",14360.4,282632,14342.0,14226.0],["2020-12-09",14390.14,311572,14397.0,14285.0],["2020-12-10",14249.49,307510,14241.0,14130.0],["2020-12-11",14261.69,323559,14236.0,14115.0],["2020-12-14",14211.05,235223,14200.0,14076.0],["2020-12-15",14068.52,277700,14085.0,13977.0],["2020-12-16",14304.46,252463,14323.0,14192.0],["2020-12-17",14258.93,230061,14186.0,14119.0],["2020-12-18",14249.96,249304,14137.0,14070.0],["2020-12-21",14384.96,259328,14312.0,14238.0],["2020-12-22",14177.46,292106,14046.0,13979.0],["2020-12-23",14223.09,221443,14113.0,14043.0],["2020-12-24",14280.28,224129,14242.0,14170.0],["2020-12-25",14331.42,214089,14305.0,14232.0],["2020-12-28",14483.07,252199,14437.0,14369.0],["2020-12-29",14472.05,287984,14459.0,14390.0],["2020-12-30",14687.7,263723,14638.0,14570.0],["2020-12-31",14732.53,260682,14678.0,14607.0],["2021-01-04",14902.03,349548,14874.0,14800.0],["2021-01-05",15000.03,350089,14977.0,14902.0],["2021-01-06",14983.13,438656,14911.0,14832.0],["2021-01-07",15214.0,342426,15230.0,15149.0],["2021-01-08",15463.95,400845,15454.0,15387.0],["2021-01-11",15557.3,329775,15534.0,15464.0],["2021-01-12",15500.7,374381,15493.0,15423.0],["2021-01-13",15769.98,379966,15764.0,15690.0],["2021-01-14",15707.19,402060,15729.0,15658.0],["2021-01-15",15616.39,443575,15634.0,15574.0],["2021-01-18",15612.0,318811,15606.0,15559.0],["2021-01-19",15877.37,322322,15888.0,15847.0],["2021-01-20",15806.18,428679,15766.0,15736.0],["2021-01-21",16153.77,363550,16129.0,16048.0],["2021-01-22",16019.03,413430,15984.0,15910.0],["2021-01-25",15946.54,358829,15912.0,15841.0],["2021-01-26",15658.85,365833,15626.0,15552.0],["2021-01-27",15701.45,311388,15660.0,15580.0],["2021-01-28",15415.88,368884,15383.0,15308.0],["2021-01-29",15138.31,362938,15075.0,14998.0],["2021-02-01",15410.09,277685,15360.0,15291.0],["2021-02-02",15760.05,311787,15755.0,15683.0],["2021-02-03",15771.32,293892,15772.0,15696.0],["2021-02-04",15706.22,256297,15701.0,15611.0],["2021-02-05",15802.4,286964,15804.0,15716.0],["2021-02-17",16362.29,423080,16326.0,16339.0],["2021-02-18",16424.51,368999,16380.0,16322.0],["2021-02-19",16341.38,353141,16314.0,16248.0],["2021-02-22",16410.16,357715,16385.0,16320.0],["2021-02-23",16443.4,373302,16437.0,16369.0],["2021-02-24",16212.53,403090,16182.0,16103.0],["2021-02-25",16452.18,355681,16388.0,16307.0],["2021-02-26",15953.8,452936,15935.0,15856.0],["2021-03-02",15946.88,340853,15907.0,15837.0],["2021-03-03",16211.73,320120,16181.0,16114.0],["2021-03-04",15906.41,335417,15925.0,15855.0],["2021-03-05",15855.23,309551,15855.0,15782.0],["2021-03-08",15820.11,291178,15816.0,15748.0],["2021-03-09",15853.09,328450,15822.0,15766.0],["2021-03-10",15911.67,263490,15883.0,15818.0],["2021-03-11",16179.56,330054,16174.0,16110.0],["2021-03-12",16255.18,302624,16222.0,16156.0],["2021-03-15",16249.33,267895,16200.0,16137.0],["2021-03-16",16313.16,298899,16305.0,16240.0],["2021-03-17",16215.82,316838,16176.0,16160.0],["2021-03-18",16287.84,328484,16239.0,16175.0],["2021-03-19",16070.24,397200,16012.0,15956.0],["2021-03-22",16189.22,336523,16140.0,16083.0],["2021-03-23",16177.59,352901,16120.0,16065.0],["2021-03-24",16032.12,325341,15983.0,15931.0],["2021-03-25",16060.14,324649,16032.0,15981.0],["2021-03-26",16305.88,300922,16288.0,16234.0],["2021-03-29",16475.97,328728,16411.0,16358.0],["2021-03-30",16554.9,315389,16519.0,16469.0],["2021-03-31",16431.13,339531,16422.0,16379.0],["2021-04-01",16571.28,326757,16551.0,16499.0],["2021-04-06",16739.87,339918,16731.0,16679.0],["2021-04-07",16815.36,345373,16768.0,16721.0],["2021-04-08",16926.44,389754,16930.0,16885.0],["2021-04-09",16854.1,448356,16841.0,16801.0],["2021-04-12",16859.7,428230,16834.0,16793.0],["2021-04-13",16824.91,470716,16795.0,16755.0],["2021-04-14",16865.97,490959,16856.0,16814.0],["2021-04-15",17076.73,366618,17071.0,17024.0],["2021-04-16",17158.81,429729,17158.0,17115.0],["2021-04-19",17263.28,452050,17271.0,17222.0],["2021-04-20",17323.87,445060,17319.0,17256.0],["2021-04-21",17202.11,445082,17231.0,17138.0],["2021-04-22",17096.97,652388,17109.0,17054.0],["2021-04-23",17300.27,458837,17257.0,17205.0],["2021-04-26",17572.29,473306,17530.0,17473.0],["2021-04-27",17595.9,500589,17571.0,17512.0],["2021-04-28",17567.53,511159,17533.0,17480.0],["2021-04-29",17566.66,548021,17571.0,17516.0],["2021-05-03",17222.35,597795,17253.0,17200.0],["2021-05-04",16933.78,672307,16933.0,16883.0],["2021-05-05",16843.44,464337,16769.0,16715.0],["2021-05-06",16994.36,495958,16944.0,16893.0],["2021-05-07",17285.0,459107,17287.0,17230.0],["2021-05-10",17235.61,501396,17228.0,17170.0],["2021-05-11",16583.13,725086,16556.0,16503.0],["2021-05-12",15902.37,782825,15692.0,15622.0],["2021-05-13",15670.1,574584,15566.0,15496.0],["2021-05-14",15827.09,516172,15772.0,15699.0],["2021-05-17",15353.89,485006,15263.0,15189.0],["2021-05-18",16145.98,414682,16147.0,16082.0],["2021-05-19",16132.66,441801,16138.0,16023.0],["2021-05-20",16042.36,477511,15981.0,15739.0],["2021-05-21",16302.06,433127,16257.0,16141.0],["2021-05-24",16338.29,427980,16294.0,16178.0],["2021-05-25",16595.67,533420,16585.0,16483.0],["2021-05-26",16643.69,429742,16616.0,16515.0],["2021-05-27",16601.61,540962,16534.0,16437.0],["2021-05-28",16870.86,497689,16863.0,16768.0],["2021-05-31",17068.43,540117,17013.0,16911.0],["2021-06-01",17162.38,465341,17130.0,17029.0],["2021-06-02",17165.04,540774,17098.0,16995.0],["2021-06-03",17246.16,493260,17230.0,17105.0],["2021-06-04",17147.41,441297,17100.0,16988.0],["2021-06-07",17083.91,492717,17090.0,16983.0],["2021-06-08",17076.21,350719,17090.0,16980.0],["2021-06-09",16966.22,402430,16963.0,16852.0],["2021-06-10",17159.22,415932,17159.0,17047.0],["2021-06-11",17213.52,411621,17219.0,17104.0],["2021-06-15",17371.29,439624,17398.0,17272.0],["2021-06-16",17307.86,580861,17345.0,17242.0],["2021-06-17",17390.61,444979,17297.0,17133.0],["2021-06-18",17318.54,545884,17252.0,17088.0],["2021-06-21",17062.98,518016,16962.0,16799.0],["2021-06-22",17075.55,551362,17028.0,16848.0],["2021-06-23",17336.71,529465,17272.0,17063.0],["2021-06-24",17407.96,422449,17336.0,17145.0],["2021-06-25",17502.99,480630,17419.0,17218.0],["2021-06-28",17590.97,444331,17535.0,17323.0],["2021-06-29",17598.19,598252,17529.0,17316.0],["2021-06-30",17755.46,543789,17715.0,17483.0],["2021-07-01",17713.94,647494,17646.0,17427.0],["2021-07-02",17710.15,612921,17653.0,17430.0],["2021-07-05",17919.33,611239,17898.0,17674.0],["2021-07-06",17913.07,606748,17878.0,17663.0],["2021-07-07",17850.69,591569,17830.0,17613.0],["2021-07-08",17866.09,643335,17825.0,17599.0],["2021-07-09",17661.48,550070,17658.0,17445.0],["2021-07-12",17814.33,558800,17824.0,17605.0],["2021-07-13",17847.52,662806,17869.0,17650.0],["2021-07-14",17845.75,577937,17874.0,17651.0],["2021-07-15",18034.19,458476,18022.0,17788.0],["2021-07-16",17895.25,580246,17925.0,17715.0],["2021-07-19",17789.25,472301,17794.0,17572.0],["2021-07-20",17528.74,474809,17558.0,17341.0],["2021-07-21",17458.79,620883,17430.0,17279.0],["2021-07-22",17572.33,589121,17407.0,17315.0],["2021-07-23",17572.92,568510,17407.0,17318.0],["2021-07-26",17403.56,462560,17202.0,17123.0],["2021-07-27",17269.87,509825,17173.0,17084.0],["2021-07-28",17135.22,561406,16965.0,16881.0],["2021-07-29",17402.81,474040,17331.0,17227.0],["2021-07-30",17247.41,545677,17173.0,17067.0],["2021-08-02",17503.28,440190,17470.0,17366.0],["2021-08-03",17553.76,390300,17484.0,17378.0],["2021-08-04",17623.89,379090,17571.0,17464.0],["2021-08-05",17603.12,385923,17542.0,17431.0],["2021-08-06",17526.28,401258,17437.0,17334.0],["2021-08-09",17485.15,352402,17404.0,17293.0],["2021-08-10",17323.64,352996,17299.0,17181.0],["2021-08-11",17227.18,392286,17171.0,17058.0],["2021-08-12",17219.94,322543,17157.0,17043.0],["2021-08-13",16982.11,386639,16934.0,16823.0],["2021-08-16",16858.77,336193,16772.0,16658.0],["2021-08-17",16661.36,299769,16580.0,16469.0],["2021-08-18",16826.27,424298,16784.0,16702.0],["2021-08-19",16375.4,438390,16329.0,16278.0],["2021-08-20",16341.94,354804,16193.0,16133.0],["2021-08-23",16741.84,367662,16684.0,16626.0],["2021-08-24",16818.73,418124,16784.0,16728.0],["2021-08-25",17045.86,364042,16963.0,16902.0],["2021-08-26",17066.96,377161,16995.0,16940.0],["2021-08-27",17209.93,320002,17170.0,17113.0],["2021-08-30",17396.52,274916,17339.0,17282.0],["2021-08-31",17490.29,345142,17457.0,17405.0],["2021-09-01",17473.99,365348,17476.0,17407.0],["2021-09-02",17319.76,354659,17320.0,17262.0],["2021-09-03",17516.92,366252,17509.0,17445.0],["2021-09-06",17495.3,380808,17496.0,17433.0],["2021-09-07",17428.87,337807,17422.0,17360.0],["2021-09-08",17270.49,325686,17262.0,17201.0],["2021-09-09",17304.33,246915,17235.0,17179.0],["2021-09-10",17474.57,268551,17473.0,17409.0],["2021-09-13",17446.31,260743,17442.0,17365.0],["2021-09-14",17434.9,261865,17461.0,17401.0],["2021-09-15",17354.0,269826,17382.0,17323.0],["2021-09-16",17278.7,242577,17248.0,17215.0],["2021-09-17",17276.79,316459,17298.0,17261.0],["2021-09-22",16925.82,298479,16900.0,16858.0],["2021-09-23",17078.22,253841,17080.0,17041.0],["2021-09-24",17260.19,278917,17250.0,17215.0],["2021-09-27",17313.77,300599,17292.0,17262.0],["2021-09-28",17181.44,259664,17170.0,17140.0],["2021-09-29",16855.46,328878,16823.0,16789.0],["2021-09-30",16934.77,278193,16917.0,16886.0],["2021-10-01",16570.89,345101,16517.0,16487.0],["2021-10-04",16408.35,302750,16358.0,16329.0],["2021-10-05",16460.75,332328,16398.0,16367.0],["2021-10-06",16393.16,290792,16359.0,16335.0],["2021-10-07",16713.86,298274,16706.0,16673.0],["2021-10-08",16640.43,276720,16627.0,16596.0],["2021-10-12",16462.84,284833,16418.0,16391.0],["2021-10-13",16347.99,260564,16318.0,16294.0],["2021-10-14",16387.28,258724,16405.0,16377.0],["2021-10-15",16781.19,288087,16782.0,16754.0],["2021-10-18",16705.46,271911,16725.0,16693.0],["2021-10-19",16900.67,269792,16902.0,16872.0],["2021-10-20",16887.82,268221,16882.0,16889.0],["2021-10-21",16889.51,311771,16813.0,16787.0],["2021-10-22",16888.74,284588,16854.0,16828.0],["2021-10-25",16894.24,269887,16888.0,16864.0],["2021-10-26",17034.34,329075,17048.0,17017.0],["2021-10-27",17074.55,285649,17071.0,17038.0],["2021-10-28",17041.63,318326,17038.0,17010.0],["2021-10-29",16987.41,354432,16945.0,16919.0],["2021-11-01",17068.24,329167,17079.0,17053.0],["2021-11-02",17065.97,391225,17047.0,17020.0],["2021-11-03",17122.16,331406,17092.0,17069.0],["2021-11-04",17078.86,312713,17075.0,17046.0],["2021-11-05",17296.9,328588,17267.0,17242.0],["2021-11-08",17415.3,381545,17424.0,17395.0],["2021-11-09",17541.36,399282,17555.0,17521.0],["2021-11-10",17559.65,355235,17555.0,17524.0],["2021-11-11",17452.52,404733,17470.0,17445.0],["2021-11-12",17518.13,372990,17547.0,17524.0],["2021-11-15",17634.47,381615,17664.0,17647.0],["2021-11-16",17693.13,382163,17701.0,17680.0],["2021-11-17",17764.04,401302,17722.0,17764.0],["2021-11-18",17841.37,401079,17860.0,17813.0],["2021-11-19",17818.31,403036,17851.0,17804.0],["2021-11-22",17803.54,318624,17836.0,17790.0],["2021-11-23",17666.12,317222,17659.0,17610.0],["2021-11-24",17642.52,296119,17679.0,17634.0],["2021-11-25",17654.19,304988,17676.0,17627.0],["2021-11-26",17369.39,358071,17342.0,17296.0],["2021-11-29",17328.09,320677,17308.0,17261.0],["2021-11-30",17427.76,450912,17327.0,17280.0],["2021-12-01",17585.99,301843,17586.0,17536.0],["2021-12-02",17724.88,390514,17705.0,17649.0],["2021-12-03",17697.14,331786,17706.0,17650.0],["2021-12-06",17688.21,300518,17693.0,17638.0],["2021-12-07",17796.92,379807,17795.0,17740.0],["2021-12-08",17832.42,371801,17851.0,17793.0],["2021-12-09",17914.12,324869,17911.0,17852.0],["2021-12-10",17826.26,287934,17818.0,17763.0],["2021-12-13",17767.6,289396,17752.0,17691.0],["2021-12-14",17599.37,307920,17605.0,17543.0],["2021-12-15",17660.1,250553,17630.0,17597.0],["2021-12-16",17785.74,315456,17804.0,17778.0],["2021-12-17",17812.59,357245,17786.0,17759.0],["2021-12-20",17669.11,264029,17580.0,17549.0],["2021-12-21",17789.27,262884,17796.0,17766.0],["2021-12-22",17826.83,254384,17833.0,17802.0],["2021-12-23",17946.66,279384,17954.0,17922.0],["2021-12-24",17961.64,245556,17958.0,17925.0],["2021-12-27",18048.94,239541,18068.0,18036.0],["2021-12-28",18196.81,262919,18207.0,18175.0],["2021-12-29",18248.28,242588,18276.0,18242.0],["2021-12-30",18218.84,266749,18212.0,18181.0],["2022-01-03",18270.51,331140,18273.0,18244.0],["2022-01-04",18526.35,335570,18516.0,18480.0],["2022-01-05",18499.96,343453,18480.0,18446.0],["2022-01-06",18367.92,301054,18335.0,18305.0],["2022-01-07",18169.76,332828,18143.0,18119.0],["2022-01-10",18239.38,275084,18258.0,18233.0],["2022-01-11",18288.21,309225,18280.0,18247.0],["2022-01-12",18375.4,290150,18375.0,18340.0],["2022-01-13",18436.93,281623,18425.0,18390.0],["2022-01-14",18403.33,338720,18357.0,18325.0],["2022-01-17",18525.44,265309,18509.0,18470.0],["2022-01-18",18378.64,268216,18349.0,18314.0],["2022-01-19",18227.46,261585,18218.0,18143.0],["2022-01-20",18218.28,244016,18226.0,18168.0],["2022-01-21",17899.3,310957,17895.0,17840.0],["2022-01-24",17989.04,267105,17957.0,17905.0],["2022-01-25",17701.12,274980,17678.0,17625.0],["2022-01-26",17674.4,230136,17625.0,17570.0],["2022-02-07",17900.3,314554,17899.0,17846.0],["2022-02-08",17966.56,320965,17942.0,17889.0],["2022-02-09",18151.76,301000,18167.0,18113.0],["2022-02-10",18338.05,285487,18337.0,18280.0],["2022-02-11",18310.94,265255,18275.0,18226.0],["2022-02-14",17997.67,269927,17977.0,17930.0],["2022-02-15",17951.81,235991,17953.0,17922.0],["2022-02-16",18231.47,272633,18207.0,18213.0],["2022-02-17",18268.57,309160,18243.0,18207.0],["2022-02-18",18232.35,306718,18226.0,18192.0],["2022-02-21",18221.49,297587,18210.0,18177.0],["2022-02-22",17969.29,342850,17878.0,17849.0],["2022-02-23",18055.73,272942,18042.0,18013.0],["2022-02-24",17594.55,443017,17516.0,17485.0],["2022-02-25",17652.18,395178,17606.0,17580.0],["2022-03-01",17898.25,364568,17911.0,17888.0],["2022-03-02",17867.6,297411,17844.0,17815.0],["2022-03-03",17934.4,327994,17929.0,17902.0],["2022-03-04",17736.52,398035,17666.0,17641.0],["2022-03-07",17178.69,470112,17058.0,17036.0],["2022-03-08",16825.25,454207,16702.0,16670.0],["2022-03-09",17015.36,322829,16946.0,16913.0],["2022-03-10",17433.2,357186,17437.0,17398.0],["2022-03-11",17264.74,268677,17220.0,17194.0],["2022-03-14",17263.04,295330,17239.0,17208.0],["2022-03-15",16926.06,381851,16882.0,16825.0],["2022-03-16",16940.83,406702,16937.0,16933.0],["2022-03-17",17448.22,407798,17446.0,17412.0],["2022-03-18",17456.52,368382,17391.0,17353.0],["2022-03-21",17560.36,268610,17489.0,17453.0],["2022-03-22",17559.71,239465,17520.0,17491.0],["2022-03-23",17731.37,287775,17702.0,17668.0],["2022-03-24",17699.06,266226,17671.0,17640.0],["2022-03-25",17676.95,291512,17621.0,17591.0],["2022-03-28",17520.01,238643,17438.0,17409.0],["2022-03-29",17548.66,259260,17545.0,17520.0],["2022-03-30",17740.56,307937,17741.0,17708.0],["2022-03-31",17693.47,231558,17639.0,17606.0],["2022-04-01",17625.59,234596,17554.0,17524.0],["2022-04-06",17522.5,268247,17506.0,17483.0],["2022-04-07",17178.63,322050,17143.0,17118.0],["2022-04-08",17284.54,251706,17316.0,17284.0],["2022-04-11",17048.37,305785,17039.0,17010.0],["2022-04-12",16990.91,280224,16999.0,16972.0],["2022-04-13",17301.65,264526,17316.0,17278.0],["2022-04-14",17245.65,259318,17298.0,17252.0],["2022-04-15",17004.18,274202,16983.0,16947.0],["2022-04-18",16898.87,231660,16881.0,16845.0],["2022-04-19",16993.4,230103,17000.0,16966.0],["2022-04-20",17148.88,296813,17125.0,17071.0],["2022-04-21",17127.95,249584,17126.0,17090.0],["2022-04-22",17025.09,277476,16992.0,16955.0],["2022-04-25",16620.9,310208,16572.0,16537.0],["2022-04-26",16644.79,261007,16586.0,16548.0],["2022-04-27",16303.35,306750,16285.0,16250.0],["2022-04-28",16419.38,262471,16387.0,16353.0],["2022-04-29",16592.18,260403,16583.0,16543.0],["2022-05-03",16498.9,180830,16470.0,16436.0],["2022-05-04",16565.83,195352,16519.0,16483.0],["2022-05-05",16696.12,257836,16684.0,16650.0],["2022-05-06",16408.2,250335,16355.0,16320.0],["2022-05-09",16048.92,247771,16027.0,15991.0],["2022-05-10",16061.7,261493,16039.0,16000.0],["2022-05-11",16006.25,210767,16010.0,15966.0],["2022-05-12",15616.68,263339,15632.0,15592.0],["2022-05-13",15832.54,228191,15851.0,15810.0],["2022-05-16",15901.04,243192,15921.0,15885.0],["2022-05-17",16056.09,210066,16075.0,16025.0],["2022-05-18",16296.86,238362,16302.0,16196.0],["2022-05-19",16020.32,239387,15911.0,15596.0],["2022-05-20",16144.85,201552,16135.0,15789.0],["2022-05-23",16156.41,236072,16147.0,15795.0],["2022-05-24",15963.63,211491,15926.0,15561.0],["2022-05-25",16104.03,215300,16060.0,15676.0],["2022-05-26",15968.83,225308,15950.0,15567.0],["2022-05-27",16266.22,222651,16230.0,15845.0],["2022-05-30",16610.62,259482,16560.0,16164.0],["2022-05-31",16807.77,400357,16682.0,16286.0],["2022-06-01",16675.09,258567,16610.0,16197.0],["2022-06-02",16552.57,218821,16532.0,16104.0],["2022-06-06",16605.96,216768,16600.0,16167.0],["2022-06-07",16512.88,191743,16462.0,16027.0],["2022-06-08",16670.51,211697,16644.0,16185.0],["2022-06-09",16621.34,197235,16582.0,16133.0],["2022-06-10",16460.12,189162,16471.0,16035.0],["2022-06-13",16070.98,234700,16053.0,15632.0],["2022-06-14",16047.37,229898,16055.0,15602.0],["2022-06-15",15999.25,227828,16062.0,15546.0],["2022-06-16",15838.61,278765,15410.0,15268.0],["2022-06-17",15641.26,315316,15200.0,15051.0],["2022-06-20",15367.58,269821,15038.0,14896.0],["2022-06-21",15728.64,241909,15334.0,15183.0],["2022-06-22",15347.75,283115,15012.0,14858.0],["2022-06-23",15176.44,289514,14938.0,14782.0],["2022-06-24",15303.32,234995,15058.0,14902.0],["2022-06-27",15548.01,243621,15277.0,15110.0],["2022-06-28",15439.92,237079,15192.0,15029.0],["2022-06-29",15240.13,248619,15019.0,14850.0],["2022-06-30",14825.73,265050,14622.0,14465.0],["2022-07-01",14343.08,308665,14175.0,14026.0],["2022-07-04",14217.06,238192,14152.0,13998.0],["2022-07-05",14349.2,262238,14231.0,14085.0],["2022-07-06",13985.51,250758,13871.0,13730.0],["2022-07-07",14336.27,260360,14176.0,14030.0],["2022-07-08",14464.53,260926,14329.0,14179.0],["2022-07-11",14340.53,175278,14276.0,14126.0],["2022-07-12",13950.62,202694,13914.0,13762.0],["2022-07-13",14324.68,225481,14277.0,14127.0],["2022-07-14",14438.52,212187,14389.0,14232.0],["2022-07-15",14550.62,231696,14475.0,14325.0],["2022-07-18",14719.64,229913,14650.0,14501.0],["2022-07-19",14694.08,199312,14678.0,14528.0],["2022-07-20",14733.22,259239,14712.0,14616.0],["2022-07-21",14937.7,238836,14748.0,14665.0],["2022-07-22",14949.36,265625,14751.0,14684.0],["2022-07-25",14936.33,185501,14794.0,14716.0],["2022-07-26",14806.78,186890,14705.0,14634.0],["2022-07-27",14921.59,187827,14794.0,14720.0],["2022-07-28",14891.9,222604,14831.0,14762.0],["2022-07-29",15000.07,227414,14938.0,14873.0],["2022-08-01",14981.69,181641,14870.0,14811.0],["2022-08-02",14747.23,219101,14643.0,14591.0],["2022-08-03",14777.02,177701,14669.0,14615.0],["2022-08-04",14702.2,197659,14658.0,14603.0],["2022-08-05",15036.04,206699,15009.0,14952.0],["2022-08-08",15020.41,174540,14961.0,14907.0],["2022-08-09",15050.28,188075,15016.0,14956.0],["2022-08-10",14939.02,209041,14876.0,14820.0],["2022-08-11",15197.85,223748,15183.0,15115.0],["2022-08-12",15288.97,209186,15272.0,15217.0],["2022-08-15",15417.35,237882,15387.0,15330.0],["2022-08-16",15420.57,211819,15422.0,15366.0],["2022-08-17",15465.45,218798,15452.0,15379.0],["2022-08-18",15396.76,200025,15315.0,15290.0],["2022-08-19",15408.78,222637,15353.0,15330.0],["2022-08-22",15245.14,204229,15175.0,15160.0],["2022-08-23",15095.89,174522,15028.0,15006.0],["2022-08-24",15069.19,181127,15035.0,15019.0],["2022-08-25",15200.04,172044,15172.0,15146.0],["2022-08-26",15278.44,214655,15241.0,15222.0],["2022-08-29",14926.19,212947,14818.0,14804.0],["2022-08-30",14953.63,186168,14948.0,14933.0],["2022-08-31",15095.44,217070,15039.0,15026.0],["2022-09-01",14801.86,234980,14736.0,14730.0],["2022-09-02",14673.04,236913,14597.0,14589.0],["2022-09-05",14661.1,191314,14611.0,14601.0],["2022-09-06",14677.2,186990,14634.0,14624.0],["2022-09-07",14410.05,185077,14359.0,14353.0],["2022-09-08",14583.42,178618,14548.0,14535.0],["2022-09-12",14807.43,189708,14794.0,14780.0],["2022-09-13",14894.41,185862,14875.0,14859.0],["2022-09-14",14658.31,189632,14577.0,14564.0],["2022-09-15",14670.04,182246,14642.0,14625.0],["2022-09-16",14561.76,235969,14483.0,14473.0],["2022-09-19",14425.68,163194,14420.0,14400.0],["2022-09-20",14549.3,168877,14561.0,14528.0],["2022-09-21",14424.52,180031,14402.0,14410.0],["2022-09-22",14284.63,212557,14242.0,14220.0],["2022-09-23",14118.38,202258,14119.0,14106.0],["2022-09-26",13778.19,222254,13758.0,13751.0],["2022-09-27",13826.59,193450,13818.0,13800.0],["2022-09-28",13466.07,229655,13515.0,13503.0],["2022-09-29",13534.26,216530,13524.0,13509.0],["2022-09-30",13424.58,214649,13395.0,13373.0],["2022-10-03",13300.48,170952,13304.0,13289.0],["2022-10-04",13576.52,183836,13597.0,13580.0],["2022-10-05",13801.43,236337,13820.0,13800.0],["2022-10-06",13892.05,178164,13869.0,13850.0],["2022-10-07",13702.28,165214,13689.0,13666.0],["2022-10-11",13106.03,228892,13091.0,13074.0],["2022-10-12",13081.24,190129,13076.0,13053.0],["2022-10-13",12810.73,215068,12869.0,12846.0],["2022-10-14",13128.12,212182,13166.0,13147.0],["2022-10-17",12966.05,210302,12981.0,12954.0],["2022-10-18",13124.68,200520,13103.0,13077.0],["2022-10-19",12976.76,186637,12998.0,12964.0],["2022-10-20",12946.1,242740,12900.0,12870.0],["2022-10-21",12819.2,162413,12805.0,12775.0],["2022-10-24",12856.98,180359,12882.0,12852.0],["2022-10-25",12666.12,193023,12682.0,12662.0],["2022-10-26",12729.05,176948,12739.0,12715.0],["2022-10-27",12926.37,177809,12956.0,12926.0],["2022-10-28",12788.42,177251,12764.0,12744.0],["2022-10-31",12949.75,172233,12943.0,12919.0],["2022-11-01",13037.21,157424,13031.0,13007.0],["2022-11-02",13100.17,157055,13083.0,13054.0],["2022-11-03",12986.6,166723,12958.0,12926.0],["2022-11-04",13026.71,182038,13030.0,13000.0],["2022-11-07",13223.73,207939,13224.0,13191.0],["2022-11-08",13347.76,225855,13334.0,13302.0],["2022-11-09",13638.81,242279,13595.0,13558.0],["2022-11-10",13503.76,193699,13477.0,13445.0],["2022-11-11",14007.56,340908,14058.0,14013.0],["2022-11-14",14174.9,277659,14127.0,14079.0],["2022-11-15",14546.31,303831,14530.0,14465.0],["2022-11-16",14537.35,286900,14499.0,14497.0],["2022-11-17",14535.23,243340,14513.0,14485.0],["2022-11-18",14504.99,239433,14460.0,14441.0],["2022-11-21",14449.39,179198,14428.0,14412.0],["2022-11-22",14542.2,192794,14505.0,14475.0],["2022-11-23",14608.54,190116,14600.0,14575.0],["2022-11-24",14784.0,221042,14775.0,14748.0],["2022-11-25",14778.51,240584,14703.0,14677.0],["2022-11-28",14556.87,202234,14475.0,14450.0],["2022-11-29",14709.64,216213,14658.0,14627.0],["2022-11-30",14879.55,285404,14800.0,14771.0],["2022-12-01",15012.8,296286,14977.0,14953.0],["2022-12-02",14970.68,227147,14886.0,14858.0],["2022-12-05",14980.74,246152,14935.0,14903.0],["2022-12-06",14728.88,249329,14675.0,14650.0],["2022-12-07",14630.01,250579,14623.0,14597.0],["2022-12-08",14553.04,183858,14496.0,14469.0],["2022-12-09",14705.43,197446,14707.0,14672.0],["2022-12-12",14612.59,156934,14581.0,14550.0],["2022-12-13",14522.96,192965,14519.0,14482.0],["2022-12-14",14739.36,193246,14710.0,14656.0],["2022-12-15",14734.13,195885,14708.0,14657.0],["2022-12-16",14528.55,303103,14461.0,14421.0],["2022-12-19",14433.32,210180,14404.0,14364.0],["2022-12-20",14170.03,267417,14154.0,14125.0],["2022-12-21",14234.4,224180,14219.0,14165.0],["2022-12-22",14442.94,214353,14377.0,14342.0],["2022-12-23",14271.63,152611,14190.0,14154.0],["2022-12-26",14285.13,113510,14245.0,14211.0],["2022-12-27",14328.43,126380,14303.0,14272.0],["2022-12-28",14173.1,165985,14110.0,14080.0],["2022-12-29",14085.02,144398,14032.0,14005.0],["2022-12-30",14137.69,137452,14134.0,14097.0],["2023-01-03",14224.12,151314,14230.0,14196.0],["2023-01-04",14199.13,163516,14208.0,14176.0],["2023-01-05",14301.05,174293,14289.0,14257.0],["2023-01-06",14373.34,158230,14364.0,14328.0],["2023-01-09",14752.21,225930,14769.0,14726.0],["2023-01-10",14802.96,180680,14808.0,14772.0],["2023-01-11",14751.44,161974,14792.0,14752.0],["2023-01-12",14731.64,151038,14768.0,14728.0],["2023-01-13",14824.13,186945,14833.0,14792.0],["2023-01-16",14927.01,154848,14936.0,14910.0],["2023-01-17",14932.93,154048,14925.0,14910.0],["2023-01-30",15493.82,354872,15451.0,15458.0],["2023-01-31",15265.2,285633,15268.0,15238.0],["2023-02-01",15420.13,241784,15383.0,15350.0],["2023-02-02",15595.16,277985,15580.0,15551.0],["2023-02-03",15602.66,240944,15579.0,15554.0],["2023-02-06",15392.82,205885,15405.0,15380.0],["2023-02-07",15400.91,190962,15396.0,15367.0],["2023-02-08",15618.17,232183,15604.0,15575.0],["2023-02-09",15598.71,215138,15601.0,15573.0],["2023-02-10",15586.65,213332,15575.0,15556.0],["2023-02-13",15544.28,178951,15533.0,15525.0],["2023-02-14",15654.48,181702,15661.0,15645.0],["2023-02-15",15432.89,226929,15398.0,15361.0],["2023-02-16",15550.5,234075,15546.0,15506.0],["2023-02-17",15479.7,214221,15433.0,15398.0],["2023-02-20",15551.23,211409,15522.0,15487.0],["2023-02-21",15563.0,224395,15528.0,15493.0],["2023-02-22",15418.77,243905,15376.0,15340.0],["2023-02-23",15615.41,252652,15597.0,15562.0],["2023-02-24",15503.79,294344,15542.0,15506.0],["2023-03-01",15598.49,260758,15544.0,15510.0],["2023-03-02",15598.72,216855,15542.0,15506.0],["2023-03-03",15608.42,240196,15619.0,15584.0],["2023-03-06",15763.51,246928,15774.0,15739.0],["2023-03-07",15857.89,234725,15874.0,15837.0],["2023-03-08",15818.2,260813,15785.0,15751.0],["2023-03-09",15770.66,257632,15767.0,15738.0],["2023-03-10",15526.2,294487,15484.0,15448.0],["2023-03-13",15560.49,243126,15520.0,15472.0],["2023-03-14",15360.42,241051,15352.0,15286.0],["2023-03-15",15387.59,246897,15404.0,15328.0],["2023-03-16",15221.12,245795,15227.0,15204.0],["2023-03-17",15452.96,269155,15403.0,15381.0],["2023-03-20",15419.97,192918,15373.0,15349.0],["2023-03-21",15513.45,222380,15455.0,15426.0],["2023-03-22",15760.46,247163,15712.0,15685.0],["2023-03-23",15863.95,233964,15837.0,15808.0],["2023-03-24",15914.7,263129,15912.0,15886.0],["2023-03-27",15830.31,215672,15831.0,15800.0],["2023-03-28",15701.48,214814,15690.0,15666.0],["2023-03-29",15769.76,197649,15740.0,15711.0],["2023-03-30",15849.43,188556,15821.0,15796.0],["2023-03-31",15868.06,203560,15864.0,15837.0],["2023-04-06",15810.77,210593,15760.0,15737.0],["2023-04-07",15836.5,179334,15818.0,15791.0],["2023-04-10",15876.17,182069,15849.0,15823.0],["2023-04-11",15913.88,221210,15921.0,15897.0],["2023-04-12",15932.97,233017,15926.0,15895.0],["2023-04-13",15804.76,258855,15816.0,15791.0],["2023-04-14",15929.43,256225,15947.0,15923.0],["2023-04-17",15963.55,250494,15970.0,15949.0],["2023-04-18",15869.44,258417,15890.0,15871.0],["2023-04-19",15770.47,257109,15775.0,15778.0],["2023-04-20",15707.52,236821,15731.0,15665.0],["2023-04-21",15602.99,258004,15615.0,15549.0],["2023-04-24",15626.87,179288,15623.0,15553.0],["2023-04-25",15370.73,274035,15388.0,15322.0],["2023-04-26",15374.63,219561,15375.0,15311.0],["2023-04-27",15411.49,206816,15427.0,15362.0],["2023-04-28",15579.18,231666,15573.0,15510.0],["2023-05-02",15636.48,229703,15636.0,15538.0],["2023-05-03",15553.41,204598,15552.0,15452.0],["2023-05-04",15609.03,203891,15609.0,15499.0],["2023-05-05",15626.07,183484,15643.0,15534.0],["2023-05-08",15699.57,217240,15723.0,15610.0],["2023-05-09",15727.7,213983,15739.0,15624.0],["2023-05-10",15641.76,199414,15609.0,15500.0],["2023-05-11",15514.64,202940,15518.0,15413.0],["2023-05-12",15502.36,223003,15508.0,15407.0],["2023-05-15",15475.05,192330,15510.0,15441.0],["2023-05-16",15673.9,216174,15690.0,15632.0],["2023-05-17",15925.29,264374,15954.0,15876.0],["2023-05-18",16101.88,293270,16070.0,15806.0],["2023-05-19",16174.92,330509,16129.0,15868.0],["2023-05-22",16180.89,250312,16116.0,15867.0],["2023-05-23",16188.03,241578,16133.0,15891.0],["2023-05-24",16159.32,229973,16072.0,15831.0],["2023-05-25",16292.0,338545,16207.0,15955.0],["2023-05-26",16505.05,385276,16435.0,16183.0],["2023-05-29",16636.3,346099,16570.0,16325.0],["2023-05-30",16622.74,318391,16576.0,16324.0],["2023-05-31",16578.96,423161,16489.0,16234.0],["2023-06-01",16512.65,279793,16470.0,16211.0],["2023-06-02",16706.91,366574,16710.0,16459.0],["2023-06-05",16714.43,303903,16681.0,16442.0],["2023-06-06",16761.66,276244,16747.0,16502.0],["2023-06-07",16922.48,296026,16889.0,16641.0],["2023-06-08",16733.69,308580,16719.0,16489.0],["2023-06-09",16886.4,291329,16888.0,16656.0],["2023-06-12",16955.37,303089,16942.0,16710.0],["2023-06-13",17216.6,358492,17220.0,16982.0],["2023-06-14",17238.14,326552,17203.0,16963.0],["2023-06-15",17334.98,383838,17337.0,17096.0],["2023-06-16",17288.91,458071,17268.0,17070.0],["2023-06-19",17274.56,325752,17255.0,17060.0],["2023-06-20",17184.91,323761,17189.0,17009.0],["2023-06-21",17202.4,330847,17229.0,17001.0],["2023-06-26",17059.24,304114,16880.0,16841.0],["2023-06-27",16887.9,300268,16743.0,16706.0],["2023-06-28",16935.63,265293,16776.0,16738.0],["2023-06-29",16942.3,273568,16756.0,16718.0],["2023-06-30",16915.54,313162,16788.0,16739.0],["2023-07-03",17084.2,343299,17035.0,16993.0],["2023-07-04",17140.77,382880,17106.0,17058.0],["2023-07-05",17056.43,342355,17005.0,16955.0],["2023-07-06",16762.17,354496,16686.0,16639.0],["2023-07-07",16664.21,310144,16623.0,16567.0],["2023-07-10",16652.8,272429,16550.0,16492.0],["2023-07-11",16898.91,319946,16870.0,16790.0],["2023-07-12",16962.03,353979,16925.0,16849.0],["2023-07-13",17061.4,471301,17084.0,17017.0],["2023-07-14",17283.71,429308,17292.0,17223.0],["2023-07-17",17334.29,394857,17291.0,17234.0],["2023-07-18",17227.91,493821,17225.0,17172.0],["2023-07-19",17116.44,433629,17102.0,17085.0],["2023-07-20",17164.89,320441,17126.0,17100.0],["2023-07-21",17030.7,439806,16944.0,16922.0],["2023-07-24",17033.61,410025,16981.0,16949.0],["2023-07-25",17198.89,429419,17180.0,17145.0],["2023-07-26",17162.55,369539,17102.0,17068.0],["2023-07-27",17241.82,355366,17221.0,17189.0],["2023-07-28",17292.93,385595,17262.0,17227.0],["2023-07-31",17145.43,492275,17100.0,17070.0],["2023-08-01",17212.87,388597,17182.0,17140.0],["2023-08-02",16893.73,458942,16814.0,16785.0],["2023-08-04",16843.68,374460,16824.0,16793.0],["2023-08-07",16996.0,328129,17002.0,16960.0],["2023-08-08",16877.07,379273,16853.0,16825.0],["2023-08-09",16870.94,332912,16852.0,16825.0],["2023-08-10",16634.7,354410,16660.0,16637.0],["2023-08-11",16601.25,295613,16625.0,16603.0],["2023-08-14",16393.66,329603,16378.0,16355.0],["2023-08-15",16454.8,299140,16422.0,16399.0],["2023-08-16",16446.78,332692,16364.0,16372.0],["2023-08-17",16516.66,386626,16454.0,16445.0],["2023-08-18",16381.31,386686,16352.0,16344.0],["2023-08-21",16381.49,267169,16351.0,16340.0],["2023-08-22",16437.61,310261,16401.0,16390.0],["2023-08-23",16576.9,294237,16559.0,16543.0],["2023-08-24",16770.87,451206,16759.0,16744.0],["2023-08-25",16481.58,328041,16421.0,16420.0],["2023-08-28",16509.26,283265,16490.0,16486.0],["2023-08-29",16623.65,253648,16624.0,16615.0],["2023-08-30",16719.82,284810,16724.0,16712.0],["2023-08-31",16634.51,360265,16628.0,16612.0],["2023-09-01",16644.94,285882,16651.0,16644.0],["2023-09-04",16789.69,236793,16782.0,16769.0],["2023-09-05",16791.61,253114,16754.0,16744.0],["2023-09-06",16738.16,276653,16711.0,16712.0],["2023-09-07",16619.14,242647,16564.0,16559.0],["2023-09-08",16576.02,231221,16563.0,16560.0],["2023-09-11",16432.95,289197,16427.0,16424.0],["2023-09-12",16572.71,252090,16573.0,16564.0],["2023-09-13",16581.51,257157,16577.0,16577.0],["2023-09-14",16807.56,287879,16838.0,16833.0],["2023-09-15",16920.92,405252,16906.0,16905.0],["2023-09-18",16698.24,285640,16709.0,16721.0],["2023-09-19",16636.32,283527,16609.0,16625.0],["2023-09-20",16534.75,284353,16537.0,16564.0],["2023-09-21",16316.67,283997,16309.0,16311.0],["2023-09-22",16344.48,241560,16345.0,16342.0],["2023-09-25",16452.23,217368,16464.0,16461.0],["2023-09-26",16276.07,239781,16308.0,16312.0],["2023-09-27",16310.36,219293,16311.0,16314.0],["2023-09-28",16353.74,267192,16368.0,16372.0],["2023-10-02",16557.31,286808,16557.0,16558.0],["2023-10-03",16454.34,261453,16412.0,16413.0],["2023-10-04",16273.38,242721,16245.0,16252.0],["2023-10-05",16453.52,243744,16456.0,16466.0],["2023-10-06",16520.57,223002,16531.0,16535.0],["2023-10-11",16672.03,375688,16717.0,16725.0],["2023-10-12",16825.91,303160,16848.0,16861.0],["2023-10-13",16782.57,304959,16770.0,16790.0],["2023-10-16",16652.24,240758,16648.0,16661.0],["2023-10-17",16642.55,279453,16650.0,16672.0],["2023-10-18",16440.91,361108,16426.0,16468.0],["2023-10-19",16452.73,258021,16458.0,16473.0],["2023-10-20",16440.72,283951,16413.0,16420.0],["2023-10-23",16251.36,217425,16254.0,16260.0],["2023-10-24",16309.76,235924,16335.0,16336.0],["2023-10-25",16358.89,239794,16358.0,16360.0],["2023-10-26",16073.74,244202,16069.0,16070.0],["2023-10-27",16134.61,216735,16151.0,16154.0],["2023-10-30",16149.68,218941,16157.0,16167.0],["2023-10-31",16001.27,274361,15994.0,16005.0],["2023-11-01",16038.56,216809,16048.0,16055.0],["2023-11-02",16396.95,268135,16390.0,16391.0],["2023-11-03",16507.65,271556,16512.0,16514.0],["2023-11-06",16649.36,275881,16670.0,16664.0],["2023-11-07",16684.95,221943,16709.0,16703.0],["2023-11-08",16740.83,279552,16749.0,16750.0],["2023-11-09",16745.65,249470,16763.0,16758.0],["2023-11-10",16682.67,235563,16736.0,16745.0],["2023-11-13",16839.29,293154,16876.0,16887.0],["2023-11-14",16915.71,278373,16949.0,16968.0],["2023-11-15",17128.78,386091,17123.0,17162.0],["2023-11-16",17171.18,291324,17186.0,17195.0],["2023-11-17",17208.95,299154,17222.0,17219.0],["2023-11-20",17210.47,283573,17200.0,17210.0],["2023-11-21",17416.7,344904,17415.0,17420.0],["2023-11-22",17310.26,288533,17284.0,17290.0],["2023-11-23",17294.55,287184,17307.0,17307.0],["2023-11-24",17287.42,254150,17293.0,17293.0],["2023-11-27",17137.42,279545,17173.0,17180.0],["2023-11-28",17341.25,298326,17364.0,17360.0],["2023-11-29",17370.56,327907,17334.0,17338.0],["2023-11-30",17433.85,414404,17393.0,17395.0],["2023-12-01",17438.35,303354,17421.0,17419.0],["2023-12-04",17421.48,329713,17419.0,17418.0],["2023-12-05",17328.01,320616,17309.0,17310.0],["2023-12-06",17360.72,300589,17381.0,17380.0],["2023-12-07",17278.74,303912,17270.0,17272.0],["2023-12-08",17383.99,313384,17377.0,17372.0],["2023-12-11",17418.34,291528,17418.0,17418.0],["2023-12-12",17450.63,320448,17464.0,17460.0],["2023-12-13",17468.93,320263,17453.0,17453.0],["2023-12-14",17653.11,389879,17666.0,17652.0],["2023-12-15",17673.87,448437,17674.0,17669.0],["2023-12-18",17652.03,326658,17655.0,17645.0],["2023-12-19",17576.55,325890,17574.0,17562.0],["2023-12-20",17635.2,339895,17636.0,17660.0],["2023-12-21",17543.74,328758,17529.0,17525.0],["2023-12-22",17596.63,291857,17558.0,17555.0],["2023-12-25",17604.84,242780,17622.0,17619.0],["2023-12-26",17751.73,229703,17735.0,17724.0],["2023-12-27",17891.5,299924,17857.0,17848.0],["2023-12-28",17910.37,289840,17865.0,17852.0],["2023-12-29",17930.81,272169,17868.0,17860.0],["2024-01-02",17853.76,301291,17798.0,17791.0],["2024-01-03",17559.31,310244,17546.0,17537.0],["2024-01-04",17549.65,282564,17546.0,17545.0],["2024-01-05",17519.14,269883,17519.0,17514.0],["2024-01-08",17572.66,262720,17595.0,17584.0],["2024-01-09",17535.49,299756,17545.0,17532.0],["2024-01-10",17465.63,258068,17458.0,17451.0],["2024-01-11",17545.32,307663,17575.0,17571.0],["2024-01-12",17512.83,283833,17489.0,17478.0],["2024-01-15",17546.82,290073,17559.0,17557.0],["2024-01-16",17346.87,315175,17333.0,17361.0],["2024-01-17",17161.79,391778,17167.0,17235.0],["2024-01-18",17227.79,280724,17280.0,17272.0],["2024-01-19",17681.52,438685,17678.0,17654.0],["2024-01-22",17815.1,412916,17817.0,17794.0],["2024-01-23",17874.59,313985,17870.0,17850.0],["2024-01-24",17875.83,271791,17903.0,17878.0],["2024-01-25",18002.62,305139,17995.0,17974.0],["2024-01-26",17995.03,260448,17999.0,17980.0],["2024-01-29",18119.63,230463,18125.0,18100.0],["2024-01-30",18034.63,296795,18081.0,18057.0],["2024-01-31",17889.56,278057,17920.0,17904.0],["2024-02-01",17968.11,312761,17986.0,17967.0],["2024-02-02",18059.93,334717,18084.0,18068.0],["2024-02-05",18096.07,324859,18086.0,18070.0],["2024-02-15",18644.57,515464,18667.0,18643.0],["2024-02-16",18607.25,416487,18634.0,18620.0],["2024-02-19",18635.8,375166,18671.0,18673.0],["2024-02-20",18753.16,359813,18753.0,18762.0],["2024-02-21",18676.31,348877,18670.0,18692.0],["2024-02-22",18852.78,405269,18889.0,18875.0],["2024-02-23",18889.19,452654,18913.0,18908.0],["2024-02-26",18948.05,361092,18963.0,18960.0],["2024-02-27",18854.41,430848,18867.0,18870.0],["2024-02-29",18966.77,427024,18966.0,18965.0],["2024-03-01",18935.93,408888,18961.0,18961.0],["2024-03-04",19305.31,498826,19314.0,19311.0],["2024-03-05",19386.92,434738,19389.0,19391.0],["2024-03-06",19499.45,424947,19509.0,19506.0],["2024-03-07",19693.52,519788,19709.0,19700.0],["2024-03-08",19785.32,589537,19791.0,19782.0],["2024-03-11",19726.08,414341,19715.0,19712.0],["2024-03-12",19914.55,467125,19955.0,19948.0],["2024-03-13",19928.51,552353,19927.0,19921.0],["2024-03-14",19937.92,489766,19939.0,19942.0],["2024-03-15",19682.5,570821,19730.0,19751.0],["2024-03-18",19879.85,427419,19919.0,19933.0],["2024-03-19",19857.2,472045,19867.0,19884.0],["2024-03-20",19784.45,532381,19747.0,19833.0],["2024-03-21",20199.09,494379,20264.0,20260.0],["2024-03-22",20228.43,506546,20242.0,20259.0],["2024-03-25",20192.25,376836,20231.0,20243.0],["2024-03-26",20126.49,493909,20187.0,20207.0],["2024-03-27",20200.12,392018,20261.0,20279.0],["2024-03-28",20146.55,452071,20203.0,20230.0],["2024-03-29",20294.45,483268,20280.0,20301.0],["2024-04-01",20222.33,365477,20288.0,20317.0],["2024-04-02",20466.57,417709,20523.0,20540.0],["2024-04-03",20337.6,384494,20349.0,20370.0],["2024-04-08",20417.7,415911,20450.0,20472.0],["2024-04-09",20796.2,452897,20874.0,20894.0],["2024-04-10",20763.53,435318,20851.0,20877.0],["2024-04-11",20753.22,451009,20753.0,20783.0],["2024-04-12",20736.57,489457,20755.0,20804.0],["2024-04-15",20449.77,488489,20508.0,20544.0],["2024-04-16",19901.96,548980,19953.0,19981.0],["2024-04-17",20213.33,412229,20238.0,20185.0],["2024-04-18",20301.2,455537,20358.0,20355.0],["2024-04-19",19527.12,724481,19546.0,19550.0],["2024-04-22",19411.22,492250,19524.0,19520.0],["2024-04-23",19599.28,351094,19677.0,19668.0],["2024-04-24",20131.74,434267,20170.0,20150.0],["2024-04-25",19857.42,366755,19885.0,19876.0],["2024-04-26",20120.51,426316,20178.0,20160.0],["2024-04-29",20495.52,428736,20552.0,20537.0],["2024-04-30",20396.6,364588,20413.0,20399.0],["2024-05-02",20222.44,400064,20291.0,20283.0],["2024-05-03",20330.32,411538,20382.0,20373.0],["2024-05-06",20523.31,419541,20602.0,20589.0],["2024-05-07",20653.53,412922,20650.0,20639.0],["2024-05-08",20700.51,426259,20725.0,20715.0],["2024-05-09",20560.77,425408,20612.0,20612.0],["2024-05-10",20708.84,443049,20809.0,20809.0],["2024-05-13",20857.71,434965,20883.0,20883.0],["2024-05-14",20985.85,476611,21013.0,21014.0],["2024-05-15",21147.21,499211,21143.0,21247.0],["2024-05-16",21304.26,536612,21370.0,21252.0],["2024-05-17",21258.47,423552,21336.0,21206.0],["2024-05-20",21271.63,451219,21302.0,21175.0],["2024-05-21",21236.75,379495,21277.0,21144.0],["2024-05-22",21551.83,449048,21583.0,21448.0],["2024-05-23",21607.43,519882,21604.0,21471.0],["2024-05-24",21565.34,424407,21565.0,21440.0],["2024-05-27",21803.77,503455,21875.0,21739.0],["2024-05-28",21858.41,485155,21954.0,21813.0],["2024-05-29",21662.5,492768,21722.0,21598.0],["2024-05-30",21364.48,431114,21391.0,21268.0],["2024-05-31",21174.22,690057,21285.0,21152.0],["2024-06-03",21536.76,440315,21654.0,21519.0],["2024-06-04",21356.62,454298,21320.0,21200.0],["2024-06-05",21484.88,411457,21463.0,21330.0],["2024-06-06",21902.7,486495,21875.0,21735.0],["2024-06-07",21858.38,460901,21897.0,21761.0],["2024-06-11",21792.12,518162,21798.0,21669.0],["2024-06-12",22048.96,457354,22046.0,21916.0],["2024-06-13",22312.04,528533,22323.0,22190.0],["2024-06-14",22504.72,508593,22511.0,22348.0],["2024-06-17",22496.53,454032,22477.0,22347.0],["2024-06-18",22757.43,469259,22786.0,22668.0],["2024-06-19",23209.54,618363,23225.0,23129.0],["2024-06-20",23406.1,521990,23378.0,23355.0],["2024-06-21",23253.39,651003,23210.0,23188.0],["2024-06-24",22813.7,517308,22746.0,22732.0],["2024-06-25",22875.97,482212,22743.0,22734.0],["2024-06-26",22986.69,472923,22872.0,22865.0],["2024-06-27",22905.98,450364,22793.0,22789.0],["2024-06-28",23032.25,448496,22983.0,22975.0],["2024-07-01",23058.57,435756,22991.0,22995.0],["2024-07-02",22879.37,491160,22831.0,22837.0],["2024-07-03",23172.43,504424,23185.0,23176.0],["2024-07-04",23522.53,549901,23624.0,23616.0],["2024-07-05",23556.59,495238,23570.0,23571.0],["2024-07-08",23878.15,567257,23913.0,23905.0],["2024-07-09",23900.08,609904,23878.0,23881.0],["2024-07-10",24007.08,527739,24000.0,23994.0],["2024-07-11",24390.03,576693,24367.0,24366.0],["2024-07-12",23916.93,601128,23808.0,23813.0],["2024-07-15",23879.36,474647,23853.0,23853.0],["2024-07-16",23997.25,479942,24002.0,24000.0],["2024-07-17",23769.82,560005,23679.0,23772.0],["2024-07-18",23398.47,605716,23383.0,23420.0],["2024-07-19",22869.26,565752,22909.0,22943.0],["2024-07-22",22256.99,570150,22379.0,22432.0],["2024-07-23",22871.84,406512,22830.0,22861.0],["2024-07-26",22119.21,491505,22095.0,22131.0],["2024-07-29",22164.49,409628,22261.0,22288.0],["2024-07-30",22223.57,394250,22246.0,22274.0],["2024-07-31",22199.35,388275,22290.0,22306.0],["2024-08-01",22642.1,442203,22653.0,22672.0],["2024-08-02",21638.09,542966,21533.0,21552.0],["2024-08-05",19830.88,668506,19374.0,19386.0],["2024-08-06",20501.02,652466,20420.0,20400.0],["2024-08-07",21295.28,453978,21131.0,21114.0],["2024-08-08",20870.1,413865,20696.0,20664.0],["2024-08-09",21469.0,466095,21481.0,21426.0],["2024-08-12",21773.26,391315,21677.0,21631.0],["2024-08-13",21796.57,349356,21769.0,21734.0],["2024-08-14",22027.25,418636,21978.0,21938.0],["2024-08-15",21895.17,330867,21840.0,21791.0],["2024-08-16",22349.33,427859,22367.0,22333.0],["2024-08-19",22409.63,325703,22361.0,22320.0],["2024-08-20",22429.1,359349,22436.0,22403.0],["2024-08-21",22237.89,345386,22200.0,22203.0],["2024-08-22",22148.83,298613,22100.0,22095.0],["2024-08-23",22158.05,314491,22129.0,22104.0],["2024-08-26",22240.12,352679,22206.0,22208.0],["2024-08-27",22185.0,293824,22146.0,22143.0],["2024-08-28",22370.66,316573,22401.0,22397.0],["2024-08-29",22201.85,342220,22176.0,22172.0],["2024-08-30",22268.09,419825,22323.0,22320.0],["2024-09-02",22235.1,294961,22227.0,22210.0],["2024-09-03",22092.21,300125,22070.0,22079.0],["2024-09-04",21092.75,509078,20947.0,20949.0],["2024-09-05",21187.71,330738,21183.0,21195.0],["2024-09-06",21435.19,276517,21319.0,21314.0],["2024-09-09",21144.44,309980,21073.0,21071.0],["2024-09-10",21064.08,335094,21000.0,20998.0],["2024-09-11",21031.0,239433,21005.0,21012.0],["2024-09-12",21653.25,316429,21711.0,21721.0],["2024-09-13",21759.65,253863,21820.0,21829.0],["2024-09-16",21850.08,236054,21813.0,21828.0],["2024-09-18",21678.84,337207,21619.0,21692.0],["2024-09-19",22042.69,334960,22074.0,22082.0],["2024-09-20",22159.42,476489,22220.0,22225.0],["2024-09-23",22285.53,306121,22338.0,22356.0],["2024-09-24",22431.78,353303,22491.0,22509.0],["2024-09-25",22761.6,448110,22792.0,22814.0],["2024-09-26",22858.81,447925,22957.0,22987.0],["2024-09-27",22822.79,434889,22884.0,22920.0],["2024-09-30",22224.54,405377,22326.0,22353.0],["2024-10-01",22390.39,286365,22391.0,22404.0],["2024-10-04",22302.71,415782,22284.0,22305.0],["2024-10-07",22702.56,388113,22779.0,22799.0],["2024-10-08",22611.39,386990,22575.0,22618.0],["2024-10-09",22659.08,419180,22702.0,22735.0],["2024-10-11",22901.64,363070,22912.0,22962.0],["2024-10-14",22975.29,322773,23008.0,23073.0],["2024-10-15",23292.04,428438,23225.0,23285.0],["2024-10-16",23010.98,427653,22986.0,23063.0],["2024-10-17",23053.84,381899,23256.0,23282.0],["2024-10-18",23487.27,500413,23657.0,23678.0],["2024-10-21",23542.53,364953,23567.0,23590.0],["2024-10-22",23535.43,384279,23633.0,23655.0],["2024-10-23",23334.76,342073,23406.0,23429.0],["2024-10-24",23192.52,376618,23304.0,23325.0],["2024-10-25",23348.45,307351,23481.0,23500.0],["2024-10-28",23198.07,335600,23326.0,23346.0],["2024-10-29",22926.59,351603,22976.0,22994.0],["2024-10-30",22820.43,339523,22904.0,22919.0],["2024-11-01",22780.08,426474,22753.0,22800.0],["2024-11-04",22965.39,318016,23041.0,23039.0],["2024-11-05",23106.79,335010,23135.0,23142.0],["2024-11-06",23217.38,409280,23324.0,23336.0],["2024-11-07",23408.82,433105,23532.0,23545.0],["2024-11-08",23553.89,431922,23781.0,23790.0],["2024-11-11",23529.64,364693,23573.0,23587.0],["2024-11-12",22981.77,451593,22869.0,22892.0],["2024-11-13",22860.23,391009,22783.0,22802.0],["2024-11-14",22715.38,411560,22684.0,22704.0],["2024-11-15",22742.77,418187,22759.0,22787.0],["2024-11-18",22546.54,357345,22574.0,22611.0],["2024-11-19",22848.8,361591,22850.0,22894.0],["2024-11-20",22688.36,386906,22686.0,22773.0],["2024-11-21",22555.66,356855,22573.0,22607.0],["2024-11-22",22904.32,356834,23038.0,23062.0],["2024-11-25",22948.37,483184,23066.0,23092.0],["2024-11-26",22678.76,318043,22636.0,22671.0],["2024-11-27",22334.78,383217,22347.0,22380.0],["2024-11-28",22298.9,334110,22337.0,22363.0],["2024-11-29",22262.5,315470,22313.0,22337.0],["2024-12-02",22736.93,319505,22827.0,22852.0],["2024-12-03",23027.46,404255,23112.0,23142.0],["2024-12-04",23255.33,367011,23294.0,23322.0],["2024-12-05",23267.94,385870,23251.0,23294.0],["2024-12-06",23193.27,370462,23179.0,23221.0],["2024-12-09",23273.25,369738,23249.0,23296.0],["2024-12-10",23125.08,356365,23090.0,23128.0],["2024-12-11",22903.63,339360,22848.0,22899.0],["2024-12-12",23046.8,361574,23107.0,23160.0],["2024-12-13",23020.48,355185,22986.0,23034.0],["2024-12-16",23039.9,422293,22961.0,23007.0],["2024-12-17",23018.01,410746,23031.0,23095.0],["2024-12-18",23168.67,411464,23105.0,23183.0],["2024-12-19",22932.25,422126,22849.0,22886.0],["2024-12-20",22510.25,479605,22635.0,22682.0],["2024-12-23",23104.54,361211,23242.0,23280.0],["2024-12-24",23120.24,347258,23216.0,23260.0],["2024-12-25",23220.13,310445,23329.0,23375.0],["2024-12-26",23246.94,306847,23326.0,23380.0],["2024-12-27",23275.68,292616,23372.0,23428.0],["2024-12-30",23190.2,274794,23177.0,23228.0],["2024-12-31",23035.1,273481,23041.0,23107.0],["2025-01-02",22832.06,379129,22842.0,22906.0],["2025-01-03",22908.3,337042,22977.0,23045.0],["2025-01-06",23547.71,423855,23609.0,23670.0],["2025-01-07",23651.27,439065,23752.0,23814.0],["2025-01-08",23407.33,371279,23450.0,23516.0],["2025-01-09",23081.13,393066,23105.0,23170.0],["2025-01-10",23011.86,342751,23049.0,23124.0],["2025-01-13",22488.33,461469,22535.0,22619.0],["2025-01-14",22797.52,281221,22750.0,22816.0],["2025-01-15",22514.57,301547,22519.0,22512.0],["2025-01-16",23025.1,342213,23031.0,23082.0],["2025-01-17",23148.08,328203,23190.0,23228.0],["2025-01-20",23266.82,279924,23346.0,23360.0],["2025-01-21",23300.01,262318,23365.0,23375.0],["2025-01-22",23525.41,357689,23698.0,23723.0],["2025-02-03",22694.71,525041,22598.0,22616.0],["2025-02-04",22793.96,422446,22822.0,22857.0],["2025-02-05",23161.58,358770,23133.0,23165.0],["2025-02-06",23316.6,341202,23290.0,23324.0],["2025-02-07",23478.27,362286,23431.0,23454.0],["2025-02-10",23252.14,334794,23246.0,23260.0],["2025-02-11",23384.05,355050,23335.0,23360.0],["2025-02-12",23289.75,378583,23315.0,23336.0],["2025-02-13",23399.41,386861,23399.0,23425.0],["2025-02-14",23152.61,415070,23179.0,23203.0],["2025-02-17",23505.33,371897,23504.0,23521.0],["2025-02-18",23666.11,339491,23649.0,23652.0],["2025-02-19",23604.08,389633,23608.0,23609.0],["2025-02-20",23487.46,391060,23538.0,23553.0],["2025-02-21",23730.25,400290,23745.0,23761.0],["2025-02-24",23565.31,373515,23558.0,23581.0],["2025-02-25",23285.72,412097,23299.0,23314.0],["2025-02-26",23402.55,383306,23421.0,23442.0],["2025-02-27",23053.18,549961,23196.0,23214.0],["2025-03-03",22756.25,439597,22718.0,22746.0],["2025-03-04",22596.88,415745,22588.0,22608.0],["2025-03-05",22871.9,369732,22888.0,22915.0],["2025-03-06",22715.43,360346,22763.0,22765.0],["2025-03-07",22576.07,367292,22520.0,22522.0],["2025-03-10",22459.15,354962,22446.0,22450.0],["2025-03-11",22071.09,428933,22031.0,22030.0],["2025-03-12",22278.36,350646,22232.0,22225.0],["2025-03-13",21961.68,378660,21920.0,21913.0],["2025-03-14",21968.05,348284,21961.0,21953.0],["2025-03-17",22118.63,310401,22158.0,22156.0],["2025-03-18",22271.67,282887,22230.0,22259.0],["2025-03-19",21960.83,316993,21964.0,22034.0],["2025-03-20",22377.26,278248,22365.0,22384.0],["2025-03-21",22209.1,333354,22177.0,22201.0],["2025-03-24",22106.64,251045,22160.0,22170.0],["2025-03-25",22273.19,256974,22298.0,22323.0],["2025-03-26",22260.29,223198,22305.0,22330.0],["2025-03-27",21951.76,279803,21968.0,21998.0],["2025-03-28",21602.89,327113,21603.0,21625.0],["2025-03-31",20695.9,437475,20769.0,20796.0],["2025-04-01",21280.17,278254,21181.0,21195.0],["2025-04-02",21298.22,240147,21304.0,21321.0],["2025-04-07",19232.35,166095,19167.0,19187.0],["2025-04-08",18459.95,577951,18190.0,18178.0],["2025-04-09",17391.76,590041,17204.0,17202.0],["2025-04-10",19000.03,208504,18902.0,18899.0],["2025-04-11",19528.77,527108,19524.0,19511.0],["2025-04-14",19513.09,474947,19491.0,19471.0],["2025-04-15",19857.67,305562,19798.0,19779.0],["2025-04-16",19468.0,296550,19548.0,19353.0],["2025-04-17",19338.73,257584,19369.0,19315.0],["2025-04-18",19395.03,201639,19330.0,19278.0],["2025-04-21",19106.2,213646,19099.0,19046.0],["2025-04-22",18793.43,250004,18797.0,18745.0],["2025-04-23",19639.14,275549,19554.0,19473.0],["2025-04-24",19478.81,248995,19466.0,19385.0],["2025-04-25",19872.73,298510,19873.0,19795.0],["2025-04-28",20034.41,222995,19965.0,19886.0],["2025-04-29",20232.63,250105,20154.0,20078.0],["2025-04-30",20235.03,282189,20149.0,20075.0],["2025-05-02",20787.64,339535,20677.0,20583.0],["2025-05-05",20532.99,396674,20404.0,20295.0],["2025-05-06",20522.59,314921,20337.0,20206.0],["2025-05-07",20546.49,276452,20381.0,20229.0],["2025-05-08",20543.4,255842,20575.0,20425.0],["2025-05-09",20915.04,303145,20848.0,20702.0],["2025-05-12",21129.54,286880,21066.0,20918.0],["2025-05-13",21330.14,414876,21360.0,21201.0],["2025-05-14",21782.87,435326,21768.0,21628.0],["2025-05-15",21730.25,352701,21694.0,21563.0],["2025-05-16",21843.69,349825,21821.0,21695.0],["2025-05-19",21523.83,336412,21538.0,21441.0],["2025-05-20",21526.03,281060,21539.0,21451.0],["2025-05-21",21803.91,304825,21849.0,21672.0],["2025-05-22",21670.96,303639,21503.0,21220.0],["2025-05-23",21652.24,313776,21470.0,21185.0],["2025-05-26",21536.57,303249,21385.0,21070.0],["2025-05-27",21336.54,319555,21233.0,20922.0],["2025-05-28",21357.72,332261,21252.0,20945.0],["2025-05-29",21347.3,480477,21320.0,21013.0],["2025-06-02",21002.71,357964,20866.0,20578.0],["2025-06-03",21126.93,356029,20971.0,20685.0],["2025-06-04",21618.09,416699,21482.0,21191.0],["2025-06-05",21674.43,370408,21553.0,21260.0],["2025-06-06",21660.66,306327,21578.0,21281.0],["2025-06-09",21790.29,307755,21727.0,21438.0],["2025-06-10",22242.14,402771,22113.0,21826.0],["2025-06-11",22470.1,411974,22351.0,22071.0],["2025-06-12",22287.82,350086,22252.0,21955.0],["2025-06-13",22072.95,374683,21940.0,21609.0],["2025-06-16",22049.9,298283,22032.0,21686.0],["2025-06-17",22211.59,374246,22159.0,21784.0],["2025-06-18",22356.73,394797,22308.0,21930.0],["2025-06-19",22003.5,337907,21704.0,21548.0],["2025-06-20",22045.74,463892,21653.0,21515.0],["2025-06-23",21732.02,314405,21473.0,21333.0],["2025-06-24",22188.76,401631,21959.0,21815.0],["2025-06-25",22430.61,401075,22159.0,22006.0],["2025-06-26",22492.34,399985,22117.0,21942.0],["2025-06-27",22580.08,374842,22121.0,21948.0],["2025-06-30",22256.02,365765,22145.0,21967.0],["2025-07-01",22553.72,421991,22353.0,22174.0],["2025-07-02",22577.74,304435,22396.0,22220.0],["2025-07-03",22712.97,383825,22675.0,22506.0],["2025-07-04",22547.5,331134,22435.0,22268.0],["2025-07-07",22428.72,269071,22336.0,22166.0],["2025-07-08",22362.27,282706,22251.0,22083.0],["2025-07-09",22527.01,322528,22434.0,22266.0],["2025-07-10",22693.25,327394,22611.0,22430.0],["2025-07-11",22751.03,337982,22764.0,22578.0],["2025-07-14",22614.97,281513,22551.0,22396.0],["2025-07-15",22835.94,319871,22810.0,22675.0],["2025-07-16",23042.9,391295,23047.0,22920.0],["2025-07-17",23113.28,343560,23148.0,23051.0],["2025-07-18",23383.13,381298,23262.0,23179.0],["2025-07-21",23340.56,316346,23228.0,23163.0],["2025-07-22",22987.92,449010,22990.0,22943.0],["2025-07-23",23318.67,360909,23186.0,23122.0],["2025-07-24",23373.73,348331,23310.0,23226.0],["2025-07-25",23364.38,302559,23238.0,23152.0],["2025-07-28",23412.98,323399,23392.0,23308.0],["2025-07-29",23201.52,390575,23163.0,23085.0],["2025-07-30",23461.72,336227,23361.0,23299.0],["2025-07-31",23542.52,412096,23589.0,23540.0],["2025-08-01",23434.38,404789,23344.0,23272.0],["2025-08-04",23378.94,339597,23260.0,23172.0],["2025-08-05",23660.59,380074,23575.0,23494.0],["2025-08-06",23447.36,361183,23425.0,23355.0],["2025-08-07",24003.77,467380,23997.0,23910.0],["2025-08-08",24021.26,432110,23949.0,23873.0],["2025-08-11",24135.5,437210,24162.0,24088.0],["2025-08-12",24158.36,430748,24135.0,24066.0],["2025-08-13",24370.02,573873,24347.0,24277.0],["2025-08-14",24238.1,486604,24250.0,24191.0],["2025-08-15",24334.48,454218,24312.0,24289.0],["2025-08-18",24482.52,457868,24426.0,24399.0],["2025-08-19",24353.5,477889,24342.0,24284.0],["2025-08-20",23625.44,572238,23637.0,23667.0],["2025-08-21",23962.13,420674,23852.0,23830.0],["2025-08-22",23764.47,369732,23750.0,23743.0],["2025-08-25",24277.38,431826,24251.0,24240.0],["2025-08-26",24305.1,532063,24253.0,24250.0],["2025-08-27",24519.9,467303,24463.0,24459.0],["2025-08-28",24236.45,449197,24228.0,24228.0],["2025-08-29",24233.1,478348,24267.0,24260.0],["2025-09-01",24071.73,522538,24008.0,24016.0],["2025-09-02",24016.78,420250,23965.0,23966.0],["2025-09-03",24100.3,375155,23997.0,24000.0],["2025-09-04",24179.85,450548,24132.0,24129.0],["2025-09-05",24494.58,426570,24419.0,24412.0],["2025-09-08",24547.38,443185,24551.0,24543.0],["2025-09-09",24855.18,512534,24802.0,24788.0],["2025-09-10",25192.59,540470,25178.0,25148.0],["2025-09-11",25215.71,609494,25240.0,25226.0],["2025-09-12",25474.64,495051,25459.0,25475.0],["2025-09-15",25357.16,407891,25353.0,25361.0],["2025-09-16",25629.64,455108,25629.0,25639.0],["2025-09-17",25438.25,439687,25433.0,25470.0],["2025-09-18",25769.36,467374,25709.0,25706.0],["2025-09-19",25578.37,619695,25671.0,25673.0],["2025-09-22",25880.6,482061,25891.0,25892.0],["2025-09-23",26247.37,547005,26273.0,26272.0],["2025-09-24",26196.73,515188,26237.0,26245.0],["2025-09-25",26023.85,503204,26097.0,26111.0],["2025-09-26",25580.32,500052,25669.0,25695.0],["2025-09-30",25820.54,455296,25954.0,25968.0],["2025-10-01",25982.91,468840,26045.0,26061.0],["2025-10-02",26378.39,506683,26431.0,26444.0],["2025-10-03",26761.06,480096,26745.0,26760.0],["2025-10-07",27211.95,575781,27322.0,27345.0],["2025-10-08",27063.68,471275,27093.0,27133.0],["2025-10-09",27301.92,582670,27335.0,27381.0],["2025-10-13",26923.42,608460,26904.0,26958.0],["2025-10-14",26793.15,709086,26718.0,26765.0],["2025-10-15",27275.71,521429,27156.0,27288.0],["2025-10-16",27647.87,565482,27822.0,27801.0],["2025-10-17",27302.37,556453,27328.0,27338.0],["2025-10-20",27688.63,498961,27783.0,27780.0],["2025-10-21",27752.41,528880,27833.0,27839.0],["2025-10-22",27648.91,463158,27704.0,27708.0],["2025-10-23",27532.26,434561,27556.0,27559.0],["2025-10-27",27993.63,564294,28225.0,28228.0],["2025-10-28",27949.11,555664,28002.0,28007.0],["2025-10-29",28294.74,594220,28412.0,28419.0],["2025-10-30",28287.53,633558,28398.0,28402.0],["2025-10-31",28233.35,576145,28431.0,28444.0],["2025-11-03",28334.59,581497,28340.0,28357.0],["2025-11-04",28116.56,604283,28117.0,28141.0],["2025-11-05",27717.06,619347,27805.0,27826.0],["2025-11-06",27899.45,514272,28034.0,28051.0],["2025-11-07",27651.41,486727,27730.0,27750.0],["2025-11-10",27869.51,504213,28016.0,28035.0],["2025-11-11",27784.95,584495,27780.0,27791.0],["2025-11-12",27947.09,576092,28054.0,28055.0],["2025-11-13",27903.56,674190,27980.0,27988.0],["2025-11-14",27397.5,614575,27401.0,27433.0],["2025-11-17",27447.31,547722,27479.0,27441.0],["2025-11-18",26756.12,672757,26805.0,26805.0],["2025-11-19",26580.12,516180,26615.0,26595.0],["2025-11-20",27426.36,592368,27482.0,27508.0],["2025-11-21",26434.94,581861,26486.0,26507.0],["2025-11-24",26504.24,749163,26615.0,26634.0],["2025-11-25",26912.17,490751,26933.0,26951.0],["2025-11-26",27409.54,523532,27329.0,27339.0],["2025-11-27",27554.53,506517,27583.0,27592.0],["2025-11-28",27626.48,489886,27744.0,27754.0],["2025-12-01",27342.53,493441,27404.0,27425.0],["2025-12-02",27564.27,486539,27561.0,27584.0],["2025-12-03",27793.04,457285,27758.0,27795.0],["2025-12-04",27795.71,397986,27799.0,27828.0],["2025-12-05",27980.89,457239,28016.0,28048.0],["2025-12-08",28303.78,438297,28286.0,28313.0],["2025-12-09",28182.6,524525,28220.0,28255.0],["2025-12-10",28400.73,509141,28398.0,28430.0],["2025-12-11",28024.75,537129,28110.0,28146.0],["2025-12-12",28198.02,488653,28292.0,28344.0],["2025-12-15",27866.94,451740,27907.0,28004.0],["2025-12-16",27536.66,547186,27624.0,27713.0],["2025-12-17",27525.17,524829,27483.0,27692.0],["2025-12-18",27468.53,460036,27591.0,27663.0],["2025-12-19",27696.35,568328,27894.0,27954.0],["2025-12-22",28149.64,504472,28341.0,28403.0],["2025-12-23",28310.47,431994,28413.0,28486.0],["2025-12-24",28371.98,439062,28472.0,28544.0],["2025-12-26",28556.02,443994,28673.0,28744.0],["2025-12-29",28810.89,469062,28950.0,29020.0],["2025-12-30",28707.13,469872,28881.0,28953.0],["2025-12-31",28963.6,548425,29016.0,29100.0],["2026-01-02",29349.81,669782,29473.0,29554.0],["2026-01-05",30105.04,800794,30313.0,30410.0],["2026-01-06",30576.3,763237,30617.0,30730.0],["2026-01-07",30435.47,881737,30516.0,30640.0],["2026-01-08",30360.55,759271,30458.0,30572.0],["2026-01-09",30288.96,704371,30456.0,30562.0],["2026-01-12",30567.29,626408,30701.0,30821.0],["2026-01-13",30707.22,749179,30874.0,30993.0],["2026-01-14",30941.78,681983,30982.0,31106.0],["2026-01-15",30810.58,671954,31050.0,31127.0],["2026-01-16",31408.7,851452,31474.0,31568.0],["2026-01-19",31639.29,823428,31669.0,31786.0],["2026-01-20",31759.99,799639,31672.0,31800.0],["2026-01-21",31246.37,899309,31245.0,31484.0],["2026-01-22",31746.08,814596,31857.0,31910.0],["2026-01-23",31961.51,818429,32153.0,32203.0],["2026-01-26",32064.52,747339,32144.0,32181.0],["2026-01-27",32317.92,817605,32509.0,32530.0],["2026-01-28",32803.82,853922,32927.0,32957.0],["2026-01-29",32536.27,959652,32777.0,32811.0],["2026-01-30",32063.75,941321,32247.0,32298.0],["2026-02-02",31624.03,0,31610.0,31655.0],["2026-02-03",32195.36,0,32261.0,32320.0],["2026-02-04",32289.81,0,32423.0,32455.0],["2026-02-05",31801.27,0,31907.0,31959.0],["2026-02-06",31782.92,0,31807.0,31851.0],["2026-02-09",32404.62,0,32651.0,32710.0],["2026-02-10",33072.97,0,33307.0,33444.0],["2026-02-11",33605.71,0,33691.0,33849.0],["2026-02-23",33773.26,0,33840.0,33961.0],["2026-02-24",34700.82,0,34827.0,34921.0],["2026-02-25",35413.07,0,35490.0,35587.0],["2026-02-26",35414.49,0,35604.0,35715.0],["2026-03-02",35095.09,1014040,35232.0,35348.0],["2026-03-03",34323.65,1113233,34325.0,34446.0],["2026-03-04",32828.88,1099339,32834.0,32950.0],["2026-03-05",33672.94,793546,33639.0,33746.0],["2026-03-06",33599.54,655473,33704.0,33794.0],["2026-03-09",32110.42,868305,31786.0,31880.0],["2026-03-10",32771.87,728226,32696.0,32771.0],["2026-03-11",34114.19,693436,33985.0,34092.0],["2026-03-12",33581.86,784007,33530.0,33622.0],["2026-03-13",33400.32,752683,33315.0,33416.0],["2026-03-16",33342.51,755420,33250.0,33373.0],["2026-03-17",33836.57,846177,33795.0,33910.0],["2026-03-18",34348.58,924101,34263.0,34551.0],["2026-03-19",33689.68,893919,33553.0,33655.0],["2026-03-20",33543.88,1004235,33559.0,33658.0],["2026-03-23",32722.5,712578,32532.0,32630.0],["2026-03-24",32612.24,690091,32771.0,32870.0],["2026-03-25",33439.11,652341,33638.0,33733.0],["2026-03-26",33337.62,766599,33440.0,33558.0],["2026-03-27",33112.59,658274,33120.0,33250.0],["2026-03-30",32518.16,678152,32468.0,32591.0],["2026-03-31",31722.99,882454,31979.0,32105.0],["2026-04-01",33174.82,652609,33402.0,33528.0],["2026-04-02",32572.43,702609,32487.0,32632.0],["2026-04-07",33229.82,584692,33159.0,33287.0],["2026-04-08",34761.38,894100,34996.0,35122.0],["2026-04-09",34861.16,872276,34932.0,35055.0],["2026-04-10",35417.83,871808,35567.0,35697.0],["2026-04-13",35457.29,805701,35457.0,35652.0],["2026-04-14",36296.12,1017278,36381.0,36639.0],["2026-04-15",36722.14,1025906,36643.0,36977.0],["2026-04-16",37132.02,927315,37645.0,37744.0],["2026-04-17",36804.34,985526,37083.0,37151.0],["2026-04-20",36958.8,960964,37254.0,37349.0],["2026-04-21",37605.11,1021705,38048.0,38132.0],["2026-04-22",37878.47,979876,38206.0,38288.0],["2026-04-23",37714.15,1460103,37875.0,37972.0],["2026-04-24",38932.4,1081154,39224.0,39309.0],["2026-04-27",39616.63,1248028,39888.0,39982.0],["2026-04-28",39521.73,1057488,39749.0,39815.0],["2026-04-29",39303.5,915273,39490.0,39550.0],["2026-04-30",38926.63,1074902,39360.0,39424.0],["2026-05-04",40705.14,1051316,41031.0,41126.0],["2026-05-05",40769.29,1049335,41035.0,41133.0],["2026-05-06",41138.85,1524013,41503.0,41625.0],["2026-05-07",41933.78,1246903,42340.0,42477.0],["2026-05-08",41603.94,1305390,41937.0,42068.0],["2026-05-11",41790.06,1170488,41945.0,42074.0],["2026-05-12",41898.32,1446229,41695.0,41818.0],["2026-05-13",41374.5,1265792,41469.0,41563.0],["2026-05-14",41751.75,1275385,41602.0,41727.0],["2026-05-15",41172.36,1374865,41012.0,41183.0],["2026-05-18",40891.82,1042047,40807.0,40965.0],["2026-05-19",40175.56,1151219,40248.0,40383.0],["2026-05-20",40020.82,1027553,40078.0,40134.0],["2026-05-21",41368.21,1047624,41473.0,41474.0],["2026-05-22",42267.97,1236889,42442.0,42456.0],["2026-05-25",43644.4,1352710,43877.0,43863.0],["2026-05-26",43525.37,1549711,43893.0,43890.0],["2026-05-27",44256.8,1630078,44798.0,44800.0],["2026-05-28",43636.44,1670719,43842.0,43865.0],["2026-05-29",44732.94,1916952,45285.0,45300.0],["2026-06-01",45337.91,1611134,46035.0,46059.0],["2026-06-02",45557.31,1696398,46087.0,46105.0],["2026-06-03",46459.16,1517536,46868.0,46893.0],["2026-06-04",45677.46,1325598,46294.0,46356.0],["2026-06-05",45070.94,1319822,45211.0,45284.0],["2026-06-08",43502.78,1216575,43080.0,43107.0],["2026-06-09",44704.44,1224063,44665.0,44729.0],["2026-06-10",43225.54,1424070,43422.0,43457.0],["2026-06-11",43149.46,1338517,43241.0,43303.0],["2026-06-12",44169.04,1169187,44188.0,44314.0],["2026-06-15",45396.99,1115744,45580.0,45817.0],["2026-06-16",45809.19,1262186,45772.0,45849.0],["2026-06-17",45877.39,1154596,45668.0,46031.0],["2026-06-18",46465.2,1606195,46769.0,47002.0],["2026-06-22",47741.51,1515818,48413.0,48660.0],["2026-06-23",47100.65,1672355,47436.0,47730.0],["2026-06-24",46043.6,1539046,46387.0,46654.0],["2026-06-25",46255.26,1368077,46544.0,46783.0],["2026-06-26",44571.76,1672832,44373.0,44665.0],["2026-06-29",44999.9,1045439,45550.0,45803.0],["2026-06-30",46125.91,1266062,46730.0,46948.0],["2026-07-01",47018.99,1367818,47231.0,47412.0],["2026-07-02",46744.16,1083583,46599.0,46816.0],["2026-07-03",46780.62,1078028,46966.0,47181.0],["2026-07-06",46556.39,1064432,46886.0,47131.0],["2026-07-07",45479.11,1228119,45775.0,45982.0],["2026-07-08",45734.41,1004560,45564.0,45824.0],["2026-07-09",45354.61,996789,45678.0,45987.0],["2026-07-13",45380.52,1067662,45617.0,45980.0],["2026-07-14",44737.95,1245207,44815.0,45135.0],["2026-07-15",45631.59,1024386,45830.0,46050.0],["2026-07-16",45624.98,933181,45700.0,45949.0],["2026-07-17",42671.27,1333157,42725.0,42975.0],["2026-07-20",42449.7,1041457,42641.0,42898.0],["2026-07-21",44232.87,866252,44377.0,44597.0],["2026-07-22",44825.78,1025958,44631.0,44916.0],["2026-07-23",44850.81,930612,44930.0,45101.0],["2026-07-24",43654.84,827130,43905.0,44074.0],["2026-07-27",43634.19,747647,43907.0,44040.0],["2026-07-28",41603.36,872575,41613.0,41748.0],["2026-07-29",40039.18,1149185,40392.0,40524.0],["2026-07-30",39933.3,1146938,40270.0,40416.0],["2026-07-31",43119.75,887732,43678.0,43836.0],["2026-08-03",43386.41,885506,43230.0,43388.0],["2026-08-04",43360.66,1087046,43357.0,43474.0],["2026-08-05",44611.6,1200213,44514.0,44624.0],["2026-08-06",44396.7,974055,44280.0,44300.0],["2026-08-07",44225.91,850815,44349.0,44438.0],["2026-08-10",44928.76,880441,44987.0,45113.0],["2026-08-11",45120.72,902052,45090.0,45215.0],["2026-08-12",45518.07,892660,45528.0,45673.0],["2026-08-13",46021.48,1104025,46005.0,46174.0],["2026-08-14",45811.01,1109747,45841.0,45972.0],["2026-08-17",45857.27,981055,45888.0,46033.0],["2026-08-18",45308.68,1007882,45085.0,45166.0],["2026-08-19",44719.35,890270,44612.0,44528.0],["2026-08-20",44933.74,834413,44868.0,45029.0],["2026-08-21",45224.29,754905,45148.0,45280.0],["2026-08-24",44762.32,656281,44762.0,44900.0],["2026-08-25",45169.46,724258,45027.0,45226.0],["2026-08-26",45832.62,843092,46011.0,46146.0],["2026-08-27",45975.22,967466,46078.0,46258.0],["2026-08-28",46331.45,1068985,46357.0,46502.0],["2026-08-31",46128.47,1289228,45983.0,46116.0],["2026-09-01",46948.72,1187572,47209.0,47364.0],["2026-09-02",46164.72,976500,46189.0,46365.0],["2026-09-03",45857.66,993262,45837.0,45997.0],["2026-09-04",46551.13,858245,46704.0,46886.0],["2026-09-07",47326.27,997945,47470.0,47667.0],["2026-09-08",47105.78,922658,46980.0,47150.0],["2026-09-09",47183.36,815977,47187.0,47358.0],["2026-09-10",46940.49,750743,46870.0,47050.0],["2026-09-11",46184.85,762245,46218.0,46380.0],["2026-09-14",45862.52,665316,45780.0,45902.0],["2026-09-15",45511.49,634707,45607.0,45740.0],["2026-09-16",45848.9,675970,45759.0,46078.0],["2026-09-17",46288.0,866619,46445.0,46613.0],["2026-09-18",47180.75,1142322,47418.0,47581.0],["2026-09-21",47718.84,866818,48077.0,48205.0],["2026-09-22",47800.17,1078776,48243.0,48395.0],["2026-09-23",48157.29,894651,48336.0,48508.0],["2026-09-24",48024.6,775591,48123.0,48258.0],["2026-09-29",47631.96,836145,47767.0,47930.0],["2026-09-30",47940.13,921493,48330.0,48494.0],["2026-10-01",48353.49,874046,48685.0,48858.0],["2026-10-02",48475.74,938222,48671.0,48841.0],["2026-10-05",49712.04,1211041,49949.0,50125.0],["2026-10-06",49822.55,1026205,50060.0,50244.0],["2026-10-07",49806.37,986280,49979.0,50143.0],["2026-10-08",49313.44,924509,49349.0,49546.0],["2026-10-12",49301.96,894522,49309.0,49500.0],["2026-10-13",48341.31,1201861,48400.0,48615.0],["2026-10-14",48625.83,978137,48792.0,48964.0],["2026-10-15",46969.87,1435755,46979.0,47142.0],["2026-10-16",47111.26,993815,47242.0,47386.0],["2026-10-19",46822.08,866712,46779.0,46948.0],["2026-10-20",46292.93,802947,46384.0,46539.0],["2026-10-21",46887.77,874614,46648.0,46992.0],["2026-10-22",46041.43,933437,46272.0,46362.0],["2026-10-27",46096.23,1031684,46081.0,46213.0],["2026-10-28",47035.58,750341,47244.0,47361.0],["2026-10-29",46368.33,823813,46577.0,46650.0],["2026-10-30",45211.83,939605,45301.0,45412.0],["2026-11-02",44920.14,799688,45256.0,45344.0],["2026-11-03",43307.54,1002036,43376.0,43450.0],["2026-11-04",42948.91,1176930,43204.0,43268.0],["2026-11-05",41574.72,987099,41915.0,41983.0],["2026-11-06",39701.64,1321072,39786.0,39821.0],["2026-11-09",41661.7,877026,41423.0,41478.0],["2026-11-10",42711.92,1034012,42623.0,42655.0],["2026-11-11",44257.15,876295,44091.0,44140.0],["2026-11-12",43091.87,1056842,43178.0,43211.0],["2026-11-13",43675.12,951580,43834.0,43917.0],["2026-11-16",41040.08,903115,40885.0,40970.0],["2026-11-17",40092.11,1012868,40073.0,40152.0],["2026-11-18",40194.91,1075174,40025.0,40312.0],["2026-11-19",38426.89,942989,38649.0,38772.0],["2026-11-20",36033.29,935310,35875.0,35997.0],["2026-11-23",36811.89,1113743,36576.0,36642.0],["2026-11-24",40122.35,432560,40324.0,40464.0],["2026-11-25",38195.43,1229762,38062.0,38173.0],["2026-11-26",39151.81,845337,39455.0,39573.0],["2026-11-27",39308.08,694661,39363.0,39450.0],["2026-11-30",41119.55,1044433,41282.0,41383.0],["2026-12-01",41540.04,1042833,41542.0,41657.0],["2026-12-02",41252.01,1022453,41159.0,41266.0],["2026-12-03",42043.09,783412,41999.0,42114.0],["2026-12-04",40963.46,883372,40690.0,40804.0],["2026-12-07",38886.28,691408,38887.0,39029.0],["2026-12-08",38976.81,629935,39069.0,39181.0]];
+
+    let rawData = BASE_RAW_DATA.slice();
+    let btResult = null;
+    let useLogScale = false;
+    let equityChartInst = null;
+    let annualChartInst = null;
+
+    function getParams() {
+      return {
+        N: Math.max(2, parseInt(document.getElementById('pN').value, 10) || 5),
+        k: Math.max(0, parseFloat(document.getElementById('pK').value) || 0.4),
+        Tn: Math.max(0, parseFloat(document.getElementById('pTn').value) || 0) / 100,
+        baseLev: Math.max(0.1, parseFloat(document.getElementById('pBaseLev').value) || 1.0),
+        addLev: Math.max(0, parseFloat(document.getElementById('pAddLev').value) || 0.0),
+        volTh: Math.max(0.01, (parseFloat(document.getElementById('pVolTh').value) || 20) / 100),
+        fee: Math.max(0, parseFloat(document.getElementById('pFee').value) || 20),
+        tax: 0.00002,
+        initCap: Math.max(0.5, parseFloat(document.getElementById('pInitCap').value) || 5.0)
+      };
+    }
+
+    function thirdWednesdayISO(y, m) {
+      const d1 = new Date(Date.UTC(y, m - 1, 1));
+      const dow = d1.getUTCDay(); // 0=Sun..3=Wed
+      const offset = (3 - dow + 7) % 7;
+      const day = 1 + offset + 14;
+      return `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    }
+
+    function runBacktest(data, p) {
+      const n = data.length;
+      const out = new Array(n);
+      const M = new Array(n).fill(null);
+
+      // Start index: first trading day in 2017 (or index 26 if standard)
+      let startIdx = data.findIndex(r => r[0] >= '2017-01-01');
+      if (startIdx < 21) startIdx = 26;
+
+      for (let i = 0; i < n; i++) {
+        const [dt, spot, vol, fut, nfut] = data[i];
+        let isSettle = false;
+        if (i > 0) {
+          const [y, m] = dt.split('-').map(Number);
+          const tw = thirdWednesdayISO(y, m);
+          isSettle = (data[i - 1][0] < tw && dt >= tw);
+        }
+        const refF = isSettle ? nfut : fut;
+        const spread = refF / spot - 1;
+
+        let futRet = null;
+        if (i > 0) {
+          const prevRef = out[i - 1].refF;
+          futRet = fut / prevRef - 1;
+          M[i] = futRet;
+        }
+
+        let maVol = null;
+        if (i >= p.N - 1) {
+          let s = 0;
+          for (let j = i - p.N + 1; j <= i; j++) s += data[j][2];
+          maVol = s / p.N;
+        }
+
+        let vol20 = null, annVol = null, posThresh = null, dynLev = p.baseLev;
+        if (i >= 20) {
+          let sum = 0;
+          for (let j = i - 19; j <= i; j++) sum += M[j];
+          const mean = sum / 20;
+          let sq = 0;
+          for (let j = i - 19; j <= i; j++) sq += (M[j] - mean) ** 2;
+          vol20 = Math.sqrt(sq / 19);
+          annVol = vol20 * Math.sqrt(252);
+          posThresh = p.k * vol20;
+          dynLev = p.baseLev + (annVol > p.volTh ? p.addLev : 0);
+        }
+
+        let sig = null, reason = '', cap = null, contracts = 0, stratRet = null, singlePts = 0;
+        if (i >= startIdx) {
+          if (spread > posThresh) { sig = -1; reason = '正價差過熱放空'; }
+          else if (spread < -p.Tn) { sig = 1; reason = '逆價差做多'; }
+          else if (vol > maVol) { sig = 1; reason = '5日均量偏多'; }
+          else { sig = -1; reason = '5日均量偏空'; }
+
+          if (i === startIdx) {
+            cap = p.initCap;
+          } else {
+            const prev = out[i - 1];
+            const prev2 = i >= startIdx + 2 ? out[i - 2] : { sig: 0, contracts: 0 };
+            stratRet = prev.sig * futRet;
+            const prevPos = prev.sig * prev.contracts;
+            const prev2Pos = prev2.sig * prev2.contracts;
+            const turnover = prev.isSettle ? (Math.abs(prevPos) + Math.abs(prev2Pos)) : Math.abs(prevPos - prev2Pos);
+            const cost = (p.fee + prev.fut * 50 * p.tax) * turnover;
+            const pnl = prevPos * (fut - prev.refF) * 50 - cost;
+            cap = prev.cap + pnl / 1e6;
+
+            const turn1 = prev.isSettle ? (Math.abs(prev.sig) + Math.abs(prev2.sig)) : Math.abs(prev.sig - prev2.sig);
+            singlePts = prev.sig * (fut - prev.refF) - ((p.fee + prev.fut * 50 * p.tax) / 50) * turn1;
+          }
+          contracts = Math.round(cap * dynLev * 20000 / refF);
+        }
+
+        out[i] = {
+          date: dt, spot, vol, fut, nfut, isSettle, refF, spread, futRet,
+          maVol, vol20, annVol, posThresh, dynLev, sig, reason, cap, contracts, stratRet, singlePts
+        };
+      }
+
+      // Compute summary metrics from startIdx to n-1
+      const active = out.slice(startIdx);
+      const first = active[0];
+      const last = active[active.length - 1];
+      const years = (new Date(last.date) - new Date(first.date)) / (86400000 * 365);
+      const mult = last.cap / first.cap;
+      const cagr = Math.pow(mult, 1 / years) - 1;
+      let peak = first.cap, mdd = 0;
+      const dailyRets = [];
+      let totalPts = 0, wins = 0, totalDays = 0;
+
+      for (let i = 1; i < active.length; i++) {
+        const r = active[i];
+        if (r.cap > peak) peak = r.cap;
+        const dd = r.cap / peak - 1;
+        if (dd < mdd) mdd = dd;
+        const eqRet = r.cap / active[i - 1].cap - 1;
+        dailyRets.push(eqRet);
+        totalPts += r.singlePts;
+        if (r.stratRet > 0) wins++;
+        totalDays++;
+      }
+      const meanR = dailyRets.reduce((a, b) => a + b, 0) / dailyRets.length;
+      const stdR = Math.sqrt(dailyRets.reduce((a, b) => a + (b - meanR) ** 2, 0) / (dailyRets.length - 1));
+      const sharpe = stdR > 0 ? (meanR / stdR) * Math.sqrt(252) : 0;
+
+      // Annual breakdown
+      const byYear = {};
+      active.forEach((r, idx) => {
+        const yr = r.date.slice(0, 4);
+        if (!byYear[yr]) byYear[yr] = [];
+        byYear[yr].push({ ...r, isFirstOverall: idx === 0 });
+      });
+      const annual = [];
+      let prevYearCap = first.cap;
+      Object.keys(byYear).sort().forEach(yr => {
+        const arr = byYear[yr];
+        const endRow = arr[arr.length - 1];
+        const yrRet = endRow.cap / prevYearCap - 1;
+        let pts = 0, w = 0, cnt = 0;
+        arr.forEach(r => {
+          if (!r.isFirstOverall) {
+            pts += r.singlePts;
+            if (r.stratRet > 0) w++;
+            cnt++;
+          }
+        });
+        annual.push({
+          year: yr,
+          endDate: endRow.date,
+          endCap: endRow.cap,
+          yrRet,
+          pts,
+          pnlWan: pts * 50 / 10000,
+          winRate: cnt > 0 ? w / cnt : 0,
+          endContracts: endRow.contracts
+        });
+        prevYearCap = endRow.cap;
+      });
+
+      return { rows: out, active, startIdx, first, last, mult, cagr, mdd, sharpe, totalPts, winRate: wins / totalDays, annual };
+    }
+
+    function fmtNum(v, d = 2) {
+      return Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+    function fmtPct(v, d = 2, sign = false) {
+      const s = (sign && v > 0 ? '+' : '') + (v * 100).toFixed(d) + '%';
+      return s;
+    }
+
+    function loadLatestIntoPanel() {
+      if (!btResult) return;
+      const last = btResult.last;
+      document.getElementById('inpSpot').value = last.spot.toFixed(2);
+      document.getElementById('inpVol').value = Math.round(last.vol);
+      document.getElementById('inpFut').value = Math.round(last.refF);
+      document.getElementById('panelDataDateNote').textContent = `預設帶入最新同步收盤資料（${last.date}${last.isSettle ? '｜結算日已切換次月' : ''}）`;
+      recalcPanel();
+    }
+
+    function recalcPanel() {
+      if (!btResult) return;
+      const p = getParams();
+      const rows = btResult.rows;
+      const lastIdx = rows.length - 1;
+      const isNewIntraday = document.getElementById('chkNewIntraday').checked;
+
+      const eqWan = parseFloat(document.getElementById('inpEquityWan').value) || 200;
+      const spot = parseFloat(document.getElementById('inpSpot').value) || btResult.last.spot;
+      const vol = parseFloat(document.getElementById('inpVol').value) || btResult.last.vol;
+      const fut = parseFloat(document.getElementById('inpFut').value) || btResult.last.refF;
+      const curPos = parseInt(document.getElementById('inpCurPos').value, 10) || 0;
+
+      // Sum prior N-1 volumes
+      let sumPrior = 0;
+      const endPrior = isNewIntraday ? lastIdx : lastIdx - 1;
+      for (let j = endPrior - (p.N - 1) + 1; j <= endPrior; j++) {
+        sumPrior += rows[j].vol;
+      }
+      const maVol = (sumPrior + vol) / p.N;
+      const vol20 = btResult.last.vol20;
+      const annVol = btResult.last.annVol;
+      const spread = fut / spot - 1;
+      const posThresh = p.k * vol20;
+      const dynLev = p.baseLev + (annVol > p.volTh ? p.addLev : 0);
+      const nomWan = fut * 50 / 10000;
+
+      let sig = -1, reason = '';
+      if (spread > posThresh) { sig = -1; reason = '正價差過熱放空'; }
+      else if (spread < -p.Tn) { sig = 1; reason = '逆價差做多'; }
+      else if (vol > maVol) { sig = 1; reason = '5日均量偏多'; }
+      else { sig = -1; reason = '5日均量偏空'; }
+
+      const targetPos = sig * Math.round(eqWan * dynLev / nomWan);
+      const diff = targetPos - curPos;
+      const actionText = diff > 0 ? `買進 ${diff} 口小台` : diff < 0 ? `賣出 ${Math.abs(diff)} 口小台` : '維持現倉不動';
+      const tradeCost = Math.abs(diff) * (p.fee + fut * 50 * p.tax);
+
+      // Update UI
+      const orderCard = document.getElementById('orderCard');
+      const badge = document.getElementById('orderSignalBadge');
+      if (sig === 1) {
+        orderCard.className = 'rounded-2xl border border-emerald-500/50 bg-gradient-to-br from-emerald-950/35 via-slate-900 to-slate-950 p-5 space-y-4';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        badge.textContent = '▲ 偏多訊號 (+1)';
+      } else {
+        orderCard.className = 'rounded-2xl border border-rose-500/50 bg-gradient-to-br from-rose-950/35 via-slate-900 to-slate-950 p-5 space-y-4';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        badge.textContent = '▼ 偏空訊號 (-1)';
+      }
+
+      document.getElementById('outReason').textContent = reason;
+      document.getElementById('outTargetPos').textContent = `${targetPos > 0 ? '+' : ''}${targetPos} 口`;
+      document.getElementById('outTargetPos').className = `mt-1 text-xl font-extrabold tabular-nums ${targetPos >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      document.getElementById('outAction').textContent = actionText;
+      document.getElementById('outTradeCost').textContent = `${Math.round(tradeCost).toLocaleString()} 元`;
+
+      document.getElementById('indSpread').textContent = fmtPct(spread, 2, true);
+      document.getElementById('indPosThresh').textContent = fmtPct(posThresh, 2);
+      document.getElementById('indVolJudge').textContent = `${Math.round(maVol).toLocaleString()}｜${vol > maVol ? '量增 (+1)' : '量縮 (-1)'}`;
+      document.getElementById('indDailyVol').textContent = fmtPct(vol20, 2);
+      document.getElementById('indAnnVol').textContent = fmtPct(annVol, 1);
+      document.getElementById('indLevNom').textContent = `${dynLev.toFixed(1)}x｜${nomWan.toFixed(1)} 萬`;
+    }
+
+    function renderAll() {
+      const p = getParams();
+      btResult = runBacktest(rawData, p);
+
+      // KPIs
+      document.getElementById('kpiFinalCap').textContent = `${fmtNum(btResult.last.cap, 2)} 百萬`;
+      document.getElementById('kpiInitCapSub').textContent = `期初 ${fmtNum(p.initCap, 2)} 百萬（${fmtNum(btResult.mult, 2)} 倍）`;
+      document.getElementById('kpiCagr').textContent = fmtPct(btResult.cagr, 1);
+      document.getElementById('kpiPeriodSub').textContent = `${btResult.first.date} – ${btResult.last.date}`;
+      document.getElementById('kpiPts').textContent = `${btResult.totalPts >= 0 ? '+' : ''}${Math.round(btResult.totalPts).toLocaleString()} 點`;
+      document.getElementById('kpiPtsSub').textContent = `約 ${btResult.totalPts >= 0 ? '+' : ''}${fmtNum(btResult.totalPts * 50 / 10000, 1)} 萬元（含成本）`;
+      document.getElementById('kpiMddSharpe').textContent = `${fmtPct(btResult.mdd, 1)} / ${btResult.sharpe.toFixed(2)}`;
+      document.getElementById('kpiLatestSigSub').textContent = `最新 (${btResult.last.date})：${btResult.last.sig === 1 ? '偏多 (+1)' : '偏空 (-1)'}｜${btResult.last.contracts} 口`;
+
+      // Recent 10 table
+      const rec10 = btResult.active.slice(-10).reverse();
+      document.getElementById('recent10Body').innerHTML = rec10.map(r => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="py-2 px-3 font-medium text-slate-200">${r.date}${r.isSettle ? ' <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">結算</span>' : ''}</td>
+          <td class="py-2 px-3 text-right">${fmtNum(r.spot, 2)}</td>
+          <td class="py-2 px-3 text-right">${Math.round(r.vol).toLocaleString()}</td>
+          <td class="py-2 px-3 text-right">${Math.round(r.refF).toLocaleString()}</td>
+          <td class="py-2 px-3 text-right ${r.spread >= 0 ? 'text-amber-300' : 'text-emerald-300'}">${fmtPct(r.spread, 2, true)}</td>
+          <td class="py-2 px-3 text-right text-slate-400">${fmtPct(r.posThresh, 2)}</td>
+          <td class="py-2 px-3 text-center">
+            <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${r.sig === 1 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${r.sig === 1 ? '偏多 (+1)' : '偏空 (-1)'}</span>
+          </td>
+          <td class="py-2 px-3 text-slate-300">${r.reason}</td>
+          <td class="py-2 px-3 text-right font-semibold ${r.singlePts >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${r.singlePts >= 0 ? '+' : ''}${Math.round(r.singlePts).toLocaleString()}</td>
+        </tr>
+      `).join('');
+
+      // Leverage comparison table
+      const configs = [
+        { name: '實盤起點：1.0x 固定', baseLev: 1.0, addLev: 0.0 },
+        { name: '進階平衡：1.0x + 0.5x 高波動加碼', baseLev: 1.0, addLev: 0.5 },
+        { name: '積極固定：1.5x 固定', baseLev: 1.5, addLev: 0.0 },
+        { name: '積極加碼：1.5x + 0.5x 高波動加碼', baseLev: 1.5, addLev: 0.5 }
+      ];
+      document.getElementById('levCompareBody').innerHTML = configs.map(c => {
+        const res = runBacktest(rawData, { ...p, baseLev: c.baseLev, addLev: c.addLev });
+        const isCurrent = Math.abs(p.baseLev - c.baseLev) < 0.01 && Math.abs(p.addLev - c.addLev) < 0.01;
+        return `
+          <tr class="${isCurrent ? 'bg-emerald-500/10' : 'hover:bg-slate-800/40'}">
+            <td class="py-2.5 px-3 font-medium text-white">${c.name}${isCurrent ? ' <span class="text-[10px] text-emerald-300">(目前)</span>' : ''}</td>
+            <td class="py-2.5 px-3 text-right font-semibold text-emerald-300">${fmtNum(res.mult, 2)} 倍</td>
+            <td class="py-2.5 px-3 text-right font-semibold text-sky-300">${fmtPct(res.cagr, 1)}</td>
+            <td class="py-2.5 px-3 text-right text-rose-300">${fmtPct(res.mdd, 1)}</td>
+            <td class="py-2.5 px-3 text-right">${res.sharpe.toFixed(2)}</td>
+            <td class="py-2.5 px-3 text-right text-amber-300">+${Math.round(res.totalPts).toLocaleString()}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Annual table
+      const avgAnnualRet = btResult.annual.reduce((a, b) => a + b.yrRet, 0) / btResult.annual.length;
+      document.getElementById('annualBody').innerHTML = btResult.annual.map(a => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="py-2.5 px-3 font-bold text-white">${a.year}</td>
+          <td class="py-2.5 px-3 text-slate-400">${a.endDate}</td>
+          <td class="py-2.5 px-3 text-right font-semibold">${fmtNum(a.endCap, 2)}</td>
+          <td class="py-2.5 px-3 text-right font-bold ${a.yrRet >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${fmtPct(a.yrRet, 1, true)}</td>
+          <td class="py-2.5 px-3 text-right ${a.pts >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${a.pts >= 0 ? '+' : ''}${Math.round(a.pts).toLocaleString()}</td>
+          <td class="py-2.5 px-3 text-right">${a.pnlWan >= 0 ? '+' : ''}${fmtNum(a.pnlWan, 1)}</td>
+          <td class="py-2.5 px-3 text-right">${fmtPct(a.winRate, 1)}</td>
+          <td class="py-2.5 px-3 text-right">${a.endContracts} 口</td>
+        </tr>
+      `).join('') + `
+        <tr class="bg-slate-800/60 font-bold text-white border-t-2 border-slate-700">
+          <td class="py-2.5 px-3">近 ${btResult.annual.length} 年彙總</td>
+          <td class="py-2.5 px-3 text-slate-300">${btResult.last.date}</td>
+          <td class="py-2.5 px-3 text-right text-emerald-300">${fmtNum(btResult.last.cap, 2)}</td>
+          <td class="py-2.5 px-3 text-right text-sky-300">均 ${fmtPct(avgAnnualRet, 1, true)}</td>
+          <td class="py-2.5 px-3 text-right text-amber-300">+${Math.round(btResult.totalPts).toLocaleString()}</td>
+          <td class="py-2.5 px-3 text-right">+${fmtNum(btResult.totalPts * 50 / 10000, 1)}</td>
+          <td class="py-2.5 px-3 text-right">${fmtPct(btResult.winRate, 1)}</td>
+          <td class="py-2.5 px-3 text-right">${btResult.last.contracts} 口</td>
+        </tr>
+      `;
+
+      // Populate year selector for History tab
+      const sel = document.getElementById('selHistYear');
+      const curSel = sel.value || 'recent60';
+      const yrs = btResult.annual.map(a => a.year).reverse();
+      sel.innerHTML = `<option value="recent60">最近 60 個交易日</option>` + yrs.map(y => `<option value="${y}">${y} 全年</option>`).join('');
+      sel.value = [...sel.options].some(o => o.value === curSel) ? curSel : 'recent60';
+      renderHistoryTable();
+
+      renderCharts();
+      recalcPanel();
+    }
+
+    function renderHistoryTable() {
+      if (!btResult) return;
+      const mode = document.getElementById('selHistYear').value;
+      const list = mode === 'recent60'
+        ? btResult.active.slice(-60).reverse()
+        : btResult.active.filter(r => r.date.startsWith(mode)).reverse();
+
+      document.getElementById('historyBody').innerHTML = list.map(r => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="py-1.5 px-2.5 text-slate-200">${r.date}${r.isSettle ? ' <span class="text-[10px] text-amber-300">*</span>' : ''}</td>
+          <td class="py-1.5 px-2.5 text-right">${fmtNum(r.spot, 2)}</td>
+          <td class="py-1.5 px-2.5 text-right">${Math.round(r.vol).toLocaleString()}</td>
+          <td class="py-1.5 px-2.5 text-right">${Math.round(r.fut).toLocaleString()}</td>
+          <td class="py-1.5 px-2.5 text-right text-slate-400">${Math.round(r.nfut).toLocaleString()}</td>
+          <td class="py-1.5 px-2.5 text-right">${fmtPct(r.spread, 2, true)}</td>
+          <td class="py-1.5 px-2.5 text-right text-slate-400">${fmtPct(r.posThresh, 2)}</td>
+          <td class="py-1.5 px-2.5 text-right text-sky-300">${fmtPct(r.annVol, 1)}</td>
+          <td class="py-1.5 px-2.5 text-center ${r.sig === 1 ? 'text-emerald-400' : 'text-rose-400'} font-semibold">${r.sig === 1 ? '+1' : '-1'}</td>
+          <td class="py-1.5 px-2.5 text-slate-300">${r.reason}</td>
+          <td class="py-1.5 px-2.5 text-right ${r.singlePts >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${r.singlePts >= 0 ? '+' : ''}${Math.round(r.singlePts)}</td>
+          <td class="py-1.5 px-2.5 text-right font-semibold text-white">${fmtNum(r.cap, 2)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderCharts() {
+      if (!btResult) return;
+      // Downsample slightly for crisp chart performance (every 3rd day + last day)
+      const act = btResult.active;
+      const baseSpot = act[0].spot;
+      const baseCap = act[0].cap;
+      const labels = [], stratNav = [], spotNav = [];
+      for (let i = 0; i < act.length; i += 3) {
+        labels.push(act[i].date);
+        stratNav.push(Number((act[i].cap / baseCap).toFixed(3)));
+        spotNav.push(Number((act[i].spot / baseSpot).toFixed(3)));
+      }
+      const last = act[act.length - 1];
+      if (labels[labels.length - 1] !== last.date) {
+        labels.push(last.date);
+        stratNav.push(Number((last.cap / baseCap).toFixed(3)));
+        spotNav.push(Number((last.spot / baseSpot).toFixed(3)));
+      }
+
+      if (equityChartInst) equityChartInst.destroy();
+      equityChartInst = new Chart(document.getElementById('equityChart'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: '台指交易模型淨值', data: stratNav, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.1)', borderWidth: 2, pointRadius: 0, fill: true, tension: 0.1 },
+            { label: '加權指數 (Buy & Hold)', data: spotNav, borderColor: '#64748b', borderWidth: 1.5, borderDash: [4, 4], pointRadius: 0, fill: false }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 12 } } } },
+          scales: {
+            x: { ticks: { color: '#94a3b8', maxTicksLimit: 10 }, grid: { color: 'rgba(51,65,85,0.35)' } },
+            y: { type: useLogScale ? 'logarithmic' : 'linear', ticks: { color: '#94a3b8' }, grid: { color: 'rgba(51,65,85,0.35)' } }
+          }
+        }
+      });
+
+      if (annualChartInst) annualChartInst.destroy();
+      annualChartInst = new Chart(document.getElementById('annualChart'), {
+        type: 'bar',
+        data: {
+          labels: btResult.annual.map(a => a.year),
+          datasets: [{
+            label: '年度報酬率 (%)',
+            data: btResult.annual.map(a => Number((a.yrRet * 100).toFixed(1))),
+            backgroundColor: btResult.annual.map(a => a.yrRet >= 0 ? 'rgba(16,185,129,0.75)' : 'rgba(244,63,94,0.75)'),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: '#cbd5e1' }, grid: { display: false } },
+            y: { ticks: { color: '#94a3b8', callback: v => v + '%' }, grid: { color: 'rgba(51,65,85,0.35)' } }
+          }
+        }
+      });
+    }
+
+    async function syncFromFirebase() {
+      const badge = document.getElementById('syncBadge');
+      badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> 同步最新盤後數據中…`;
+      try {
+        const res = await fetch(FIREBASE_UPDATES_URL + '?t=' + Date.now());
+        if (res.ok) {
+          const updates = await res.json();
+          const map = new Map();
+          BASE_RAW_DATA.forEach(r => map.set(r[0], r));
+          if (updates && typeof updates === 'object') {
+            Object.values(updates).forEach(u => {
+              if (u && u.date && u.spot && u.vol && u.fut && u.nextFut) {
+                map.set(u.date, [u.date, Number(u.spot), Math.round(Number(u.vol)), Number(u.fut), Number(u.nextFut)]);
+              }
+            });
+          }
+          rawData = Array.from(map.values()).sort((a, b) => a[0].localeCompare(b[0]));
+          renderAll();
+          loadLatestIntoPanel();
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> 已同步｜最新收盤：${btResult.last.date}`;
+          return;
+        }
+      } catch (e) {}
+      renderAll();
+      loadLatestIntoPanel();
+      badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400"></span> 離線基準｜最新收盤：${btResult.last.date}`;
+    }
+
+    // Event bindings
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        ['panel', 'overview', 'annual', 'history'].forEach(t => {
+          document.getElementById('tab-' + t).classList.toggle('hidden', t !== btn.dataset.tab);
+        });
+      });
+    });
+
+    ['inpEquityWan', 'inpSpot', 'inpVol', 'inpFut', 'inpCurPos', 'chkNewIntraday'].forEach(id => {
+      document.getElementById(id).addEventListener('input', recalcPanel);
+      document.getElementById(id).addEventListener('change', recalcPanel);
+    });
+    document.querySelectorAll('.param-inp').forEach(el => el.addEventListener('change', renderAll));
+    document.getElementById('btnLoadLatest').addEventListener('click', loadLatestIntoPanel);
+    document.getElementById('btnSyncNow').addEventListener('click', syncFromFirebase);
+    document.getElementById('selHistYear').addEventListener('change', renderHistoryTable);
+    document.getElementById('btnToggleLog').addEventListener('click', () => {
+      useLogScale = !useLogScale;
+      document.getElementById('btnToggleLog').textContent = useLogScale ? '切換線性座標 (Linear)' : '切換對數座標 (Log)';
+      renderCharts();
+    });
+    document.getElementById('btnResetParams').addEventListener('click', () => {
+      document.getElementById('pN').value = 5;
+      document.getElementById('pK').value = 0.40;
+      document.getElementById('pTn').value = 0.00;
+      document.getElementById('pBaseLev').value = 1.0;
+      document.getElementById('pAddLev').value = 0.0;
+      document.getElementById('pVolTh').value = 20.0;
+      document.getElementById('pFee').value = 20;
+      document.getElementById('pInitCap').value = 5.0;
+      renderAll();
+    });
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      if (!btResult) return;
+      const header = '日期,加權指數,成交金額(百萬),台指期,次月,結算日,期現價差,動態門檻,20日年化波動,訊號,觸發原因,單口淨點數,策略資金(百萬)\n';
+      const body = btResult.active.map(r =>
+        `${r.date},${r.spot},${r.vol},${r.fut},${r.nfut},${r.isSettle ? 'Y' : ''},${(r.spread*100).toFixed(4)}%,${(r.posThresh*100).toFixed(4)}%,${(r.annVol*100).toFixed(2)}%,${r.sig},${r.reason},${r.singlePts.toFixed(2)},${r.cap.toFixed(4)}`
+      ).join('\n');
+      const blob = new Blob(['\uFEFF' + header + body], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `TAIEX_Trading_Model_${btResult.last.date}.csv`;
+      a.click();
+    });
+
+    // Init
+    syncFromFirebase();
+  </script>
+</body>
+</html>

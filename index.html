@@ -96,15 +96,15 @@
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl">📈</span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">4 套量化工具</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">5 套量化工具</span>
             </div>
             <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition">衍商評價</h3>
             <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-              去識別化結構型商品量化模型，涵蓋股權 ELI/FCN、利率 Bermudan、結構型債券客戶端配息與 TRS 雙邊 MTM 評價系統。
+              去識別化量化模型系統，涵蓋股權 ELI/FCN、利率 Bermudan、結構型債券／TRS 及台指交易模型（每日盤後自動同步）。
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-            <span>股權・利率・債券／TRS</span>
+            <span>股權・利率・債券／TRS・台指模型</span>
             <span class="text-emerald-400 font-semibold group-hover:translate-x-0.5 transition">進入分類 →</span>
           </div>
         </button>
@@ -337,10 +337,22 @@
           <button onclick="filterDerivs('equity')" data-filter="equity" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-emerald-500/40 transition">股權評價</button>
           <button onclick="filterDerivs('ir')" data-filter="ir" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-sky-500/40 transition">利率模型</button>
           <button onclick="filterDerivs('trs')" data-filter="trs" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-amber-500/40 transition">債券／TRS</button>
+          <button onclick="filterDerivs('futures')" data-filter="futures" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-teal-500/40 transition">台指模型</button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <a href="taiex-trading-model.html" data-category="futures" class="deriv-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-teal-500/60 hover:bg-slate-900 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-teal-400">Futures / MTX Quant</span>
+            <span class="text-slate-500 group-hover:text-teal-400 transition">開啟 →</span>
+          </div>
+          <h3 class="mt-2 text-lg font-bold text-white">台指交易模型（小台指 MTX 實盤系統）</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+            結合動態波動率期現價差門檻與 5 日均量多空訊號，每日盤後自動同步證交所與期交所收盤行情，提供 13:45 前下單口數計算與近 10 年完整回測。
+          </p>
+        </a>
+
         <a href="fcn-eli-valuation.html" data-category="equity" class="deriv-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-emerald-500/60 hover:bg-slate-900 transition">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Equity / Monte Carlo</span>
