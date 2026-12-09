@@ -1252,8 +1252,17 @@
 
       const actionBar = document.getElementById('actionBar');
       actionBar.innerHTML = '';
-      const myHand = (st.hand || []).slice();
-      sortHand(myHand);
+      const rawHand = (st.hand || []).slice();
+      const hasDrawnSlot = !st.gameOver && rawHand.length % 3 === 2 && st.justDrewSeat === mySeat;
+      let myHand;
+      if (hasDrawnSlot) {
+        const leftPart = rawHand.slice(0, -1);
+        sortHand(leftPart);
+        myHand = [...leftPart, rawHand[rawHand.length - 1]];
+      } else {
+        myHand = rawHand;
+        sortHand(myHand);
+      }
       const isMyTurnDiscard = !st.gameOver && st.turn === mySeat && myHand.length % 3 === 2 && st.myClaims.length === 0;
 
       if (!st.gameOver && st.myClaims.length > 0) {
@@ -1301,7 +1310,7 @@
       myHand.forEach((t, idx) => {
         const tileBtn = makeTileEl(t, isMyTurnDiscard);
         tileBtn.dataset.handIdx = String(idx);
-        const isDrawnSlot = (myHand.length % 3 === 2) && (idx === myHand.length - 1) && ((st.justDrewSeat === mySeat) || isMyTurnDiscard);
+        const isDrawnSlot = hasDrawnSlot && (idx === myHand.length - 1);
         if (isDrawnSlot) {
           tileBtn.classList.add('just-drawn-gap');
           tileBtn.title = tileLabel(t) + '（剛摸進，可直接打出）';
@@ -1364,7 +1373,7 @@
               if (!act) continue;
               if (act.type === 'DISCARD' && act.seat === turn && !pendingClaim) {
                 const s = act.seat, idx = hands[s].indexOf(act.tile);
-                if (idx !== -1 && hands[s].length % 3 === 2) { hands[s].splice(idx, 1); sortHand(hands[s]); handleDiscard(s, act.tile); }
+                if (idx !== -1 && hands[s].length % 3 === 2) { hands[s].splice(idx, 1); justDrewSeat = -1; sortHand(hands[s]); handleDiscard(s, act.tile); }
               } else if (act.type === 'ZIMO' && act.seat === turn && canWin(hands[act.seat])) {
                 declareWin(act.seat, true);
               } else if ((act.type === 'ANKONG' || act.type === 'ADDKONG') && act.seat === turn && !pendingClaim) {
@@ -1396,7 +1405,7 @@
               melds: st.melds || [[],[],[],[]],
               flowers: st.flowers || [[],[],[],[]],
               river: st.river || [],
-              wallCount: st.wallCount || 0, deadWall: st.deadWall ?? 16, kongCount: st.kongCount || 0,
+              wallCount: st.wallCount || 0, deadWall: st.deadWall ?? 16, kongCount: st.kongCount || 0, dealerSeat: st.dealerSeat ?? 0, dealerStreak: st.dealerStreak ?? 0, diceFacesArr: st.diceFacesArr || [1,2,3], isRollingDice: !!st.isRollingDice, justDrewSeat: st.justDrewSeat ?? -1, lastDrawInfo: st.lastDrawInfo || null, seatingBannerText: st.seatingBannerText || '', diceRollText: st.diceRollText || '',
               turn: st.turn, lastDiscard: st.lastDiscard || null,
               myClaims: (st.optionsBySeat && st.optionsBySeat[mySeat]) ? st.optionsBySeat[mySeat] : [],
               gameOver: st.gameOver, resultMessage: st.resultMessage || '', scores: st.scores || [0,0,0,0], basePt: st.basePt ?? 30, taiPt: st.taiPt ?? 10, seats: st.seats || seats
