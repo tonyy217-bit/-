@@ -372,10 +372,16 @@
             <span id="lastDiscardInfo" class="text-amber-300 font-semibold"></span>
           </div>
           <div id="riverDiv" class="flex flex-wrap gap-1 items-start"></div>
-          <div id="resultBanner" class="hidden mt-2 p-2.5 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-100 text-xs sm:text-sm font-semibold"></div>
+          <div id="resultBanner" class="hidden fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[90%] max-w-md p-4 rounded-2xl bg-slate-950/95 backdrop-blur-md border-2 border-amber-400 text-amber-100 text-xs sm:text-sm font-semibold text-center shadow-2xl space-y-2.5">
+            <div id="resultBannerMsg" class="leading-relaxed"></div>
+            <div class="flex items-center justify-center gap-2">
+              <button id="btnNextRoundMj" type="button" class="hidden px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-lg cursor-pointer transition">▶ 下一局開始 (10s)</button>
+              <span id="lblWaitNextRoundMj" class="hidden text-[11px] text-amber-200">等待房主開始下一局...</span>
+            </div>
+          </div>
         </div>
         <!-- 丟骰子動畫浮層 -->
-        <div id="diceOverlay" class="hidden absolute inset-0 z-30 bg-slate-950/85 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center gap-2 p-3 text-center">
+        <div id="diceOverlay" class="hidden fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[86%] max-w-sm bg-slate-950/95 backdrop-blur-md border-2 border-amber-400 rounded-2xl flex flex-col items-center justify-center gap-3 p-5 text-center shadow-2xl">
           <div id="diceOverlayTitle" class="text-xs sm:text-sm font-black text-amber-300">莊家擲骰開門...</div>
           <div id="diceFaces" class="flex items-center justify-center gap-3"></div>
           <div id="diceOverlaySub" class="text-[11px] text-emerald-200 font-semibold"></div>
@@ -432,6 +438,9 @@
     let dealerStreak = 0;
     let diceFacesArr = [1, 2, 3];
     let isRollingDice = false;
+    let nextRoundTimerMj = null;
+    let nextRoundCountdownMj = 0;
+    let diceSpinInterval = null;
     let lastDrawInfo = null; // { seat, fromWall: true, ts }
     let seatingBannerText = '';
     let diceRollText = '';
@@ -743,21 +752,41 @@
       const openDir = SEAT_WINDS[(totalDice - 1) % 4];
       diceRollText = `🎲 ${d1}+${d2}+${d3} = ${totalDice} 點（${openDir}家開門）`;
       seatingBannerText = `莊家：${seats[dealerSeat].name}${dealerStreak > 0 ? `（連${dealerStreak}莊）` : ''} ｜ 16 張抓位排牌完成`;
+      if (nextRoundTimerMj) { clearInterval(nextRoundTimerMj); nextRoundTimerMj = null; }
+      if (diceSpinInterval) { clearInterval(diceSpinInterval); diceSpinInterval = null; }
       isRollingDice = true;
       lastDrawInfo = null;
       syncStateToCloud();
       render();
       playTone(520, 0.08);
-      setTimeout(() => { playTone(640, 0.08); }, 180);
+      let ticks = 0;
+      diceSpinInterval = setInterval(() => {
+        ticks++;
+        const facesEl = document.getElementById('diceFaces');
+        if (facesEl && ticks < 7) {
+          const r1 = 1 + Math.floor(Math.random() * 6);
+          const r2 = 1 + Math.floor(Math.random() * 6);
+          const r3 = 1 + Math.floor(Math.random() * 6);
+          facesEl.innerHTML = [r1, r2, r3].map(v => dieSVG(v, true)).join('');
+          playTone(400 + ticks * 40, 0.04);
+        } else {
+          clearInterval(diceSpinInterval);
+          diceSpinInterval = null;
+          if (facesEl) facesEl.innerHTML = diceFacesArr.map(v => dieSVG(v, false)).join('');
+          const subEl = document.getElementById('diceOverlaySub');
+          if (subEl) subEl.textContent = diceRollText;
+          playTone(760, 0.12);
+        }
+      }, 130);
       setTimeout(() => {
         isRollingDice = false;
         syncStateToCloud();
         render();
-      }, 650);
+      }, 1550);
       setTimeout(() => {
         seatingBannerText = '';
         beginTurn(dealerSeat);
-      }, 1350);
+      }, 2150);
     }
 
     function beginTurn(p) {
@@ -1141,8 +1170,33 @@
       document.getElementById('lastDiscardInfo').textContent = st.lastDiscard ? `最新棄牌：${tileLabel(st.lastDiscard.tile)}` : '';
 
       const rb = document.getElementById('resultBanner');
-      if (st.gameOver && st.resultMessage) { rb.textContent = st.resultMessage; rb.classList.remove('hidden'); }
-      else rb.classList.add('hidden');
+      const rbMsg = document.getElementById('resultBannerMsg');
+      const btnNR = document.getElementById('btnNextRoundMj');
+      const lblWaitNR = document.getElementById('lblWaitNextRoundMj');
+      if (st.gameOver && st.resultMessage) {
+        if (rbMsg) rbMsg.textContent = st.resultMessage;
+        rb.classList.remove('hidden');
+        const isCtrl = netMode === 'solo' || netMode === 'host';
+        if (btnNR) btnNR.classList.toggle('hidden', !isCtrl);
+        if (lblWaitNR) lblWaitNR.classList.toggle('hidden', isCtrl);
+        if (isCtrl && !nextRoundTimerMj) {
+          nextRoundCountdownMj = 10;
+          if (btnNR) btnNR.textContent = `▶ 下一局開始 (${nextRoundCountdownMj}s)`;
+          nextRoundTimerMj = setInterval(() => {
+            nextRoundCountdownMj--;
+            if (nextRoundCountdownMj <= 0) {
+              clearInterval(nextRoundTimerMj);
+              nextRoundTimerMj = null;
+              if (gameOver) startDeal(netMode === 'host');
+            } else if (btnNR) {
+              btnNR.textContent = `▶ 下一局開始 (${nextRoundCountdownMj}s)`;
+            }
+          }, 1000);
+        }
+      } else {
+        rb.classList.add('hidden');
+        if (nextRoundTimerMj) { clearInterval(nextRoundTimerMj); nextRoundTimerMj = null; }
+      }
 
       const myF = (st.flowers && st.flowers[mySeat]) || [];
       const myM = (st.melds && st.melds[mySeat]) || [];
@@ -1406,6 +1460,11 @@
         document.getElementById('nickInput').focus();
       }
     };
+
+    document.getElementById('btnNextRoundMj').addEventListener('click', () => {
+      if (nextRoundTimerMj) { clearInterval(nextRoundTimerMj); nextRoundTimerMj = null; }
+      startDeal(netMode === 'host');
+    });
 
     // 手機/網頁全螢幕切換
     const fsBtn = document.getElementById('fullscreenBtn');

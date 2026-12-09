@@ -110,6 +110,7 @@
     html.is-fs .arena-wrapper {
       flex: 1 !important;
       min-height: 0 !important;
+      overflow: hidden !important;
       margin: 0 auto !important;
       padding: 2px 0 !important;
       width: 100% !important;
@@ -186,6 +187,7 @@
       .arena-wrapper {
         flex: 1 !important;
         min-height: 0 !important;
+        overflow: hidden !important;
         margin: 0 auto !important;
         padding: 2px 0 !important;
         width: 100% !important;
@@ -467,13 +469,13 @@
           <!-- Community Cards (5 slots) -->
           <div id="communityCards" class="flex items-center justify-center gap-1 sm:gap-2 flex-wrap"></div>
 
-          <!-- Showdown / Winner Banner -->
-          <div id="showdownBanner" class="hidden w-full max-w-lg rounded-xl bg-slate-950/92 border border-amber-400/70 px-3 py-2 text-center shadow-2xl space-y-1.5 z-30">
+          <!-- Showdown / Winner Banner (Floating z-50 so it never pushes table height or gets blocked) -->
+          <div id="showdownBanner" class="hidden fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[90%] max-w-md rounded-2xl bg-slate-950/95 backdrop-blur-md border-2 border-amber-400 px-4 py-3 text-center shadow-2xl space-y-1.5">
             <div id="showdownTitle" class="text-xs sm:text-sm font-black text-amber-300"></div>
             <div id="showdownDetail" class="text-[11px] text-slate-200 leading-snug"></div>
-            <div class="pt-0.5 flex items-center justify-center gap-2 flex-wrap">
-              <button id="btnNextHand" type="button" class="hidden px-4 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-lg cursor-pointer transition">▶ 下一手發牌</button>
-              <span id="lblWaitNextHand" class="hidden text-[11px] text-slate-400">等待房主發下一手...</span>
+            <div class="pt-1 flex items-center justify-center gap-2 flex-wrap">
+              <button id="btnNextHand" type="button" class="hidden px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-lg cursor-pointer transition">▶ 下一手發牌 (10s)</button>
+              <span id="lblWaitNextHand" class="hidden text-[11px] text-amber-200">等待房主發下一手...</span>
             </div>
           </div>
         </div>
@@ -749,6 +751,8 @@
     let mySeat = 0;
     let pollTimer = null;
     let aiTimer = null;
+    let nextHandTimer = null;
+    let nextHandCountdown = 0;
     let lastRenderedVersion = -1;
     let processedActionIds = {};
 
@@ -761,6 +765,7 @@
     function stopTimers() {
       if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
       if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
+      if (nextHandTimer) { clearInterval(nextHandTimer); nextHandTimer = null; }
     }
 
     function makeEmptySeat(idx) {
@@ -1796,17 +1801,38 @@
         }
       }
 
-      // Showdown Banner
+      // Showdown Banner + 10秒自動開始下一手
       const sdBox = document.getElementById('showdownBanner');
+      const btnNH = document.getElementById('btnNextHand');
       if (st.street === 'showdown' && st.showdownSummary) {
         sdBox.classList.remove('hidden');
         document.getElementById('showdownTitle').textContent = st.showdownSummary.title;
         document.getElementById('showdownDetail').textContent = st.showdownSummary.detail;
         const isController = netMode === 'solo' || netMode === 'host';
-        document.getElementById('btnNextHand').classList.toggle('hidden', !isController);
+        btnNH.classList.toggle('hidden', !isController);
         document.getElementById('lblWaitNextHand').classList.toggle('hidden', isController);
+        if (isController && !nextHandTimer) {
+          nextHandCountdown = 10;
+          btnNH.textContent = `▶ 下一手發牌 (${nextHandCountdown}s)`;
+          nextHandTimer = setInterval(() => {
+            nextHandCountdown--;
+            if (nextHandCountdown <= 0) {
+              clearInterval(nextHandTimer);
+              nextHandTimer = null;
+              if (gameState && gameState.street === 'showdown') {
+                if (startNewHand(gameState)) {
+                  playTone(520, 0.08);
+                  onStateUpdated();
+                }
+              }
+            } else {
+              btnNH.textContent = `▶ 下一手發牌 (${nextHandCountdown}s)`;
+            }
+          }, 1000);
+        }
       } else {
         sdBox.classList.add('hidden');
+        if (nextHandTimer) { clearInterval(nextHandTimer); nextHandTimer = null; }
       }
 
       // Logs
@@ -1885,6 +1911,7 @@
     });
 
     document.getElementById('btnNextHand').addEventListener('click', () => {
+      if (nextHandTimer) { clearInterval(nextHandTimer); nextHandTimer = null; }
       if (netMode === 'guest' || !gameState) return;
       if (startNewHand(gameState)) {
         playTone(520, 0.08);
