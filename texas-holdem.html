@@ -51,6 +51,24 @@
       border-radius: 6px;
       font-size: 11px;
     }
+    .poker-card.xs {
+      width: 30px;
+      height: 42px;
+      padding: 2px 2.5px;
+      border-radius: 5px;
+      font-size: 10px;
+    }
+    .poker-card.xs .card-suit-big { font-size: 13px; margin-top: -2px; }
+    .poker-card.xs .card-rank-top { font-size: 9px; line-height: 1; }
+    .seat-pod {
+      position: absolute;
+      z-index: 20;
+      width: 114px;
+      transform: translate(-50%, -50%);
+    }
+    @media (min-width: 640px) {
+      .seat-pod { width: 146px; }
+    }
     .poker-card.back {
       background: repeating-linear-gradient(
         135deg,
@@ -280,32 +298,35 @@
     </div>
 
     <!-- Main Poker Table Arena -->
-    <div class="relative flex-1 flex flex-col justify-between gap-3">
-      <!-- Opponent Seats Grid (Top) -->
-      <div id="opponentsRow" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2"></div>
+    <div class="relative flex-1 flex flex-col justify-between gap-2.5">
+      <!-- Oval Table Wrapper with Opponents Positioned Around the Felt -->
+      <div class="relative w-full pt-12 pb-6 sm:pt-14 sm:pb-7 px-3 sm:px-14 my-0.5">
+        <!-- Opponent Seats Positioned Around Table Perimeter -->
+        <div id="opponentsRow" class="absolute inset-0 pointer-events-none"></div>
 
-      <!-- Center Felt Table: Pot + Community Cards + Showdown Banner -->
-      <div class="felt-table rounded-[40px] sm:rounded-[64px] px-4 py-6 sm:py-8 my-1 flex flex-col items-center justify-center gap-4 min-h-[210px] relative">
-        <!-- Pot Display -->
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/75 border border-amber-400/50 shadow-lg">
-            <span class="text-amber-400 text-sm">🪙</span>
-            <span class="text-xs text-slate-300">總底池</span>
-            <span id="lblPot" class="text-base sm:text-lg font-black text-amber-300 tabular-nums">0</span>
+        <!-- Center Felt Table: Pot + Community Cards + Showdown Banner -->
+        <div class="felt-table rounded-[56px] sm:rounded-[110px] px-3 sm:px-12 py-8 sm:py-10 flex flex-col items-center justify-center gap-3 min-h-[210px] sm:min-h-[245px] relative">
+          <!-- Pot Display -->
+          <div class="flex flex-wrap items-center justify-center gap-1.5">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-950/80 border border-amber-400/50 shadow-lg">
+              <span class="text-amber-400 text-xs">🪙</span>
+              <span class="text-[11px] text-slate-300">底池</span>
+              <span id="lblPot" class="text-sm sm:text-base font-black text-amber-300 tabular-nums">0</span>
+            </div>
+            <div id="lblSidePots" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-slate-950/70 text-slate-200 border border-slate-700/70"></div>
           </div>
-          <div id="lblSidePots" class="hidden text-[11px] px-2.5 py-1 rounded-full bg-slate-950/65 text-slate-200 border border-slate-700/70"></div>
-        </div>
 
-        <!-- Community Cards (5 slots) -->
-        <div id="communityCards" class="flex items-center justify-center gap-1.5 sm:gap-2.5 flex-wrap"></div>
+          <!-- Community Cards (5 slots) -->
+          <div id="communityCards" class="flex items-center justify-center gap-1 sm:gap-2 flex-wrap"></div>
 
-        <!-- Showdown / Winner Banner -->
-        <div id="showdownBanner" class="hidden w-full max-w-xl rounded-xl bg-slate-950/90 border border-amber-400/70 px-4 py-3 text-center shadow-2xl space-y-2">
-          <div id="showdownTitle" class="text-sm sm:text-base font-black text-amber-300"></div>
-          <div id="showdownDetail" class="text-xs text-slate-200 leading-relaxed"></div>
-          <div class="pt-1 flex items-center justify-center gap-2 flex-wrap">
-            <button id="btnNextHand" type="button" class="hidden px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-lg cursor-pointer transition">▶ 下一手發牌</button>
-            <span id="lblWaitNextHand" class="hidden text-xs text-slate-400">等待房主發下一手...</span>
+          <!-- Showdown / Winner Banner -->
+          <div id="showdownBanner" class="hidden w-full max-w-lg rounded-xl bg-slate-950/92 border border-amber-400/70 px-3 py-2 text-center shadow-2xl space-y-1.5 z-30">
+            <div id="showdownTitle" class="text-xs sm:text-sm font-black text-amber-300"></div>
+            <div id="showdownDetail" class="text-[11px] text-slate-200 leading-snug"></div>
+            <div class="pt-0.5 flex items-center justify-center gap-2 flex-wrap">
+              <button id="btnNextHand" type="button" class="hidden px-4 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-lg cursor-pointer transition">▶ 下一手發牌</button>
+              <span id="lblWaitNextHand" class="hidden text-[11px] text-slate-400">等待房主發下一手...</span>
+            </div>
           </div>
         </div>
       </div>
@@ -356,7 +377,7 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-3 text-xs">
         <div class="md:col-span-7 rounded-xl border border-slate-800 bg-slate-950/75 p-2.5">
           <div class="text-[11px] font-bold text-slate-400 mb-1">📜 牌局動態紀錄</div>
-          <div id="actionLog" class="h-20 overflow-y-auto custom-scroll space-y-0.5 text-[11px] text-slate-300"></div>
+          <div id="actionLog" class="h-16 overflow-y-auto custom-scroll space-y-0.5 text-[11px] text-slate-300"></div>
         </div>
         <div class="md:col-span-5 rounded-xl border border-slate-800 bg-slate-950/75 p-2.5 flex flex-col justify-between gap-2">
           <div class="flex items-center justify-between">
@@ -368,7 +389,7 @@
               <button data-quick-chat="😅 差一點！" type="button" class="quick-chat-btn px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] cursor-pointer">😅</button>
             </div>
           </div>
-          <div id="chatMessages" class="h-12 overflow-y-auto custom-scroll space-y-0.5 text-[11px] text-slate-300"></div>
+          <div id="chatMessages" class="h-10 overflow-y-auto custom-scroll space-y-0.5 text-[11px] text-slate-300"></div>
           <div class="flex gap-1.5">
             <input id="chatInput" type="text" maxlength="60" placeholder="輸入訊息按 Enter..." class="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs text-white focus:outline-none focus:border-amber-400" />
             <button id="btnSendChat" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold cursor-pointer">送出</button>
@@ -1398,8 +1419,8 @@
       const sym = SUIT_SYM[card.s];
       return `
         <div class="poker-card ${size} ${highlight ? 'highlight' : ''} ${color}">
-          <div class="leading-none text-xs sm:text-sm">${rank}<span class="block text-[10px] sm:text-xs">${sym}</span></div>
-          <div class="text-center text-lg sm:text-2xl leading-none -mt-1">${sym}</div>
+          <div class="card-rank-top leading-none text-xs sm:text-sm">${rank}<span class="block text-[10px] sm:text-xs">${sym}</span></div>
+          <div class="card-suit-big text-center text-lg sm:text-2xl leading-none -mt-1">${sym}</div>
         </div>
       `;
     }
@@ -1463,9 +1484,9 @@
       let commHtml = '';
       for (let i = 0; i < 5; i++) {
         if (st.community[i]) {
-          commHtml += renderCardHTML(st.community[i], 'lg', false, false);
+          commHtml += renderCardHTML(st.community[i], '', false, false);
         } else {
-          commHtml += `<div class="w-[64px] h-[90px] rounded-[10px] border-2 border-dashed border-emerald-400/25 bg-black/15"></div>`;
+          commHtml += `<div class="w-[54px] h-[76px] rounded-[8px] border-2 border-dashed border-emerald-400/25 bg-black/15"></div>`;
         }
       }
       commBox.innerHTML = commHtml;
@@ -1480,48 +1501,61 @@
         sidePotsEl.classList.add('hidden');
       }
 
-      // Opponents Row (ordered clockwise starting after mySeat)
+      // Opponents Positioned Clockwise Around the Oval Table Perimeter
       const oppRow = document.getElementById('opponentsRow');
       oppRow.innerHTML = '';
       const n = st.players.length;
+      const oppCount = n - 1;
+      // Perimeter anchor coordinates [left%, top%] for 1 to 5 opponents
+      const SEAT_COORDS = {
+        1: [[50, 12]],
+        2: [[22, 14], [78, 14]],
+        3: [[10, 56], [50, 11], [90, 56]],
+        4: [[10, 58], [27, 12], [73, 12], [90, 58]],
+        5: [[9, 60], [22, 14], [50, 9], [78, 14], [91, 60]]
+      };
+      const coords = SEAT_COORDS[oppCount] || SEAT_COORDS[5];
       const revealAll = st.street === 'showdown' && st.players.filter(p => !p.folded).length > 1;
       for (let offset = 1; offset < n; offset++) {
         const idx = (mySeat + offset) % n;
         const p = st.players[idx];
+        const [leftPct, topPct] = coords[offset - 1] || [50, 12];
         const isTurn = st.turnSeat === idx && st.street !== 'showdown';
         const isWinner = st.showdownSummary?.winnerSeats?.includes(idx);
         const roleBadges = [];
-        if (idx === st.dealerIdx) roleBadges.push('<span class="px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">D</span>');
-        if (idx === st.sbIdx) roleBadges.push('<span class="px-1 rounded bg-sky-500/30 text-sky-200 text-[10px] font-bold">SB</span>');
-        if (idx === st.bbIdx) roleBadges.push('<span class="px-1 rounded bg-rose-500/30 text-rose-200 text-[10px] font-bold">BB</span>');
+        if (idx === st.dealerIdx) roleBadges.push('<span class="px-1 rounded-full bg-amber-400 text-slate-950 text-[9px] font-black leading-tight">D</span>');
+        if (idx === st.sbIdx) roleBadges.push('<span class="px-1 rounded bg-sky-500/30 text-sky-200 text-[9px] font-bold leading-tight">SB</span>');
+        if (idx === st.bbIdx) roleBadges.push('<span class="px-1 rounded bg-rose-500/30 text-rose-200 text-[9px] font-bold leading-tight">BB</span>');
 
         const showCards = revealAll && !p.folded && p.hole && p.hole.length === 2;
         const cardHtml = p.hole && p.hole.length === 2
-          ? renderCardHTML(p.hole[0], 'sm', !showCards, isWinner) + renderCardHTML(p.hole[1], 'sm', !showCards, isWinner)
+          ? `<div class="flex items-center -space-x-1.5">${renderCardHTML(p.hole[0], 'xs', !showCards, isWinner)}${renderCardHTML(p.hole[1], 'xs', !showCards, isWinner)}</div>`
           : '';
-        const handLabel = showCards && st.showdownSummary?.evalMap?.[idx] ? `<span class="text-[10px] text-amber-300 font-bold">${st.showdownSummary.evalMap[idx]}</span>` : '';
+        const handLabel = showCards && st.showdownSummary?.evalMap?.[idx] ? `<div class="text-[9px] text-amber-300 font-bold truncate">${st.showdownSummary.evalMap[idx]}</div>` : '';
 
         const cardDiv = document.createElement('div');
-        cardDiv.className = `rounded-xl border p-2.5 flex flex-col justify-between gap-1.5 transition ${
+        cardDiv.style.left = leftPct + '%';
+        cardDiv.style.top = topPct + '%';
+        cardDiv.className = `seat-pod pointer-events-auto rounded-xl border px-2 py-1.5 shadow-xl backdrop-blur-md transition ${
           isTurn ? 'seat-active border-amber-400 bg-slate-900/95'
-          : isWinner ? 'border-amber-400 bg-amber-950/40'
-          : p.folded ? 'border-slate-800/70 bg-slate-950/60 opacity-55'
-          : 'border-emerald-900/80 bg-slate-900/85'
+          : isWinner ? 'border-amber-400 bg-amber-950/90'
+          : p.folded ? 'border-slate-800/80 bg-slate-950/75 opacity-55'
+          : 'border-emerald-700/70 bg-slate-900/90'
         }`;
         cardDiv.innerHTML = `
-          <div class="flex items-center justify-between gap-1">
-            <span class="text-xs font-bold text-white truncate">${p.name}</span>
-            <div class="flex items-center gap-1 shrink-0">${roleBadges.join('')}</div>
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[11px] font-bold text-white truncate">${p.name}</span>
+            <div class="flex items-center gap-0.5 shrink-0">${roleBadges.join('')}</div>
           </div>
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1">${cardHtml}</div>
-            <div class="text-right">
-              <div class="text-xs font-black text-amber-300 tabular-nums">🪙 ${fmtNum(p.chips)}</div>
-              ${p.bet > 0 ? `<div class="text-[10px] text-emerald-300 tabular-nums">下注 ${fmtNum(p.bet)}</div>` : ''}
+          <div class="flex items-center justify-between gap-1.5">
+            ${cardHtml}
+            <div class="text-right min-w-0 flex-1">
+              <div class="text-[11px] font-black text-amber-300 tabular-nums leading-tight">🪙${fmtNum(p.chips)}</div>
+              ${p.bet > 0 ? `<div class="text-[10px] text-emerald-300 tabular-nums leading-tight">注 ${fmtNum(p.bet)}</div>` : ''}
               ${handLabel}
             </div>
           </div>
-          <div class="text-[11px] font-semibold truncate ${p.folded ? 'text-slate-500' : p.allIn ? 'text-rose-400' : 'text-sky-300'}">${p.lastAction || (isTurn ? '思考中...' : '—')}</div>
+          <div class="mt-0.5 text-[10px] font-semibold truncate text-center ${p.folded ? 'text-slate-500' : p.allIn ? 'text-rose-400' : 'text-sky-300'}">${p.lastAction || (isTurn ? '思考中...' : '—')}</div>
         `;
         oppRow.appendChild(cardDiv);
       }
