@@ -115,6 +115,14 @@
       .tile-back-mini { width: 8px; height: 12px; }
       .tile-back-wall { width: 10px; height: 15px; }
     }
+
+    @keyframes diceRollSpin {
+      0% { transform: rotate(0deg) scale(0.85); }
+      35% { transform: rotate(160deg) scale(1.15); }
+      70% { transform: rotate(300deg) scale(0.95); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    .dice-rolling { animation: diceRollSpin 0.45s linear infinite; }
   </style>
 </head>
 <body class="bg-emerald-950 text-slate-100 min-h-screen flex flex-col items-center py-4 px-2 sm:px-3">
@@ -184,7 +192,7 @@
       <!-- 上家（西） -->
       <div id="opp3Box" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2">
         <div class="flex items-center justify-center gap-1">
-          <span class="px-1 py-0.5 rounded bg-slate-950/80 text-amber-300 text-[10px] font-black">西</span>
+          <span id="opp3Wind" class="px-1 py-0.5 rounded bg-slate-950/80 text-amber-300 text-[10px] font-black">西</span>
           <span id="opp3Avatar" class="w-6 h-6 rounded-full overflow-hidden ring-2 ring-emerald-600 bg-slate-900 shrink-0 inline-block"></span>
           <span id="opp3Name" class="text-[11px] text-emerald-300 font-bold truncate">上家</span>
         </div>
@@ -197,7 +205,7 @@
       <!-- 對家（北） -->
       <div id="opp2Box" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2">
         <div class="flex items-center justify-center gap-1">
-          <span class="px-1 py-0.5 rounded bg-slate-950/80 text-amber-300 text-[10px] font-black">北</span>
+          <span id="opp2Wind" class="px-1 py-0.5 rounded bg-slate-950/80 text-amber-300 text-[10px] font-black">北</span>
           <span id="opp2Avatar" class="w-6 h-6 rounded-full overflow-hidden ring-2 ring-emerald-600 bg-slate-900 shrink-0 inline-block"></span>
           <span id="opp2Name" class="text-[11px] text-emerald-300 font-bold truncate">對家</span>
         </div>
@@ -210,7 +218,7 @@
       <!-- 下家（南） -->
       <div id="opp1Box" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2">
         <div class="flex items-center justify-center gap-1">
-          <span class="px-1 py-0.5 rounded bg-slate-950/80 text-amber-300 text-[10px] font-black">南</span>
+          <span id="opp1Wind" class="px-1 py-0.5 rounded bg-slate-950/80 text-amber-300 text-[10px] font-black">南</span>
           <span id="opp1Avatar" class="w-6 h-6 rounded-full overflow-hidden ring-2 ring-emerald-600 bg-slate-900 shrink-0 inline-block"></span>
           <span id="opp1Name" class="text-[11px] text-emerald-300 font-bold truncate">下家</span>
         </div>
@@ -246,6 +254,12 @@
           <div id="riverDiv" class="flex flex-wrap gap-1 items-start"></div>
           <div id="resultBanner" class="hidden mt-2 p-2.5 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-100 text-xs sm:text-sm font-semibold"></div>
         </div>
+        <!-- 丟骰子動畫浮層 -->
+        <div id="diceOverlay" class="hidden absolute inset-0 z-30 bg-slate-950/85 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center gap-2 p-3 text-center">
+          <div id="diceOverlayTitle" class="text-xs sm:text-sm font-black text-amber-300">莊家擲骰開門...</div>
+          <div id="diceFaces" class="flex items-center justify-center gap-3"></div>
+          <div id="diceOverlaySub" class="text-[11px] text-emerald-200 font-semibold"></div>
+        </div>
       </section>
     </div>
 
@@ -256,7 +270,7 @@
     <section id="myHandSection" class="rounded-2xl bg-emerald-900/75 border border-emerald-800 p-2.5 sm:p-3">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5 text-xs text-emerald-200">
         <div class="flex items-center flex-wrap gap-1.5">
-          <span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black">東・莊</span>
+          <span id="myWindBadge" class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black">東・莊</span>
           <span id="myAvatar" class="w-6 h-6 rounded-full overflow-hidden ring-2 ring-amber-400 bg-slate-900 shrink-0 inline-block"></span>
           <span id="myNameBadge" class="font-bold text-amber-300">你（東／莊家）</span>
           <span id="myScoreBadge" class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700 font-mono text-amber-300">分數：0</span>
@@ -290,6 +304,10 @@
     let pendingClaim = null;
     let afterKong = false;
     let kongCount = 0;
+    let dealerSeat = 0;
+    let dealerStreak = 0;
+    let diceFacesArr = [1, 2, 3];
+    let isRollingDice = false;
     let lastDrawInfo = null; // { seat, fromWall: true, ts }
     let seatingBannerText = '';
     let diceRollText = '';
@@ -324,6 +342,31 @@
       }
     } catch (e) {
       myToken = 'p_' + Math.random().toString(36).slice(2, 10);
+    }
+
+
+    const SEAT_WINDS = ['東', '南', '西', '北'];
+    function windLabelForSeat(seatIdx, dSeat, dStreak) {
+      const w = SEAT_WINDS[(seatIdx - dSeat + 4) % 4];
+      if (seatIdx === dSeat) {
+        return dStreak > 0 ? `${w}・連${dStreak}莊` : `${w}・莊`;
+      }
+      return w;
+    }
+
+    function dieSVG(val, rolling = false) {
+      const pips = {
+        1: [[18, 18]],
+        2: [[10, 10], [26, 26]],
+        3: [[10, 10], [18, 18], [26, 26]],
+        4: [[10, 10], [26, 10], [10, 26], [26, 26]],
+        5: [[10, 10], [26, 10], [18, 18], [10, 26], [26, 26]],
+        6: [[10, 9], [26, 9], [10, 18], [26, 18], [10, 27], [26, 27]]
+      }[val] || [[18, 18]];
+      const circles = pips.map(([cx, cy]) =>
+        `<circle cx="${cx}" cy="${cy}" r="${val === 1 ? 4.2 : 2.8}" fill="${val === 1 || val === 4 ? '#dc2626' : '#0f172a'}"/>`
+      ).join('');
+      return `<svg viewBox="0 0 36 36" class="w-10 h-10 rounded-lg bg-white border-2 border-slate-300 shadow-lg ${rolling ? 'dice-rolling' : ''}">${circles}</svg>`;
     }
 
     function playTone(freq, dur = 0.06) {
@@ -488,7 +531,15 @@
 
     function calcTai(player, isZimo) {
       let tai = 0; const details = [];
-      if (player === 0) { tai += 1; details.push('莊家 1台'); }
+      if (player === dealerSeat) {
+        tai += 1;
+        details.push('莊家 1台');
+        if (dealerStreak > 0) {
+          const streakTai = dealerStreak * 2;
+          tai += streakTai;
+          details.push(`連${dealerStreak}拉${dealerStreak} ${streakTai}台`);
+        }
+      }
       if (isZimo) { tai += 1; details.push('自摸 1台'); }
       if (isZimo && afterKong) { tai += 1; details.push('槓上開花 1台'); }
       if (isZimo && playableWallCount() === 0) { tai += 1; details.push('海底撈月 1台'); }
@@ -529,7 +580,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             hands, counts: hands.map(h => h.length), melds, flowers, river,
-            wallCount: playableWallCount(), deadWall: deadWallSize(), kongCount, turn, lastDiscard, lastDrawInfo, seatingBannerText, diceRollText,
+            wallCount: playableWallCount(), deadWall: deadWallSize(), kongCount, dealerSeat, dealerStreak, diceFacesArr, isRollingDice, turn, lastDiscard, lastDrawInfo, seatingBannerText, diceRollText,
             optionsBySeat: pendingClaim ? pendingClaim.optionsBySeat : {},
             gameOver, resultMessage, scores, basePt, taiPt, seats, updatedAt: Date.now()
           })
@@ -539,20 +590,23 @@
 
     function startDeal(isMulti = false) {
       if (!isMulti) {
+        const wasSolo = netMode === 'solo';
         stopCloudListeners();
         netMode = 'solo';
         mySeat = 0;
+        if (!wasSolo) { dealerSeat = 0; dealerStreak = 0; }
         seats = [
-          { isAI: false, name: (document.getElementById('nickInput') && document.getElementById('nickInput').value.trim()) || '你（東／莊家）', token: myToken },
-          { isAI: true, name: '阿明 (南)', token: '' },
-          { isAI: true, name: '小華 (北)', token: '' },
-          { isAI: true, name: '老王 (西)', token: '' }
+          { isAI: false, name: (document.getElementById('nickInput') && document.getElementById('nickInput').value.trim()) || '你', token: myToken },
+          { isAI: true, name: '阿明', token: '' },
+          { isAI: true, name: '小華', token: '' },
+          { isAI: true, name: '老王', token: '' }
         ];
       }
       wall = buildWall();
       hands = [[],[],[],[]]; melds = [[],[],[],[]]; flowers = [[],[],[],[]];
       river = []; lastDiscard = null; pendingClaim = null; afterKong = false; kongCount = 0; gameOver = false; resultMessage = '';
-      for (let i = 0; i < 16; i++) for (let p = 0; p < 4; p++) {
+      for (let i = 0; i < 16; i++) for (let off = 0; off < 4; off++) {
+        const p = (dealerSeat + off) % 4;
         const t = drawFromWall(p);
         if (t) hands[p].push(t);
       }
@@ -560,14 +614,26 @@
       const d1 = 1 + Math.floor(Math.random() * 6);
       const d2 = 1 + Math.floor(Math.random() * 6);
       const d3 = 1 + Math.floor(Math.random() * 6);
-      diceRollText = `🎲 ${d1}+${d2}+${d3} = ${d1 + d2 + d3} 點`;
-      seatingBannerText = `抓風位完成：東(${seats[0].name}) 南(${seats[1].name}) 北(${seats[2].name}) 西(${seats[3].name}) ｜ 16 張排牌完成`;
+      diceFacesArr = [d1, d2, d3];
+      const totalDice = d1 + d2 + d3;
+      const openDir = SEAT_WINDS[(totalDice - 1) % 4];
+      diceRollText = `🎲 ${d1}+${d2}+${d3} = ${totalDice} 點（${openDir}家開門）`;
+      seatingBannerText = `莊家：${seats[dealerSeat].name}${dealerStreak > 0 ? `（連${dealerStreak}莊）` : ''} ｜ 16 張抓位排牌完成`;
+      isRollingDice = true;
       lastDrawInfo = null;
+      syncStateToCloud();
       render();
+      playTone(520, 0.08);
+      setTimeout(() => { playTone(640, 0.08); }, 180);
+      setTimeout(() => {
+        isRollingDice = false;
+        syncStateToCloud();
+        render();
+      }, 650);
       setTimeout(() => {
         seatingBannerText = '';
-        beginTurn(0);
-      }, 950);
+        beginTurn(dealerSeat);
+      }, 1350);
     }
 
     function beginTurn(p) {
@@ -575,7 +641,11 @@
       afterKong = false;
       turn = p;
       const t = drawFromWall(p);
-      if (!t) { endGame(`已摸至海底保留牌（剩餘 ${deadWallSize()} 張），流局（臭莊）！`); return; }
+      if (!t) {
+        dealerStreak += 1;
+        endGame(`已摸至海底保留牌（剩餘 ${deadWallSize()} 張），流局（臭莊）！莊家 ${seats[dealerSeat].name} 連莊（連${dealerStreak}）`);
+        return;
+      }
       hands[p].push(t);
       lastDrawInfo = { seat: p, seatName: seats[p].name, ts: Date.now() };
       syncStateToCloud();
@@ -739,7 +809,16 @@
           scoreText = `${seats[p].name} +${unitPay} 分`;
         }
       }
-      endGame(`${seats[p].name} ${isZimo ? '自摸' : '胡牌'}！共 ${tai} 台（${details.join('、')}）｜底${basePt}/台${taiPt} → ${scoreText}`);
+      let dealerMsg = '';
+      if (p === dealerSeat) {
+        dealerStreak += 1;
+        dealerMsg = `｜🔥 莊家胡牌，連莊（下局連${dealerStreak}拉${dealerStreak}）`;
+      } else {
+        dealerSeat = (dealerSeat + 1) % 4;
+        dealerStreak = 0;
+        dealerMsg = `｜🔄 閒家胡牌，換莊至 ${seats[dealerSeat].name}`;
+      }
+      endGame(`${seats[p].name} ${isZimo ? '自摸' : '胡牌'}！共 ${tai} 台（${details.join('、')}）｜底${basePt}/台${taiPt} → ${scoreText}${dealerMsg}`);
       playTone(760, 0.25);
     }
 
@@ -832,6 +911,15 @@
       for (let off = 1; off <= 3; off++) {
         const sIdx = (mySeat + off) % 4;
         document.getElementById(`opp${off}Name`).textContent = st.seats[sIdx].name;
+        const wEl = document.getElementById(`opp${off}Wind`);
+        if (wEl) {
+          const dSeat = st.dealerSeat ?? 0;
+          const dStreak = st.dealerStreak ?? 0;
+          wEl.textContent = windLabelForSeat(sIdx, dSeat, dStreak);
+          wEl.className = sIdx === dSeat
+            ? 'px-1 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black'
+            : 'px-1 py-0.5 rounded bg-slate-950/80 text-amber-300 text-[10px] font-black';
+        }
         const avEl = document.getElementById(`opp${off}Avatar`); if (avEl) avEl.innerHTML = AVATAR_SVGS[sIdx % 4];
         const mList = (st.melds && st.melds[sIdx]) || [];
         const fList = (st.flowers && st.flowers[sIdx]) || [];
@@ -846,6 +934,31 @@
         }
         document.getElementById(`opp${off}Box`).classList.toggle('ring-2', st.turn === sIdx && !st.gameOver);
         document.getElementById(`opp${off}Box`).classList.toggle('ring-amber-400', st.turn === sIdx && !st.gameOver);
+      }
+
+      // 自己座位風位與莊家徽章
+      const dSeat = st.dealerSeat ?? 0;
+      const dStreak = st.dealerStreak ?? 0;
+      const myW = document.getElementById('myWindBadge');
+      if (myW) {
+        myW.textContent = windLabelForSeat(mySeat, dSeat, dStreak);
+        myW.className = mySeat === dSeat
+          ? 'px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black'
+          : 'px-1.5 py-0.5 rounded bg-slate-950/80 border border-emerald-700 text-amber-300 text-[10px] font-black';
+      }
+
+      // 丟骰子動畫浮層
+      const dOverlay = document.getElementById('diceOverlay');
+      if (dOverlay) {
+        if (st.isRollingDice) {
+          dOverlay.classList.remove('hidden');
+          const dArr = st.diceFacesArr || [1, 2, 3];
+          document.getElementById('diceOverlayTitle').textContent = `🎲 ${st.seats[dSeat].name} 擲骰開門${dStreak > 0 ? `（連 ${dStreak} 莊）` : ''}...`;
+          document.getElementById('diceFaces').innerHTML = dArr.map(v => dieSVG(v, true)).join('');
+          document.getElementById('diceOverlaySub').textContent = st.diceRollText || '';
+        } else {
+          dOverlay.classList.add('hidden');
+        }
       }
 
       // 抓位置 & 排牌過場列

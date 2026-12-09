@@ -90,114 +90,109 @@
         transform: translate(-50%, -50%);
       }
     }
-    /* 全螢幕或手機橫向：鎖定單一螢幕高度 (100dvh)、禁止往下捲動並等比縮小內容 */
+    /* 全螢幕或手機橫向：鎖定單一螢幕高度 (100dvh)、禁止捲動，並確保下方自己手牌與按鈕永遠完整可見 */
     html.is-fs, html.is-fs body {
       height: 100dvh !important;
       max-height: 100dvh !important;
       overflow: hidden !important;
     }
-    html.is-fs header { padding: 4px 10px !important; }
+    html.is-fs header { padding: 2px 8px !important; }
+    html.is-fs header p { display: none !important; }
     html.is-fs #tableView {
-      height: calc(100dvh - 44px) !important;
-      padding: 4px 8px !important;
-      gap: 4px !important;
+      height: calc(100dvh - 38px) !important;
+      padding: 2px 6px !important;
+      gap: 3px !important;
       overflow: hidden !important;
     }
+    html.is-fs #tableView > div:first-child { padding: 2px 8px !important; font-size: 10px !important; }
+    html.is-fs #tableView > div:nth-child(2) { flex: 1 !important; min-height: 0 !important; gap: 3px !important; }
     html.is-fs .mobile-hide-landscape { display: none !important; }
-    html.is-fs .felt-desktop {
-      padding: 6px 12px !important;
-      min-height: 98px !important;
-      border-radius: 26px !important;
+    html.is-fs .arena-wrapper { gap: 3px !important; margin: 0 !important; flex: 1 !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }
+    html.is-fs .opponents-layer {
+      display: grid !important;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      position: static !important;
       gap: 4px !important;
     }
-    html.is-fs .poker-card {
-      width: 38px !important;
-      height: 52px !important;
-      padding: 2px 3px !important;
+    html.is-fs .seat-pod {
+      position: static !important;
+      transform: none !important;
+      width: 100% !important;
+      padding: 2px 4px !important;
     }
-    html.is-fs .poker-card .card-suit-big { font-size: 14px !important; }
-    html.is-fs #communityCards > div.border-dashed {
-      width: 38px !important;
-      height: 52px !important;
+    html.is-fs .seat-pod .poker-card.xs { width: 22px !important; height: 30px !important; }
+    html.is-fs .felt-desktop {
+      padding: 4px 8px !important;
+      min-height: 66px !important;
+      border-radius: 22px !important;
+      gap: 3px !important;
     }
-    html.is-fs #mySeatPanel, html.is-fs #actionPanel {
-      padding: 6px 8px !important;
+    html.is-fs .poker-card { width: 34px !important; height: 48px !important; padding: 2px 3px !important; }
+    html.is-fs .poker-card .card-suit-big { font-size: 13px !important; }
+    html.is-fs #communityCards > div.border-dashed { width: 34px !important; height: 48px !important; }
+    html.is-fs #bottomControlsGrid {
+      display: grid !important;
+      grid-template-columns: 5fr 7fr !important;
+      gap: 6px !important;
+      flex-shrink: 0 !important;
     }
-    html.is-fs #actionPanel button {
-      padding-top: 5px !important;
-      padding-bottom: 5px !important;
-      font-size: 11px !important;
-    }
+    html.is-fs #mySeatPanel { padding: 4px 8px !important; gap: 6px !important; }
+    html.is-fs #myHoleCards .poker-card { width: 40px !important; height: 56px !important; }
+    html.is-fs #actionPanel { padding: 4px 6px !important; gap: 4px !important; }
+    html.is-fs #actionPanel button { padding: 4px 4px !important; font-size: 11px !important; }
+    html.is-fs #raiseControls { gap: 4px !important; }
+
     @media (orientation: landscape) and (max-height: 540px) {
       html, body {
         height: 100dvh !important;
         max-height: 100dvh !important;
         overflow: hidden !important;
       }
-      header { padding: 4px 8px !important; }
+      header { padding: 2px 8px !important; }
       header p { display: none !important; }
       #tableView {
-        height: calc(100dvh - 42px) !important;
-        padding: 3px 8px !important;
+        height: calc(100dvh - 38px) !important;
+        padding: 2px 6px !important;
         gap: 3px !important;
         overflow: hidden !important;
       }
-      .arena-wrapper { gap: 4px !important; margin: 0 !important; }
-      .felt-desktop {
-        padding: 6px 10px !important;
-        min-height: 92px !important;
-        border-radius: 24px !important;
+      #tableView > div:first-child { padding: 2px 8px !important; font-size: 10px !important; }
+      #tableView > div:nth-child(2) { flex: 1 !important; min-height: 0 !important; gap: 3px !important; }
+      .arena-wrapper { gap: 3px !important; margin: 0 !important; flex: 1 !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }
+      .opponents-layer {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        position: static !important;
         gap: 4px !important;
       }
-      .poker-card {
-        width: 36px !important;
-        height: 50px !important;
-        padding: 2px 3px !important;
+      .seat-pod {
+        position: static !important;
+        transform: none !important;
+        width: 100% !important;
+        padding: 2px 4px !important;
       }
-      .poker-card .card-suit-big { font-size: 13px !important; }
-      #communityCards > div.border-dashed {
-        width: 36px !important;
-        height: 50px !important;
+      .seat-pod .poker-card.xs { width: 22px !important; height: 30px !important; }
+      .felt-desktop {
+        padding: 4px 8px !important;
+        min-height: 64px !important;
+        border-radius: 20px !important;
+        gap: 2px !important;
       }
-      .seat-pod { padding: 3px 6px !important; }
-      #mySeatPanel, #actionPanel {
-        padding: 5px 8px !important;
+      .poker-card { width: 32px !important; height: 45px !important; padding: 2px 2.5px !important; }
+      .poker-card .card-suit-big { font-size: 12px !important; }
+      #communityCards > div.border-dashed { width: 32px !important; height: 45px !important; }
+      #bottomControlsGrid {
+        display: grid !important;
+        grid-template-columns: 5fr 7fr !important;
+        gap: 6px !important;
+        flex-shrink: 0 !important;
       }
-      #actionPanel button {
-        padding-top: 5px !important;
-        padding-bottom: 5px !important;
-        font-size: 11px !important;
-      }
-      .mobile-hide-landscape {
-        display: none !important;
-      }
+      #mySeatPanel { padding: 4px 8px !important; gap: 6px !important; }
+      #myHoleCards .poker-card { width: 38px !important; height: 54px !important; }
+      #actionPanel { padding: 4px 6px !important; gap: 4px !important; }
+      #actionPanel button { padding: 4px 4px !important; font-size: 11px !important; }
+      .mobile-hide-landscape { display: none !important; }
     }
-    .poker-card.back {
-      background: repeating-linear-gradient(
-        135deg,
-        #1e3a8a,
-        #1e3a8a 5px,
-        #172554 5px,
-        #172554 10px
-      );
-      border: 2px solid #e2e8f0;
-    }
-    .poker-card.highlight {
-      box-shadow: 0 0 0 3px #fbbf24, 0 8px 20px rgba(251, 191, 36, 0.45);
-      transform: translateY(-4px);
-    }
-    .seat-active {
-      box-shadow: 0 0 0 2px #fbbf24, 0 0 22px rgba(251, 191, 36, 0.45);
-      animation: pulseGold 1.6s infinite;
-    }
-    @keyframes pulseGold {
-      0%, 100% { box-shadow: 0 0 0 2px #fbbf24, 0 0 18px rgba(251, 191, 36, 0.4); }
-      50% { box-shadow: 0 0 0 3px #fde047, 0 0 28px rgba(250, 204, 21, 0.75); }
-    }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-    .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
-    .custom-scroll::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
-    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 99px; }
   </style>
 </head>
 <body class="flex flex-col">
@@ -436,7 +431,7 @@
       </div>
 
       <!-- My Seat + Action Controls -->
-      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 lg:gap-3 items-stretch">
+      <div id="bottomControlsGrid" class="grid grid-cols-1 sm:grid-cols-12 gap-2 lg:gap-3 items-stretch">
         <!-- My Cards & Status -->
         <div id="mySeatPanel" class="sm:col-span-5 rounded-2xl border border-emerald-800/80 bg-slate-900/90 p-3.5 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
