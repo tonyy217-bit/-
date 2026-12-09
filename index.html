@@ -96,15 +96,15 @@
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl">📈</span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">3 套量化工具</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">4 套量化工具</span>
             </div>
             <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition">衍商評價</h3>
             <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-              去識別化結構型商品量化模型與中台自動化系統，涵蓋股權 ELI/FCN、利率 Bermudan 與 TRS 雙邊 MTM 評價系統。
+              去識別化結構型商品量化模型，涵蓋股權 ELI/FCN、利率 Bermudan、結構型債券客戶端配息與 TRS 雙邊 MTM 評價系統。
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-            <span>股權・利率・TRS</span>
+            <span>股權・利率・債券／TRS</span>
             <span class="text-emerald-400 font-semibold group-hover:translate-x-0.5 transition">進入分類 →</span>
           </div>
         </button>
@@ -336,7 +336,7 @@
           <button onclick="filterDerivs('all')" data-filter="all" class="px-3 py-1.5 rounded-full border border-emerald-500/60 bg-emerald-500/20 text-emerald-200 font-medium transition">全部工具</button>
           <button onclick="filterDerivs('equity')" data-filter="equity" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-emerald-500/40 transition">股權評價</button>
           <button onclick="filterDerivs('ir')" data-filter="ir" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-sky-500/40 transition">利率模型</button>
-          <button onclick="filterDerivs('trs')" data-filter="trs" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-amber-500/40 transition">TRS 雙邊 MTM</button>
+          <button onclick="filterDerivs('trs')" data-filter="trs" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-amber-500/40 transition">債券／TRS</button>
         </div>
       </div>
 
@@ -360,6 +360,17 @@
           <h3 class="mt-2 text-lg font-bold text-white">利率型結構型商品評價與風險模型</h3>
           <p class="mt-2 text-sm text-slate-400 leading-relaxed">
             支援 DRA、DRA+OUT、INV、INV+OUT 等利率區間與反浮動結構，即時連動條件敘述與 Swaption 波動度曲面校準。
+          </p>
+        </a>
+
+                <a href="bond-client-coupon.html" data-category="trs" class="deriv-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-rose-500/60 hover:bg-slate-900 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">Fixed Income / Client Coupon</span>
+            <span class="text-slate-500 group-hover:text-rose-400 transition">開啟 →</span>
+          </div>
+          <h3 class="mt-2 text-lg font-bold text-white">結構型債券客戶端 MTM 與季度配息系統</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+            專注於連結債券結構型商品之客戶端配息試算，支援每季 3M TAIBOR（小數點後 5 位）重設、避險資金成本、負配息遞延與即時 MTM／KO 緩衝分析。
           </p>
         </a>
 

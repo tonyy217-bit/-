@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>結構型債券客戶端 MTM 評價與季度 TAIBOR 配息系統</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+    .brand-gradient {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #7f1d1d 100%);
+      color: #ffffff;
+    }
+    .brand-gradient h1, .brand-gradient p, .brand-gradient span, .brand-gradient button, .brand-gradient label {
+      color: #ffffff;
+    }
+    .hidden { display: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="brand-gradient text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-medium shrink-0">← 回主頁</a>
+        <div class="w-10 h-10 rounded-lg bg-red-600 flex items-center justify-center font-bold text-lg shadow-inner shrink-0">
+          BOND
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">結構型債券客戶端 MTM 評價與配息系統</h1>
+          <p id="hdrSubtitle" class="text-xs text-slate-300 mt-0.5">
+            連結標的：範例企業 10 年期次順位普通公司債 (TW000DEMO001, 3.75%)
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btnExportAllJson" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center gap-1.5 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> 匯出帳簿備份
+        </button>
+        <label class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center gap-1.5 cursor-pointer transition">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i> 匯入備份
+          <input type="file" id="inputImportJson" accept=".json" class="hidden" />
+        </label>
+        <button id="btnResetDemo" class="px-3 py-1.5 rounded-lg bg-red-600/80 hover:bg-red-600 text-xs font-medium flex items-center gap-1.5 transition">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 重置範例資料
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex gap-2 overflow-x-auto">
+      <button class="tab-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition bg-white/10 text-slate-200 hover:bg-white/20" data-tab="pricer">
+        <i data-lucide="calculator" class="w-4 h-4"></i> 客戶端即時 MTM 評價
+      </button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition bg-white/10 text-slate-200 hover:bg-white/20" data-tab="resets">
+        <i data-lucide="calendar-days" class="w-4 h-4"></i> 每季 3M TAIBOR 與每年配息
+      </button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition bg-white/10 text-slate-200 hover:bg-white/20" data-tab="blotter">
+        <i data-lucide="table-2" class="w-4 h-4"></i> 中台交易帳簿 (Blotter)
+      </button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap flex items-center gap-1.5 transition bg-white/10 text-slate-200 hover:bg-white/20" data-tab="daily">
+        <i data-lucide="calendar-check" class="w-4 h-4"></i> 每日 MTM 試算與歷史
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ==================== TAB 1: CLIENT MTM PRICER ==================== -->
+    <section id="tab-pricer" class="tab-panel space-y-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-100">
+          <div>
+            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="sliders" class="w-4 h-4 text-red-600"></i> 市場參數與客戶端評價設定
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">選擇交易並輸入評價日與債券百元報價，系統自動結合各季已輸入之 3M TAIBOR 計算客戶契約價值</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <label class="text-xs font-medium text-slate-600">選擇交易：</label>
+            <select id="pricerDealSelect" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-slate-50 font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-500"></select>
+            <button id="btnEditSelectedDeal" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> 修改商品條款
+            </button>
+            <button id="btnSaveTodayFromPricer" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
+              <i data-lucide="save" class="w-3.5 h-3.5"></i> 寫入今日 MTM 紀錄
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Valuation Date -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">評價基準日 (Valuation Date)</label>
+            <input type="date" id="inpValDate" value="2026-12-03" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm tabular-nums focus:ring-2 focus:ring-red-500 focus:outline-none" />
+            <div class="flex gap-1 mt-1.5">
+              <button type="button" class="quick-date-btn text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700" data-days="0">生效日</button>
+              <button type="button" class="quick-date-btn text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700" data-days="90">+3M</button>
+              <button type="button" class="quick-date-btn text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700" data-days="180">+6M</button>
+              <button type="button" class="quick-date-btn text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700" data-days="366">滿閉鎖期</button>
+            </div>
+          </div>
+
+          <!-- Bond Clean Price Vt -->
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs font-semibold text-slate-600">連結標的百元報價 (V<sub>t</sub>)</label>
+              <span id="badgeKOStatus" class="text-[11px] px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-700">正常存續</span>
+            </div>
+            <input type="number" id="inpBondPrice" value="100.00" step="0.05" min="0" max="150" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold tabular-nums focus:ring-2 focus:ring-red-500 focus:outline-none" />
+            <input type="range" id="rngBondPrice" min="75" max="115" step="0.25" value="100" class="w-full mt-1.5 accent-red-600" />
+          </div>
+
+          <!-- Default 3M TAIBOR -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">未鎖定季度預設 3M TAIBOR (%)</label>
+            <input type="number" id="inpTaibor" value="1.80000" step="0.00001" min="0" max="15" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold tabular-nums focus:ring-2 focus:ring-red-500 focus:outline-none" />
+            <p class="text-[11px] text-slate-400 mt-1.5 tabular-nums">
+              當期 H<sub>i</sub>：<span id="lblClientHi" class="font-semibold text-slate-700">2.80000%</span>（已鎖定季度優先採用季度表）
+            </p>
+          </div>
+
+          <!-- Prior ND / Early Termination -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">前期未扣抵配息差額 (ND<sub>i-1</sub>)</label>
+            <input type="number" id="inpPriorND" value="0" step="1000" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm tabular-nums focus:ring-2 focus:ring-red-500 focus:outline-none" />
+            <label class="inline-flex items-center gap-1.5 mt-2 cursor-pointer">
+              <input type="checkbox" id="chkIncludeBreakCost" class="rounded text-red-600 focus:ring-red-500" />
+              <span class="text-[11px] text-slate-600 font-medium" id="lblBreakCostChk">計入提前終止手續費 (0.50%)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Main KPI Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-blue-600"></div>
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">客戶端 MTM (契約價值)</span>
+              <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 tabular-nums" id="kpiClientMtm">TWD 2,000,000</h3>
+            </div>
+            <span id="kpiClientPct" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold text-sm tabular-nums">100.00%</span>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <span class="text-slate-400 block">名目本金 / 參與率</span>
+              <span class="font-semibold text-slate-700 tabular-nums" id="kpiClientNominal">2,000,000 / 500%</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block" id="lblKoBufferTitle">距 85.00 元觸發緩衝</span>
+              <span class="font-semibold text-slate-700 tabular-nums" id="kpiKoBuffer">+15.00 pt (+15.00%)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-1.5 h-full bg-red-600"></div>
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-red-600">當年度預估配息 (依各季 3M TAIBOR)</span>
+              <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 tabular-nums" id="kpiAnnualCoupon">TWD 0</h3>
+            </div>
+            <span id="kpiAnnualCouponRate" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 font-bold text-sm tabular-nums">0.00%</span>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <span class="text-slate-400 block">下期預估配息日 / 年度避險成本</span>
+              <span class="font-semibold text-slate-700 tabular-nums" id="kpiNextCouponInfo">-</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block">閉鎖期狀態</span>
+              <span class="font-semibold text-slate-700 tabular-nums" id="kpiLockupStatus">閉鎖期內</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client Breakdown + Sensitivity Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+          <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center justify-between">
+            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> 客戶端契約評價公式拆解</span>
+            <span class="text-[11px] font-normal text-slate-400">依《產品說明書》評價公式</span>
+          </h3>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">1. 原始本金基準 (100%)</span>
+              <span class="font-semibold tabular-nums" id="brkClientBase">100.0000% (TWD 2,000,000)</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">2. 槓桿資本利得 P × (V<sub>t</sub> − S<sub>0</sub>) / S<sub>0</sub></span>
+              <span class="font-semibold tabular-nums" id="brkClientCapGain">0.0000% (TWD 0)</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">3. 槓桿應計息率 P × (100/S<sub>0</sub> × C<sub>i</sub> × 天數/N<sub>1</sub>)</span>
+              <span class="font-semibold tabular-nums text-emerald-700" id="brkClientAccrued">+0.0000% (TWD 0)</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">4. 避險資金成本扣除 (P−1) × Σ(H<sub>i</sub> × Days<sub>i</sub> / N<sub>2</sub>)</span>
+              <span class="font-semibold tabular-nums text-red-600" id="brkClientFunding">-0.0000% (TWD 0)</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">5. 前期未扣抵配息差額 (ND<sub>i-1</sub> / 剩餘本金)</span>
+              <span class="font-semibold tabular-nums text-red-600" id="brkClientND">-0.0000% (TWD 0)</span>
+            </div>
+            <div class="flex justify-between py-1.5 border-b border-slate-100">
+              <span class="text-slate-600">6. 提前終止手續費</span>
+              <span class="font-semibold tabular-nums text-red-600" id="brkClientEarlyFee">-0.0000% (TWD 0)</span>
+            </div>
+            <div class="flex justify-between pt-2 font-bold text-slate-900">
+              <span>客戶端契約評價結果 Max(..., 0)</span>
+              <span class="tabular-nums text-blue-700" id="brkClientTotal">100.0000% (TWD 2,000,000)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">債券價格敏感度分析 (V<sub>t</sub>: 75 ~ 115 元)</h3>
+              <p class="text-xs text-slate-500">觀察不同債券報價下之客戶端契約價值變化</p>
+            </div>
+            <span id="lblSensKoBadge" class="text-[11px] px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 font-medium">
+              KO：85.00
+            </span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="sensitivityChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: QUARTERLY 3M TAIBOR & ANNUAL COUPON ==================== -->
+    <section id="tab-resets" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+          <div>
+            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="calendar-days" class="w-4 h-4 text-red-600"></i> 每季 3M TAIBOR 利率輸入與每年配息計算
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">每三個月輸入 3M TAIBOR 報價，系統自動依各季天數與鎖定之 H<sub>i</sub> 加總計算每年配息金額 D<sub>i</sub> 與遞延差額 ND<sub>i</sub></p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <label class="text-xs font-medium text-slate-600">選擇交易：</label>
+            <select id="resetsDealSelect" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-slate-50 font-medium text-slate-800"></select>
+          </div>
+        </div>
+
+        <!-- Batch Fill & Rebuild Controls -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200 mb-4">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-semibold text-slate-700">批次填入 3M TAIBOR (%)：</span>
+            <input type="number" id="inpBatchTaibor" value="1.80000" step="0.00001" min="0" max="15" class="w-28 border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-semibold bg-white tabular-nums" />
+            <button id="btnApplyBatchTaibor" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition">
+              套用至全部季度
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnRebuildQuarters" class="px-3 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+              依契約起訖日重新產生全期季度
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary KPIs -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="p-3 rounded-lg bg-blue-50/60 border border-blue-100">
+            <span class="text-[11px] text-blue-700 block">全期季度總數</span>
+            <span class="text-lg font-bold text-blue-900 tabular-nums" id="rstClientCount">0 期</span>
+          </div>
+          <div class="p-3 rounded-lg bg-emerald-50/60 border border-emerald-100">
+            <span class="text-[11px] text-emerald-700 block">全期累計預估配息總額</span>
+            <span class="text-lg font-bold text-emerald-900 tabular-nums" id="rstTotalCouponSum">TWD 0</span>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <span class="text-[11px] text-slate-600 block">全期累計避險資金成本</span>
+            <span class="text-lg font-bold text-slate-800 tabular-nums" id="rstClientCostSum">TWD 0</span>
+          </div>
+          <div class="p-3 rounded-lg bg-amber-50/60 border border-amber-200">
+            <span class="text-[11px] text-amber-700 block">到期期末未扣抵 ND</span>
+            <span class="text-lg font-bold text-amber-900 tabular-nums" id="rstFinalND">TWD 0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Annual Coupon Summary Table -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <div class="mb-3">
+          <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span> 每年配息金額 (D<sub>i</sub>) 與遞延差額 (ND<sub>i</sub>) 計算結果
+          </h3>
+          <p class="text-xs text-slate-500">依據下方各季輸入之 3M TAIBOR，自動彙算每一年度配息日之債券配息收入、避險資金成本與實發利息</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 border-y border-slate-200">
+                <th class="py-2 px-3 font-semibold">年度</th>
+                <th class="py-2 px-3 font-semibold">計息起訖日</th>
+                <th class="py-2 px-3 font-semibold text-right">天數 / N<sub>1</sub></th>
+                <th class="py-2 px-3 font-semibold text-right">債券配息收入</th>
+                <th class="py-2 px-3 font-semibold text-right">該年各季避險成本</th>
+                <th class="py-2 px-3 font-semibold text-right">前期 ND<sub>i-1</sub></th>
+                <th class="py-2 px-3 font-semibold text-right">當期應配息 D<sub>i</sub></th>
+                <th class="py-2 px-3 font-semibold text-right">年化配息率</th>
+                <th class="py-2 px-3 font-semibold text-right">期末 ND<sub>i</sub></th>
+              </tr>
+            </thead>
+            <tbody id="annualCouponBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quarterly 3M TAIBOR Input Table -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> 每三個月 3M TAIBOR 報價輸入明細
+            </h3>
+            <p class="text-xs text-slate-500">修改任一季度之 3M TAIBOR (%)，上方「每年配息計算結果」與「即時 MTM」將立即同步更新</p>
+          </div>
+          <button id="btnAddClientReset" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> 手動新增一季
+          </button>
+        </div>
+        <div class="overflow-x-auto max-h-[480px] overflow-y-auto border border-slate-200 rounded-lg">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="sticky top-0 bg-slate-100 z-10">
+              <tr class="text-slate-600 border-b border-slate-200">
+                <th class="py-2 px-3 font-semibold">所屬配息年</th>
+                <th class="py-2 px-3 font-semibold">期別</th>
+                <th class="py-2 px-3 font-semibold">計息起始日</th>
+                <th class="py-2 px-3 font-semibold">計息終止日</th>
+                <th class="py-2 px-3 font-semibold text-right">天數</th>
+                <th class="py-2 px-3 font-semibold text-right">3M TAIBOR (%)</th>
+                <th class="py-2 px-3 font-semibold text-right">鎖定 H<sub>i</sub> (%)</th>
+                <th class="py-2 px-3 font-semibold text-right">當季避險成本 (TWD)</th>
+                <th class="py-2 px-3 font-semibold text-center">操作</th>
+              </tr>
+            </thead>
+            <tbody id="clientResetsBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MIDDLE OFFICE BLOTTER ==================== -->
+    <section id="tab-blotter" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="briefcase" class="w-4 h-4 text-red-600"></i> 中台交易帳簿 (Middle Office Trade Blotter)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">管理發行之客戶結構型商品部位，支援多檔標的、不同參與率（如 300%、500%）與全條款編輯</p>
+          </div>
+          <button id="btnOpenNewDealModal" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> 新增交易紀錄
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <span class="text-[11px] text-slate-500 block">有效交易筆數 (Active)</span>
+            <span class="text-lg font-bold text-slate-800 tabular-nums" id="blotterCount">1 筆</span>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <span class="text-[11px] text-slate-500 block">客戶契約總名目本金</span>
+            <span class="text-lg font-bold text-blue-700 tabular-nums" id="blotterTotalClientNom">TWD 2,000,000</span>
+          </div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <span class="text-[11px] text-slate-500 block">依目前市場參數總客戶 MTM</span>
+            <span class="text-lg font-bold text-slate-800 tabular-nums" id="blotterTotalClientMtm">TWD 2,000,000</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 border-y border-slate-200">
+                <th class="py-2.5 px-3 font-semibold">交易編號</th>
+                <th class="py-2.5 px-3 font-semibold">客戶 / 連結標的</th>
+                <th class="py-2.5 px-3 font-semibold">生效日 / 到期日</th>
+                <th class="py-2.5 px-3 font-semibold text-right">契約本金 (TWD)</th>
+                <th class="py-2.5 px-3 font-semibold text-right">參與率 P</th>
+                <th class="py-2.5 px-3 font-semibold text-right">即時 MTM (%)</th>
+                <th class="py-2.5 px-3 font-semibold text-right">即時 MTM (TWD)</th>
+                <th class="py-2.5 px-3 font-semibold text-center">狀態</th>
+                <th class="py-2.5 px-3 font-semibold text-center">操作</th>
+              </tr>
+            </thead>
+            <tbody id="blotterTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DAILY MTM ENGINE & HISTORY ==================== -->
+    <section id="tab-daily" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100">
+          <div>
+            <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="play-circle" class="w-4 h-4 text-red-600"></i> 中台每日批次 MTM 試算與存檔 (Daily EOD Run)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">輸入每日收盤債券報價與預設 3M TAIBOR，一鍵為帳簿中所有 Active 交易計算當日客戶 MTM 並留存歷史軌跡</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnExportCsv" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> 匯出每日 MTM CSV
+            </button>
+            <button id="btnClearHistory" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> 清除歷史紀錄
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">評價日期 (EOD Date)</label>
+            <input type="date" id="eodDate" value="2026-12-03" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">當日債券百元報價 (V<sub>t</sub>)</label>
+            <input type="number" id="eodBondPrice" value="100.00" step="0.05" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">預設 3M TAIBOR (%)</label>
+            <input type="number" id="eodTaibor" value="1.80000" step="0.00001" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm tabular-nums" />
+          </div>
+          <div>
+            <button id="btnRunEodBatch" class="w-full py-2 px-4 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition">
+              <i data-lucide="zap" class="w-4 h-4"></i> 執行每日評價並存檔
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <h3 class="text-sm font-bold text-slate-800 mb-3">每日客戶 MTM 歷史走勢圖 (全帳簿彙總)</h3>
+        <div class="relative h-72">
+          <canvas id="historyChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <h3 class="text-sm font-bold text-slate-800 mb-3">每日 MTM 評價紀錄明細</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 border-y border-slate-200">
+                <th class="py-2.5 px-3 font-semibold">評價日期</th>
+                <th class="py-2.5 px-3 font-semibold">交易編號</th>
+                <th class="py-2.5 px-3 font-semibold text-right">債券報價 V<sub>t</sub></th>
+                <th class="py-2.5 px-3 font-semibold text-right">3M TAIBOR</th>
+                <th class="py-2.5 px-3 font-semibold text-right">客戶 MTM (%)</th>
+                <th class="py-2.5 px-3 font-semibold text-right">客戶 MTM (TWD)</th>
+                <th class="py-2.5 px-3 font-semibold text-center">狀態</th>
+              </tr>
+            </thead>
+            <tbody id="dailyHistoryBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Deal Add/Edit Modal (Client-Side Terms Only) -->
+  <div id="dealModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-200 mb-4">
+        <h3 id="dealModalTitle" class="text-lg font-bold text-slate-800">新增 / 編輯商品條款</h3>
+        <button id="btnCloseDealModal" class="text-slate-400 hover:text-slate-600 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="dealForm" class="space-y-5 text-sm">
+        <input type="hidden" id="fldEditIndex" value="-1" />
+
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">1. 商品與連結標的債券資料</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">交易編號 (Deal ID)</label>
+              <input type="text" id="fldDealId" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">商品代碼 (Product Code)</label>
+              <input type="text" id="fldProductCode" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">客戶名稱 / 帳號</label>
+              <input type="text" id="fldClientName" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">連結標的債券名稱</label>
+              <input type="text" id="fldBondName" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">債券 ISIN / 代號</label>
+              <input type="text" id="fldBondIsin" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">票面利率 C<sub>i</sub> (%)</label>
+              <input type="number" id="fldCouponRate" required step="0.01" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">每年付息月-日 (MM-DD)</label>
+              <input type="text" id="fldCouponMonthDay" required pattern="\d{2}-\d{2}" placeholder="06-10" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">交易狀態</label>
+              <select id="fldStatus" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white">
+                <option value="Active">Active (正常存續)</option>
+                <option value="KO Triggered">KO Triggered (觸發失效)</option>
+                <option value="Early Terminated">Early Terminated (提前終止)</option>
+                <option value="Matured">Matured (已到期)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">交易日 (Trade Date)</label>
+              <input type="date" id="fldTradeDate" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">生效日 (Effective Date)</label>
+              <input type="date" id="fldEffectiveDate" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">到期日 (Maturity Date)</label>
+              <input type="date" id="fldMaturityDate" required class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white" />
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-blue-50/50 p-4 rounded-xl border border-blue-200">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-blue-700 mb-3">2. 客戶端結構型商品條件</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">契約名目本金 (TWD)</label>
+              <input type="number" id="fldClientNominal" required step="100000" min="100000" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">參與率 P (%)</label>
+              <input type="number" id="fldParticipation" required step="10" min="50" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">期初債券淨價 S<sub>0</sub> (%)</label>
+              <input type="number" id="fldInitCleanPrice" required step="0.01" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">避險加碼 Spread (%)</label>
+              <input type="number" id="fldClientSpread" required step="0.05" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">避險成本下限 Floor (%)</label>
+              <input type="number" id="fldClientHiFloor" required step="0.05" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">下限觸發價 KO Barrier (%)</label>
+              <input type="number" id="fldKoBarrier" required step="0.5" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">提前終止手續費 (%)</label>
+              <input type="number" id="fldEarlyTermFeePct" required step="0.05" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">閉鎖期天數 (日曆日)</label>
+              <input type="number" id="fldLockupDays" required step="1" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">申購手續費率 (%)</label>
+              <input type="number" id="fldUpfrontFeePct" required step="0.1" min="0" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 bg-white tabular-nums" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+          <button type="button" id="btnCancelDealModal" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">取消</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold shadow-sm">儲存交易</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-sm w-full p-5 space-y-4">
+      <h3 class="text-base font-bold text-slate-800" id="confirmTitle">確認操作</h3>
+      <p class="text-sm text-slate-600" id="confirmMessage"></p>
+      <div class="flex justify-end gap-2">
+        <button id="btnConfirmCancel" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium">取消</button>
+        <button id="btnConfirmOk" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-semibold">確認</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+
+  <script>
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY_DEALS = 'demo_client_bond_deals_v2';
+    const STORAGE_KEY_HISTORY = 'demo_client_bond_mtm_history_v2';
+
+    const DEFAULT_DEALS = [
+      {
+        id: 'DEAL-001',
+        productCode: 'DEMO-BLN-01',
+        clientName: '專業投資人 (範例單)',
+        bondName: '範例企業 10 年期次順位普通公司債',
+        bondIsin: 'TW000DEMO001',
+        couponMonthDay: '06-10',
+        tradeDate: '2026-12-01',
+        effectiveDate: '2026-12-03',
+        maturityDate: '2036-06-10',
+        clientNominal: 2000000,
+        participation: 500,
+        couponRate: 3.75,
+        initCleanPrice: 100.00,
+        clientSpread: 1.00,
+        clientHiFloor: 0.10,
+        earlyTermFeePct: 0.50,
+        lockupDays: 365,
+        upfrontFeePct: 5.0,
+        koBarrier: 85.00,
+        status: 'Active',
+        clientResets: []
+      }
+    ];
+
+    const DEFAULT_HISTORY = [
+      {
+        date: '2026-12-03',
+        dealId: 'DEAL-001',
+        bondPrice: 100.00,
+        taibor: 1.80,
+        clientPct: 100.0000,
+        clientMtm: 2000000,
+        status: 'Active'
+      }
+    ];
+
+    let deals = [];
+    let mtmHistory = [];
+    let selectedDealId = 'DEAL-001';
+    let sensitivityChart = null;
+    let historyChart = null;
+    let confirmCallback = null;
+
+    // ==================== DATE & MATH HELPERS ====================
+    function parseDate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(Date.UTC(y, m - 1, d));
+    }
+
+    function diffDays(d1Str, d2Str) {
+      const ms = parseDate(d2Str) - parseDate(d1Str);
+      return Math.max(0, Math.round(ms / 86400000));
+    }
+
+    function addDays(dateStr, days) {
+      const d = parseDate(dateStr);
+      d.setUTCDate(d.getUTCDate() + days);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function getLastCouponDate(valDateStr, couponMonthDay = '06-10') {
+      const [mm, dd] = couponMonthDay.split('-').map(Number);
+      const val = parseDate(valDateStr);
+      const y = val.getUTCFullYear();
+      const cpnThisYear = new Date(Date.UTC(y, (mm || 6) - 1, dd || 10));
+      const mmStr = String(mm || 6).padStart(2, '0');
+      const ddStr = String(dd || 10).padStart(2, '0');
+      if (val >= cpnThisYear) {
+        return `${y}-${mmStr}-${ddStr}`;
+      } else {
+        return `${y - 1}-${mmStr}-${ddStr}`;
+      }
+    }
+
+    function buildFullQuarterlySchedule(deal, defaultTaibor = 1.80) {
+      // Build quarterly reset dates aligned to couponMonthDay (e.g., 06-10 -> 03-10, 06-10, 09-10, 12-10)
+      const [cpnM, cpnD] = (deal.couponMonthDay || '06-10').split('-').map(Number);
+      const dayPad = String(cpnD || 10).padStart(2, '0');
+      const qMonths = [cpnM, ((cpnM + 2) % 12) + 1, ((cpnM + 5) % 12) + 1, ((cpnM + 8) % 12) + 1]
+        .sort((a, b) => a - b);
+
+      const startY = parseDate(deal.effectiveDate).getUTCFullYear();
+      const endY = parseDate(deal.maturityDate).getUTCFullYear();
+      const boundaries = [];
+      for (let y = startY; y <= endY; y++) {
+        qMonths.forEach(m => {
+          const dt = `${y}-${String(m).padStart(2, '0')}-${dayPad}`;
+          if (dt > deal.effectiveDate && dt < deal.maturityDate) {
+            boundaries.push(dt);
+          }
+        });
+      }
+      boundaries.push(deal.maturityDate);
+
+      const resets = [];
+      let curStart = deal.effectiveDate;
+      let qIdx = 1;
+      boundaries.forEach(endDt => {
+        if (endDt > curStart) {
+          // Determine which annual coupon year this quarter belongs to
+          const endD = parseDate(endDt);
+          const ey = endD.getUTCFullYear();
+          const cpnThisY = `${ey}-${String(cpnM).padStart(2, '0')}-${dayPad}`;
+          const cpnYear = endDt <= cpnThisY ? ey : ey + 1;
+          resets.push({
+            label: `Q${qIdx}`,
+            couponYear: `${cpnYear} \u5e74\u5ea6`,
+            startDate: curStart,
+            endDate: endDt,
+            taiborPct: defaultTaibor
+          });
+          curStart = endDt;
+          qIdx++;
+        }
+      });
+      return resets;
+    }
+
+    function ensureDealSchedules(d) {
+      if (!d.productCode) d.productCode = d.id.split('-')[0] || 'STRUCT';
+      if (!d.bondName) d.bondName = '\u9023\u7d50\u50b5\u5238\u6a19\u7684';
+      if (!d.bondIsin) d.bondIsin = 'TW000DEMO001';
+      if (!d.couponMonthDay) d.couponMonthDay = '06-10';
+      if (d.clientHiFloor == null) d.clientHiFloor = 0.10;
+      if (d.earlyTermFeePct == null) d.earlyTermFeePct = 0.50;
+      if (d.lockupDays == null) d.lockupDays = 365;
+      if (!Array.isArray(d.clientResets) || !d.clientResets.length) {
+        d.clientResets = buildFullQuarterlySchedule(d, 1.80);
+      }
+    }
+
+    function loadState() {
+      try {
+        const d = localStorage.getItem(STORAGE_KEY_DEALS);
+        deals = d ? JSON.parse(d) : JSON.parse(JSON.stringify(DEFAULT_DEALS));
+      } catch (e) {
+        deals = JSON.parse(JSON.stringify(DEFAULT_DEALS));
+      }
+      try {
+        const h = localStorage.getItem(STORAGE_KEY_HISTORY);
+        mtmHistory = h ? JSON.parse(h) : JSON.parse(JSON.stringify(DEFAULT_HISTORY));
+      } catch (e) {
+        mtmHistory = JSON.parse(JSON.stringify(DEFAULT_HISTORY));
+      }
+      if (!deals.length) deals = JSON.parse(JSON.stringify(DEFAULT_DEALS));
+      deals.forEach(d => ensureDealSchedules(d));
+      if (!deals.find(x => x.id === selectedDealId)) selectedDealId = deals[0].id;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_DEALS, JSON.stringify(deals));
+        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(mtmHistory));
+      } catch (e) {}
+    }
+
+    function fmtTWD(num) {
+      return 'TWD ' + Math.round(num).toLocaleString('en-US');
+    }
+
+    function fmtSignedTWD(num) {
+      const n = Math.round(num);
+      return 'TWD ' + (n >= 0 ? '+' : '') + n.toLocaleString('en-US');
+    }
+
+    function fmtPct(num, dec = 2) {
+      return num.toFixed(dec) + '%';
+    }
+
+    // ==================== ANNUAL COUPON & NDi ENGINE ====================
+    function computeAnnualCoupons(deal) {
+      ensureDealSchedules(deal);
+      const md = deal.couponMonthDay || '06-10';
+      const [cpnM, cpnD] = md.split('-').map(Number);
+      const mmPad = String(cpnM || 6).padStart(2, '0');
+      const ddPad = String(cpnD || 10).padStart(2, '0');
+
+      const startY = parseDate(deal.effectiveDate).getUTCFullYear();
+      const endY = parseDate(deal.maturityDate).getUTCFullYear();
+      const couponDates = [];
+      for (let y = startY; y <= endY; y++) {
+        const cdt = `${y}-${mmPad}-${ddPad}`;
+        if (cdt > deal.effectiveDate && cdt <= deal.maturityDate) {
+          couponDates.push(cdt);
+        }
+      }
+      if (!couponDates.length || couponDates[couponDates.length - 1] < deal.maturityDate) {
+        couponDates.push(deal.maturityDate);
+      }
+
+      const P = deal.participation / 100;
+      const levMult = P - 1;
+      const levNotional = deal.clientNominal * P;
+      const C = deal.couponRate / 100;
+      const floorRate = (deal.clientHiFloor ?? 0.10) / 100;
+      const resets = deal.clientResets || [];
+
+      const schedule = [];
+      let prevStart = deal.effectiveDate;
+      let prevND = 0;
+
+      couponDates.forEach((cpnDt, idx) => {
+        const prevYearDt = `${parseDate(cpnDt).getUTCFullYear() - 1}-${mmPad}-${ddPad}`;
+        const n1 = Math.max(365, diffDays(prevYearDt, cpnDt));
+        const days = diffDays(prevStart, cpnDt);
+        const bondCoupon = Math.round(levNotional * C * (days / n1));
+
+        // Sum quarterly hedge costs overlapping [prevStart, cpnDt]
+        let sumHiRatio = 0;
+        let covered = 0;
+        resets.forEach(r => {
+          const oStart = r.startDate > prevStart ? r.startDate : prevStart;
+          const oEnd = r.endDate < cpnDt ? r.endDate : cpnDt;
+          if (oEnd > oStart) {
+            const dCnt = diffDays(oStart, oEnd);
+            const rHi = Math.max(((Number(r.taiborPct) || 0) + deal.clientSpread) / 100, floorRate);
+            sumHiRatio += rHi * (dCnt / n1);
+            covered += dCnt;
+          }
+        });
+        if (days > covered) {
+          const fallbackHi = Math.max((1.80 + deal.clientSpread) / 100, floorRate);
+          sumHiRatio += fallbackHi * ((days - covered) / n1);
+        }
+
+        const hedgeCost = Math.round(deal.clientNominal * levMult * sumHiRatio);
+        const rawDi = bondCoupon - hedgeCost - prevND;
+        let paidDi = 0;
+        let currND = 0;
+        if (rawDi > 0) {
+          paidDi = Math.round(rawDi);
+          currND = 0;
+        } else {
+          paidDi = 0;
+          currND = Math.abs(Math.round(rawDi));
+        }
+
+        schedule.push({
+          yearIndex: idx + 1,
+          startDate: prevStart,
+          payDate: cpnDt,
+          days,
+          n1,
+          bondCoupon,
+          hedgeCost,
+          prevND,
+          paidDi,
+          annualYieldPct: deal.clientNominal > 0 ? (paidDi / deal.clientNominal) * 100 : 0,
+          endND: currND
+        });
+
+        prevND = currND;
+        prevStart = cpnDt;
+      });
+
+      return schedule;
+    }
+
+    // ==================== CLIENT MTM ENGINE ====================
+    function evaluateClientDeal(deal, valDateStr, bondCleanPrice, fallbackTaiborPct, priorND = 0, includeEarlyFee = false) {
+      ensureDealSchedules(deal);
+      const P = deal.participation / 100;
+      const levFactor = P - 1;
+      const S0 = deal.initCleanPrice;
+      const Vt = bondCleanPrice;
+      const C = deal.couponRate / 100;
+      const md = deal.couponMonthDay || '06-10';
+
+      const lastCoupon = getLastCouponDate(valDateStr, md);
+      const nextCouponYear = parseDate(lastCoupon).getUTCFullYear() + 1;
+      const nextCoupon = `${nextCouponYear}-${md}`;
+      const N1 = Math.max(365, diffDays(lastCoupon, nextCoupon));
+
+      const accStart = deal.effectiveDate > lastCoupon ? deal.effectiveDate : lastCoupon;
+      const clientAccruedDays = valDateStr >= accStart ? diffDays(accStart, valDateStr) : 0;
+
+      const floorRate = (deal.clientHiFloor ?? 0.10) / 100;
+      const fallbackHi = Math.max((fallbackTaiborPct + deal.clientSpread) / 100, floorRate);
+      const N2 = N1;
+
+      let sumClientHiDaysRatio = 0;
+      let coveredDays = 0;
+      const resets = deal.clientResets || [];
+      if (valDateStr > accStart) {
+        resets.forEach(r => {
+          const overlapStart = r.startDate > accStart ? r.startDate : accStart;
+          const overlapEnd = r.endDate < valDateStr ? r.endDate : valDateStr;
+          if (overlapEnd > overlapStart) {
+            const dCnt = diffDays(overlapStart, overlapEnd);
+            const rHi = Math.max(((Number(r.taiborPct) ?? fallbackTaiborPct) + deal.clientSpread) / 100, floorRate);
+            sumClientHiDaysRatio += rHi * (dCnt / N2);
+            coveredDays += dCnt;
+          }
+        });
+        const remainingDays = Math.max(0, clientAccruedDays - coveredDays);
+        if (remainingDays > 0) {
+          sumClientHiDaysRatio += fallbackHi * (remainingDays / N2);
+        }
+      }
+
+      const baseRatio = 1.0;
+      const capGainRatio = P * ((Vt - S0) / S0);
+      const accruedRatio = P * ((100 / S0) * C * (clientAccruedDays / N1));
+      const fundingRatio = levFactor * sumClientHiDaysRatio;
+      const ndRatio = deal.clientNominal > 0 ? (priorND / deal.clientNominal) : 0;
+      const earlyFeeRatio = includeEarlyFee ? ((deal.earlyTermFeePct ?? 0.50) / 100) : 0.0;
+
+      const rawClientPriceRatio = baseRatio + capGainRatio + accruedRatio - fundingRatio - ndRatio - earlyFeeRatio;
+      const clientPriceRatio = Math.max(rawClientPriceRatio, 0);
+      const clientMtm = deal.clientNominal * clientPriceRatio;
+
+      const koTriggered = deal.koBarrier > 0 && Vt < deal.koBarrier;
+      const koBufferPt = Vt - deal.koBarrier;
+      const koBufferPct = deal.koBarrier > 0 ? ((Vt - deal.koBarrier) / deal.koBarrier) * 100 : 0;
+      const lockupEnd = addDays(deal.effectiveDate, deal.lockupDays ?? 365);
+      const inLockup = valDateStr <= lockupEnd;
+
+      // Active coupon year forecast
+      const annualSchedule = computeAnnualCoupons(deal);
+      const currentPeriod = annualSchedule.find(a => valDateStr < a.payDate) || annualSchedule[annualSchedule.length - 1];
+
+      return {
+        clientHiPct: fallbackHi * 100,
+        baseRatio, capGainRatio, accruedRatio, fundingRatio, ndRatio, earlyFeeRatio,
+        clientPriceRatio,
+        clientMtm,
+        koTriggered,
+        koBufferPt,
+        koBufferPct,
+        inLockup,
+        lockupEnd,
+        currentPeriod
+      };
+    }
+
+    // ==================== UI & RENDERING ====================
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const div = document.createElement('div');
+      const colors = type === 'error' ? 'bg-red-600 text-white' : 'bg-slate-900 text-white';
+      div.className = `${colors} px-4 py-2.5 rounded-lg shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition-opacity duration-300`;
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.classList.add('opacity-0');
+        setTimeout(() => div.remove(), 300);
+      }, 2800);
+    }
+
+    function openConfirm(title, message, cb) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = cb;
+      document.getElementById('confirmModal').classList.remove('hidden');
+      document.getElementById('confirmModal').classList.add('flex');
+    }
+
+    function closeConfirm() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      document.getElementById('confirmModal').classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    function populateDealSelect() {
+      ['pricerDealSelect', 'resetsDealSelect'].forEach(selId => {
+        const sel = document.getElementById(selId);
+        if (!sel) return;
+        sel.innerHTML = '';
+        deals.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d.id;
+          opt.textContent = `${d.id}\uff5c${d.clientName} (${fmtTWD(d.clientNominal)}, ${d.participation}%)`;
+          if (d.id === selectedDealId) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      });
+    }
+
+    function updatePricerUI() {
+      const deal = deals.find(d => d.id === selectedDealId) || deals[0];
+      const valDate = document.getElementById('inpValDate').value || deal.effectiveDate;
+      const vt = parseFloat(document.getElementById('inpBondPrice').value) || 0;
+      const taibor = parseFloat(document.getElementById('inpTaibor').value) || 0;
+      const priorND = parseFloat(document.getElementById('inpPriorND').value) || 0;
+      const incFee = document.getElementById('chkIncludeBreakCost').checked;
+
+      const res = evaluateClientDeal(deal, valDate, vt, taibor, priorND, incFee);
+
+      document.getElementById('hdrSubtitle').textContent = `\u9023\u7d50\u6a19\u7684\uff1a${deal.bondName} (${deal.bondIsin}, ${deal.couponRate.toFixed(2)}%)`;
+      document.getElementById('lblKoBufferTitle').textContent = `\u8ddd ${deal.koBarrier.toFixed(2)} \u5143\u89f8\u767c\u7de9\u885d`;
+      document.getElementById('lblBreakCostChk').textContent = `\u8a08\u5165\u63d0\u524d\u7d42\u6b62\u624b\u7e8c\u8cbb (${(deal.earlyTermFeePct ?? 0.50).toFixed(2)}%)`;
+      document.getElementById('lblSensKoBadge').textContent = deal.koBarrier > 0 ? `KO\uff1a${deal.koBarrier.toFixed(2)}` : '\u7121 KO';
+      document.getElementById('lblClientHi').textContent = fmtPct(res.clientHiPct, 5);
+
+      const koBadge = document.getElementById('badgeKOStatus');
+      if (deal.koBarrier <= 0) {
+        koBadge.textContent = '\u7121 KO \u689d\u6b3e';
+        koBadge.className = 'text-[11px] px-2 py-0.5 rounded-full font-semibold bg-slate-100 text-slate-600';
+      } else if (res.koTriggered) {
+        koBadge.textContent = `\u5df2\u89f8\u767c KO (<${deal.koBarrier})`;
+        koBadge.className = 'text-[11px] px-2 py-0.5 rounded-full font-semibold bg-red-100 text-red-700';
+      } else if (vt < deal.koBarrier + 3) {
+        koBadge.textContent = '\u63a5\u8fd1\u89f8\u767c\u8b66\u6212';
+        koBadge.className = 'text-[11px] px-2 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-700';
+      } else {
+        koBadge.textContent = '\u6b63\u5e38\u5b58\u7e8c';
+        koBadge.className = 'text-[11px] px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-700';
+      }
+
+      document.getElementById('kpiClientMtm').textContent = fmtTWD(res.clientMtm);
+      document.getElementById('kpiClientPct').textContent = fmtPct(res.clientPriceRatio * 100, 2);
+      document.getElementById('kpiClientNominal').textContent = `${deal.clientNominal.toLocaleString()} / ${deal.participation}%`;
+      document.getElementById('kpiKoBuffer').textContent = deal.koBarrier > 0
+        ? `${res.koBufferPt >= 0 ? '+' : ''}${res.koBufferPt.toFixed(2)} pt (${res.koBufferPct >= 0 ? '+' : ''}${res.koBufferPct.toFixed(2)}%)`
+        : '\u7121\u89f8\u767c\u9650\u5236';
+
+      if (res.currentPeriod) {
+        document.getElementById('kpiAnnualCoupon').textContent = fmtTWD(res.currentPeriod.paidDi);
+        document.getElementById('kpiAnnualCouponRate').textContent = fmtPct(res.currentPeriod.annualYieldPct, 2);
+        document.getElementById('kpiNextCouponInfo').textContent = `${res.currentPeriod.payDate} / ${fmtTWD(res.currentPeriod.hedgeCost)}`;
+      }
+      document.getElementById('kpiLockupStatus').textContent = res.inLockup ? `\u9589\u9396\u671f\u5167 (\u81f3 ${res.lockupEnd})` : '\u5df2\u904e\u9589\u9396\u671f (\u53ef\u63d0\u524d\u7d42\u6b62)';
+
+      const nom = deal.clientNominal;
+      document.getElementById('brkClientBase').textContent = `${fmtPct(res.baseRatio * 100, 4)} (${fmtTWD(nom * res.baseRatio)})`;
+      document.getElementById('brkClientCapGain').textContent = `${res.capGainRatio >= 0 ? '+' : ''}${fmtPct(res.capGainRatio * 100, 4)} (${fmtSignedTWD(nom * res.capGainRatio)})`;
+      document.getElementById('brkClientAccrued').textContent = `+${fmtPct(res.accruedRatio * 100, 4)} (+${fmtTWD(nom * res.accruedRatio)})`;
+      document.getElementById('brkClientFunding').textContent = `-${fmtPct(res.fundingRatio * 100, 4)} (-${fmtTWD(nom * res.fundingRatio)})`;
+      document.getElementById('brkClientND').textContent = `-${fmtPct(res.ndRatio * 100, 4)} (-${fmtTWD(nom * res.ndRatio)})`;
+      document.getElementById('brkClientEarlyFee').textContent = `-${fmtPct(res.earlyFeeRatio * 100, 4)} (-${fmtTWD(nom * res.earlyFeeRatio)})`;
+      document.getElementById('brkClientTotal').textContent = `${fmtPct(res.clientPriceRatio * 100, 4)} (${fmtTWD(res.clientMtm)})`;
+
+      renderSensitivityChart(deal, valDate, taibor, priorND, incFee);
+    }
+
+    function renderSensitivityChart(deal, valDate, taibor, priorND, incFee) {
+      const prices = [];
+      const clientVals = [];
+      for (let p = 75; p <= 115; p += 2.5) {
+        prices.push(p.toFixed(1));
+        const r = evaluateClientDeal(deal, valDate, p, taibor, priorND, incFee);
+        clientVals.push(Math.round(r.clientMtm));
+      }
+
+      const ctx = document.getElementById('sensitivityChart').getContext('2d');
+      if (sensitivityChart) sensitivityChart.destroy();
+      sensitivityChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: prices,
+          datasets: [
+            {
+              label: '\u5ba2\u6236\u7aef MTM (TWD)',
+              data: clientVals,
+              borderColor: '#2563eb',
+              backgroundColor: 'rgba(37, 99, 235, 0.10)',
+              fill: true,
+              borderWidth: 2.5,
+              tension: 0.2,
+              pointRadius: 2.5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 12 } } },
+            tooltip: {
+              callbacks: {
+                title: (items) => `\u50b5\u5238\u767e\u5143\u5831\u50f9 Vt = ${items[0].label}`,
+                label: (ctx) => `${ctx.dataset.label}: TWD ${Number(ctx.raw).toLocaleString()}`
+              }
+            }
+          },
+          scales: {
+            x: { title: { display: true, text: '\u9023\u7d50\u6a19\u7684\u767e\u5143\u9664\u606f\u50f9\u683c (Vt)' } },
+            y: {
+              ticks: { callback: (v) => (v / 1000000).toFixed(1) + 'M' },
+              title: { display: true, text: '\u5951\u7d04\u50f9\u503c (TWD)' }
+            }
+          }
+        }
+      });
+    }
+
+    // ==================== QUARTERLY 3M TAIBOR & ANNUAL COUPON TAB ====================
+    function renderResetsAndCouponsTab() {
+      const deal = deals.find(d => d.id === selectedDealId) || deals[0];
+      ensureDealSchedules(deal);
+
+      // 1. Annual Coupon Table
+      const annualSchedule = computeAnnualCoupons(deal);
+      const annualBody = document.getElementById('annualCouponBody');
+      annualBody.innerHTML = '';
+
+      let totalCoupons = 0;
+      let totalHedgeCost = 0;
+      let finalND = 0;
+
+      annualSchedule.forEach(a => {
+        totalCoupons += a.paidDi;
+        totalHedgeCost += a.hedgeCost;
+        finalND = a.endND;
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="py-2 px-3 font-semibold text-slate-800">\u7b2c ${a.yearIndex} \u5e74</td>
+          <td class="py-2 px-3 tabular-nums text-xs">${a.startDate} ~ ${a.payDate}</td>
+          <td class="py-2 px-3 text-right tabular-nums">${a.days} / ${a.n1}</td>
+          <td class="py-2 px-3 text-right tabular-nums text-emerald-700">+${a.bondCoupon.toLocaleString()}</td>
+          <td class="py-2 px-3 text-right tabular-nums text-red-600">-${a.hedgeCost.toLocaleString()}</td>
+          <td class="py-2 px-3 text-right tabular-nums text-slate-500">${a.prevND.toLocaleString()}</td>
+          <td class="py-2 px-3 text-right tabular-nums font-bold ${a.paidDi > 0 ? 'text-blue-700' : 'text-slate-400'}">${a.paidDi.toLocaleString()}</td>
+          <td class="py-2 px-3 text-right tabular-nums font-semibold">${a.annualYieldPct.toFixed(2)}%</td>
+          <td class="py-2 px-3 text-right tabular-nums font-semibold ${a.endND > 0 ? 'text-amber-600' : 'text-slate-400'}">${a.endND.toLocaleString()}</td>
+        `;
+        annualBody.appendChild(tr);
+      });
+
+      // 2. Quarterly 3M TAIBOR Table
+      const clientBody = document.getElementById('clientResetsBody');
+      clientBody.innerHTML = '';
+      const levMult = (deal.participation / 100) - 1;
+      const floorPct = deal.clientHiFloor ?? 0.10;
+
+      deal.clientResets.forEach((r, idx) => {
+        const days = diffDays(r.startDate, r.endDate);
+        const hiPct = Math.max((Number(r.taiborPct) || 0) + deal.clientSpread, floorPct);
+        const cost = Math.round(deal.clientNominal * levMult * (hiPct / 100) * (days / 365));
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="py-1.5 px-3 text-xs text-slate-500">${r.couponYear || '-'}</td>
+          <td class="py-1.5 px-3 font-semibold text-slate-800">${r.label}</td>
+          <td class="py-1.5 px-3 tabular-nums">${r.startDate}</td>
+          <td class="py-1.5 px-3 tabular-nums">${r.endDate}</td>
+          <td class="py-1.5 px-3 text-right tabular-nums">${days}</td>
+          <td class="py-1.5 px-3 text-right">
+            <input type="number" step="0.00001" value="${Number(r.taiborPct).toFixed(5)}" data-idx="${idx}" class="inp-client-reset-taibor w-28 text-right border border-blue-300 bg-blue-50/40 rounded px-2 py-1 text-xs font-semibold tabular-nums focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+          </td>
+          <td class="py-1.5 px-3 text-right tabular-nums font-semibold text-blue-700">${hiPct.toFixed(5)}%</td>
+          <td class="py-1.5 px-3 text-right tabular-nums font-semibold text-slate-800">${cost.toLocaleString()}</td>
+          <td class="py-1.5 px-3 text-center">
+            <button class="btn-del-client-reset p-1 rounded hover:bg-red-100 text-red-600" data-idx="${idx}" title="\u522a\u9664">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </td>
+        `;
+        clientBody.appendChild(tr);
+      });
+
+      document.getElementById('rstClientCount').textContent = `${deal.clientResets.length} \u671f`;
+      document.getElementById('rstTotalCouponSum').textContent = fmtTWD(totalCoupons);
+      document.getElementById('rstClientCostSum').textContent = fmtTWD(totalHedgeCost);
+      document.getElementById('rstFinalND').textContent = fmtTWD(finalND);
+
+      document.querySelectorAll('.inp-client-reset-taibor').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const i = parseInt(e.target.dataset.idx, 10);
+          deal.clientResets[i].taiborPct = parseFloat(e.target.value) || 0;
+          saveState();
+          renderResetsAndCouponsTab();
+          updatePricerUI();
+          showToast(`\u5df2\u66f4\u65b0 ${deal.clientResets[i].label} 3M TAIBOR\uff0c\u6bcf\u5e74\u914d\u606f\u5df2\u91cd\u7b97`);
+        });
+      });
+
+      document.querySelectorAll('.btn-del-client-reset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = parseInt(btn.dataset.idx, 10);
+          deal.clientResets.splice(i, 1);
+          saveState();
+          renderResetsAndCouponsTab();
+          updatePricerUI();
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== BLOTTER ====================
+    function renderBlotter() {
+      const valDate = document.getElementById('inpValDate').value;
+      const vt = parseFloat(document.getElementById('inpBondPrice').value) || 100;
+      const taibor = parseFloat(document.getElementById('inpTaibor').value) || 1.80;
+
+      let activeCount = 0;
+      let totalClientNom = 0;
+      let totalClientMtm = 0;
+
+      const tbody = document.getElementById('blotterTableBody');
+      tbody.innerHTML = '';
+
+      deals.forEach((d, idx) => {
+        const res = evaluateClientDeal(d, valDate, vt, taibor, 0, false);
+        if (d.status === 'Active') {
+          activeCount++;
+          totalClientNom += d.clientNominal;
+          totalClientMtm += res.clientMtm;
+        }
+
+        const statusBadge = d.status === 'Active'
+          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">Active</span>'
+          : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-700">${d.status}</span>`;
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50 transition';
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-semibold text-slate-800">${d.id}</td>
+          <td class="py-2.5 px-3">
+            <div class="font-medium text-slate-800">${d.clientName}</div>
+            <div class="text-[11px] text-slate-400">${d.bondName} (${d.couponRate.toFixed(2)}%)</div>
+          </td>
+          <td class="py-2.5 px-3 tabular-nums text-xs">
+            <div>\u751f\u6548\uff1a${d.effectiveDate}</div>
+            <div class="text-slate-400">\u5230\u671f\uff1a${d.maturityDate}</div>
+          </td>
+          <td class="py-2.5 px-3 text-right tabular-nums font-medium">${d.clientNominal.toLocaleString()}</td>
+          <td class="py-2.5 px-3 text-right tabular-nums">${d.participation}%</td>
+          <td class="py-2.5 px-3 text-right tabular-nums">${(res.clientPriceRatio * 100).toFixed(2)}%</td>
+          <td class="py-2.5 px-3 text-right tabular-nums text-blue-700 font-semibold">${Math.round(res.clientMtm).toLocaleString()}</td>
+          <td class="py-2.5 px-3 text-center">${statusBadge}</td>
+          <td class="py-2.5 px-3 text-center">
+            <div class="flex items-center justify-center gap-1.5">
+              <button class="btn-edit-deal p-1 rounded hover:bg-slate-200 text-slate-600" data-idx="${idx}" title="\u7de8\u8f2f">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+              </button>
+              <button class="btn-del-deal p-1 rounded hover:bg-red-100 text-red-600" data-idx="${idx}" title="\u522a\u9664">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('blotterCount').textContent = `${activeCount} \u7b46`;
+      document.getElementById('blotterTotalClientNom').textContent = fmtTWD(totalClientNom);
+      document.getElementById('blotterTotalClientMtm').textContent = fmtTWD(totalClientMtm);
+
+      document.querySelectorAll('.btn-edit-deal').forEach(btn => {
+        btn.addEventListener('click', () => openDealModal(parseInt(btn.dataset.idx, 10)));
+      });
+      document.querySelectorAll('.btn-del-deal').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = parseInt(btn.dataset.idx, 10);
+          openConfirm('\u522a\u9664\u4ea4\u6613\u7d00\u9304', `\u78ba\u5b9a\u8981\u522a\u9664\u4ea4\u6613\u300c${deals[i].id}\u300d\u55ce\uff1f`, () => {
+            deals.splice(i, 1);
+            if (!deals.length) deals = JSON.parse(JSON.stringify(DEFAULT_DEALS));
+            deals.forEach(d => ensureDealSchedules(d));
+            selectedDealId = deals[0].id;
+            saveState();
+            populateDealSelect();
+            renderBlotter();
+            renderResetsAndCouponsTab();
+            updatePricerUI();
+            showToast('\u5df2\u522a\u9664\u4ea4\u6613\u7d00\u9304');
+          });
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== DAILY MTM HISTORY ====================
+    function runDailyBatch(dateStr, vt, taibor, onlySelected = false) {
+      const targets = onlySelected ? deals.filter(d => d.id === selectedDealId) : deals.filter(d => d.status === 'Active');
+      if (!targets.length) {
+        showToast('\u6c92\u6709\u7b26\u5408\u689d\u4ef6\u7684 Active \u4ea4\u6613\u53ef\u8a66\u7b97', 'error');
+        return;
+      }
+
+      targets.forEach(d => {
+        const res = evaluateClientDeal(d, dateStr, vt, taibor, 0, false);
+        const rec = {
+          date: dateStr,
+          dealId: d.id,
+          bondPrice: vt,
+          taibor: taibor,
+          clientPct: Number((res.clientPriceRatio * 100).toFixed(4)),
+          clientMtm: Math.round(res.clientMtm),
+          status: res.koTriggered ? 'KO Triggered!' : d.status
+        };
+        const existingIdx = mtmHistory.findIndex(h => h.date === dateStr && h.dealId === d.id);
+        if (existingIdx >= 0) {
+          mtmHistory[existingIdx] = rec;
+        } else {
+          mtmHistory.push(rec);
+        }
+      });
+
+      mtmHistory.sort((a, b) => a.date.localeCompare(b.date) || a.dealId.localeCompare(b.dealId));
+      saveState();
+      renderDailyHistory();
+      showToast(`\u5df2\u6210\u529f\u8a08\u7b97\u4e26\u5beb\u5165 ${dateStr} \u5171 ${targets.length} \u7b46\u6bcf\u65e5 MTM`);
+    }
+
+    function renderDailyHistory() {
+      const tbody = document.getElementById('dailyHistoryBody');
+      tbody.innerHTML = '';
+
+      const sortedDesc = [...mtmHistory].sort((a, b) => b.date.localeCompare(a.date));
+      sortedDesc.forEach(h => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        const isKo = h.status.includes('KO');
+        tr.innerHTML = `
+          <td class="py-2 px-3 tabular-nums font-medium">${h.date}</td>
+          <td class="py-2 px-3 font-semibold text-slate-800">${h.dealId}</td>
+          <td class="py-2 px-3 text-right tabular-nums">${h.bondPrice.toFixed(2)}</td>
+          <td class="py-2 px-3 text-right tabular-nums">${h.taibor.toFixed(5)}%</td>
+          <td class="py-2 px-3 text-right tabular-nums">${h.clientPct.toFixed(2)}%</td>
+          <td class="py-2 px-3 text-right tabular-nums text-blue-700 font-semibold">${h.clientMtm.toLocaleString()}</td>
+          <td class="py-2 px-3 text-center">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${isKo ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}">${h.status}</span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const byDate = {};
+      mtmHistory.forEach(h => {
+        if (!byDate[h.date]) byDate[h.date] = 0;
+        byDate[h.date] += h.clientMtm;
+      });
+      const dates = Object.keys(byDate).sort();
+      const ctx = document.getElementById('historyChart').getContext('2d');
+      if (historyChart) historyChart.destroy();
+      historyChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: dates,
+          datasets: [
+            { label: '\u5ba2\u6236\u7aef\u7e3d MTM (TWD)', data: dates.map(d => byDate[d]), borderColor: '#2563eb', borderWidth: 2.5, tension: 0.2 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top' } },
+          scales: {
+            y: { ticks: { callback: v => v.toLocaleString() } }
+          }
+        }
+      });
+    }
+
+    // ==================== DEAL MODAL ====================
+    function openDealModal(idx = -1) {
+      document.getElementById('fldEditIndex').value = idx;
+      if (idx >= 0) {
+        const d = deals[idx];
+        ensureDealSchedules(d);
+        document.getElementById('dealModalTitle').textContent = `\u7de8\u8f2f\u5546\u54c1\u689d\u6b3e\uff1a${d.id}`;
+        document.getElementById('fldDealId').value = d.id;
+        document.getElementById('fldProductCode').value = d.productCode;
+        document.getElementById('fldClientName').value = d.clientName;
+        document.getElementById('fldBondName').value = d.bondName;
+        document.getElementById('fldBondIsin').value = d.bondIsin;
+        document.getElementById('fldCouponRate').value = d.couponRate;
+        document.getElementById('fldCouponMonthDay').value = d.couponMonthDay;
+        document.getElementById('fldTradeDate').value = d.tradeDate;
+        document.getElementById('fldEffectiveDate').value = d.effectiveDate;
+        document.getElementById('fldMaturityDate').value = d.maturityDate;
+        document.getElementById('fldStatus').value = d.status;
+        document.getElementById('fldClientNominal').value = d.clientNominal;
+        document.getElementById('fldParticipation').value = d.participation;
+        document.getElementById('fldInitCleanPrice').value = d.initCleanPrice;
+        document.getElementById('fldUpfrontFeePct').value = d.upfrontFeePct;
+        document.getElementById('fldClientSpread').value = d.clientSpread;
+        document.getElementById('fldClientHiFloor').value = d.clientHiFloor;
+        document.getElementById('fldKoBarrier').value = d.koBarrier;
+        document.getElementById('fldEarlyTermFeePct').value = d.earlyTermFeePct;
+        document.getElementById('fldLockupDays').value = d.lockupDays;
+      } else {
+        document.getElementById('dealModalTitle').textContent = '\u65b0\u589e\u7d50\u69cb\u578b\u5546\u54c1\u4ea4\u6613';
+        document.getElementById('fldDealId').value = `DEAL-${String(deals.length + 1).padStart(3, '0')}`;
+        document.getElementById('fldProductCode').value = 'DEMO-BLN-01';
+        document.getElementById('fldClientName').value = '';
+        document.getElementById('fldBondName').value = '範例企業 10 年期次順位普通公司債';
+        document.getElementById('fldBondIsin').value = 'TW000DEMO001';
+        document.getElementById('fldCouponRate').value = 3.75;
+        document.getElementById('fldCouponMonthDay').value = '06-10';
+        document.getElementById('fldTradeDate').value = '2026-12-01';
+        document.getElementById('fldEffectiveDate').value = '2026-12-03';
+        document.getElementById('fldMaturityDate').value = '2036-06-10';
+        document.getElementById('fldStatus').value = 'Active';
+        document.getElementById('fldClientNominal').value = 2000000;
+        document.getElementById('fldParticipation').value = 300;
+        document.getElementById('fldInitCleanPrice').value = 100.00;
+        document.getElementById('fldUpfrontFeePct').value = 5.0;
+        document.getElementById('fldClientSpread').value = 1.00;
+        document.getElementById('fldClientHiFloor').value = 0.10;
+        document.getElementById('fldKoBarrier').value = 85.00;
+        document.getElementById('fldEarlyTermFeePct').value = 0.50;
+        document.getElementById('fldLockupDays').value = 365;
+      }
+      document.getElementById('dealModal').classList.remove('hidden');
+      document.getElementById('dealModal').classList.add('flex');
+    }
+
+    function closeDealModal() {
+      document.getElementById('dealModal').classList.add('hidden');
+      document.getElementById('dealModal').classList.remove('flex');
+    }
+
+    // ==================== EVENT WIRING ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      populateDealSelect();
+      updatePricerUI();
+      renderResetsAndCouponsTab();
+      renderBlotter();
+      renderDailyHistory();
+      if (window.lucide) lucide.createIcons();
+
+      // Tab Switching
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+          btn.classList.add('active');
+          document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+          if (btn.dataset.tab === 'resets') renderResetsAndCouponsTab();
+          if (btn.dataset.tab === 'blotter') renderBlotter();
+          if (btn.dataset.tab === 'daily') renderDailyHistory();
+        });
+      });
+
+      // Pricer Inputs
+      document.getElementById('pricerDealSelect').addEventListener('change', (e) => {
+        selectedDealId = e.target.value;
+        document.getElementById('resetsDealSelect').value = selectedDealId;
+        updatePricerUI();
+      });
+      document.getElementById('resetsDealSelect').addEventListener('change', (e) => {
+        selectedDealId = e.target.value;
+        document.getElementById('pricerDealSelect').value = selectedDealId;
+        renderResetsAndCouponsTab();
+        updatePricerUI();
+      });
+      document.getElementById('inpBondPrice').addEventListener('input', (e) => {
+        document.getElementById('rngBondPrice').value = e.target.value;
+        updatePricerUI();
+      });
+      document.getElementById('rngBondPrice').addEventListener('input', (e) => {
+        document.getElementById('inpBondPrice').value = e.target.value;
+        updatePricerUI();
+      });
+      ['inpValDate', 'inpTaibor', 'inpPriorND', 'chkIncludeBreakCost'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updatePricerUI);
+      });
+
+      document.querySelectorAll('.quick-date-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const deal = deals.find(d => d.id === selectedDealId) || deals[0];
+          document.getElementById('inpValDate').value = addDays(deal.effectiveDate, parseInt(btn.dataset.days, 10));
+          updatePricerUI();
+        });
+      });
+
+      document.getElementById('btnEditSelectedDeal').addEventListener('click', () => {
+        const idx = deals.findIndex(d => d.id === selectedDealId);
+        if (idx >= 0) openDealModal(idx);
+      });
+
+      document.getElementById('btnSaveTodayFromPricer').addEventListener('click', () => {
+        const valDate = document.getElementById('inpValDate').value;
+        const vt = parseFloat(document.getElementById('inpBondPrice').value) || 100;
+        const taibor = parseFloat(document.getElementById('inpTaibor').value) || 1.80;
+        runDailyBatch(valDate, vt, taibor, true);
+      });
+
+      // Batch TAIBOR & Rebuild Quarters
+      document.getElementById('btnApplyBatchTaibor').addEventListener('click', () => {
+        const deal = deals.find(d => d.id === selectedDealId) || deals[0];
+        const rate = parseFloat(document.getElementById('inpBatchTaibor').value) || 0;
+        deal.clientResets.forEach(r => { r.taiborPct = rate; });
+        saveState();
+        renderResetsAndCouponsTab();
+        updatePricerUI();
+        showToast(`\u5df2\u5c07\u5168\u90e8 ${deal.clientResets.length} \u5b63 3M TAIBOR \u66f4\u65b0\u70ba ${rate.toFixed(5)}%`);
+      });
+
+      document.getElementById('btnRebuildQuarters').addEventListener('click', () => {
+        const deal = deals.find(d => d.id === selectedDealId) || deals[0];
+        const rate = parseFloat(document.getElementById('inpBatchTaibor').value) || 1.80;
+        deal.clientResets = buildFullQuarterlySchedule(deal, rate);
+        saveState();
+        renderResetsAndCouponsTab();
+        updatePricerUI();
+        showToast(`\u5df2\u91cd\u65b0\u7522\u751f ${deal.clientResets.length} \u5b63\u91cd\u8a2d\u8868`);
+      });
+
+      document.getElementById('btnAddClientReset').addEventListener('click', () => {
+        const deal = deals.find(d => d.id === selectedDealId) || deals[0];
+        ensureDealSchedules(deal);
+        const last = deal.clientResets[deal.clientResets.length - 1];
+        const start = last ? last.endDate : deal.effectiveDate;
+        const d = parseDate(start);
+        let y = d.getUTCFullYear();
+        let m = d.getUTCMonth() + 1 + 3;
+        if (m > 12) { m -= 12; y += 1; }
+        const [, dd] = (deal.couponMonthDay || '06-10').split('-');
+        const end = `${y}-${String(m).padStart(2, '0')}-${dd || '10'}`;
+        const curTaibor = parseFloat(document.getElementById('inpTaibor').value) || 1.80;
+        deal.clientResets.push({
+          label: `Q${deal.clientResets.length + 1}`,
+          couponYear: `${y} \u5e74\u5ea6`,
+          startDate: start,
+          endDate: end,
+          taiborPct: curTaibor
+        });
+        saveState();
+        renderResetsAndCouponsTab();
+        updatePricerUI();
+        showToast('\u5df2\u65b0\u589e\u4e0b\u4e00\u5b63 3M TAIBOR \u7d00\u9304');
+      });
+
+      // EOD Batch Run
+      document.getElementById('btnRunEodBatch').addEventListener('click', () => {
+        const valDate = document.getElementById('eodDate').value;
+        const vt = parseFloat(document.getElementById('eodBondPrice').value) || 100;
+        const taibor = parseFloat(document.getElementById('eodTaibor').value) || 1.80;
+        runDailyBatch(valDate, vt, taibor, false);
+      });
+
+      // Deal Modal
+      document.getElementById('btnOpenNewDealModal').addEventListener('click', () => openDealModal(-1));
+      document.getElementById('btnCloseDealModal').addEventListener('click', closeDealModal);
+      document.getElementById('btnCancelDealModal').addEventListener('click', closeDealModal);
+      document.getElementById('dealForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const idx = parseInt(document.getElementById('fldEditIndex').value, 10);
+        const existing = idx >= 0 ? deals[idx] : {};
+        const newDeal = {
+          id: document.getElementById('fldDealId').value.trim(),
+          productCode: document.getElementById('fldProductCode').value.trim(),
+          clientName: document.getElementById('fldClientName').value.trim(),
+          bondName: document.getElementById('fldBondName').value.trim(),
+          bondIsin: document.getElementById('fldBondIsin').value.trim(),
+          couponRate: parseFloat(document.getElementById('fldCouponRate').value) || 0,
+          couponMonthDay: document.getElementById('fldCouponMonthDay').value.trim() || '06-10',
+          tradeDate: document.getElementById('fldTradeDate').value,
+          effectiveDate: document.getElementById('fldEffectiveDate').value,
+          maturityDate: document.getElementById('fldMaturityDate').value,
+          status: document.getElementById('fldStatus').value,
+          clientNominal: parseFloat(document.getElementById('fldClientNominal').value) || 0,
+          participation: parseFloat(document.getElementById('fldParticipation').value) || 100,
+          initCleanPrice: parseFloat(document.getElementById('fldInitCleanPrice').value) || 100,
+          upfrontFeePct: parseFloat(document.getElementById('fldUpfrontFeePct').value) || 0,
+          clientSpread: parseFloat(document.getElementById('fldClientSpread').value) || 0,
+          clientHiFloor: parseFloat(document.getElementById('fldClientHiFloor').value) || 0,
+          koBarrier: parseFloat(document.getElementById('fldKoBarrier').value) || 0,
+          earlyTermFeePct: parseFloat(document.getElementById('fldEarlyTermFeePct').value) || 0,
+          lockupDays: parseInt(document.getElementById('fldLockupDays').value, 10) || 0,
+          clientResets: existing.clientResets
+        };
+        if (!Array.isArray(newDeal.clientResets) || !newDeal.clientResets.length ||
+            existing.effectiveDate !== newDeal.effectiveDate || existing.maturityDate !== newDeal.maturityDate ||
+            existing.couponMonthDay !== newDeal.couponMonthDay) {
+          newDeal.clientResets = buildFullQuarterlySchedule(newDeal, parseFloat(document.getElementById('inpTaibor').value) || 1.80);
+        }
+        if (idx >= 0) {
+          deals[idx] = newDeal;
+          showToast(`\u5df2\u66f4\u65b0\u4ea4\u6613 ${newDeal.id}`);
+        } else {
+          deals.push(newDeal);
+          showToast(`\u5df2\u65b0\u589e\u4ea4\u6613 ${newDeal.id}`);
+        }
+        selectedDealId = newDeal.id;
+        saveState();
+        populateDealSelect();
+        renderBlotter();
+        renderResetsAndCouponsTab();
+        updatePricerUI();
+        closeDealModal();
+      });
+
+      // Confirm Modal
+      document.getElementById('btnConfirmCancel').addEventListener('click', closeConfirm);
+      document.getElementById('btnConfirmOk').addEventListener('click', () => {
+        if (confirmCallback) confirmCallback();
+        closeConfirm();
+      });
+
+      // Clear History
+      document.getElementById('btnClearHistory').addEventListener('click', () => {
+        openConfirm('\u6e05\u9664\u6b77\u53f2\u7d00\u9304', '\u78ba\u5b9a\u8981\u6e05\u9664\u6240\u6709\u6bcf\u65e5 MTM \u6b77\u53f2\u7d00\u9304\u55ce\uff1f', () => {
+          mtmHistory = [];
+          saveState();
+          renderDailyHistory();
+          showToast('\u5df2\u6e05\u9664\u6bcf\u65e5 MTM \u6b77\u53f2\u7d00\u9304');
+        });
+      });
+
+      // Export CSV
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        const header = '\u8a55\u50f9\u65e5\u671f,\u4ea4\u6613\u7de8\u865f,\u50b5\u5238\u5831\u50f9Vt,3M_TAIBOR(%),\u5ba2\u6236MTM(%),\u5ba2\u6236MTM(TWD),\u72c0\u614b\n';
+        const rows = mtmHistory.map(h =>
+          `${h.date},${h.dealId},${h.bondPrice},${Number(h.taibor).toFixed(5)},${h.clientPct},${h.clientMtm},${h.status}`
+        ).join('\n');
+        const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Client_Bond_Daily_MTM_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('\u5df2\u532f\u51fa\u6bcf\u65e5 MTM CSV \u5831\u8868');
+      });
+
+      // Export / Import JSON
+      document.getElementById('btnExportAllJson').addEventListener('click', () => {
+        const data = JSON.stringify({ deals, mtmHistory }, null, 2);
+        const blob = new Blob([data], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Client_Bond_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('\u5df2\u532f\u51fa\u5e33\u7c3f\u8207 MTM \u5099\u4efd\u6a94');
+      });
+
+      document.getElementById('inputImportJson').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (Array.isArray(parsed.deals)) deals = parsed.deals;
+            if (Array.isArray(parsed.mtmHistory)) mtmHistory = parsed.mtmHistory;
+            deals.forEach(d => ensureDealSchedules(d));
+            selectedDealId = deals[0]?.id || 'DEAL-001';
+            saveState();
+            populateDealSelect();
+            updatePricerUI();
+            renderResetsAndCouponsTab();
+            renderBlotter();
+            renderDailyHistory();
+            showToast('\u5df2\u6210\u529f\u532f\u5165\u5e33\u7c3f\u5099\u4efd');
+          } catch (err) {
+            showToast('JSON \u683c\u5f0f\u932f\u8aa4\uff0c\u7121\u6cd5\u532f\u5165', 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Reset Demo
+      document.getElementById('btnResetDemo').addEventListener('click', () => {
+        openConfirm('\u91cd\u7f6e\u7bc4\u4f8b\u8cc7\u6599', '\u78ba\u5b9a\u8981\u9084\u539f\u70ba\u521d\u59cb\u7684\u7bc4\u4f8b\u5e33\u7c3f\u8207\u6b77\u53f2\u7d00\u9304\u55ce\uff1f', () => {
+          deals = JSON.parse(JSON.stringify(DEFAULT_DEALS));
+          mtmHistory = JSON.parse(JSON.stringify(DEFAULT_HISTORY));
+          deals.forEach(d => ensureDealSchedules(d));
+          selectedDealId = deals[0].id;
+          saveState();
+          populateDealSelect();
+          updatePricerUI();
+          renderResetsAndCouponsTab();
+          renderBlotter();
+          renderDailyHistory();
+          showToast('\u5df2\u91cd\u7f6e\u70ba\u9810\u8a2d\u7bc4\u4f8b\u8cc7\u6599');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
