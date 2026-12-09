@@ -96,7 +96,7 @@
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl">📈</span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">5 套量化工具</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">6 套量化工具</span>
             </div>
             <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition">衍商評價</h3>
             <p class="mt-2 text-sm text-slate-400 leading-relaxed">
@@ -353,14 +353,25 @@
           </p>
         </a>
 
-        <a href="fcn-eli-valuation.html" data-category="equity" class="deriv-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-emerald-500/60 hover:bg-slate-900 transition">
+        <a href="fcn-tw-valuation.html" data-category="equity" class="deriv-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-emerald-500/60 hover:bg-slate-900 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Equity / Monte Carlo</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">TW Equity / FCN &amp; ELI</span>
             <span class="text-slate-500 group-hover:text-emerald-400 transition">開啟 →</span>
           </div>
-          <h3 class="mt-2 text-lg font-bold text-white">TWD / USD Basket ELI &amp; FCN 評價工具</h3>
+          <h3 class="mt-2 text-lg font-bold text-white">台股 FCN / ELI 評價模型</h3>
           <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            多標的蒙地卡羅模擬（Cholesky + Local Vol Smile）、KO 逐月遞減、AKI/EKI 切換、逐檔 Delta/Gamma/Vega 避險與中台 MtM 追蹤。
+            專為台股一籃子結構型商品設計（TWD），內建 Garman-Klass 波動率（−15%）與相關係數（+0.15）校準、目標 UF 倒算年化配息率、逐檔 Greeks 避險與中台 MtM 追蹤。
+          </p>
+        </a>
+
+        <a href="fcn-us-valuation.html" data-category="equity" class="deriv-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-indigo-500/60 hover:bg-slate-900 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">US Equity / FCN &amp; ELI</span>
+            <span class="text-slate-500 group-hover:text-indigo-400 transition">開啟 →</span>
+          </div>
+          <h3 class="mt-2 text-lg font-bold text-white">美股 FCN / ELI 評價模型</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+            專為美股一籃子結構型商品設計（USD），支援美股期權 IV 與微笑曲線直連、目標 UF 倒算年化配息率、KO 逐月遞減、AKI/EKI 切換與逐檔 Greeks 避險。
           </p>
         </a>
 

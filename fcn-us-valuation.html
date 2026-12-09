@@ -1,0 +1,3607 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美股 FCN / ELI 評價與避險分析平台</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .brand-gradient {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #0f172a 100%);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .print-break { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Header -->
+  <header class="brand-gradient text-white shadow-md no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-medium shrink-0 no-print">← 回主頁</a>
+        <div class="w-10 h-10 rounded-lg bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+          <i data-lucide="calculator" class="w-5 h-5 text-amber-300"></i>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight">美股 FCN / ELI 評價與避險分析平台</h1>
+            <span id="badge-product-code" class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-400/20 text-amber-200 border border-amber-300/30">2025TT2</span>
+          </div>
+          <p class="text-xs text-slate-200/90 mt-0.5">連結美股一籃子固定配息記憶式自動提前出場結構型商品 · Option IV &amp; Local Vol Smile · UF 倒算 Coupon</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="preset-select" class="text-xs bg-white/10 hover:bg-white/20 text-white border border-white/25 rounded-lg px-2.5 py-2 focus:outline-none">
+          <option value="USD_FCN_US_TECH" class="text-slate-900">美股 USD FCN：NVDA / AAPL / TSLA (科技龍頭)</option>
+          <option value="USD_FCN_SEMI" class="text-slate-900">美股 USD FCN：NVDA / AMD / AVGO (半導體籃子)</option>
+          <option value="USD_FCN_MIDLIFE" class="text-slate-900">美股 USD FCN：存續期中 MtM (已記憶1檔)</option>
+        </select>
+
+        <button id="btn-fetch-twse-top" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs shadow transition cursor-pointer" title="&#x5F9E;&#x8B49;&#x4EA4;&#x6240;&#x67E5;&#x8A62;&#x6700;&#x8FD1;&#x534A;&#x5E74;&#x6536;&#x76E4;&#x50F9;&#x4E26;&#x8A08;&#x7B97;&#x6B77;&#x53F2;&#x6CE2;&#x52D5;&#x7387;&#x8207;&#x76F8;&#x95DC;&#x4FC2;&#x6578;">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span>一鍵抓取美股行情與 IV</span>
+        </button>
+
+        <button id="btn-open-mo-top" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-xs shadow transition cursor-pointer" title="&#x958B;&#x555F;&#x4E2D;&#x53F0;&#x90E8;&#x4F4D;&#x7C3F;&#x8207;&#x751F;&#x547D;&#x9031;&#x671F;&#x6BCF;&#x65E5; MtM &#x8FFD;&#x8E64;">
+          <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+          <span>&#x4E2D;&#x53F0;&#x6BCF;&#x65E5; MtM</span>
+        </button>
+
+        <button id="btn-run" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs shadow transition cursor-pointer">
+          <i data-lucide="play" class="w-3.5 h-3.5"></i>
+          <span>&#x57F7;&#x884C;&#x8A55;&#x50F9;</span>
+        </button>
+
+        <button id="btn-export-json" type="button" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs transition cursor-pointer" title="&#x532F;&#x51FA;&#x53C3;&#x6578; JSON">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">&#x532F;&#x51FA;</span>
+        </button>
+
+        <label class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs transition cursor-pointer" title="&#x532F;&#x5165;&#x53C3;&#x6578; JSON">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">&#x532F;&#x5165;</span>
+          <input id="input-import-json" type="file" accept="application/json,.json" class="hidden" />
+        </label>
+
+        <button id="btn-print" type="button" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs transition cursor-pointer" title="&#x5217;&#x5370; / &#x53E6;&#x5B58; PDF">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">&#x5217;&#x5370;</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <!-- Left Sidebar: Product Terms & Basket Config -->
+    <aside class="lg:col-span-4 flex flex-col gap-4 no-print">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Sidebar Tabs -->
+        <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50 text-xs font-semibold">
+          <button id="tab-btn-terms" type="button" class="py-3 px-3 text-red-800 border-b-2 border-red-800 bg-white flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            <span>&#x5546;&#x54C1;&#x689D;&#x6B3E;&#x8207;&#x8A55;&#x50F9;&#x8A2D;&#x5B9A;</span>
+          </button>
+          <button id="tab-btn-basket" type="button" class="py-3 px-3 text-slate-600 hover:text-slate-900 border-b-2 border-transparent flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            <span>&#x9023;&#x7D50;&#x6A19;&#x7684;&#x8207;&#x76F8;&#x95DC;&#x4FC2;&#x6578;</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Terms -->
+        <div id="panel-terms" class="p-4 space-y-4 text-xs">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 font-medium mb-1">&#x5546;&#x54C1;&#x4EE3;&#x78BC; / &#x540D;&#x7A31;</label>
+              <input id="inp-code" type="text" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-slate-900 focus:ring-2 focus:ring-red-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-slate-600 font-medium mb-1">&#x4EA4;&#x6613;/&#x751F;&#x6548;&#x65E5; (&#x4E2D;&#x53F0;&#x5EFA;&#x6A94;&#x7528;)</label>
+              <input id="inp-effective-date" type="date" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-slate-900 tabular-nums focus:ring-2 focus:ring-red-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-slate-600 font-medium mb-1">&#x8A08;&#x50F9;&#x5E63;&#x5225;&#x8207;&#x5E02;&#x5834;</label>
+              <select id="inp-currency" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 bg-slate-50 text-slate-700 focus:ring-2 focus:ring-indigo-700 focus:outline-none">
+                <option value="USD" selected>USD 美金 (連結美股 FCN / ELI)</option>
+              </select>
+            </div>
+            <div>
+              <label id="lbl-notional" class="block text-slate-600 font-medium mb-1">&#x540D;&#x76EE;&#x672C;&#x91D1; (USD)</label>
+              <input id="inp-notional" type="number" step="1000" min="1000" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 tabular-nums focus:ring-2 focus:ring-red-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-slate-600 font-medium mb-1">&#x5E74;&#x5316;&#x56FA;&#x5B9A;&#x914D;&#x606F;&#x7387; (%)</label>
+              <input id="inp-coupon" type="number" step="0.01" min="0" max="200" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 tabular-nums focus:ring-2 focus:ring-red-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-slate-600 font-medium mb-1">&#x5C65;&#x7D04;&#x50F9;&#x683C; Strike (%)</label>
+              <input id="inp-strike" type="number" step="1" min="10" max="150" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 tabular-nums focus:ring-2 focus:ring-red-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-slate-600 font-medium mb-1">&#x521D;&#x59CB;&#x63D0;&#x524D;&#x5230;&#x671F; KO (%)</label>
+              <input id="inp-autocall" type="number" step="1" min="50" max="200" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 tabular-nums focus:ring-2 focus:ring-red-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-slate-600 font-medium mb-1">KO &#x9010;&#x6708;&#x905E;&#x6E1B; (%/&#x6708;)</label>
+              <input id="inp-autocall-stepdown" type="number" step="0.5" min="0" max="20" value="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 tabular-nums focus:ring-2 focus:ring-red-700 focus:outline-none" />
+            </div>
+            <div id="ko-schedule-preview" class="col-span-2 text-[10px] text-emerald-800 bg-emerald-50/70 border border-emerald-200 rounded-md px-2 py-1 hidden"></div>
+            <!-- UF to Coupon Reverse Solver -->
+            <div class="col-span-2 p-2.5 rounded-lg border border-amber-200 bg-amber-50/80 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="inp-target-uf" class="text-[11px] font-semibold text-amber-950 flex items-center gap-1">
+                  <i data-lucide="target" class="w-3.5 h-3.5 text-amber-700"></i>
+                  <span>目標 UF (%) 倒算年化配息率 (Coupon)</span>
+                </label>
+                <span class="text-[10px] text-amber-800/80">UF = 100% − 理論價</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="relative flex-1">
+                  <input id="inp-target-uf" type="number" step="0.05" min="-20" max="50" value="2.00" placeholder="例如 2.00" class="w-full rounded-lg border border-amber-300 bg-white pl-2.5 pr-7 py-1.5 text-slate-900 tabular-nums focus:ring-2 focus:ring-amber-600 focus:outline-none" />
+                  <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[11px] pointer-events-none">%</span>
+                </div>
+                <button id="btn-solve-coupon" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs shadow-sm transition cursor-pointer shrink-0">
+                  <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                  <span>倒算 Coupon</span>
+                </button>
+              </div>
+              <div id="lbl-solve-uf-result" class="text-[11px] text-amber-900 leading-relaxed hidden"></div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-3 grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-600 font-medium mb-1">&#x63D0;&#x524D;&#x51FA;&#x5834;&#x6A5F;&#x5236;</label>
+              <select id="inp-autocall-type" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 bg-white focus:ring-2 focus:ring-red-700 focus:outline-none">
+                <option value="memory">&#x8A18;&#x61B6;&#x5F0F; (Memory Autocall)</option>
+                <option value="standard">&#x540C;&#x6B65;&#x5F0F; (Standard Autocall)</option>
+                <option value="none">&#x7121;&#x63D0;&#x524D;&#x51FA;&#x5834; (Pure ELI)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-600 font-medium mb-1">&#x6295;&#x8CC7;&#x5929;&#x671F; (&#x6708;)</label>
+              <input id="inp-tenor-months" type="number" step="1" min="1" max="36" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 tabular-nums focus:ring-2 focus:ring-red-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-slate-600 font-medium mb-1">&#x5DF2;&#x904E;&#x5929;&#x6578; (MtM &#x8A55;&#x50F9;&#x7528;)</label>
+              <input id="inp-elapsed-days" type="number" step="1" min="0" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 tabular-nums focus:ring-2 focus:ring-red-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-slate-600 font-medium mb-1">&#x9589;&#x9396;&#x89C0;&#x5BDF;&#x8D77;&#x7B97; (&#x7B2C; N &#x500B;&#x6708;&#x5F8C;)</label>
+              <input id="inp-autocall-start-month" type="number" step="1" min="0" max="12" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 tabular-nums focus:ring-2 focus:ring-red-700 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-3 grid grid-cols-2 gap-3">
+            <div class="col-span-2">
+              <label class="block text-slate-600 font-medium mb-1">&#x4E0B;&#x6A94;&#x89F8;&#x53CA;&#x6A5F;&#x5236; (Knock-In &#x985E;&#x578B;)</label>
+              <select id="inp-ki-type" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-red-700 focus:outline-none">
+                <option value="none">無 KI (歐式到期比價)</option>
+                <option value="aki">AKI (&#x7F8E;&#x5F0F;&#x89F8;&#x53CA;&#xFF1A;&#x6BCF;&#x65E5;&#x6536;&#x76E4;&#x89C0;&#x5BDF; &lt; KI%)</option>
+                <option value="eki">EKI (&#x6B50;&#x5F0F;&#x89F8;&#x53CA;&#xFF1A;&#x50C5;&#x671F;&#x672B;&#x8A55;&#x50F9;&#x65E5;&#x89C0;&#x5BDF; &lt; KI%)</option>
+              </select>
+            </div>
+            <div id="ki-level-wrap" class="col-span-2 grid grid-cols-2 gap-3 hidden">
+              <div>
+                <label class="block text-slate-600 font-medium mb-1">KI &#x89F8;&#x53CA;&#x9580;&#x6ABB; (%)</label>
+                <input id="inp-ki-level" type="number" step="1" min="10" max="100" value="70" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 tabular-nums focus:ring-2 focus:ring-red-700 focus:outline-none" />
+              </div>
+              <div id="ki-breached-wrap" class="flex items-end pb-1 hidden">
+                <label class="flex items-center gap-1.5 text-slate-700 cursor-pointer bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 w-full">
+                  <input id="inp-ki-breached" type="checkbox" class="w-4 h-4 accent-purple-700 cursor-pointer" />
+                  <span class="font-medium">&#x5DF2;&#x89F8;&#x53CA; AKI</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-3 grid grid-cols-2 gap-3">
+            <div class="col-span-2">
+              <label class="block text-slate-600 font-medium mb-1">&#x6CE2;&#x52D5;&#x7387;&#x6A21;&#x578B; (Volatility Surface)</label>
+              <select id="inp-vol-model" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 bg-white focus:ring-2 focus:ring-red-700 focus:outline-none">
+                <option value="smile">&#x5C40;&#x90E8;&#x6CE2;&#x52D5;&#x7387;&#x5FAE;&#x7B11;&#x66F2;&#x7DDA; (Local Vol Smile / Skew)</option>
+                <option value="flat">&#x5E73;&#x5766;&#x5E38;&#x6578;&#x6CE2;&#x52D5;&#x7387; (Flat Vol / Black-Scholes)</option>
+              </select>
+            </div>
+            <div id="smile-params-wrap" class="col-span-2 grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-slate-600 font-medium mb-1">&#x504F;&#x659C;&#x4FC2;&#x6578; Skew (&#x03B1;)</label>
+                <input id="inp-skew" type="number" step="0.05" min="-1.5" max="1.5" value="-0.25" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 tabular-nums focus:ring-2 focus:ring-red-700 focus:outline-none" />
+                <p class="text-[10px] text-slate-400 mt-0.5">&#x8CA0;&#x503C;&#x4EE3;&#x8868;&#x4E0B;&#x8DCC;&#x6642;&#x6CE2;&#x52D5;&#x7387;&#x4E0A;&#x5347;</p>
+              </div>
+              <div>
+                <label class="block text-slate-600 font-medium mb-1">&#x5FAE;&#x7B11;&#x66F2;&#x7387; Convexity (&#x03B2;)</label>
+                <input id="inp-convexity" type="number" step="0.05" min="0" max="2.0" value="0.30" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 tabular-nums focus:ring-2 focus:ring-red-700 focus:outline-none" />
+                <p class="text-[10px] text-slate-400 mt-0.5">&#x6B63;&#x503C;&#x4EE3;&#x8868;&#x6DF1;&#x50F9;&#x5167;&#x5916;&#x5C3E;&#x90E8;&#x62AC;&#x5347;</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-3 grid grid-cols-2 gap-3">
+            <div>
+              <label id="lbl-rf" class="block text-slate-600 font-medium mb-1">&#x7121;&#x98A8;&#x96AA;&#x5229;&#x7387; r (%)</label>
+              <input id="inp-rf" type="number" step="0.05" min="0" max="20" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 tabular-nums focus:ring-2 focus:ring-red-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-slate-600 font-medium mb-1">&#x767C;&#x884C;&#x6A5F;&#x69CB;&#x4FE1;&#x7528;&#x5229;&#x5DEE; (%)</label>
+              <input id="inp-spread" type="number" step="0.05" min="0" max="15" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 tabular-nums focus:ring-2 focus:ring-red-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-slate-600 font-medium mb-1">&#x8A08;&#x606F;&#x57FA;&#x790E; (Day Count)</label>
+              <select id="inp-daycount" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 bg-white focus:ring-2 focus:ring-red-700 focus:outline-none">
+                <option value="monthly12">&#x5E74;&#x606F;/12 (KO&#x4F9D;&#x7576;&#x6708;&#x5DE5;&#x4F5C;&#x65E5;&#x6BD4;&#x4F8B;)</option>
+                <option value="365">Act/365 (&#x5BE6;&#x969B;&#x65E5;&#x66C6;&#x5929;)</option>
+                <option value="360">Act/360</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-600 font-medium mb-1">&#x7A05;&#x7387; (% &#x5206;&#x96E2;&#x8AB2;&#x7A05;)</label>
+              <input id="inp-tax" type="number" step="1" min="0" max="50" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 tabular-nums focus:ring-2 focus:ring-red-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-slate-600 font-medium mb-1">&#x63D0;&#x524D;&#x7D42;&#x6B62;&#x624B;&#x7E8C;&#x8CBB; (%)</label>
+              <input id="inp-early-fee" type="number" step="0.1" min="0" max="10" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 tabular-nums focus:ring-2 focus:ring-red-700 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-slate-600 font-medium mb-1">&#x8499;&#x5730;&#x5361;&#x7F85;&#x6A21;&#x64EC;&#x8DEF;&#x5F91;&#x6578;</label>
+              <select id="inp-paths" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 bg-white focus:ring-2 focus:ring-red-700 focus:outline-none">
+                <option value="2000">2,000 &#x8DEF;&#x5F91; (&#x6975;&#x901F;)</option>
+                <option value="5000" selected>5,000 &#x8DEF;&#x5F91; (&#x6A19;&#x6E96;)</option>
+                <option value="10000">10,000 &#x8DEF;&#x5F91; (&#x7CBE;&#x7D30;)</option>
+                <option value="20000">20,000 &#x8DEF;&#x5F91; (&#x9AD8;&#x7CBE;&#x5EA6;)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Basket & Correlation -->
+        <div id="panel-basket" class="p-4 space-y-4 text-xs hidden">
+          <!-- Built-in US Equity & Options IV Direct Browser Fetcher (Zero PowerShell) -->
+          <div id="card-yahoo-us" class="p-3 rounded-lg border border-indigo-200 bg-indigo-50/70 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 font-semibold text-indigo-950">
+                <i data-lucide="globe" class="w-3.5 h-3.5 text-indigo-700"></i>
+                <span>&#x7F8E;&#x80A1;&#x9078;&#x64C7;&#x6B0A;&#x96B1;&#x542B;&#x6CE2;&#x52D5;&#x7387; (IV) &#x8207;&#x76F8;&#x95DC;&#x4FC2;&#x6578;&#x76F4;&#x9023;</span>
+              </div>
+              <select id="inp-us-hist-months" class="rounded border border-indigo-300 bg-white px-2 py-0.5 text-[11px] text-slate-800">
+                <option value="3">&#x76F8;&#x95DC;&#x6027;: 3&#x500B;&#x6708;</option>
+                <option value="6" selected>&#x76F8;&#x95DC;&#x6027;: &#x534A;&#x5E74;</option>
+                <option value="12">&#x76F8;&#x95DC;&#x6027;: 1&#x5E74;</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-700 font-medium mb-1">MarketData.app &#x514D;&#x8CBB; Token&#xFF08;&#x6293;&#x4EFB;&#x610F;&#x7F8E;&#x80A1;&#x671F;&#x6B0A; IV &#x8207;&#x5FAE;&#x7B11;&#x504F;&#x659C;&#x7528;&#xFF1B;&#x7559;&#x7A7A;&#x53EF;&#x514D;&#x8CBB;&#x5BE6;&#x6E2C; AAPL&#xFF09;</label>
+              <input id="inp-md-token" type="password" placeholder="&#x8CBC;&#x4E0A;&#x514D;&#x8CBB; Token&#xFF08;&#x6703;&#x81EA;&#x52D5;&#x8A18;&#x61B6;&#x65BC;&#x672C;&#x6A5F;&#x700F;&#x89BD;&#x5668;&#xFF09;" class="w-full rounded-lg border border-indigo-300 bg-white px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-indigo-600 focus:outline-none" />
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-700">
+              <label class="inline-flex items-center gap-1 cursor-pointer">
+                <input id="chk-us-update-spot" type="checkbox" checked class="accent-indigo-700" />
+                <span>&#x66F4;&#x65B0;&#x73FE;&#x50F9; S&#x209C;</span>
+              </label>
+              <label class="inline-flex items-center gap-1 cursor-pointer">
+                <input id="chk-us-update-initial" type="checkbox" class="accent-indigo-700" />
+                <span>&#x540C;&#x6B65;&#x66F4;&#x65B0;&#x9032;&#x5834;&#x50F9; P&#x2080;</span>
+              </label>
+              <label class="inline-flex items-center gap-1 cursor-pointer">
+                <input id="chk-us-update-vol" type="checkbox" checked class="accent-indigo-700" />
+                <span>&#x81EA;&#x52D5;&#x5957;&#x7528;&#x671F;&#x6B0A; IV &#x8207;&#x5FAE;&#x7B11;&#x504F;&#x659C;</span>
+              </label>
+            </div>
+            <button id="btn-fetch-us-direct" type="button" class="w-full py-2 px-3 rounded-lg bg-indigo-700 hover:bg-indigo-600 text-white font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span id="btn-fetch-us-label">&#x76F4;&#x9023;&#x6293;&#x53D6;&#x7F8E;&#x80A1;&#x6536;&#x76E4;&#x3001;&#x671F;&#x6B0A; IV &amp; &#x76F8;&#x95DC;&#x4FC2;&#x6578;</span>
+            </button>
+            <div id="us-fetch-status" class="text-[11px] text-slate-600 hidden"></div>
+            <div class="flex items-center justify-between text-[10px] text-slate-500 pt-1 border-t border-indigo-200/70">
+              <span>&#x80A1;&#x50F9;&#x8207;&#x534A;&#x5E74;&#x76F8;&#x95DC;&#x6027;&#x514D; Token &#x76F4;&#x9023;&#xFF1B;&#x671F;&#x6B0A; IV &#x652F;&#x63F4; MarketData &#x514D;&#x8CBB; Token (100&#x6B21;/&#x65E5;)&#x3002;</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-dl-yahoo-py" type="button" class="text-indigo-700 hover:underline cursor-pointer" title="&#x9078;&#x7528;&#xFF1A;&#x9032;&#x968E; PowerShell &#x8173;&#x672C;">&#x9032;&#x968E; .ps1</button>
+                <label class="text-indigo-700 hover:underline cursor-pointer">
+                  <span>&#x532F;&#x5165; JSON</span>
+                  <input id="input-import-yahoo-json" type="file" accept="application/json,.json" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- TWSE Historical Data Fetcher -->
+          <div id="card-twse-tw" class="p-3 rounded-lg border border-emerald-200 bg-emerald-50/70 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 font-semibold text-emerald-900">
+                <i data-lucide="database" class="w-3.5 h-3.5 text-emerald-700"></i>
+                <span>&#x8B49;&#x4EA4;&#x6240;&#x6B77;&#x53F2;&#x6536;&#x76E4;&#x50F9;&#x67E5;&#x8A62;&#x8207;&#x53C3;&#x6578;&#x6821;&#x6E96;</span>
+              </div>
+              <select id="inp-hist-months" class="rounded border border-emerald-300 bg-white px-2 py-0.5 text-[11px] text-slate-800">
+                <option value="3">&#x6700;&#x8FD1; 3 &#x500B;&#x6708;</option>
+                <option value="6" selected>&#x6700;&#x8FD1;&#x534A;&#x5E74; (6 &#x500B;&#x6708;)</option>
+                <option value="12">&#x6700;&#x8FD1; 1 &#x5E74;</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-700">
+              <label class="inline-flex items-center gap-1 cursor-pointer">
+                <input id="chk-update-spot" type="checkbox" checked class="accent-emerald-700" />
+                <span>&#x66F4;&#x65B0;&#x73FE;&#x50F9; S&#x209C;</span>
+              </label>
+              <label class="inline-flex items-center gap-1 cursor-pointer">
+                <input id="chk-update-initial" type="checkbox" class="accent-emerald-700" />
+                <span>&#x540C;&#x6B65;&#x66F4;&#x65B0;&#x9032;&#x5834;&#x50F9; P&#x2080;</span>
+              </label>
+            </div>
+            <button id="btn-fetch-twse" type="button" class="w-full py-2 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span id="btn-fetch-twse-label">&#x9023;&#x7DDA;&#x8B49;&#x4EA4;&#x6240;&#x66F4;&#x65B0;&#x73FE;&#x50F9;&#x3001;&#x6CE2;&#x52D5;&#x7387; &amp; &#x76F8;&#x95DC;&#x4FC2;&#x6578;</span>
+            </button>
+            <div id="twse-fetch-status" class="text-[11px] text-slate-600 hidden"></div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-slate-800">&#x9023;&#x7D50;&#x6A19;&#x7684;&#x7C43;&#x5B50; (1&#x2013;5 &#x6A94;)</span>
+            <button id="btn-add-asset" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-red-50 text-red-800 hover:bg-red-100 border border-red-200 font-medium cursor-pointer">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>&#x65B0;&#x589E;&#x6A19;&#x7684;</span>
+            </button>
+          </div>
+
+          <div id="assets-container" class="space-y-2.5"></div>
+
+          <div class="border-t border-slate-200 pt-3">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-semibold text-slate-800">&#x6A19;&#x7684;&#x5831;&#x916C;&#x7387;&#x76F8;&#x95DC;&#x4FC2;&#x6578;&#x77E9;&#x9663; (&#x03C1;)</span>
+              <button id="btn-reset-corr" type="button" class="text-[11px] text-red-700 hover:underline cursor-pointer">&#x91CD;&#x8A2D;&#x70BA; 0.45</button>
+            </div>
+            <div id="corr-matrix-container" class="overflow-x-auto"></div>
+            <p id="corr-warning" class="text-[11px] text-amber-700 mt-1.5 hidden">&#x6CE8;&#x610F;&#xFF1A;&#x77E9;&#x9663;&#x975E;&#x6B63;&#x5B9A;&#xFF0C;&#x5DF2;&#x81EA;&#x52D5;&#x9032;&#x884C;&#x7279;&#x5FB5;&#x503C;&#x4FEE;&#x6B63;&#x4EE5;&#x78BA;&#x4FDD; Cholesky &#x5206;&#x89E3;&#x7A69;&#x5B9A;&#x3002;</p>
+          </div>
+
+          <div class="border-t border-slate-200 pt-3">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-semibold text-slate-800">&#x6CE2;&#x52D5;&#x7387;&#x5FAE;&#x7B11;&#x66F2;&#x7DDA;&#x9810;&#x89BD; &#x03C3;(S/P&#x2080;)</span>
+              <span id="smile-formula-badge" class="text-[10px] text-slate-500 tabular-nums">&#x03C3;_ATM + &#x03B1;&#x00B7;ln(S/P&#x2080;) + &#x03B2;&#x00B7;[ln(S/P&#x2080;)]&#x00B2;</span>
+            </div>
+            <div class="relative h-44 bg-slate-50 rounded-lg border border-slate-200 p-2">
+              <canvas id="chart-smile"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Quick Summary Card -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 text-xs space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold text-slate-800">&#x5951;&#x7D04;&#x898F;&#x683C;&#x6458;&#x8981;</span>
+          <span class="text-[11px] text-slate-500">&#x5BE6;&#x7269;&#x4EA4;&#x5272; &#x00B7; &#x7578;&#x96F6;&#x80A1;&#x73FE;&#x91D1;</span>
+        </div>
+        <div id="sidebar-summary" class="space-y-1.5 text-slate-600"></div>
+      </div>
+    </aside>
+
+    <!-- Right Main Dashboard -->
+    <section class="lg:col-span-8 flex flex-col gap-5">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 print-break">
+          <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span>&#x7406;&#x8AD6;&#x516C;&#x5141;&#x50F9;&#x503C; (Fair Value)</span>
+            <i data-lucide="scale" class="w-4 h-4 text-red-700"></i>
+          </div>
+          <div id="kpi-fv-pct" class="text-2xl font-bold text-slate-900 mt-1.5 tabular-nums">--</div>
+          <div id="kpi-fv-twd" class="text-xs text-slate-600 mt-0.5 tabular-nums">--</div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 print-break">
+          <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span>&#x96B1;&#x542B;&#x50F9;&#x5DEE; / &#x7D50;&#x69CB;&#x6298;&#x6EA2;&#x50F9;</span>
+            <i data-lucide="percent" class="w-4 h-4 text-amber-600"></i>
+          </div>
+          <div id="kpi-margin-pct" class="text-2xl font-bold text-slate-900 mt-1.5 tabular-nums">--</div>
+          <div id="kpi-margin-desc" class="text-xs text-slate-600 mt-0.5 tabular-nums">--</div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 print-break">
+          <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span>&#x63D0;&#x524D;&#x51FA;&#x5834;&#x6A5F;&#x7387; / &#x9810;&#x671F;&#x5929;&#x671F;</span>
+            <i data-lucide="zap" class="w-4 h-4 text-emerald-600"></i>
+          </div>
+          <div id="kpi-autocall-prob" class="text-2xl font-bold text-emerald-700 mt-1.5 tabular-nums">--</div>
+          <div id="kpi-wal" class="text-xs text-slate-600 mt-0.5 tabular-nums">--</div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 print-break">
+          <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span>&#x5BE6;&#x7269;&#x4EA4;&#x5272;&#x6A5F;&#x7387; / 95% VaR</span>
+            <i data-lucide="shield-alert" class="w-4 h-4 text-rose-600"></i>
+          </div>
+          <div id="kpi-delivery-prob" class="text-2xl font-bold text-rose-700 mt-1.5 tabular-nums">--</div>
+          <div id="kpi-var" class="text-xs text-slate-600 mt-0.5 tabular-nums">--</div>
+        </div>
+      </div>
+
+      <!-- Valuation Decomposition Bar -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 print-break">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm font-bold text-slate-900">&#x7D50;&#x69CB;&#x62C6;&#x89E3; (Valuation Decomposition)</h2>
+          <span class="text-xs text-slate-500">&#x516C;&#x5141;&#x50F9;&#x503C; = &#x96F6;&#x606F;&#x50B5;&#x5238;&#x5E95;&#x50F9; + &#x56FA;&#x5B9A;&#x914D;&#x606F;&#x73FE;&#x503C; + &#x5167;&#x542B;&#x9078;&#x64C7;&#x6B0A;&#x90E8;&#x4F4D; (&#x8CE3;&#x51FA;&#x6700;&#x5DEE;&#x8868;&#x73FE;&#x8CE3;&#x6B0A; + &#x63D0;&#x524D;&#x51FA;&#x5834;&#x8ABF;&#x6574;)</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="bg-slate-50 rounded-lg p-3 border border-slate-200">
+            <div class="text-slate-500">&#x96F6;&#x606F;&#x50B5;&#x5238;&#x5E95;&#x50F9; (Bond Floor)</div>
+            <div id="decomp-bond" class="text-base font-bold text-slate-900 mt-1 tabular-nums">--</div>
+          </div>
+          <div class="bg-emerald-50/70 rounded-lg p-3 border border-emerald-200">
+            <div class="text-emerald-800">&#x56FA;&#x5B9A;&#x914D;&#x606F;&#x73FE;&#x503C; (Coupon PV)</div>
+            <div id="decomp-coupon" class="text-base font-bold text-emerald-700 mt-1 tabular-nums">--</div>
+          </div>
+          <div class="bg-rose-50/70 rounded-lg p-3 border border-rose-200">
+            <div class="text-rose-800">&#x5167;&#x542B;&#x9078;&#x64C7;&#x6B0A;&#x6DE8;&#x503C; (Option)</div>
+            <div id="decomp-option" class="text-base font-bold text-rose-700 mt-1 tabular-nums">--</div>
+          </div>
+          <div class="bg-amber-50/70 rounded-lg p-3 border border-amber-200">
+            <div class="text-amber-900">&#x9810;&#x671F;&#x5E74;&#x5316;&#x5831;&#x916C; (&#x7A05;&#x524D; / &#x7A05;&#x5F8C;)</div>
+            <div id="decomp-yield" class="text-base font-bold text-amber-800 mt-1 tabular-nums">--</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 print-break">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-slate-900">&#x6A21;&#x64EC;&#x7E3D;&#x5831;&#x916C;&#x7387;&#x5206;&#x4F48; (Return Distribution)</h3>
+            <span class="text-[11px] text-slate-500">&#x542B;&#x914D;&#x606F;&#x8207;&#x4EA4;&#x5272;&#x640D;&#x76CA;</span>
+          </div>
+          <div class="relative h-72">
+            <canvas id="chart-dist"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 print-break">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-slate-900">&#x5404;&#x671F;&#x7D2F;&#x7A4D;&#x63D0;&#x524D;&#x51FA;&#x5834;&#x6A5F;&#x7387; (Autocall Profile)</h3>
+            <span class="text-[11px] text-slate-500">&#x4F9D;&#x8A08;&#x606F;&#x671F;&#x6578;&#x7D71;&#x8A08;</span>
+          </div>
+          <div class="relative h-72">
+            <canvas id="chart-autocall"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 md:col-span-2 print-break">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="text-sm font-bold text-slate-900">&#x4EE3;&#x8868;&#x6027;&#x6A21;&#x64EC;&#x8DEF;&#x5F91; &#x2014; &#x6700;&#x5DEE;&#x8868;&#x73FE;&#x6A19;&#x7684; (Worst-of Normalized Paths)</h3>
+            <div class="flex items-center gap-3 text-[11px] text-slate-600">
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-emerald-600 inline-block"></span> &#x63D0;&#x524D;&#x51FA;&#x5834;&#x7DDA;</span>
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-rose-600 inline-block"></span> &#x5C65;&#x7D04;&#x50F9;&#x683C;&#x7DDA;</span>
+              <span id="legend-ki-line" class="inline-flex items-center gap-1 hidden"><span class="w-3 h-0.5 bg-purple-600 inline-block"></span> KI &#x89F8;&#x53CA;&#x7DDA;</span>
+            </div>
+          </div>
+          <div class="relative h-72">
+            <canvas id="chart-paths"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Greeks & Trader Delta Hedging Card -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 print-break space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">&#x98A8;&#x96AA;&#x654F;&#x611F;&#x5EA6;&#x8207;&#x4EA4;&#x6613;&#x54E1;&#x9010;&#x6A94;&#x907F;&#x96AA;&#x90E8;&#x4F4D; (Greeks &amp; Delta Hedging)</h2>
+            <span class="text-[11px] text-slate-500">&#x4F7F;&#x7528;&#x5171;&#x540C;&#x4E82;&#x6578; (CRN) &#x4E2D;&#x592E;&#x5DEE;&#x5206;&#x5FAE;&#x64FE;&#x6CD5; (&#x00B1;1% Spot) &#x4F30;&#x7B97;&#x9010;&#x6A94; Delta &#x907F;&#x96AA;&#x80A1;&#x6578;&#x3001;Gamma &#x8207; Vega</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <label for="inp-hedge-side" class="text-slate-600 font-medium">&#x907F;&#x96AA;&#x8996;&#x89D2;&#xFF1A;</label>
+            <select id="inp-hedge-side" class="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-red-700 focus:outline-none">
+              <option value="issuer" selected>&#x767C;&#x884C;&#x5546;&#xFF0F;&#x4EA4;&#x6613;&#x54E1; (Short ELI/FCN)</option>
+              <option value="client">&#x6295;&#x8CC7;&#x4EBA; (Long ELI/FCN)</option>
+            </select>
+          </div>
+        </div>
+        <div id="greeks-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs"></div>
+        <div class="border-t border-slate-200 pt-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-slate-800">&#x9010;&#x6A94;&#x907F;&#x96AA;&#x660E;&#x7D30; (Per-Underlying Hedge Blotter)</span>
+            <span id="hedge-side-note" class="text-[11px] text-slate-500">&#x767C;&#x884C;&#x5546;&#x8CE3;&#x51FA; ELI/FCN&#xFF1A;&#x7576;&#x5546;&#x54C1;&#x5C0D;&#x8A72;&#x80A1;&#x5177;&#x6B63;&#x5411;&#x66DD;&#x96AA;&#x6642;&#xFF0C;&#x4EA4;&#x6613;&#x54E1;&#x9700;&#x300C;&#x8CB7;&#x9032;&#x73FE;&#x80A1;&#x300D;&#x7DAD;&#x6301; Delta &#x4E2D;&#x7ACB;</span>
+          </div>
+          <div id="hedge-table-wrap" class="overflow-x-auto"></div>
+        </div>
+      </div>
+
+      <!-- Detailed Analysis Tabs -->
+      <div id="section-analysis-tabs" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden print-break">
+        <div class="flex flex-wrap border-b border-slate-200 bg-slate-50 text-xs font-semibold">
+          <button data-analysis-tab="middleoffice" type="button" class="analysis-tab-btn py-3 px-4 text-red-800 border-b-2 border-red-800 bg-white cursor-pointer">&#x4E2D;&#x53F0;&#x90E8;&#x4F4D;&#x7C3F;&#x8207;&#x751F;&#x547D;&#x9031;&#x671F;&#x6BCF;&#x65E5; MtM</button>
+          <button data-analysis-tab="stress" type="button" class="analysis-tab-btn py-3 px-4 text-slate-600 hover:text-slate-900 border-b-2 border-transparent cursor-pointer">2D &#x58D3;&#x529B;&#x6E2C;&#x8A66;&#x77E9;&#x9663;</button>
+          <button data-analysis-tab="scenarios" type="button" class="analysis-tab-btn py-3 px-4 text-slate-600 hover:text-slate-900 border-b-2 border-transparent cursor-pointer">&#x8AAA;&#x660E;&#x66F8;&#x60C5;&#x5883;&#x8207;&#x5BE6;&#x7269;&#x4EA4;&#x5272;&#x8A66;&#x7B97;</button>
+          <button data-analysis-tab="schedule" type="button" class="analysis-tab-btn py-3 px-4 text-slate-600 hover:text-slate-900 border-b-2 border-transparent cursor-pointer">&#x8A08;&#x606F;&#x671F;&#x9593;&#x8207;&#x914D;&#x606F;&#x660E;&#x7D30;</button>
+        </div>
+
+        <div id="analysis-panel-middleoffice" class="p-4 space-y-5 text-xs">
+          <!-- Sub-section A: Deal Blotter -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">&#x4E2D;&#x53F0;&#x5546;&#x54C1;&#x90E8;&#x4F4D;&#x7C3F; (Deal Blotter &amp; &#x8D77;&#x521D;&#x50F9;&#x683C; P&#x2080; &#x8A18;&#x9304;)</h3>
+                <p class="text-[11px] text-slate-500 mt-0.5">&#x8A18;&#x9304;&#x6BCF;&#x4E00;&#x6A94;&#x5546;&#x54C1;&#x7684;&#x4EA4;&#x6613;&#x751F;&#x6548;&#x65E5;&#x3001;&#x689D;&#x6B3E;&#x8207;&#x5404;&#x9023;&#x7D50;&#x6A19;&#x7684;&#x9032;&#x5834;&#x50F9; P&#x2080;&#xFF08;&#x81EA;&#x52D5;&#x5132;&#x5B58;&#x65BC;&#x672C;&#x6A5F;&#x700F;&#x89BD;&#x5668;&#xFF0C;&#x652F;&#x63F4; JSON &#x5099;&#x4EFD;&#xFF09;&#x3002;</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-save-deal" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-800 hover:bg-red-700 text-white font-semibold cursor-pointer">
+                  <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i>
+                  <span>&#x5C07;&#x76EE;&#x524D;&#x5546;&#x54C1;&#x5EFA;&#x6A94;&#x5165;&#x7C3F;</span>
+                </button>
+                <button id="btn-export-blotter" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 cursor-pointer">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>&#x5099;&#x4EFD;&#x90E8;&#x4F4D;&#x7C3F;</span>
+                </button>
+                <label class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 cursor-pointer">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>&#x9084;&#x539F;&#x90E8;&#x4F4D;&#x7C3F;</span>
+                  <input id="input-import-blotter" type="file" accept="application/json,.json" class="hidden" />
+                </label>
+              </div>
+            </div>
+            <div id="blotter-table-wrap" class="overflow-x-auto"></div>
+          </div>
+
+          <!-- Sub-section B: Lifecycle Daily MtM -->
+          <div class="border-t border-slate-200 pt-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">&#x751F;&#x547D;&#x9031;&#x671F;&#x6BCF;&#x65E5; MtM &#x8FFD;&#x8E64; (Daily Lifecycle MtM)</h3>
+                <p id="mo-active-deal-desc" class="text-[11px] text-slate-600 mt-0.5">&#x91DD;&#x5C0D;&#x76EE;&#x524D;&#x8F09;&#x5165;&#x4E4B;&#x5546;&#x54C1;&#xFF0C;&#x81EA;&#x751F;&#x6548;&#x65E5;&#x8D77;&#x6293;&#x53D6;&#x8B49;&#x4EA4;&#x6240;&#x6BCF;&#x65E5;&#x6536;&#x76E4;&#x50F9;&#xFF0C;&#x9010;&#x65E5;&#x8FFD;&#x8E64;&#x8A18;&#x61B6;&#x5F0F;&#x51FA;&#x5834; / AKI &#x89F8;&#x53CA;&#x72C0;&#x614B;&#x8207;&#x516C;&#x5141;&#x50F9;&#x503C;&#x3002;</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="inline-flex items-center gap-1 text-[11px] text-slate-700 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+                  <input id="chk-lock-p0-from-start" type="checkbox" class="accent-red-800" />
+                  <span>&#x4EE5;&#x751F;&#x6548;&#x65E5;&#x9996;&#x65E5;&#x6536;&#x76E4;&#x50F9;&#x9396;&#x5B9A; P&#x2080;</span>
+                </label>
+                <button id="btn-run-lifecycle-mtm" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-semibold cursor-pointer">
+                  <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                  <span id="btn-lifecycle-label">&#x6293;&#x53D6;&#x8B49;&#x4EA4;&#x6240;&#x6BCF;&#x65E5;&#x6536;&#x76E4;&#x4E26;&#x8A08;&#x7B97;&#x6BCF;&#x65E5; MtM</span>
+                </button>
+                <button id="btn-export-mtm-csv" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-medium cursor-pointer disabled:opacity-40" disabled>
+                  <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                  <span>&#x532F;&#x51FA;&#x6BCF;&#x65E5; MtM CSV</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="mo-mtm-status" class="text-[11px] text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+              &#x8ACB;&#x9EDE;&#x64CA;&#x4E0A;&#x65B9;&#x300C;&#x6293;&#x53D6;&#x8B49;&#x4EA4;&#x6240;&#x6BCF;&#x65E5;&#x6536;&#x76E4;&#x4E26;&#x8A08;&#x7B97;&#x6BCF;&#x65E5; MtM&#x300D;&#xFF08;&#x6216;&#x5728;&#x4E0A;&#x65B9;&#x90E8;&#x4F4D;&#x7C3F;&#x9078;&#x64C7;&#x4EFB;&#x4E00;&#x5EFA;&#x6A94;&#x5546;&#x54C1;&#x9EDE;&#x64CA;&#x300C;&#x6BCF;&#x65E5; MtM&#x300D;&#xFF09;&#xFF0C;&#x7CFB;&#x7D71;&#x5C07;&#x81EA;&#x52D5;&#x4F9D;&#x64DA;&#x751F;&#x6548;&#x65E5;&#x8207;&#x9032;&#x5834;&#x50F9; P&#x2080; &#x9010;&#x65E5;&#x8A08;&#x7B97;&#x5B58;&#x7E8C;&#x671F;&#x6BCF;&#x65E5;&#x8A55;&#x50F9;&#x3002;
+            </div>
+
+            <div id="mo-mtm-chart-box" class="hidden bg-slate-50/50 rounded-lg border border-slate-200 p-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="font-semibold text-slate-800">&#x6BCF;&#x65E5; MtM (%) &#x8207;&#x6700;&#x5DEE;&#x8868;&#x73FE;&#x6A19;&#x7684; (%) &#x8D70;&#x52E2;</span>
+                <span id="mo-mtm-summary-badges" class="flex flex-wrap items-center gap-2 text-[11px]"></span>
+              </div>
+              <div class="relative h-72">
+                <canvas id="chart-lifecycle-mtm"></canvas>
+              </div>
+            </div>
+
+            <div id="mo-mtm-table-wrap" class="overflow-x-auto max-h-96 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <div id="analysis-panel-stress" class="p-4 hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <p class="text-xs text-slate-600">&#x6A6B;&#x8EF8;&#x70BA;&#x96B1;&#x542B;&#x6CE2;&#x52D5;&#x7387;&#x8B8A;&#x52D5; (&#x0394;&#x03C3;)&#xFF0C;&#x7E31;&#x8EF8;&#x70BA;&#x5168;&#x9AD4;&#x6A19;&#x7684;&#x73FE;&#x50F9;&#x540C;&#x6B65;&#x8B8A;&#x52D5; (&#x0394;Spot)&#xFF0C;&#x6578;&#x503C;&#x70BA;&#x5546;&#x54C1;&#x7406;&#x8AD6;&#x516C;&#x5141;&#x50F9;&#x503C; (%)&#x3002;</p>
+            <button id="btn-run-stress" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-medium cursor-pointer">&#x91CD;&#x65B0;&#x8A08;&#x7B97;&#x58D3;&#x529B;&#x77E9;&#x9663;</button>
+          </div>
+          <div id="stress-table-wrap" class="overflow-x-auto"></div>
+        </div>
+
+        <div id="analysis-panel-scenarios" class="p-4 hidden">
+          <p class="text-xs text-slate-600 mb-3">&#x4F9D;&#x64DA;&#x8AAA;&#x660E;&#x66F8;&#x7B2C;&#x516D;&#x81F3;&#x516B;&#x9801;&#x898F;&#x5247;&#xFF0C;&#x4F9D;&#x76EE;&#x524D;&#x8F38;&#x5165;&#x4E4B;&#x540D;&#x76EE;&#x672C;&#x91D1;&#x3001;&#x5E74;&#x5316;&#x914D;&#x606F;&#x7387;&#x8207;&#x5C65;&#x7D04;&#x50F9;&#x683C;&#x52D5;&#x614B;&#x8A66;&#x7B97;&#x5404;&#x60C5;&#x5883;&#x7D66;&#x4ED8;&#x91D1;&#x984D;&#x8207;&#x5BE6;&#x7269;&#x4EA4;&#x5272;&#x80A1;&#x6578;&#xFF08;&#x6BCF;&#x55AE;&#x4F4D; 1 &#x842C;&#x5143;&#xFF0C;&#x7121;&#x689D;&#x4EF6;&#x6368;&#x53BB;&#x81F3;&#x5C0F;&#x6578;&#x7B2C;&#x56DB;&#x4F4D;&#xFF0C;&#x6574;&#x80A1;&#x4EA4;&#x5272;&#x3001;&#x7578;&#x96F6;&#x80A1;&#x63A1;&#x73FE;&#x91D1;&#x7D66;&#x4ED8;&#xFF09;&#x3002;</p>
+          <div id="scenarios-table-wrap" class="overflow-x-auto"></div>
+        </div>
+
+        <div id="analysis-panel-schedule" class="p-4 hidden">
+          <p class="text-xs text-slate-600 mb-3">&#x4F9D;&#x4EA4;&#x6613;&#xFF0F;&#x751F;&#x6548;&#x65E5;&#x8D77;&#x7B97;&#x6BCF;&#x6EFF;&#x4E00;&#x500B;&#x6708;&#x70BA;&#x4E00;&#x671F;&#xFF08;&#x9047;&#x975E;&#x71DF;&#x696D;&#x65E5;&#x9806;&#x5EF6;&#x81F3;&#x6B21;&#x4E00;&#x71DF;&#x696D;&#x65E5;&#xFF0C;&#x4ED8;&#x606F;&#x65E5;&#x70BA;&#x671F;&#x672B;&#x5F8C; 2 &#x500B;&#x71DF;&#x696D;&#x65E5;&#xFF09;&#x3002;&#x5B8C;&#x6574;&#x6301;&#x6709;&#x6BCF;&#x671F;&#x56FA;&#x5B9A;&#x914D;&#x606F;&#x70BA;&#x300C;&#x5E74;&#x606F; &#x00F7; 12&#x300D;&#xFF1B;&#x82E5;&#x671F;&#x4E2D;&#x767C;&#x751F;&#x63D0;&#x524D;&#x51FA;&#x5834;&#xFF08;KO&#xFF09;&#xFF0C;&#x5247;&#x4F9D;&#x300C;&#x7576;&#x671F;&#x5DF2;&#x904E;&#x5DE5;&#x4F5C;&#x65E5;&#x6578; &#x00F7; &#x7576;&#x671F;&#x7E3D;&#x5DE5;&#x4F5C;&#x65E5;&#x6578;&#x300D;&#x6309;&#x6BD4;&#x4F8B;&#x8A08;&#x606F;&#x3002;</p>
+          <div id="schedule-table-wrap" class="overflow-x-auto"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-7xl w-full mx-auto px-4 py-4 text-[11px] text-slate-500 border-t border-slate-200 flex flex-wrap justify-between gap-2">
+    <span>&#x8A3B;&#xFF1A;&#x672C;&#x8A55;&#x50F9;&#x5DE5;&#x5177;&#x63A1;&#x7528;&#x591A;&#x6A19;&#x7684;&#x5E7E;&#x4F55;&#x5E03;&#x6717;&#x904B;&#x52D5; (GBM) &#x8499;&#x5730;&#x5361;&#x7F85;&#x6A21;&#x64EC;&#xFF0C;&#x50C5;&#x4F9B;&#x5546;&#x54C1;&#x7D50;&#x69CB;&#x5206;&#x6790;&#x3001;&#x6559;&#x5B78;&#x8207;&#x98A8;&#x96AA;&#x8A66;&#x7B97;&#x53C3;&#x8003;&#xFF0C;&#x4E0D;&#x69CB;&#x6210;&#x4EFB;&#x4F55;&#x6295;&#x8CC7;&#x5EFA;&#x8B70;&#x6216;&#x4EA4;&#x6613;&#x8981;&#x7D04;&#x3002;</span>
+    <span>&#x9810;&#x8A2D;&#x689D;&#x6B3E;&#x4F86;&#x6E90;&#xFF1A;&#x4E0A;&#x6D77;&#x5546;&#x696D;&#x5132;&#x84C4;&#x9280;&#x884C; 2025TT2 &#x7522;&#x54C1;&#x8AAA;&#x660E;&#x66F8;</span>
+  </footer>
+
+  <script>
+    // ==============================
+    // Presets & Application State
+    // ==============================
+    const PRESETS = {
+      'USD_FCN_US_TECH': {
+        currency: 'USD',
+        code: 'USD-FCN-2026US1',
+        effectiveDate: '2026-11-25',
+        notional: 100000,
+        couponRate: 18.0,
+        strikePct: 80.0,
+        autocallPct: 100.0,
+        autocallStepDown: 0.0,
+        autocallType: 'memory',
+        tenorMonths: 6,
+        elapsedDays: 0,
+        autocallStartMonth: 1,
+        kiType: 'aki',
+        kiPct: 65.0,
+        kiBreached: false,
+        volModel: 'smile',
+        skewAlpha: -0.36,
+        smileBeta: 0.10,
+        rfRate: 4.44,
+        creditSpread: 0.80,
+        dayCount: 'monthly12',
+        taxRate: 0.0,
+        earlyFeePct: 0.5,
+        paths: 5000,
+        assets: [
+          { ticker: 'NVDA', name: 'NVIDIA (IV 57.7%)', initial: 149.30, spot: 149.30, vol: 57.66, div: 0.03, remembered: false },
+          { ticker: 'AAPL', name: 'Apple (IV 27.5%)', initial: 355.58, spot: 355.58, vol: 27.49, div: 0.45, remembered: false },
+          { ticker: 'TSLA', name: 'Tesla (IV 50.9%)', initial: 380.14, spot: 380.14, vol: 50.85, div: 0.00, remembered: false }
+        ],
+        corr: [
+          [1.00, 0.04, 0.51],
+          [0.04, 1.00, 0.12],
+          [0.51, 0.12, 1.00]
+        ]
+      },
+      'USD_FCN_SEMI': {
+        currency: 'USD',
+        code: 'USD-FCN-SEMI26',
+        effectiveDate: '2026-12-01',
+        notional: 100000,
+        couponRate: 16.5,
+        strikePct: 75.0,
+        autocallPct: 100.0,
+        autocallStepDown: 0.0,
+        autocallType: 'memory',
+        tenorMonths: 6,
+        elapsedDays: 0,
+        autocallStartMonth: 1,
+        kiType: 'aki',
+        kiPct: 60.0,
+        kiBreached: false,
+        volModel: 'smile',
+        skewAlpha: -0.35,
+        smileBeta: 0.12,
+        rfRate: 4.35,
+        creditSpread: 0.80,
+        dayCount: 'monthly12',
+        taxRate: 0.0,
+        earlyFeePct: 0.5,
+        paths: 5000,
+        assets: [
+          { ticker: 'NVDA', name: 'NVIDIA', initial: 145.00, spot: 145.00, vol: 56.00, div: 0.03, remembered: false },
+          { ticker: 'AMD', name: 'AMD', initial: 140.00, spot: 140.00, vol: 52.00, div: 0.00, remembered: false },
+          { ticker: 'AVGO', name: 'Broadcom', initial: 175.00, spot: 175.00, vol: 46.00, div: 1.25, remembered: false }
+        ],
+        corr: [
+          [1.00, 0.72, 0.68],
+          [0.72, 1.00, 0.62],
+          [0.68, 0.62, 1.00]
+        ]
+      },
+      'USD_FCN_MIDLIFE': {
+        currency: 'USD',
+        code: 'USD-FCN-MIDLIFE',
+        effectiveDate: '2026-09-01',
+        notional: 100000,
+        couponRate: 18.0,
+        strikePct: 80.0,
+        autocallPct: 100.0,
+        autocallStepDown: 0.0,
+        autocallType: 'memory',
+        tenorMonths: 6,
+        elapsedDays: 90,
+        autocallStartMonth: 1,
+        kiType: 'aki',
+        kiPct: 65.0,
+        kiBreached: false,
+        volModel: 'smile',
+        skewAlpha: -0.36,
+        smileBeta: 0.10,
+        rfRate: 4.44,
+        creditSpread: 0.80,
+        dayCount: 'monthly12',
+        taxRate: 0.0,
+        earlyFeePct: 0.5,
+        paths: 5000,
+        assets: [
+          { ticker: 'NVDA', name: 'NVIDIA', initial: 149.30, spot: 158.00, vol: 55.00, div: 0.03, remembered: true },
+          { ticker: 'AAPL', name: 'Apple', initial: 230.00, spot: 222.50, vol: 28.00, div: 0.45, remembered: false },
+          { ticker: 'TSLA', name: 'Tesla', initial: 340.00, spot: 310.00, vol: 54.00, div: 0.00, remembered: false }
+        ],
+        corr: [
+          [1.00, 0.25, 0.51],
+          [0.25, 1.00, 0.22],
+          [0.51, 0.22, 1.00]
+        ]
+      },
+      '2025TT2_MARKET': {
+        currency: 'TWD',
+        code: '2025TT2',
+        effectiveDate: '2026-09-01',
+        notional: 1000000,
+        couponRate: 15.0,
+        strikePct: 85.0,
+        autocallPct: 100.0,
+        autocallStepDown: 0.0,
+        autocallType: 'memory',
+        tenorMonths: 6,
+        elapsedDays: 0,
+        autocallStartMonth: 1,
+        kiType: 'none',
+        kiPct: 70.0,
+        kiBreached: false,
+        volModel: 'smile',
+        skewAlpha: -0.25,
+        smileBeta: 0.30,
+        rfRate: 1.50,
+        creditSpread: 0.60,
+        dayCount: 'monthly12',
+        taxRate: 10.0,
+        earlyFeePct: 0.5,
+        paths: 5000,
+        assets: [
+          { ticker: '3037.TW', name: '\u6B23\u8208', initial: 643.00, spot: 643.00, vol: 48.0, div: 0.31, remembered: false },
+          { ticker: '4958.TW', name: '\u81FB\u9F0E-KY', initial: 355.50, spot: 355.50, vol: 42.0, div: 2.50, remembered: false },
+          { ticker: '8299.TWO', name: '\u7FA4\u806F', initial: 1630.00, spot: 1630.00, vol: 50.0, div: 2.00, remembered: false }
+        ],
+        corr: [
+          [1.00, 0.45, 0.45],
+          [0.45, 1.00, 0.45],
+          [0.45, 0.45, 1.00]
+        ]
+      },
+      '2025TT2_PROSPECTUS': {
+        currency: 'TWD',
+        code: '2025TT2 (\u8AAA\u660E\u66F8\u57FA\u6E96)',
+        effectiveDate: '2025-12-25',
+        notional: 100000,
+        couponRate: 15.0,
+        strikePct: 85.0,
+        autocallPct: 100.0,
+        autocallStepDown: 0.0,
+        autocallType: 'memory',
+        tenorMonths: 6,
+        elapsedDays: 0,
+        autocallStartMonth: 1,
+        kiType: 'none',
+        kiPct: 70.0,
+        kiBreached: false,
+        volModel: 'smile',
+        skewAlpha: -0.25,
+        smileBeta: 0.30,
+        rfRate: 1.50,
+        creditSpread: 0.60,
+        dayCount: 'monthly12',
+        taxRate: 10.0,
+        earlyFeePct: 0.5,
+        paths: 5000,
+        assets: [
+          { ticker: '3037.TW', name: '\u6B23\u8208 (\u60C5\u5883)', initial: 90.59, spot: 90.59, vol: 48.0, div: 0.31, remembered: false },
+          { ticker: '4958.TW', name: '\u81FB\u9F0E-KY (\u60C5\u5883)', initial: 90.59, spot: 90.59, vol: 42.0, div: 2.50, remembered: false },
+          { ticker: '8299.TWO', name: '\u7FA4\u806F (\u60C5\u5883)', initial: 90.59, spot: 90.59, vol: 50.0, div: 2.00, remembered: false }
+        ],
+        corr: [
+          [1.00, 0.45, 0.45],
+          [0.45, 1.00, 0.45],
+          [0.45, 0.45, 1.00]
+        ]
+      },
+      '2025TT2_MIDLIFE': {
+        currency: 'TWD',
+        code: '2025TT2 (\u5B58\u7E8C\u671F\u4E2D MtM)',
+        effectiveDate: '2026-08-26',
+        notional: 1000000,
+        couponRate: 15.0,
+        strikePct: 85.0,
+        autocallPct: 100.0,
+        autocallStepDown: 0.0,
+        autocallType: 'memory',
+        tenorMonths: 6,
+        elapsedDays: 92,
+        autocallStartMonth: 1,
+        kiType: 'none',
+        kiPct: 70.0,
+        kiBreached: false,
+        volModel: 'smile',
+        skewAlpha: -0.25,
+        smileBeta: 0.30,
+        rfRate: 1.50,
+        creditSpread: 0.60,
+        dayCount: 'monthly12',
+        taxRate: 10.0,
+        earlyFeePct: 0.5,
+        paths: 5000,
+        assets: [
+          { ticker: '3037.TW', name: '\u6B23\u8208', initial: 643.00, spot: 668.00, vol: 48.0, div: 0.31, remembered: true },
+          { ticker: '4958.TW', name: '\u81FB\u9F0E-KY', initial: 355.50, spot: 325.00, vol: 45.0, div: 2.50, remembered: false },
+          { ticker: '8299.TWO', name: '\u7FA4\u806F', initial: 1630.00, spot: 1510.00, vol: 52.0, div: 2.00, remembered: false }
+        ],
+        corr: [
+          [1.00, 0.45, 0.45],
+          [0.45, 1.00, 0.45],
+          [0.45, 0.45, 1.00]
+        ]
+      }
+    };
+
+    let state = JSON.parse(JSON.stringify(PRESETS['USD_FCN_US_TECH']));
+    let lastResult = null;
+    let charts = { dist: null, autocall: null, paths: null, lifecycle: null, smile: null };
+    let dealBlotter = [];
+    let lastLifecycleRows = [];
+    const BLOTTER_STORAGE_KEY = 'quant_us_fcn_mo_blotter_v1';
+
+    // ==============================
+    // Utilities & Toast
+    // ==============================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-700 text-white'
+        : type === 'success'
+        ? 'bg-emerald-700 text-white'
+        : 'bg-slate-900 text-white';
+      el.className = `pointer-events-auto px-3.5 py-2.5 rounded-lg shadow-lg text-xs font-medium ${colors} transition-opacity duration-300`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function fmtTWD(v) {
+      if (!Number.isFinite(v)) return '--';
+      const isUSD = (state.currency || 'TWD') === 'USD';
+      return (isUSD ? 'US$ ' : 'NT$ ') + Math.round(v).toLocaleString('en-US');
+    }
+
+    function fmtPct(v, dec = 2) {
+      if (!Number.isFinite(v)) return '--';
+      return v.toFixed(dec) + '%';
+    }
+
+    // Seeded Mulberry32 PRNG for Common Random Numbers (CRN)
+    function createRNG(seed = 20251224) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function boxMuller(rng) {
+      let u1 = rng();
+      let u2 = rng();
+      if (u1 < 1e-12) u1 = 1e-12;
+      const r = Math.sqrt(-2.0 * Math.log(u1));
+      const theta = 2.0 * Math.PI * u2;
+      return [r * Math.cos(theta), r * Math.sin(theta)];
+    }
+
+    // Cholesky Decomposition with positive-definite repair fallback
+    function cholesky(matrix) {
+      const n = matrix.length;
+      const A = matrix.map(row => row.slice());
+      let repaired = false;
+
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const L = Array.from({ length: n }, () => Array(n).fill(0));
+        let ok = true;
+        for (let i = 0; i < n; i++) {
+          for (let j = 0; j <= i; j++) {
+            let sum = 0;
+            for (let k = 0; k < j; k++) sum += L[i][k] * L[j][k];
+            if (i === j) {
+              const val = A[i][i] - sum;
+              if (val <= 1e-10) {
+                ok = false;
+                break;
+              }
+              L[i][j] = Math.sqrt(val);
+            } else {
+              L[i][j] = (A[i][j] - sum) / L[j][j];
+            }
+          }
+          if (!ok) break;
+        }
+        if (ok) return { L, repaired };
+        repaired = true;
+        // Shrink off-diagonal elements slightly toward identity
+        for (let i = 0; i < n; i++) {
+          for (let j = 0; j < n; j++) {
+            if (i !== j) A[i][j] *= 0.85;
+          }
+        }
+      }
+      // Fallback identity
+      const eye = Array.from({ length: n }, (_, i) =>
+        Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))
+      );
+      return { L: eye, repaired: true };
+    }
+
+    // ==============================
+    // Schedule Builder (Act/365)
+    // ==============================
+    function getKoBarrierPctForMonth(cfg, periodNum) {
+      if (cfg.autocallType === 'none') return null;
+      const startObsMonth = (cfg.autocallStartMonth || 0) + 1;
+      if (periodNum < startObsMonth) return null; // locked out
+      const stepDown = Math.max(0, Number(cfg.autocallStepDown) || 0);
+      const steps = Math.max(0, periodNum - startObsMonth);
+      return Math.max(10, (Number(cfg.autocallPct) || 100) - stepDown * steps);
+    }
+
+    function rollToBizDay(d) {
+      const dt = new Date(d.getTime());
+      const dow = dt.getDay();
+      if (dow === 6) dt.setDate(dt.getDate() + 2);
+      else if (dow === 0) dt.setDate(dt.getDate() + 1);
+      return dt;
+    }
+
+    function addBizDays(d, n) {
+      const dt = new Date(d.getTime());
+      let added = 0;
+      while (added < n) {
+        dt.setDate(dt.getDate() + 1);
+        const dow = dt.getDay();
+        if (dow !== 0 && dow !== 6) added++;
+      }
+      return dt;
+    }
+
+    function countBizDaysBetween(startDt, endDt) {
+      let cnt = 0;
+      const cur = new Date(startDt.getTime());
+      while (cur < endDt) {
+        const dow = cur.getDay();
+        if (dow !== 0 && dow !== 6) cnt++;
+        cur.setDate(cur.getDate() + 1);
+      }
+      return Math.max(1, cnt);
+    }
+
+    function fmtSlashDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}/${m}/${day}`;
+    }
+
+    function buildPeriods(tenorMonths, dayCount, couponRate, notional) {
+      const isMonthly12 = dayCount === 'monthly12';
+      const effStr = (state && state.effectiveDate) ? state.effectiveDate : '2026-11-25';
+      const baseParts = effStr.split('-').map(Number);
+      const baseYear = baseParts[0] || 2026;
+      const baseMonth = (baseParts[1] || 11) - 1;
+      const baseDay = baseParts[2] || 25;
+
+      const rows = [];
+      let prevDt = rollToBizDay(new Date(baseYear, baseMonth, baseDay));
+      for (let i = 1; i <= tenorMonths; i++) {
+        // Target date = effectiveDate + i months (clamped to month end), rolled to next business day
+        const targetMonth = baseMonth + i;
+        const maxDayInMonth = new Date(baseYear, targetMonth + 1, 0).getDate();
+        const rawEnd = new Date(baseYear, targetMonth, Math.min(baseDay, maxDayInMonth));
+        const endDt = rollToBizDay(rawEnd);
+        const payDt = addBizDays(endDt, 2);
+        const calDays = Math.max(1, Math.round((endDt - prevDt) / (1000 * 60 * 60 * 24)));
+        const bizDays = countBizDaysBetween(prevDt, endDt);
+        const cpn = isMonthly12
+          ? notional * (couponRate / 100) / 12
+          : notional * (couponRate / 100) * (calDays / dayCount);
+        rows.push({
+          period: i,
+          start: fmtSlashDate(prevDt),
+          end: fmtSlashDate(endDt),
+          pay: fmtSlashDate(payDt),
+          days: calDays,
+          bizDays,
+          coupon: cpn
+        });
+        prevDt = endDt;
+      }
+      return rows;
+    }
+
+    // ==============================
+    // Core Monte Carlo Valuation Engine
+    // ==============================
+    function runMonteCarlo(cfg, overrideSeed = 20251224, capturePaths = true) {
+      const nAssets = cfg.assets.length;
+      const totalCalendarDays = Math.max(1, Math.round(cfg.tenorMonths * (365 / 12)));
+      const remainingCalendarDays = Math.max(1, totalCalendarDays - cfg.elapsedDays);
+      const tradingDaysPerYear = 252;
+      const remainingTradingDays = Math.max(1, Math.round(remainingCalendarDays * (tradingDaysPerYear / 365)));
+      const dt = 1 / tradingDaysPerYear;
+      const sqrtDt = Math.sqrt(dt);
+
+      const rf = cfg.rfRate / 100;
+      const discRate = (cfg.rfRate + cfg.creditSpread) / 100;
+      const strikeFrac = cfg.strikePct / 100;
+      const autocallFrac = cfg.autocallPct / 100;
+      const kiFrac = cfg.kiPct / 100;
+      const cpnRate = cfg.couponRate / 100;
+      const dayCount = cfg.dayCount;
+      const notional = cfg.notional;
+      const unitAmt = 10000;
+      const units = notional / unitAmt;
+
+      const isTWDMode = (cfg.currency || 'TWD') === 'TWD';
+      const effCorr = cfg.corr.map((row, i) =>
+        row.map((val, j) => (i === j ? 1.0 : val))
+      );
+      const { L, repaired } = cholesky(effCorr);
+      const rng = createRNG(overrideSeed);
+
+      // Autocall observation start in trading days from valuation date
+      const autocallStartCalDay = Math.round(cfg.autocallStartMonth * (365 / 12));
+      const calDaysUntilAutocallStart = Math.max(0, autocallStartCalDay - cfg.elapsedDays);
+      const autocallStartStep = Math.round(calDaysUntilAutocallStart * (tradingDaysPerYear / 365));
+
+      const periods = buildPeriods(cfg.tenorMonths, dayCount, cfg.couponRate, notional);
+      const halfPaths = Math.max(100, Math.floor(cfg.paths / 2));
+      const totalPaths = halfPaths * 2;
+
+      const vols = cfg.assets.map(a => Math.max(0.05, a.vol / 100));
+      const drifts = cfg.assets.map((a, idx) => (rf - (a.div / 100) - 0.5 * Math.pow(vols[idx], 2)) * dt);
+      const spots = cfg.assets.map(a => a.spot);
+      const initials = cfg.assets.map(a => a.initial);
+      const initRemembered = cfg.assets.map(a => Boolean(a.remembered));
+
+      let sumPV = 0;
+      let sumBondPV = 0;
+      let sumCouponPV = 0;
+      let autocallCount = 0;
+      let deliveryCount = 0;
+      let sumLifeYears = 0;
+      const autocallByPeriod = Array(cfg.tenorMonths).fill(0);
+      const totalReturnsPct = new Float64Array(totalPaths);
+      const samplePaths = [];
+      const maxSamplePaths = 18;
+
+      // Pre-allocate normal vector
+      const Z = new Float64Array(nAssets);
+      const corrZ = new Float64Array(nAssets);
+
+      for (let p = 0; p < halfPaths; p++) {
+        // Generate shocks for path p (antithetic pair: +1 and -1)
+        const pathNormals = new Float64Array(remainingTradingDays * nAssets);
+        for (let t = 0; t < remainingTradingDays; t++) {
+          for (let i = 0; i < nAssets; i += 2) {
+            const [g1, g2] = boxMuller(rng);
+            pathNormals[t * nAssets + i] = g1;
+            if (i + 1 < nAssets) pathNormals[t * nAssets + i + 1] = g2;
+          }
+        }
+
+        for (let sign = 1; sign >= -1; sign -= 2) {
+          const idxPath = p * 2 + (sign === 1 ? 0 : 1);
+          const S = spots.slice();
+          const remembered = initRemembered.slice();
+          const kiType = cfg.kiType || (cfg.kiEnabled ? 'aki' : 'none');
+          let kiBreached = kiType === 'aki' ? Boolean(cfg.kiBreached) : false;
+          let autocalled = false;
+          let autocallStep = -1;
+
+          // Check initial AKI if enabled
+          if (kiType === 'aki' && !kiBreached) {
+            for (let i = 0; i < nAssets; i++) {
+              if (S[i] / initials[i] < kiFrac) kiBreached = true;
+            }
+          }
+
+          const recordSample = capturePaths && idxPath < maxSamplePaths;
+          const worstTrace = recordSample ? [Math.min(...S.map((v, i) => v / initials[i])) * 100] : null;
+
+          const useSmile = (cfg.volModel || 'flat') === 'smile';
+          const skewAlpha = Number.isFinite(cfg.skewAlpha) ? cfg.skewAlpha : -0.25;
+          const smileBeta = Number.isFinite(cfg.smileBeta) ? cfg.smileBeta : 0.30;
+          const divs = cfg.assets.map(a => a.div / 100);
+
+          for (let t = 1; t <= remainingTradingDays; t++) {
+            const offset = (t - 1) * nAssets;
+            for (let i = 0; i < nAssets; i++) {
+              Z[i] = sign * pathNormals[offset + i];
+            }
+            for (let i = 0; i < nAssets; i++) {
+              let cz = 0;
+              for (let j = 0; j <= i; j++) cz += L[i][j] * Z[j];
+              corrZ[i] = cz;
+              if (useSmile) {
+                const m = Math.log(Math.max(1e-6, S[i] / initials[i]));
+                const locVol = Math.max(0.05, Math.min(2.50, vols[i] + skewAlpha * m + smileBeta * m * m));
+                const locDrift = (rf - divs[i] - 0.5 * locVol * locVol) * dt;
+                S[i] = S[i] * Math.exp(locDrift + locVol * sqrtDt * cz);
+              } else {
+                S[i] = S[i] * Math.exp(drifts[i] + vols[i] * sqrtDt * cz);
+              }
+            }
+
+            if (kiType === 'aki' && !kiBreached) {
+              for (let i = 0; i < nAssets; i++) {
+                if (S[i] / initials[i] < kiFrac) kiBreached = true;
+              }
+            }
+
+            if (recordSample) {
+              worstTrace.push(Math.min(...S.map((v, i) => v / initials[i])) * 100);
+            }
+
+            if (!autocalled && cfg.autocallType !== 'none' && t >= autocallStartStep) {
+              const curTotalCal = cfg.elapsedDays + Math.round(t * (remainingCalendarDays / remainingTradingDays));
+              const curPeriodNum = Math.min(cfg.tenorMonths, Math.max(1, Math.floor((curTotalCal / totalCalendarDays) * cfg.tenorMonths) + 1));
+              const koPctNow = getKoBarrierPctForMonth(cfg, curPeriodNum);
+              const koFracNow = koPctNow !== null ? (koPctNow / 100) : autocallFrac;
+              if (cfg.autocallType === 'memory') {
+                let allMem = true;
+                for (let i = 0; i < nAssets; i++) {
+                  if (S[i] / initials[i] >= koFracNow) remembered[i] = true;
+                  if (!remembered[i]) allMem = false;
+                }
+                if (allMem) {
+                  autocalled = true;
+                  autocallStep = t;
+                }
+              } else if (cfg.autocallType === 'standard') {
+                let allHit = true;
+                for (let i = 0; i < nAssets; i++) {
+                  if (S[i] / initials[i] < koFracNow) {
+                    allHit = false;
+                    break;
+                  }
+                }
+                if (allHit) {
+                  autocalled = true;
+                  autocallStep = t;
+                }
+              }
+            }
+          }
+
+          if (recordSample) {
+            samplePaths.push({ trace: worstTrace, autocalled, autocallStep });
+          }
+
+          // Compute Cashflows & PV
+          const exitStep = autocalled ? autocallStep : remainingTradingDays;
+          const exitCalDays = Math.round(exitStep * (remainingCalendarDays / remainingTradingDays));
+          const exitYears = exitCalDays / 365;
+          const totalCalAtExit = cfg.elapsedDays + exitCalDays;
+
+          // Coupons received from valuation date up to exit
+          let cpnPV = 0;
+          let cpnNominal = 0;
+          let cumCal = 0;
+          const isMonthly12 = dayCount === 'monthly12';
+          const elapsedBizDays = Math.round(cfg.elapsedDays * (tradingDaysPerYear / 365));
+          const totalBizAtExit = elapsedBizDays + exitStep;
+          let cumBiz = 0;
+          for (const per of periods) {
+            const pStart = cumCal;
+            const pEnd = cumCal + per.days;
+            cumCal = pEnd;
+            const bStart = cumBiz;
+            const bLen = per.bizDays || 21;
+            const bEnd = cumBiz + bLen;
+            cumBiz = bEnd;
+            if (pEnd <= cfg.elapsedDays) continue; // already paid before valuation date
+
+            const effStart = Math.max(pStart, cfg.elapsedDays);
+            if (totalCalAtExit >= pEnd) {
+              const amt = isMonthly12
+                ? notional * (cpnRate / 12)
+                : notional * cpnRate * ((pEnd - effStart) / dayCount);
+              const tPay = (pEnd - cfg.elapsedDays) / 365;
+              cpnPV += amt * Math.exp(-discRate * tPay);
+              cpnNominal += amt;
+            } else if (autocalled && totalCalAtExit > effStart) {
+              let amt = 0;
+              if (isMonthly12) {
+                // Business-day pro-rata within the KO month: n_KO / N_month
+                const nKO = Math.max(1, Math.min(bLen, totalBizAtExit - bStart));
+                amt = notional * (cpnRate / 12) * (nKO / bLen);
+              } else {
+                const daysIn = totalCalAtExit - effStart;
+                amt = notional * cpnRate * (daysIn / dayCount);
+              }
+              cpnPV += amt * Math.exp(-discRate * exitYears);
+              cpnNominal += amt;
+              break;
+            } else {
+              break;
+            }
+          }
+
+          let principalPayoff = notional;
+          let delivered = false;
+          if (!autocalled) {
+            let worstIdx = 0;
+            let worstRatio = S[0] / initials[0];
+            for (let i = 1; i < nAssets; i++) {
+              const r = S[i] / initials[i];
+              if (r < worstRatio) {
+                worstRatio = r;
+                worstIdx = i;
+              }
+            }
+            let needsDelivery = false;
+            if (kiType === 'none') {
+              needsDelivery = worstRatio < strikeFrac;
+            } else if (kiType === 'aki') {
+              needsDelivery = kiBreached && worstRatio < strikeFrac;
+            } else if (kiType === 'eki') {
+              needsDelivery = worstRatio < kiFrac;
+            }
+            if (needsDelivery) {
+              delivered = true;
+              const strikePx = initials[worstIdx] * strikeFrac;
+              const exactSharesPerUnit = Math.floor((unitAmt / strikePx) * 10000) / 10000;
+              const intSharesPerUnit = Math.floor(exactSharesPerUnit);
+              const oddLot = exactSharesPerUnit - intSharesPerUnit;
+              const oddCashPerUnit = Math.round(oddLot * S[worstIdx]);
+              principalPayoff = units * (intSharesPerUnit * S[worstIdx] + oddCashPerUnit);
+            }
+          } else {
+            autocallCount++;
+            const periodIdx = Math.min(cfg.tenorMonths - 1, Math.max(0, Math.floor((totalCalAtExit / totalCalendarDays) * cfg.tenorMonths)));
+            autocallByPeriod[periodIdx]++;
+          }
+
+          if (delivered) deliveryCount++;
+
+          const principalPV = principalPayoff * Math.exp(-discRate * exitYears);
+          const bondPV = notional * Math.exp(-discRate * exitYears);
+          const totalPV = principalPV + cpnPV;
+
+          sumPV += totalPV;
+          sumBondPV += bondPV;
+          sumCouponPV += cpnPV;
+          sumLifeYears += exitYears;
+
+          // Total simple return over remaining period (for histogram & VaR)
+          totalReturnsPct[idxPath] = ((principalPayoff + cpnNominal - notional) / notional) * 100;
+        }
+      }
+
+      const rawFairValuePct = ((sumPV / totalPaths) / notional) * 100;
+      const fairValuePct = rawFairValuePct;
+      const fairValueTWD = notional * (fairValuePct / 100);
+      const bondFloorPct = ((sumBondPV / totalPaths) / notional) * 100;
+      const couponPVPct = ((sumCouponPV / totalPaths) / notional) * 100;
+      const optionPct = fairValuePct - bondFloorPct - couponPVPct;
+      const autocallProb = (autocallCount / totalPaths) * 100;
+      const deliveryProb = (deliveryCount / totalPaths) * 100;
+      const walMonths = (sumLifeYears / totalPaths) * 12;
+
+      // Sort returns for VaR 95%
+      const sortedRet = Float64Array.from(totalReturnsPct).sort();
+      const varIdx = Math.max(0, Math.floor(totalPaths * 0.05));
+      const var95Pct = sortedRet[varIdx];
+
+      // Expected annualized yield (pre-tax & post-tax)
+      const meanRetPct = totalReturnsPct.reduce((a, b) => a + b, 0) / totalPaths;
+      const meanYears = Math.max(1 / 365, sumLifeYears / totalPaths);
+      const expAnnualPreTax = meanRetPct / meanYears;
+      const expAnnualPostTax = expAnnualPreTax > 0 ? expAnnualPreTax * (1 - cfg.taxRate / 100) : expAnnualPreTax;
+
+      return {
+        fairValueTWD,
+        fairValuePct,
+        impliedMarginPct: 100 - fairValuePct,
+        bondFloorPct,
+        couponPVPct,
+        optionPct,
+        autocallProb,
+        deliveryProb,
+        walMonths,
+        var95Pct,
+        expAnnualPreTax,
+        expAnnualPostTax,
+        autocallByPeriod: autocallByPeriod.map(c => (c / totalPaths) * 100),
+        totalReturnsPct,
+        samplePaths,
+        repairedCorr: repaired,
+        remainingTradingDays
+      };
+    }
+
+    function computeGreeks(cfg, baseRes) {
+      // Common Random Numbers with 2,500 paths for fast responsive Greeks
+      const greekCfg = JSON.parse(JSON.stringify(cfg));
+      greekCfg.paths = Math.min(cfg.paths, 1600);
+      const base = runMonteCarlo(greekCfg, 99123, false);
+
+      // Delta (+1% spot)
+      const upSpot = JSON.parse(JSON.stringify(greekCfg));
+      upSpot.assets.forEach(a => { a.spot *= 1.01; });
+      const resDelta = runMonteCarlo(upSpot, 99123, false);
+      const deltaTWD = resDelta.fairValueTWD - base.fairValueTWD;
+
+      // Vega (+1% abs vol)
+      const upVol = JSON.parse(JSON.stringify(greekCfg));
+      upVol.assets.forEach(a => { a.vol += 1.0; });
+      const resVega = runMonteCarlo(upVol, 99123, false);
+      const vegaTWD = resVega.fairValueTWD - base.fairValueTWD;
+
+      // Theta (+1 calendar day elapsed)
+      const upTime = JSON.parse(JSON.stringify(greekCfg));
+      upTime.elapsedDays = Math.min(Math.round(upTime.tenorMonths * 30.4) - 2, upTime.elapsedDays + 1);
+      const resTheta = runMonteCarlo(upTime, 99123, false);
+      const thetaTWD = resTheta.fairValueTWD - base.fairValueTWD;
+
+      // Rho (+1% rfRate)
+      const upRho = JSON.parse(JSON.stringify(greekCfg));
+      upRho.rfRate += 1.0;
+      const resRho = runMonteCarlo(upRho, 99123, false);
+      const rhoTWD = resRho.fairValueTWD - base.fairValueTWD;
+
+      // Correlation (+0.10 off-diagonal)
+      const upCorr = JSON.parse(JSON.stringify(greekCfg));
+      for (let i = 0; i < upCorr.corr.length; i++) {
+        for (let j = 0; j < upCorr.corr.length; j++) {
+          if (i !== j) upCorr.corr[i][j] = Math.min(0.95, upCorr.corr[i][j] + 0.10);
+        }
+      }
+      const resCorr = runMonteCarlo(upCorr, 99123, false);
+      const corrTWD = resCorr.fairValueTWD - base.fairValueTWD;
+
+      const perAsset = [];
+      for (let i = 0; i < greekCfg.assets.length; i++) {
+        const upI = JSON.parse(JSON.stringify(greekCfg));
+        upI.assets[i].spot *= 1.01;
+        const dnI = JSON.parse(JSON.stringify(greekCfg));
+        dnI.assets[i].spot *= 0.99;
+        const vUp = runMonteCarlo(upI, 99123, false).fairValueTWD;
+        const vDn = runMonteCarlo(dnI, 99123, false).fairValueTWD;
+
+        const delta1PctClient = (vUp - vDn) / 2;
+        const dollarDeltaClient = (vUp - vDn) / 0.02;
+        const spotI = greekCfg.assets[i].spot;
+        const shareDeltaClient = spotI > 0 ? dollarDeltaClient / spotI : 0;
+        const gamma1PctClient = vUp - 2 * base.fairValueTWD + vDn;
+
+        const volUpI = JSON.parse(JSON.stringify(greekCfg));
+        volUpI.assets[i].vol += 1.0;
+        const vega1PctClient = runMonteCarlo(volUpI, 99123, false).fairValueTWD - base.fairValueTWD;
+
+        perAsset.push({
+          ticker: greekCfg.assets[i].ticker,
+          name: greekCfg.assets[i].name,
+          spot: spotI,
+          perfPct: greekCfg.assets[i].initial > 0 ? (spotI / greekCfg.assets[i].initial) * 100 : 100,
+          delta1PctClient,
+          dollarDeltaClient,
+          shareDeltaClient,
+          gamma1PctClient,
+          vega1PctClient
+        });
+      }
+
+      return { deltaTWD, vegaTWD, thetaTWD, rhoTWD, corrTWD, perAsset };
+    }
+
+    // ==============================
+    // UI Synchronization & Rendering
+    // ==============================
+    function syncInputsFromState() {
+      const curr = 'USD';
+      state.currency = curr;
+      document.getElementById('inp-currency').value = curr;
+      document.getElementById('lbl-notional').textContent = `\u540D\u76EE\u672C\u91D1 (${curr})`;
+      document.getElementById('lbl-rf').textContent = curr === 'USD' ? 'USD \u7121\u98A8\u96AA\u5229\u7387 r (%)' : 'TWD \u7121\u98A8\u96AA\u5229\u7387 r (%)';
+      document.getElementById('card-yahoo-us').classList.toggle('hidden', curr !== 'USD');
+      document.getElementById('card-twse-tw').classList.toggle('hidden', curr === 'USD');
+      document.getElementById('inp-code').value = state.code;
+      document.getElementById('inp-effective-date').value = state.effectiveDate || '2026-09-01';
+      document.getElementById('badge-product-code').textContent = state.code.split(' ')[0] || 'ELI';
+      document.getElementById('inp-notional').value = state.notional;
+      document.getElementById('inp-coupon').value = state.couponRate;
+      document.getElementById('inp-strike').value = state.strikePct;
+      document.getElementById('inp-autocall').value = state.autocallPct;
+      document.getElementById('inp-autocall-stepdown').value = Number(state.autocallStepDown) || 0;
+      updateKoSchedulePreview();
+      document.getElementById('inp-autocall-type').value = state.autocallType;
+      document.getElementById('inp-tenor-months').value = state.tenorMonths;
+      document.getElementById('inp-elapsed-days').value = state.elapsedDays;
+      document.getElementById('inp-autocall-start-month').value = state.autocallStartMonth;
+      const kiType = state.kiType || (state.kiEnabled ? 'aki' : 'none');
+      state.kiType = kiType;
+      document.getElementById('inp-ki-type').value = kiType;
+      document.getElementById('inp-ki-level').value = state.kiPct;
+      document.getElementById('inp-ki-breached').checked = Boolean(state.kiBreached);
+      document.getElementById('ki-level-wrap').classList.toggle('hidden', kiType === 'none');
+      document.getElementById('ki-breached-wrap').classList.toggle('hidden', kiType !== 'aki');
+      const vModel = state.volModel || 'smile';
+      state.volModel = vModel;
+      document.getElementById('inp-vol-model').value = vModel;
+      document.getElementById('inp-skew').value = Number.isFinite(state.skewAlpha) ? state.skewAlpha : -0.25;
+      document.getElementById('inp-convexity').value = Number.isFinite(state.smileBeta) ? state.smileBeta : 0.30;
+      document.getElementById('smile-params-wrap').classList.toggle('hidden', vModel !== 'smile');
+      document.getElementById('inp-rf').value = state.rfRate;
+      document.getElementById('inp-spread').value = state.creditSpread;
+      document.getElementById('inp-daycount').value = String(state.dayCount);
+      document.getElementById('inp-tax').value = state.taxRate;
+      document.getElementById('inp-early-fee').value = state.earlyFeePct;
+      document.getElementById('inp-paths').value = String(state.paths);
+
+      renderAssetsEditor();
+      renderCorrMatrix();
+      renderSidebarSummary();
+    }
+
+    function readTermsIntoState() {
+      state.currency = 'USD';
+      state.code = document.getElementById('inp-code').value.trim() || (state.currency === 'USD' ? 'USD FCN' : 'TWD ELI');
+      state.effectiveDate = document.getElementById('inp-effective-date').value || '2026-09-01';
+      document.getElementById('badge-product-code').textContent = state.code.split(' ')[0] || 'ELI';
+      state.notional = Math.max(10000, Number(document.getElementById('inp-notional').value) || 1000000);
+      state.couponRate = Math.max(0, Number(document.getElementById('inp-coupon').value) || 0);
+      state.strikePct = Math.max(10, Number(document.getElementById('inp-strike').value) || 85);
+      state.autocallPct = Math.max(50, Number(document.getElementById('inp-autocall').value) || 100);
+      state.autocallStepDown = Math.max(0, Math.min(20, Number(document.getElementById('inp-autocall-stepdown').value) || 0));
+      updateKoSchedulePreview();
+      state.autocallType = document.getElementById('inp-autocall-type').value;
+      state.tenorMonths = Math.max(1, Math.min(36, Math.round(Number(document.getElementById('inp-tenor-months').value) || 6)));
+      state.elapsedDays = Math.max(0, Math.round(Number(document.getElementById('inp-elapsed-days').value) || 0));
+      state.autocallStartMonth = Math.max(0, Math.round(Number(document.getElementById('inp-autocall-start-month').value) || 1));
+      state.kiType = document.getElementById('inp-ki-type').value || 'none';
+      state.kiPct = Math.max(10, Number(document.getElementById('inp-ki-level').value) || 70);
+      state.kiBreached = document.getElementById('inp-ki-breached').checked;
+      state.volModel = document.getElementById('inp-vol-model').value || 'smile';
+      const skewVal = Number(document.getElementById('inp-skew').value);
+      const convVal = Number(document.getElementById('inp-convexity').value);
+      state.skewAlpha = Number.isFinite(skewVal) ? Math.max(-1.5, Math.min(1.5, skewVal)) : -0.25;
+      state.smileBeta = Number.isFinite(convVal) ? Math.max(0, Math.min(2.0, convVal)) : 0.30;
+      state.rfRate = Math.max(0, Number(document.getElementById('inp-rf').value) || 1.5);
+      state.creditSpread = Math.max(0, Number(document.getElementById('inp-spread').value) || 0);
+      const dcVal = document.getElementById('inp-daycount').value;
+      state.dayCount = dcVal === 'monthly12' ? 'monthly12' : (Number(dcVal) || 365);
+      state.taxRate = Math.max(0, Number(document.getElementById('inp-tax').value) || 10);
+      state.earlyFeePct = Math.max(0, Number(document.getElementById('inp-early-fee').value) || 0.5);
+      state.paths = Number(document.getElementById('inp-paths').value) || 5000;
+      renderSidebarSummary();
+    }
+
+    function renderAssetsEditor() {
+      const container = document.getElementById('assets-container');
+      container.innerHTML = '';
+      state.assets.forEach((a, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-3 rounded-lg border border-slate-200 bg-slate-50/70 space-y-2';
+        const perf = a.initial > 0 ? ((a.spot / a.initial) * 100).toFixed(1) : '100.0';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="w-5 h-5 rounded bg-red-800 text-white text-[11px] font-bold flex items-center justify-center">${idx + 1}</span>
+              <input data-asset-idx="${idx}" data-field="ticker" type="text" value="${a.ticker}" class="w-20 rounded border border-slate-300 px-1.5 py-0.5 text-xs font-semibold bg-white" />
+              <input data-asset-idx="${idx}" data-field="name" type="text" value="${a.name}" class="w-24 rounded border border-slate-300 px-1.5 py-0.5 text-xs bg-white" />
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-medium ${Number(perf) >= state.autocallPct ? 'text-emerald-700' : Number(perf) < state.strikePct ? 'text-rose-700' : 'text-slate-600'}">${perf}%</span>
+              ${state.assets.length > 1 ? `<button data-remove-asset="${idx}" type="button" class="text-slate-400 hover:text-rose-600 cursor-pointer" title="\u79FB\u9664\u6A19\u7684"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-2 text-[11px]">
+            <div>
+              <label class="text-slate-500 block">\u9032\u5834\u50F9 P\u2080</label>
+              <input data-asset-idx="${idx}" data-field="initial" type="number" step="0.1" min="0.01" value="${a.initial}" class="w-full rounded border border-slate-300 px-1.5 py-1 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="text-slate-500 block">\u73FE\u50F9 S\u209C</label>
+              <input data-asset-idx="${idx}" data-field="spot" type="number" step="0.1" min="0.01" value="${a.spot}" class="w-full rounded border border-slate-300 px-1.5 py-1 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="text-slate-500 block">\u6CE2\u52D5\u7387 \u03C3%</label>
+              <input data-asset-idx="${idx}" data-field="vol" type="number" step="0.5" min="1" max="200" value="${a.vol}" class="w-full rounded border border-slate-300 px-1.5 py-1 bg-white tabular-nums" />
+            </div>
+            <div>
+              <label class="text-slate-500 block">\u80A1\u606F\u7387 q%</label>
+              <input data-asset-idx="${idx}" data-field="div" type="number" step="0.1" min="0" max="30" value="${a.div}" class="w-full rounded border border-slate-300 px-1.5 py-1 bg-white tabular-nums" />
+            </div>
+          </div>
+          <label class="flex items-center gap-1.5 text-[11px] text-slate-600 cursor-pointer">
+            <input data-asset-idx="${idx}" data-field="remembered" type="checkbox" ${a.remembered ? 'checked' : ''} class="accent-emerald-600" />
+            <span>\u5DF2\u89F8\u53CA\u8A18\u61B6\u5F0F\u63D0\u524D\u51FA\u5834\u9580\u6ABB (Memory Flag)</span>
+          </label>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const i = Number(e.target.dataset.assetIdx);
+          const f = e.target.dataset.field;
+          if (f === 'remembered') {
+            state.assets[i][f] = e.target.checked;
+          } else if (f === 'ticker' || f === 'name') {
+            state.assets[i][f] = e.target.value;
+          } else {
+            state.assets[i][f] = Math.max(0.01, Number(e.target.value) || 0.01);
+          }
+          renderAssetsEditor();
+          renderCorrMatrix();
+          renderSidebarSummary();
+        });
+      });
+
+      container.querySelectorAll('[data-remove-asset]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const idx = Number(e.currentTarget.dataset.removeAsset);
+          if (state.assets.length <= 1) return;
+          state.assets.splice(idx, 1);
+          state.corr.splice(idx, 1);
+          state.corr.forEach(row => row.splice(idx, 1));
+          renderAssetsEditor();
+          renderCorrMatrix();
+          renderSidebarSummary();
+        });
+      });
+      if (typeof lucide !== "undefined") lucide.createIcons();
+    }
+
+    function renderCorrMatrix() {
+      const wrap = document.getElementById('corr-matrix-container');
+      const n = state.assets.length;
+      let html = '<table class="w-full text-[11px] border-collapse"><thead><tr><th class="p-1"></th>';
+      state.assets.forEach(a => {
+        html += `<th class="p-1 text-center font-semibold text-slate-700">${a.ticker}</th>`;
+      });
+      html += '</tr></thead><tbody>';
+      for (let i = 0; i < n; i++) {
+        html += `<tr><td class="p-1 font-semibold text-slate-700">${state.assets[i].ticker}</td>`;
+        for (let j = 0; j < n; j++) {
+          if (i === j) {
+            html += `<td class="p-1 text-center bg-slate-100 rounded font-semibold text-slate-500">1.00</td>`;
+          } else if (j > i) {
+            html += `<td class="p-1"><input data-corr="${i}-${j}" type="number" step="0.05" min="-0.95" max="0.99" value="${state.corr[i][j].toFixed(2)}" class="w-14 text-center rounded border border-slate-300 py-0.5 tabular-nums" /></td>`;
+          } else {
+            html += `<td class="p-1 text-center text-slate-500 tabular-nums">${state.corr[i][j].toFixed(2)}</td>`;
+          }
+        }
+        html += '</tr>';
+      }
+      html += '</tbody></table>';
+      wrap.innerHTML = html;
+
+      wrap.querySelectorAll('input[data-corr]').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const [i, j] = e.target.dataset.corr.split('-').map(Number);
+          let val = Number(e.target.value);
+          if (!Number.isFinite(val)) val = 0.45;
+          val = Math.max(-0.95, Math.min(0.99, val));
+          state.corr[i][j] = val;
+          state.corr[j][i] = val;
+          renderCorrMatrix();
+        });
+      });
+    }
+
+    function updateKoSchedulePreview() {
+      const el = document.getElementById('ko-schedule-preview');
+      if (!el) return;
+      const stepDown = Number(state.autocallStepDown) || 0;
+      if (state.autocallType === 'none' || stepDown <= 0) {
+        el.classList.add('hidden');
+        return;
+      }
+      const items = [];
+      for (let m = 1; m <= state.tenorMonths; m++) {
+        const ko = getKoBarrierPctForMonth(state, m);
+        items.push(`\u7B2C${m}\u6708:${ko === null ? '\u9589\u9396' : ko + '%'}`);
+      }
+      el.textContent = '\u9010\u6708\u905E\u6E1B KO\uFF1A' + items.join(' \u2192 ');
+      el.classList.remove('hidden');
+    }
+
+    function renderSidebarSummary() {
+      const el = document.getElementById('sidebar-summary');
+      const units = state.notional / 10000;
+      const acLabel = state.autocallType === 'memory' ? '\u8A18\u61B6\u5F0F (Memory)' : state.autocallType === 'standard' ? '\u540C\u6B65\u5F0F (Standard)' : '\u7121\u63D0\u524D\u51FA\u5834';
+      el.innerHTML = `
+        <div class="flex justify-between"><span>\u6295\u8CC7\u55AE\u4F4D\u6578 (\u6BCF\u55AE\u4F4D1\u842C)</span><span class="font-semibold text-slate-900 tabular-nums">${units.toLocaleString()} \u55AE\u4F4D</span></div>
+        <div class="flex justify-between"><span>\u5C65\u7D04 / \u63D0\u524D\u51FA\u5834\u9580\u6ABB</span><span class="font-semibold text-slate-900 tabular-nums">${state.strikePct}% / ${state.autocallPct}%${state.autocallStepDown > 0 ? ` (-${state.autocallStepDown}%/\u6708)` : ""}</span></div>
+        <div class="flex justify-between"><span>\u4E0B\u6A94\u89F8\u53CA (KI) \u6A5F\u5236</span><span class="font-semibold text-slate-900">${state.kiType === 'aki' ? `AKI \u7F8E\u5F0F (${state.kiPct}%${state.kiBreached ? '\u00B7\u5DF2\u89F8\u53CA' : ''})` : state.kiType === 'eki' ? `EKI \u6B50\u5F0F (${state.kiPct}%)` : '\u7121 KI (\u6B50\u5F0F\u6BD4\u50F9)'}</span></div>
+        <div class="flex justify-between"><span>\u63D0\u524D\u51FA\u5834\u6A5F\u5236</span><span class="font-semibold text-slate-900">${acLabel}</span></div>
+        <div class="flex justify-between"><span>\u6CE2\u52D5\u7387\u66F2\u9762\u6A21\u578B</span><span class="font-semibold text-slate-900 tabular-nums">${state.volModel === 'smile' ? `\u5FAE\u7B11\u66F2\u7DDA (\u03B1=${state.skewAlpha}, \u03B2=${state.smileBeta})` : '\u5E73\u5766\u5E38\u6578\u6CE2\u52D5\u7387'}</span></div>
+        <div class="flex justify-between"><span>\u672C\u91D1\u4FDD\u8B77\u7387</span><span class="font-semibold text-rose-700">0% (\u4E0D\u4FDD\u672C)</span></div>
+        <div class="flex justify-between"><span>\u6298\u73FE\u7387 (r + \u4FE1\u7528\u5229\u5DEE)</span><span class="font-semibold text-slate-900 tabular-nums">${(state.rfRate + state.creditSpread).toFixed(2)}%</span></div>
+      `;
+    }
+
+    // ==============================
+    // Charts Rendering
+    // ==============================
+    function renderCharts(res) {
+      if (typeof Chart === 'undefined') {
+        ['chart-dist', 'chart-autocall', 'chart-paths'].forEach(id => {
+          const canvas = document.getElementById(id);
+          if (canvas && canvas.parentElement) {
+            canvas.parentElement.innerHTML = '<div class="h-full flex items-center justify-center text-xs text-slate-500 bg-slate-50 rounded-lg border border-dashed border-slate-300 p-4 text-center">\u96E2\u7DDA\u6216\u5916\u90E8 CDN \u53D7\u9650\u74B0\u5883\uFF1A\u5716\u8868\u5EAB\u672A\u8F09\u5165\uFF0C\u4E0A\u65B9\u6578\u503C\u8A55\u50F9\u8207\u4E0B\u65B9\u77E9\u9663\u8A66\u7B97\u4ECD\u53EF\u6B63\u5E38\u4F7F\u7528\u3002</div>';
+          }
+        });
+        return;
+      }
+      // 1. Return Distribution Histogram
+      const bins = [-60, -50, -40, -30, -20, -10, 0, 2, 4, 6, 8, 10, 15];
+      const labels = [];
+      const counts = Array(bins.length).fill(0);
+      for (let b = 0; b < bins.length; b++) {
+        labels.push(b === 0 ? `<${bins[0]}%` : b === bins.length - 1 ? `>=${bins[b - 1]}%` : `${bins[b - 1]}~${bins[b]}%`);
+      }
+      for (let i = 0; i < res.totalReturnsPct.length; i++) {
+        const r = res.totalReturnsPct[i];
+        let placed = false;
+        for (let b = 0; b < bins.length - 1; b++) {
+          if (r < bins[b]) {
+            counts[b]++;
+            placed = true;
+            break;
+          }
+        }
+        if (!placed) counts[bins.length - 1]++;
+      }
+      const distColors = bins.map((b, idx) => (idx <= 6 ? 'rgba(225, 29, 72, 0.75)' : 'rgba(16, 185, 129, 0.78)'));
+
+      if (charts.dist) charts.dist.destroy();
+      charts.dist = new Chart(document.getElementById('chart-dist'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: '\u6A21\u64EC\u8DEF\u5F91\u6578',
+            data: counts,
+            backgroundColor: distColors,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { font: { size: 10 } } },
+            y: { beginAtZero: true, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+
+      // 2. Cumulative Autocall Profile
+      let cum = 0;
+      const cumData = res.autocallByPeriod.map(v => {
+        cum += v;
+        return Number(cum.toFixed(2));
+      });
+      const periodLabels = res.autocallByPeriod.map((_, i) => `\u7B2C ${i + 1} \u671F`);
+
+      if (charts.autocall) charts.autocall.destroy();
+      charts.autocall = new Chart(document.getElementById('chart-autocall'), {
+        type: 'bar',
+        data: {
+          labels: periodLabels,
+          datasets: [
+            {
+              type: 'line',
+              label: '\u7D2F\u7A4D\u63D0\u524D\u51FA\u5834\u6A5F\u7387 (%)',
+              data: cumData,
+              borderColor: '#991b1b',
+              backgroundColor: '#991b1b',
+              tension: 0.25,
+              borderWidth: 2,
+              pointRadius: 3
+            },
+            {
+              type: 'bar',
+              label: '\u7576\u671F\u65B0\u589E\u63D0\u524D\u51FA\u5834 (%)',
+              data: res.autocallByPeriod.map(v => Number(v.toFixed(2))),
+              backgroundColor: 'rgba(14, 165, 233, 0.7)',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { font: { size: 11 } } } },
+          scales: {
+            y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%', font: { size: 10 } } },
+            x: { ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+
+      // 3. Sample Normalized Worst-Of Paths
+      const stepCount = res.samplePaths[0]?.trace.length || 1;
+      const xLabels = Array.from({ length: stepCount }, (_, i) => (i === 0 ? 'T0' : `D${i}`));
+      const datasets = res.samplePaths.map((sp, idx) => ({
+        label: `Path ${idx + 1}`,
+        data: sp.trace,
+        borderColor: sp.autocalled ? 'rgba(16, 185, 129, 0.55)' : 'rgba(100, 116, 139, 0.45)',
+        borderWidth: 1.5,
+        pointRadius: 0,
+        tension: 0.1
+      }));
+      const totalCalForChart = Math.max(1, Math.round(state.tenorMonths * (365 / 12)));
+      const remCalForChart = Math.max(1, totalCalForChart - state.elapsedDays);
+      const koSeries = Array.from({ length: stepCount }, (_, sIdx) => {
+        const curCal = state.elapsedDays + Math.round((sIdx / Math.max(1, stepCount - 1)) * remCalForChart);
+        const mNum = Math.min(state.tenorMonths, Math.max(1, Math.floor((curCal / totalCalForChart) * state.tenorMonths) + 1));
+        const koVal = getKoBarrierPctForMonth(state, mNum);
+        return koVal !== null ? koVal : null;
+      });
+      datasets.push({
+        label: state.autocallStepDown > 0 ? `\u905E\u6E1B\u63D0\u524D\u51FA\u5834\u7DDA (${state.autocallPct}%, -${state.autocallStepDown}%/\u6708)` : `\u63D0\u524D\u51FA\u5834\u7DDA (${state.autocallPct}%)`,
+        data: koSeries,
+        borderColor: '#059669',
+        borderWidth: 2,
+        borderDash: [6, 4],
+        stepped: true,
+        spanGaps: false,
+        pointRadius: 0
+      });
+      datasets.push({
+        label: `\u5C65\u7D04\u50F9\u7DDA (${state.strikePct}%)`,
+        data: Array(stepCount).fill(state.strikePct),
+        borderColor: '#e11d48',
+        borderWidth: 2,
+        borderDash: [6, 4],
+        pointRadius: 0
+      });
+      const showKiLine = state.kiType && state.kiType !== 'none';
+      document.getElementById('legend-ki-line').classList.toggle('hidden', !showKiLine);
+      if (showKiLine) {
+        datasets.push({
+          label: `${state.kiType.toUpperCase()} \u89F8\u53CA\u7DDA (${state.kiPct}%)`,
+          data: Array(stepCount).fill(state.kiPct),
+          borderColor: '#9333ea',
+          borderWidth: 2,
+          borderDash: [3, 3],
+          pointRadius: 0
+        });
+      }
+
+      if (charts.paths) charts.paths.destroy();
+      charts.paths = new Chart(document.getElementById('chart-paths'), {
+        type: 'line',
+        data: { labels: xLabels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { maxTicksLimit: 10, font: { size: 10 } } },
+            y: { ticks: { callback: v => v + '%', font: { size: 10 } } }
+          }
+        }
+      });
+      renderSmileChart();
+    }
+
+    function renderSmileChart() {
+      const canvas = document.getElementById('chart-smile');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const moneyness = [60, 70, 75, 80, 85, 90, 95, 100, 105, 110, 120, 130];
+      const palette = ['#991b1b', '#0284c7', '#059669', '#d97706', '#7c3aed'];
+      const useSmile = state.volModel === 'smile';
+      const alpha = Number.isFinite(state.skewAlpha) ? state.skewAlpha : -0.25;
+      const beta = Number.isFinite(state.smileBeta) ? state.smileBeta : 0.30;
+
+      const datasets = state.assets.map((a, idx) => {
+        const atm = a.vol / 100;
+        const pts = moneyness.map(k => {
+          const m = Math.log(k / 100);
+          const v = useSmile ? Math.max(0.05, Math.min(2.50, atm + alpha * m + beta * m * m)) : atm;
+          return Number((v * 100).toFixed(2));
+        });
+        return {
+          label: `${extractStockCode(a.ticker)} (${a.name})`,
+          data: pts,
+          borderColor: palette[idx % palette.length],
+          borderWidth: 2,
+          tension: 0.3,
+          pointRadius: 2
+        };
+      });
+
+      if (charts.smile) charts.smile.destroy();
+      charts.smile = new Chart(canvas, {
+        type: 'line',
+        data: { labels: moneyness.map(k => k + '%'), datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { font: { size: 10 }, boxWidth: 10 } } },
+          scales: {
+            x: { ticks: { font: { size: 9 } } },
+            y: { ticks: { callback: v => v + '%', font: { size: 9 } } }
+          }
+        }
+      });
+    }
+
+    // ==============================
+    // Tables: Prospectus Scenarios, Schedule, Stress Matrix
+    // ==============================
+    function renderProspectusScenarios() {
+      const wrap = document.getElementById('scenarios-table-wrap');
+      const N = state.notional;
+      const units = N / 10000;
+      const strikeFrac = state.strikePct / 100;
+      const refInit = state.assets[0].initial;
+      const refStrike = refInit * strikeFrac;
+      const exactSharesUnit = Math.floor((10000 / refStrike) * 10000) / 10000;
+      const intSharesUnit = Math.floor(exactSharesUnit);
+      const oddLotUnit = exactSharesUnit - intSharesUnit;
+
+      const periods = buildPeriods(state.tenorMonths, state.dayCount, state.couponRate, N);
+      const totalCpn = periods.reduce((s, p) => s + p.coupon, 0);
+      const p1Cpn = periods[0]?.coupon || 0;
+      const p2EarlyCpn = (periods[1]?.coupon || 0) * (10 / Math.max(1, periods[1]?.days || 30));
+      const earlyFee = N * (state.earlyFeePct / 100);
+
+      // Scenario 3 & 4 final prices (66% and 11% of initial, matching 60/90.59 and 10/90.59)
+      const s3Px = Number((refInit * 0.6623).toFixed(2));
+      const s3OddCashUnit = Math.round(oddLotUnit * s3Px);
+      const s3StockVal = units * intSharesUnit * s3Px;
+      const s3CashTotal = units * s3OddCashUnit + totalCpn;
+      const s3Total = s3StockVal + s3CashTotal;
+      const s3Ret = ((s3Total - N) / N) * 100;
+
+      const s4Px = Number((refInit * 0.1104).toFixed(2));
+      const s4OddCashUnit = Math.round(oddLotUnit * s4Px);
+      const s4StockVal = units * intSharesUnit * s4Px;
+      const s4CashTotal = units * s4OddCashUnit + totalCpn;
+      const s4Total = s4StockVal + s4CashTotal;
+      const s4Ret = ((s4Total - N) / N) * 100;
+
+      const rows = [
+        {
+          name: '\u60C5\u5883 1\uFF1A\u7B2C 2 \u671F\u7B2C 10 \u5929\u63D0\u524D\u51FA\u5834',
+          cond: `\u6240\u6709\u6A19\u7684\u7686\u89F8\u53CA >= ${state.autocallPct}%`,
+          calc: `\u8FD4\u9084\u672C\u91D1 ${fmtTWD(N)} + \u7B2C1\u671F\u914D\u606F ${fmtTWD(p1Cpn)} + \u7B2C2\u671F\u8A08\u81F3\u51FA\u5834\u65E5\u914D\u606F ${fmtTWD(p2EarlyCpn)}`,
+          ret: `\u5E74\u5316 ${state.couponRate.toFixed(2)}% (\u7A05\u524D)`,
+          badge: 'bg-emerald-100 text-emerald-800'
+        },
+        {
+          name: '\u60C5\u5883 2\uFF1A\u5230\u671F\u672A\u63D0\u524D\u51FA\u5834\u4E14 >= \u5C65\u7D04\u50F9',
+          cond: `\u6700\u5DEE\u6A19\u7684\u671F\u672B >= ${state.strikePct}% (${refStrike.toFixed(2)})`,
+          calc: `\u8FD4\u9084\u672C\u91D1 ${fmtTWD(N)} + \u5168\u671F\u7D2F\u8A08\u914D\u606F ${fmtTWD(totalCpn)}`,
+          ret: `\u5E74\u5316 ${state.couponRate.toFixed(2)}% (\u7A05\u524D)`,
+          badge: 'bg-emerald-100 text-emerald-800'
+        },
+        {
+          name: `\u60C5\u5883 3\uFF1A\u671F\u672B\u8DCC\u7834\u5C65\u7D04\u50F9 (\u5047\u8A2D ${s3Px})`,
+          cond: `\u6700\u5DEE\u6A19\u7684 (${state.assets[0].ticker}) \u6536\u76E4 ${s3Px} < ${refStrike.toFixed(2)}`,
+          calc: `\u4EA4\u5272 ${(units * intSharesUnit).toLocaleString()} \u80A1 (\u5E02\u503C ${fmtTWD(s3StockVal)}) + \u7578\u96F6\u80A1\u73FE\u91D1\u8207\u5168\u671F\u914D\u606F ${fmtTWD(s3CashTotal)}`,
+          ret: `\u6301\u6709\u671F\u9593 ${s3Ret.toFixed(2)}%`,
+          badge: 'bg-amber-100 text-amber-800'
+        },
+        {
+          name: `\u60C5\u5883 4\uFF1A\u671F\u672B\u5927\u5E45\u4E0B\u8DCC (\u5047\u8A2D ${s4Px})`,
+          cond: `\u6700\u5DEE\u6A19\u7684 (${state.assets[0].ticker}) \u6536\u76E4 ${s4Px} < ${refStrike.toFixed(2)}`,
+          calc: `\u4EA4\u5272 ${(units * intSharesUnit).toLocaleString()} \u80A1 (\u5E02\u503C ${fmtTWD(s4StockVal)}) + \u7578\u96F6\u80A1\u73FE\u91D1\u8207\u5168\u671F\u914D\u606F ${fmtTWD(s4CashTotal)}`,
+          ret: `\u6301\u6709\u671F\u9593 ${s4Ret.toFixed(2)}%`,
+          badge: 'bg-rose-100 text-rose-800'
+        },
+        {
+          name: '\u60C5\u5883 5\uFF1A\u767C\u884C\u6A5F\u69CB\u4FE1\u7528\u9055\u7D04 (\u6700\u5927\u640D\u5931)',
+          cond: '\u767C\u884C\u6A5F\u69CB\u7834\u7522\u6216\u7121\u529B\u511F\u9084',
+          calc: '\u7121\u6CD5\u9818\u53D6\u4EFB\u4F55\u914D\u606F\u8207\u672C\u91D1',
+          ret: '-100.00% (\u672C\u606F\u5168\u6578\u640D\u5931)',
+          badge: 'bg-rose-200 text-rose-900'
+        },
+        {
+          name: '\u63D0\u524D\u7D42\u6B62\u60C5\u5883 (\u5047\u8A2D\u8D16\u56DE\u50F9 85%)',
+          cond: '\u9589\u9396\u671F\u5F8C\u65BC\u6B21\u7D1A\u5E02\u5834\u7533\u8ACB\u63D0\u524D\u7D42\u6B62',
+          calc: `\u4F9D\u5E02\u50F9\u53D6\u56DE 85% (${fmtTWD(N * 0.85)})\uFF0C\u53E6\u6263\u9664\u624B\u7E8C\u8CBB ${state.earlyFeePct}% (${fmtTWD(earlyFee)})`,
+          ret: `-${(15 + state.earlyFeePct).toFixed(2)}% (\u672A\u8A08\u5DF2\u9818\u914D\u606F)`,
+          badge: 'bg-slate-200 text-slate-800'
+        }
+      ];
+
+      wrap.innerHTML = `
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 text-left">
+              <th class="p-2.5 border-b border-slate-200">\u60C5\u5883</th>
+              <th class="p-2.5 border-b border-slate-200">\u89F8\u767C\u689D\u4EF6</th>
+              <th class="p-2.5 border-b border-slate-200">\u7D66\u4ED8 / \u5BE6\u7269\u4EA4\u5272\u660E\u7D30</th>
+              <th class="p-2.5 border-b border-slate-200 text-right">\u5831\u916C\u7387</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${rows.map(r => `
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-semibold text-slate-900">${r.name}</td>
+                <td class="p-2.5 text-slate-600">${r.cond}</td>
+                <td class="p-2.5 text-slate-700">${r.calc}</td>
+                <td class="p-2.5 text-right"><span class="inline-block px-2 py-0.5 rounded font-semibold tabular-nums ${r.badge}">${r.ret}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderCouponSchedule() {
+      const wrap = document.getElementById('schedule-table-wrap');
+      const periods = buildPeriods(state.tenorMonths, state.dayCount, state.couponRate, state.notional);
+      const isMonthly12 = state.dayCount === 'monthly12';
+      const totalBizDays = periods.reduce((s, p) => s + (p.bizDays || 21), 0);
+      const totalDays = periods.reduce((s, p) => s + p.days, 0);
+      const totalCpn = periods.reduce((s, p) => s + p.coupon, 0);
+
+      wrap.innerHTML = `
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 text-left">
+              <th class="p-2.5 border-b border-slate-200">\u671F\u5225</th>
+              <th class="p-2.5 border-b border-slate-200">\u8A08\u606F\u8D77\u59CB\u65E5(\u542B)</th>
+              <th class="p-2.5 border-b border-slate-200">\u8A08\u606F\u7D42\u6B62\u65E5(\u4E0D\u542B)</th>
+              <th class="p-2.5 border-b border-slate-200">\u4ED8\u606F\u65E5 (T+2)</th>
+              <th class="p-2.5 border-b border-slate-200 text-right">\u7576\u671F KO \u9580\u6ABB</th>
+              <th class="p-2.5 border-b border-slate-200 text-right">${isMonthly12 ? '\u7576\u671F\u5DE5\u4F5C\u65E5\u6578' : '\u8A08\u606F\u65E5\u66C6\u5929'}</th>
+              <th class="p-2.5 border-b border-slate-200 text-right">\u6574\u671F\u7A05\u524D\u914D\u606F</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 tabular-nums">
+            ${periods.map(p => `
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5 font-semibold">\u7B2C ${p.period} \u671F</td>
+                <td class="p-2.5 text-slate-600">${p.start}</td>
+                <td class="p-2.5 text-slate-600">${p.end}</td>
+                <td class="p-2.5 text-slate-600">${p.pay}</td>
+                <td class="p-2.5 text-right font-semibold ${getKoBarrierPctForMonth(state, p.period) === null ? 'text-slate-400' : 'text-emerald-700'}">${getKoBarrierPctForMonth(state, p.period) === null ? '\u9589\u9396\u671F' : getKoBarrierPctForMonth(state, p.period) + '%'}</td>
+                <td class="p-2.5 text-right">${isMonthly12 ? `${p.bizDays} \u500B\u5DE5\u4F5C\u65E5` : `${p.days} \u5929`}</td>
+                <td class="p-2.5 text-right font-semibold text-emerald-700">${fmtTWD(p.coupon)}</td>
+              </tr>
+            `).join('')}
+            <tr class="bg-slate-50 font-bold">
+              <td class="p-2.5" colspan="5">\u5168\u671F\u5408\u8A08 (${isMonthly12 ? "\u5E74\u606F/12 \u00B7 \u671F\u4E2DKO\u4F9D\u7576\u671F\u5DE5\u4F5C\u65E5\u6BD4\u4F8B" : state.dayCount + " \u57FA\u790E"})</td>
+              <td class="p-2.5 text-right">${isMonthly12 ? `${totalBizDays} \u500B\u5DE5\u4F5C\u65E5` : `${totalDays} \u5929`}</td>
+              <td class="p-2.5 text-right text-emerald-800">${fmtTWD(totalCpn)}</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderStressMatrix() {
+      const wrap = document.getElementById('stress-table-wrap');
+      const spotShocks = [-30, -20, -10, 0, 10, 20];
+      const volShocks = [-10, -5, 0, 5, 10, 20];
+
+      const stressCfg = JSON.parse(JSON.stringify(state));
+      stressCfg.paths = 1000; // Fast grid evaluation
+
+      let html = `
+        <table class="w-full text-xs border-collapse text-center tabular-nums">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700">
+              <th class="p-2 border border-slate-200">\u0394Spot \\ \u0394\u03C3</th>
+              ${volShocks.map(v => `<th class="p-2 border border-slate-200">${v >= 0 ? '+' + v : v}%</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      for (const ds of spotShocks) {
+        html += `<tr><td class="p-2 border border-slate-200 bg-slate-50 font-semibold">${ds >= 0 ? '+' + ds : ds}%</td>`;
+        for (const dv of volShocks) {
+          const c = JSON.parse(JSON.stringify(stressCfg));
+          c.assets.forEach(a => {
+            a.spot = Math.max(0.01, a.spot * (1 + ds / 100));
+            a.vol = Math.max(2, a.vol + dv);
+          });
+          const res = runMonteCarlo(c, 77777, false);
+          const fv = res.fairValuePct;
+          let bg = 'bg-white text-slate-900';
+          if (fv >= 100) bg = 'bg-emerald-100/80 text-emerald-900 font-semibold';
+          else if (fv >= 95) bg = 'bg-emerald-50 text-emerald-800';
+          else if (fv >= 88) bg = 'bg-amber-50 text-amber-900';
+          else bg = 'bg-rose-100/80 text-rose-900 font-semibold';
+          if (ds === 0 && dv === 0) bg += ' ring-2 ring-inset ring-red-700';
+          html += `<td class="p-2 border border-slate-200 ${bg}">${fv.toFixed(2)}%</td>`;
+        }
+        html += '</tr>';
+      }
+      html += '</tbody></table>';
+      wrap.innerHTML = html;
+    }
+
+    // ==============================
+    // Main Evaluation Orchestrator
+    // ==============================
+    function renderHedgeTable(greeks) {
+      const wrap = document.getElementById('hedge-table-wrap');
+      const noteEl = document.getElementById('hedge-side-note');
+      if (!wrap || !greeks || !Array.isArray(greeks.perAsset)) return;
+
+      const side = document.getElementById('inp-hedge-side')?.value || 'issuer';
+      const isIssuer = side === 'issuer';
+      const isUSD = (state.currency || 'TWD') === 'USD';
+      const hedgeSign = isIssuer ? 1 : -1;
+
+      if (noteEl) {
+        noteEl.textContent = isIssuer
+          ? '\u767C\u884C\u5546\u8CE3\u51FA ELI/FCN\uFF08Short Position\uFF09\uFF1A\u70BA\u7DAD\u6301 Delta \u4E2D\u7ACB\uFF0C\u7576\u5546\u54C1\u5C0D\u8A72\u80A1\u5177\u6B63\u5411\u66DD\u96AA\u6642\uFF0C\u4EA4\u6613\u54E1\u9700\u300C\u8CB7\u9032\u73FE\u80A1\u300D\u907F\u96AA\u3002'
+          : '\u6295\u8CC7\u4EBA\u8CB7\u9032 ELI/FCN\uFF08Long Position\uFF09\uFF1A\u70BA\u5C0D\u6C96\u4E0B\u6A94\u98A8\u96AA\uFF0C\u7576\u5546\u54C1\u5C0D\u8A72\u80A1\u5177\u6B63\u5411\u66DD\u96AA\u6642\uFF0C\u6295\u8CC7\u4EBA\u9700\u300C\u8CE3\u51FA\uFF0F\u653E\u7A7A\u73FE\u80A1\u300D\u907F\u96AA\u3002';
+      }
+
+      let totalHedgeDollar = 0;
+      let totalDelta1Pct = 0;
+      let totalGamma1Pct = 0;
+      let totalVega1Pct = 0;
+
+      const rowsHtml = greeks.perAsset.map(a => {
+        const hedgeDollar = hedgeSign * a.dollarDeltaClient;
+        const hedgeShares = hedgeSign * a.shareDeltaClient;
+        const hedgeRatioPct = state.notional > 0 ? (hedgeDollar / state.notional) * 100 : 0;
+        const posGamma = (isIssuer ? -1 : 1) * a.gamma1PctClient;
+        const posVega = (isIssuer ? -1 : 1) * a.vega1PctClient;
+        const delta1PctPos = (isIssuer ? -1 : 1) * a.delta1PctClient;
+
+        totalHedgeDollar += hedgeDollar;
+        totalDelta1Pct += delta1PctPos;
+        totalGamma1Pct += posGamma;
+        totalVega1Pct += posVega;
+
+        const actionLabel = Math.abs(hedgeShares) < 0.5
+          ? '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">\u514D\u907F\u96AA</span>'
+          : hedgeShares > 0
+          ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">\u8CB7\u9032 ${Math.round(Math.abs(hedgeShares)).toLocaleString()} \u80A1${!isUSD ? ` (${(Math.abs(hedgeShares)/1000).toFixed(2)} \u5F35)` : ''}</span>`
+          : `<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-semibold">\u8CE3\u51FA ${Math.round(Math.abs(hedgeShares)).toLocaleString()} \u80A1${!isUSD ? ` (${(Math.abs(hedgeShares)/1000).toFixed(2)} \u5F35)` : ''}</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2 font-semibold text-slate-900 whitespace-nowrap">${extractStockCode(a.ticker)} <span class="text-slate-500 font-normal">${a.name}</span></td>
+            <td class="p-2 text-right">${a.spot.toFixed(2)} <span class="text-slate-400">(${a.perfPct.toFixed(1)}%)</span></td>
+            <td class="p-2 text-right font-semibold ${hedgeRatioPct >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${hedgeRatioPct >= 0 ? '+' : ''}${hedgeRatioPct.toFixed(1)}%</td>
+            <td class="p-2 text-right font-medium text-slate-900">${hedgeDollar >= 0 ? '+' : ''}${fmtTWD(hedgeDollar)}</td>
+            <td class="p-2 text-center whitespace-nowrap">${actionLabel}</td>
+            <td class="p-2 text-right ${posGamma >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${posGamma >= 0 ? '+' : ''}${fmtTWD(posGamma)}</td>
+            <td class="p-2 text-right ${posVega >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${posVega >= 0 ? '+' : ''}${fmtTWD(posVega)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const totalHedgePct = state.notional > 0 ? (totalHedgeDollar / state.notional) * 100 : 0;
+
+      wrap.innerHTML = `
+        <table class="w-full text-[11px] border-collapse tabular-nums">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700">
+              <th class="p-2 border-b border-slate-200 text-left">\u9023\u7D50\u6A19\u7684</th>
+              <th class="p-2 border-b border-slate-200 text-right">\u73FE\u50F9 (\u76F8\u5C0DP\u2080)</th>
+              <th class="p-2 border-b border-slate-200 text-right">\u907F\u96AA Delta (%)</th>
+              <th class="p-2 border-b border-slate-200 text-right">\u907F\u96AA\u5E02\u503C (Dollar Delta)</th>
+              <th class="p-2 border-b border-slate-200 text-center">\u5EFA\u8B70\u907F\u96AA\u4EA4\u6613\u91CF</th>
+              <th class="p-2 border-b border-slate-200 text-right">\u90E8\u4F4D 1% Gamma</th>
+              <th class="p-2 border-b border-slate-200 text-right">\u90E8\u4F4D 1% Vega</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${rowsHtml}
+            <tr class="bg-slate-50 font-bold">
+              <td class="p-2" colspan="2">\u5168\u7C43\u5B50\u5408\u8A08 (${isIssuer ? '\u767C\u884C\u5546\u907F\u96AA\u7E3D\u984D' : '\u6295\u8CC7\u4EBA\u907F\u96AA\u7E3D\u984D'})</td>
+              <td class="p-2 text-right">${totalHedgePct >= 0 ? '+' : ''}${totalHedgePct.toFixed(1)}%</td>
+              <td class="p-2 text-right">${totalHedgeDollar >= 0 ? '+' : ''}${fmtTWD(totalHedgeDollar)}</td>
+              <td class="p-2 text-center text-slate-500 font-normal">1% \u90E8\u4F4D\u66DD\u96AA ${totalDelta1Pct >= 0 ? '+' : ''}${fmtTWD(totalDelta1Pct)}</td>
+              <td class="p-2 text-right ${totalGamma1Pct >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${totalGamma1Pct >= 0 ? '+' : ''}${fmtTWD(totalGamma1Pct)}</td>
+              <td class="p-2 text-right ${totalVega1Pct >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${totalVega1Pct >= 0 ? '+' : ''}${fmtTWD(totalVega1Pct)}</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    function evaluateAll(includeStress = true) {
+      readTermsIntoState();
+      const res = runMonteCarlo(state, 20251224, true);
+      lastResult = res;
+
+      document.getElementById('corr-warning').classList.toggle('hidden', !res.repairedCorr);
+
+      // Update KPIs
+      document.getElementById('kpi-fv-pct').textContent = fmtPct(res.fairValuePct, 2);
+      document.getElementById('kpi-fv-twd').textContent = fmtTWD(res.fairValueTWD);
+
+      const margin = res.impliedMarginPct;
+      document.getElementById('kpi-margin-pct').textContent = (margin >= 0 ? '+' : '') + margin.toFixed(2) + '%';
+      document.getElementById('kpi-margin-desc').textContent = margin >= 0
+        ? `\u767C\u884C\u50F9 100% \u96B1\u542B\u9280\u884C\u50F9\u5DEE ${fmtTWD(state.notional * margin / 100)}`
+        : `\u7406\u8AD6\u50F9\u503C\u9AD8\u65BC\u9762\u984D (\u6298\u50F9\u512A\u52E2)`;
+
+      document.getElementById('kpi-autocall-prob').textContent = fmtPct(res.autocallProb, 1);
+      document.getElementById('kpi-wal').textContent = `\u9810\u671F\u5B58\u7E8C\u671F\u9593 (WAL)\uFF1A${res.walMonths.toFixed(2)} \u500B\u6708`;
+
+      document.getElementById('kpi-delivery-prob').textContent = fmtPct(res.deliveryProb, 1);
+      document.getElementById('kpi-var').textContent = `95% VaR (\u7E3D\u5831\u916C)\uFF1A${res.var95Pct.toFixed(2)}%`;
+
+      // Decomposition
+      document.getElementById('decomp-bond').textContent = fmtPct(res.bondFloorPct, 2);
+      document.getElementById('decomp-coupon').textContent = '+' + fmtPct(res.couponPVPct, 2);
+      document.getElementById('decomp-option').textContent = (res.optionPct >= 0 ? '+' : '') + fmtPct(res.optionPct, 2);
+      document.getElementById('decomp-yield').textContent = `${res.expAnnualPreTax.toFixed(2)}% / ${res.expAnnualPostTax.toFixed(2)}%`;
+
+      // Greeks & Per-Underlying Trader Hedging Table
+      const greeks = computeGreeks(state, res);
+      window._lastGreeks = greeks;
+      const greekItems = [
+        { label: 'Delta (+1% \u73FE\u50F9)', val: greeks.deltaTWD, desc: '\u5168\u7C43\u5B50\u540C\u6B65\u4E0A\u6F32 1%' },
+        { label: 'Vega (+1% \u6CE2\u52D5\u7387)', val: greeks.vegaTWD, desc: '\u96B1\u542B\u6CE2\u52D5\u7387\u4E0A\u5347 1%' },
+        { label: 'Theta (+1 \u5929\u6642\u9593)', val: greeks.thetaTWD, desc: '\u6642\u9593\u7D93\u904E 1 \u65E5\u8B8A\u5316' },
+        { label: 'Rho (+1% \u5229\u7387)', val: greeks.rhoTWD, desc: 'TWD \u7121\u98A8\u96AA\u5229\u7387 +1%' },
+        { label: 'Corr (+0.10 \u76F8\u95DC\u6027)', val: greeks.corrTWD, desc: '\u6A19\u7684\u9593\u76F8\u95DC\u4FC2\u6578 +0.1' }
+      ];
+      document.getElementById('greeks-grid').innerHTML = greekItems.map(g => `
+        <div class="bg-slate-50 rounded-lg p-3 border border-slate-200">
+          <div class="text-slate-500 font-medium">${g.label}</div>
+          <div class="text-sm font-bold mt-1 tabular-nums ${g.val >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${g.val >= 0 ? '+' : ''}${fmtTWD(g.val)}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">${g.desc}</div>
+        </div>
+      `).join('');
+
+      renderHedgeTable(greeks);
+      renderCharts(res);
+      renderProspectusScenarios();
+      renderCouponSchedule();
+      if (includeStress) renderStressMatrix();
+    }
+
+    // ==============================
+    // TWSE & TPEx Historical Data Fetcher
+    // ==============================
+    function extractStockCode(ticker) {
+      return String(ticker || '').trim().split('.')[0].replace(/[^0-9A-Za-z]/g, '');
+    }
+
+    function formatYYYYMM(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      return `${y}${m}01`;
+    }
+
+    function formatYYYYMMDD(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function rocDateToISO(rocStr) {
+      // e.g. "115/11/02" -> "2026-11-02"
+      const parts = String(rocStr || '').trim().split('/');
+      if (parts.length !== 3) return null;
+      const y = Number(parts[0]) + 1911;
+      const m = parts[1].padStart(2, '0');
+      const d = parts[2].padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    async function fetchFromTWSE(stockNo, monthsBack) {
+      const now = new Date();
+      const monthParams = [];
+      for (let i = monthsBack; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        monthParams.push(formatYYYYMM(d));
+      }
+
+      const map = new Map();
+      const ohlc = new Map();
+      // Fetch sequentially with slight delay or parallel per month
+      const results = await Promise.all(
+        monthParams.map(async (ym) => {
+          const url = `https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=${ym}&stockNo=${encodeURIComponent(stockNo)}`;
+          const resp = await fetch(url);
+          if (!resp.ok) throw new Error(`TWSE HTTP ${resp.status}`);
+          return resp.json();
+        })
+      );
+
+      for (const json of results) {
+        if (json && json.stat === 'OK' && Array.isArray(json.data)) {
+          for (const row of json.data) {
+            const iso = rocDateToISO(row[0]);
+            const open = Number(String(row[3] || '').replace(/,/g, ''));
+            const high = Number(String(row[4] || '').replace(/,/g, ''));
+            const low = Number(String(row[5] || '').replace(/,/g, ''));
+            const close = Number(String(row[6] || '').replace(/,/g, ''));
+            if (iso && Number.isFinite(close) && close > 0) {
+              map.set(iso, close);
+              if (Number.isFinite(open) && open > 0 && Number.isFinite(high) && high > 0 && Number.isFinite(low) && low > 0 && high >= low) {
+                ohlc.set(iso, { open, high, low, close });
+              }
+            }
+          }
+        }
+      }
+      return { source: 'TWSE \u8B49\u4EA4\u6240', prices: map, ohlc };
+    }
+
+    function isUSTicker(ticker) {
+      const raw = String(ticker || '').trim().toUpperCase();
+      if (raw.endsWith('.TW') || raw.endsWith('.TWO')) return false;
+      const code = extractStockCode(raw);
+      return /^[A-Z]{1,6}$/.test(code) || (state.currency === 'USD' && !/^[0-9]+$/.test(code));
+    }
+
+    async function fetchUSStockFromFinMind(symbol, startDateISO) {
+      const sym = extractStockCode(symbol).toUpperCase();
+      const url = `https://api.finmindtrade.com/api/v4/data?dataset=USStockPrice&data_id=${encodeURIComponent(sym)}&start_date=${startDateISO}`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`FinMind US HTTP ${resp.status}`);
+      const json = await resp.json();
+      const map = new Map();
+      if (json && json.status === 200 && Array.isArray(json.data)) {
+        for (const row of json.data) {
+          const close = Number(row.Adj_Close ?? row.Close ?? row.close);
+          if (row.date && Number.isFinite(close) && close > 0) {
+            map.set(row.date, close);
+          }
+        }
+      }
+      return { source: 'FinMind \u7F8E\u80A1 (\u76F4\u9023)', prices: map };
+    }
+
+    async function fetchFromFinMind(stockNo, startDateISO) {
+      const url = `https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=${encodeURIComponent(stockNo)}&start_date=${startDateISO}`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error(`FinMind HTTP ${resp.status}`);
+      const json = await resp.json();
+      const map = new Map();
+      const ohlc = new Map();
+      if (json && json.status === 200 && Array.isArray(json.data)) {
+        for (const row of json.data) {
+          const open = Number(row.open);
+          const high = Number(row.max ?? row.high);
+          const low = Number(row.min ?? row.low);
+          const close = Number(row.close);
+          if (row.date && Number.isFinite(close) && close > 0) {
+            map.set(row.date, close);
+            if (Number.isFinite(open) && open > 0 && Number.isFinite(high) && high > 0 && Number.isFinite(low) && low > 0 && high >= low) {
+              ohlc.set(row.date, { open, high, low, close });
+            }
+          }
+        }
+      }
+      return { source: 'FinMind (\u6AC3\u8CB7/\u53F0\u80A1\u88DC\u5145)', prices: map, ohlc };
+    }
+
+    async function fetchStockHistory(ticker, monthsBack) {
+      const code = extractStockCode(ticker);
+      if (!code) throw new Error(`\u7121\u6548\u80A1\u7968\u4EE3\u865F: ${ticker}`);
+      const now = new Date();
+      const startDate = new Date(now.getFullYear(), now.getMonth() - monthsBack, now.getDate());
+      const startISO = formatYYYYMMDD(startDate);
+
+      if (isUSTicker(ticker)) {
+        const usRes = await fetchUSStockFromFinMind(code, startISO);
+        if (usRes.prices.size >= 15) return usRes;
+        throw new Error(`\u7121\u6CD5\u53D6\u5F97\u7F8E\u80A1 ${code} \u6700\u8FD1 ${monthsBack} \u500B\u6708\u6536\u76E4\u50F9\u8CC7\u6599`);
+      }
+
+      const isTPEx = String(ticker).toUpperCase().includes('.TWO');
+
+      // Try TWSE first for listed stocks, fallback to FinMind (also used for TPEx .TWO stocks)
+      if (!isTPEx) {
+        try {
+          const twseRes = await fetchFromTWSE(code, monthsBack);
+          if (twseRes.prices.size >= 15) {
+            // Filter to exact lookback window
+            const filtered = new Map();
+            const filteredOhlc = new Map();
+            for (const [d, p] of twseRes.prices.entries()) {
+              if (d >= startISO) {
+                filtered.set(d, p);
+                if (twseRes.ohlc && twseRes.ohlc.has(d)) filteredOhlc.set(d, twseRes.ohlc.get(d));
+              }
+            }
+            if (filtered.size >= 15) return { source: twseRes.source, prices: filtered, ohlc: filteredOhlc };
+          }
+        } catch (err) {
+          // Fall through to FinMind
+        }
+      }
+
+      const fmRes = await fetchFromFinMind(code, startISO);
+      if (fmRes.prices.size >= 15) {
+        return fmRes;
+      }
+
+      // If .TWO was not marked but TWSE failed and FinMind failed, throw clear error
+      throw new Error(`\u7121\u6CD5\u53D6\u5F97 ${code} \u6700\u8FD1 ${monthsBack} \u500B\u6708\u6536\u76E4\u50F9\u8CC7\u6599`);
+    }
+
+    async function handleFetchTWSEHistory() {
+      const btnMain = document.getElementById('btn-fetch-twse');
+      const btnTop = document.getElementById('btn-fetch-twse-top');
+      const label = document.getElementById('btn-fetch-twse-label');
+      const statusEl = document.getElementById('twse-fetch-status');
+      const monthsBack = Number(document.getElementById('inp-hist-months').value) || 6;
+      const updateSpot = document.getElementById('chk-update-spot').checked;
+      const updateInit = document.getElementById('chk-update-initial').checked;
+
+      btnMain.disabled = true;
+      btnTop.disabled = true;
+      label.textContent = '\u6B63\u5728\u67E5\u8A62\u8B49\u4EA4\u6240\u6536\u76E4\u50F9...';
+      statusEl.classList.remove('hidden');
+      statusEl.className = 'text-[11px] text-emerald-800 bg-white/80 rounded p-2 border border-emerald-200';
+      statusEl.textContent = `\u6B63\u5728\u64F7\u53D6 ${state.assets.map(a => extractStockCode(a.ticker)).join('\u3001')} \u6700\u8FD1 ${monthsBack} \u500B\u6708\u6536\u76E4\u50F9...`;
+
+      try {
+        const histories = await Promise.all(
+          state.assets.map(a => fetchStockHistory(a.ticker, monthsBack))
+        );
+
+        // Find common trading dates across all assets
+        const dateSets = histories.map(h => new Set(h.prices.keys()));
+        const commonDates = Array.from(dateSets[0])
+          .filter(d => dateSets.every(ds => ds.has(d)))
+          .sort();
+
+        if (commonDates.length < 15) {
+          throw new Error(`\u5171\u540C\u4EA4\u6613\u65E5\u4E0D\u8DB3 (${commonDates.length} \u5929)\uFF0C\u7121\u6CD5\u8A08\u7B97\u7A69\u5B9A\u7684\u6CE2\u52D5\u7387\u8207\u76F8\u95DC\u4FC2\u6578`);
+        }
+
+        const n = state.assets.length;
+        const logReturns = Array.from({ length: n }, () => []);
+
+        for (let i = 0; i < n; i++) {
+          const pMap = histories[i].prices;
+          for (let t = 1; t < commonDates.length; t++) {
+            const pPrev = pMap.get(commonDates[t - 1]);
+            const pCurr = pMap.get(commonDates[t]);
+            logReturns[i].push(Math.log(pCurr / pPrev));
+          }
+          const latestClose = pMap.get(commonDates[commonDates.length - 1]);
+          if (updateSpot) state.assets[i].spot = Number(latestClose.toFixed(2));
+          if (updateInit) state.assets[i].initial = Number(latestClose.toFixed(2));
+        }
+
+        // Compute annualized volatility (sqrt(252))
+        const means = logReturns.map(arr => arr.reduce((a, b) => a + b, 0) / arr.length);
+        const stds = logReturns.map((arr, i) => {
+          const m = means[i];
+          const variance = arr.reduce((sum, r) => sum + Math.pow(r - m, 2), 0) / Math.max(1, arr.length - 1);
+          return Math.sqrt(variance);
+        });
+
+        const GK_COEF = 2 * Math.LN2 - 1;
+        const volNotes = [];
+        const isTWBasket = state.assets.every(a => !isUSTicker(a.ticker));
+
+        for (let i = 0; i < n; i++) {
+          const isTW = !isUSTicker(state.assets[i].ticker);
+          const ohlcMap = histories[i].ohlc;
+          if (isTW && ohlcMap && ohlcMap.size >= 15) {
+            let gkSum = 0;
+            let gkCnt = 0;
+            for (const d of commonDates) {
+              const bar = ohlcMap.get(d);
+              if (bar && bar.open > 0 && bar.high > 0 && bar.low > 0 && bar.close > 0 && bar.high >= bar.low) {
+                const hl = Math.log(bar.high / bar.low);
+                const co = Math.log(bar.close / bar.open);
+                gkSum += 0.5 * hl * hl - GK_COEF * co * co;
+                gkCnt++;
+              }
+            }
+            if (gkCnt >= 15) {
+              const gkAnnPct = Math.sqrt(Math.max(0, gkSum / gkCnt) * 252) * 100;
+              const adjVolPct = gkAnnPct * 0.85; // Garman-Klass 扣除 15%
+              state.assets[i].vol = Number(adjVolPct.toFixed(2));
+              volNotes[i] = `Garman-Klass ${gkAnnPct.toFixed(2)}% → 扣15%後 ${state.assets[i].vol.toFixed(2)}%`;
+              continue;
+            }
+          }
+          const hvPct = stds[i] * Math.sqrt(252) * 100;
+          if (isTW) {
+            const adjVolPct = hvPct * 0.85;
+            state.assets[i].vol = Number(adjVolPct.toFixed(2));
+            volNotes[i] = `HV ${hvPct.toFixed(2)}% → 扣15%後 ${state.assets[i].vol.toFixed(2)}%`;
+          } else {
+            state.assets[i].vol = Number(hvPct.toFixed(2));
+            volNotes[i] = `波動率 ${state.assets[i].vol.toFixed(2)}%`;
+          }
+        }
+
+        // Compute Pearson correlation matrix (台股相關係數 +0.15)
+        const newCorr = Array.from({ length: n }, () => Array(n).fill(1.0));
+        const mLen = logReturns[0].length;
+        for (let i = 0; i < n; i++) {
+          for (let j = i + 1; j < n; j++) {
+            let cov = 0;
+            for (let t = 0; t < mLen; t++) {
+              cov += (logReturns[i][t] - means[i]) * (logReturns[j][t] - means[j]);
+            }
+            cov /= Math.max(1, mLen - 1);
+            const denom = stds[i] * stds[j];
+            let rho = denom > 0 ? cov / denom : 0;
+            const addTwCorr = (!isUSTicker(state.assets[i].ticker) && !isUSTicker(state.assets[j].ticker)) ? 0.15 : 0;
+            rho = Math.max(-0.95, Math.min(0.99, Number((rho + addTwCorr).toFixed(2))));
+            newCorr[i][j] = rho;
+            newCorr[j][i] = rho;
+          }
+        }
+        state.corr = newCorr;
+
+        syncInputsFromState();
+        evaluateAll(true);
+
+        const firstDate = commonDates[0];
+        const lastDate = commonDates[commonDates.length - 1];
+        const summaryLines = state.assets.map((a, idx) =>
+          `${extractStockCode(a.ticker)} (${histories[idx].source})\uFF1A\u6536\u76E4 ${histories[idx].prices.get(lastDate).toFixed(2)}\u3001${volNotes[idx]}`
+        ).join('<br/>') + (isTWBasket ? '<br/><span class="text-emerald-700 font-medium">※ 台股相關係數矩陣已於歷史值基礎上 +0.15（上限 0.99）套用計算</span>' : '');
+
+        statusEl.className = 'text-[11px] text-emerald-900 bg-white rounded p-2.5 border border-emerald-300 space-y-1';
+        statusEl.innerHTML = `<div class="font-semibold">\u5DF2\u66F4\u65B0 (${firstDate} ~ ${lastDate}\uFF0C\u5171 ${commonDates.length} \u500B\u4EA4\u6613\u65E5)\uFF1A</div><div>${summaryLines}</div>`;
+        showToast(`\u5DF2\u7531\u8B49\u4EA4\u6240\u66F4\u65B0 ${monthsBack} \u500B\u6708\u6B77\u53F2\u6CE2\u52D5\u7387\u8207\u76F8\u95DC\u4FC2\u6578\u4E26\u5B8C\u6210\u8A55\u50F9`, 'success');
+      } catch (err) {
+        statusEl.className = 'text-[11px] text-rose-800 bg-rose-50 rounded p-2.5 border border-rose-300';
+        statusEl.textContent = `\u67E5\u8A62\u5931\u6557\uFF1A${err.message || '\u7121\u6CD5\u9023\u7DDA\u8B49\u4EA4\u6240\u6216\u7DB2\u8DEF\u53D7\u9650'}\u3002\u4F60\u4ECD\u53EF\u624B\u52D5\u8F38\u5165\u73FE\u50F9\u3001\u6CE2\u52D5\u7387\u8207\u76F8\u95DC\u4FC2\u6578\u3002`;
+        showToast('\u8B49\u4EA4\u6240\u884C\u60C5\u67E5\u8A62\u5931\u6557\uFF0C\u8ACB\u67E5\u770B\u932F\u8AA4\u63D0\u793A', 'error');
+      } finally {
+        btnMain.disabled = false;
+        btnTop.disabled = false;
+        label.textContent = '\u9023\u7DDA\u8B49\u4EA4\u6240\u66F4\u65B0\u73FE\u50F9\u3001\u6CE2\u52D5\u7387 & \u76F8\u95DC\u4FC2\u6578';
+      }
+    }
+
+    // ==============================
+    // Middle Office Deal Blotter & Daily Lifecycle MtM
+    // ==============================
+    function loadBlotterFromStorage() {
+      try {
+        const raw = localStorage.getItem(BLOTTER_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            dealBlotter = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+      // Default sample deal so Middle Office blotter is immediately ready to test
+      const sample = JSON.parse(JSON.stringify(PRESETS['USD_FCN_US_TECH']));
+      sample.id = 'DEAL-US-20261125-01';
+      sample.code = 'USD-FCN-2026US1 (中台範例)';
+      sample.effectiveDate = '2026-11-25';
+      sample.savedAt = '2026-11-25';
+      dealBlotter = [sample];
+    }
+
+    function saveBlotterToStorage() {
+      try {
+        localStorage.setItem(BLOTTER_STORAGE_KEY, JSON.stringify(dealBlotter));
+      } catch (e) {}
+    }
+
+    function renderDealBlotter() {
+      const wrap = document.getElementById('blotter-table-wrap');
+      if (!dealBlotter.length) {
+        wrap.innerHTML = '<div class="text-xs text-slate-500 p-3 bg-slate-50 rounded-lg border border-dashed border-slate-300 text-center">\u5C1A\u7121\u5DF2\u5EFA\u6A94\u5546\u54C1\uFF0C\u8ACB\u8A2D\u5B9A\u5DE6\u5074\u5546\u54C1\u689D\u6B3E\u8207\u9032\u5834\u50F9 P\u2080 \u5F8C\u9EDE\u64CA\u300C\u5C07\u76EE\u524D\u5546\u54C1\u5EFA\u6A94\u5165\u7C3F\u300D\u3002</div>';
+        return;
+      }
+
+      wrap.innerHTML = `
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 text-left">
+              <th class="p-2 border-b border-slate-200">\u5546\u54C1\u4EE3\u78BC</th>
+              <th class="p-2 border-b border-slate-200">\u751F\u6548\u65E5</th>
+              <th class="p-2 border-b border-slate-200 text-right">\u540D\u76EE\u672C\u91D1</th>
+              <th class="p-2 border-b border-slate-200">\u9023\u7D50\u6A19\u7684\u8207\u8A18\u9304\u4E4B\u9032\u5834\u50F9 P\u2080</th>
+              <th class="p-2 border-b border-slate-200">\u689D\u6B3E (K / KO / KI)</th>
+              <th class="p-2 border-b border-slate-200 text-right">\u64CD\u4F5C</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${dealBlotter.map((d, idx) => {
+              const p0Text = d.assets.map(a => `${extractStockCode(a.ticker)}: ${Number(a.initial).toFixed(2)}`).join(' / ');
+              const kiText = d.kiType === 'aki' ? `AKI ${d.kiPct}%` : d.kiType === 'eki' ? `EKI ${d.kiPct}%` : '\u7121KI';
+              return `
+                <tr class="hover:bg-slate-50">
+                  <td class="p-2 font-semibold text-slate-900">${d.code}</td>
+                  <td class="p-2 tabular-nums text-slate-600">${d.effectiveDate || '--'}</td>
+                  <td class="p-2 text-right tabular-nums font-medium">${fmtTWD(d.notional)}</td>
+                  <td class="p-2 text-slate-700 tabular-nums">${p0Text}</td>
+                  <td class="p-2 text-slate-600 tabular-nums">${d.strikePct}% / ${d.autocallPct}% / ${kiText}</td>
+                  <td class="p-2 text-right whitespace-nowrap space-x-1">
+                    <button data-mo-load="${idx}" type="button" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium cursor-pointer">\u8F09\u5165</button>
+                    <button data-mo-mtm="${idx}" type="button" class="px-2 py-1 rounded bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-semibold cursor-pointer">\u6BCF\u65E5 MtM</button>
+                    <button data-mo-del="${idx}" type="button" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 cursor-pointer">\u522A\u9664</button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+
+      wrap.querySelectorAll('[data-mo-load]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const idx = Number(e.currentTarget.dataset.moLoad);
+          state = JSON.parse(JSON.stringify(dealBlotter[idx]));
+          syncInputsFromState();
+          evaluateAll(true);
+          showToast(`\u5DF2\u8F09\u5165\u5546\u54C1\u300C${state.code}\u300D`, 'success');
+        });
+      });
+
+      wrap.querySelectorAll('[data-mo-mtm]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const idx = Number(e.currentTarget.dataset.moMtm);
+          state = JSON.parse(JSON.stringify(dealBlotter[idx]));
+          syncInputsFromState();
+          evaluateAll(false);
+          runLifecycleDailyMtM();
+        });
+      });
+
+      wrap.querySelectorAll('[data-mo-del]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const idx = Number(e.currentTarget.dataset.moDel);
+          const removed = dealBlotter.splice(idx, 1)[0];
+          saveBlotterToStorage();
+          renderDealBlotter();
+          showToast(`\u5DF2\u79FB\u9664\u300C${removed?.code || '\u5546\u54C1'}\u300D`);
+        });
+      });
+    }
+
+    function diffCalendarDays(dateStrA, dateStrB) {
+      const a = new Date(dateStrA + 'T00:00:00');
+      const b = new Date(dateStrB + 'T00:00:00');
+      return Math.max(0, Math.round((b - a) / (1000 * 60 * 60 * 24)));
+    }
+
+    async function fetchStockHistoryFromDate(ticker, startISO) {
+      const code = extractStockCode(ticker);
+      if (isUSTicker(ticker)) {
+        const usRes = await fetchUSStockFromFinMind(code, startISO);
+        if (usRes.prices.size >= 1) return usRes;
+        throw new Error(`\u7121\u6CD5\u53D6\u5F97\u7F8E\u80A1 ${code} \u81EA ${startISO} \u8D77\u4E4B\u6BCF\u65E5\u6536\u76E4\u50F9`);
+      }
+      const startObj = new Date(startISO + 'T00:00:00');
+      const now = new Date();
+      const monthsDiff = Math.max(1, (now.getFullYear() - startObj.getFullYear()) * 12 + (now.getMonth() - startObj.getMonth()) + 1);
+      const isTPEx = String(ticker).toUpperCase().includes('.TWO');
+
+      if (!isTPEx) {
+        try {
+          const twseRes = await fetchFromTWSE(code, Math.min(24, monthsDiff));
+          const filtered = new Map();
+          for (const [d, p] of twseRes.prices.entries()) {
+            if (d >= startISO) filtered.set(d, p);
+          }
+          if (filtered.size >= 1) return { source: twseRes.source, prices: filtered };
+        } catch (err) {}
+      }
+
+      const fmRes = await fetchFromFinMind(code, startISO);
+      if (fmRes.prices.size >= 1) return fmRes;
+      throw new Error(`\u7121\u6CD5\u53D6\u5F97 ${code} \u81EA ${startISO} \u8D77\u4E4B\u6BCF\u65E5\u6536\u76E4\u50F9`);
+    }
+
+    async function runLifecycleDailyMtM() {
+      readTermsIntoState();
+      const btn = document.getElementById('btn-run-lifecycle-mtm');
+      const label = document.getElementById('btn-lifecycle-label');
+      const statusEl = document.getElementById('mo-mtm-status');
+      const csvBtn = document.getElementById('btn-export-mtm-csv');
+      const lockP0 = document.getElementById('chk-lock-p0-from-start').checked;
+      const effDate = state.effectiveDate || '2026-09-01';
+
+      btn.disabled = true;
+      label.textContent = '\u6B63\u5728\u6293\u53D6\u8B49\u4EA4\u6240\u6536\u76E4\u50F9\u4E26\u9010\u65E5\u8A66\u7B97...';
+      statusEl.className = 'text-[11px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-2.5';
+      statusEl.textContent = `\u6B63\u5728\u64F7\u53D6\u300C${state.code}\u300D\u81EA\u751F\u6548\u65E5 ${effDate} \u8D77\u5404\u6A19\u7684\u6BCF\u65E5\u6536\u76E4\u50F9...`;
+
+      try {
+        const histories = await Promise.all(
+          state.assets.map(a => fetchStockHistoryFromDate(a.ticker, effDate))
+        );
+
+        const dateSets = histories.map(h => new Set(h.prices.keys()));
+        const commonDates = Array.from(dateSets[0])
+          .filter(d => dateSets.every(ds => ds.has(d)) && d >= effDate)
+          .sort();
+
+        if (commonDates.length === 0) {
+          throw new Error(`\u81EA ${effDate} \u8D77\u67E5\u7121\u5171\u540C\u4EA4\u6613\u65E5\u6536\u76E4\u8CC7\u6599\uFF08\u8ACB\u78BA\u8A8D\u751F\u6548\u65E5\u662F\u5426\u65E9\u65BC\u4ECA\u65E5\uFF09`);
+        }
+
+        // Optionally lock P0 to first available close on/after effectiveDate
+        const dealCfg = JSON.parse(JSON.stringify(state));
+        if (lockP0) {
+          const firstDate = commonDates[0];
+          dealCfg.assets.forEach((a, i) => {
+            a.initial = Number(histories[i].prices.get(firstDate).toFixed(2));
+            state.assets[i].initial = a.initial;
+          });
+          syncInputsFromState();
+        }
+
+        const totalCalDays = Math.max(1, Math.round(dealCfg.tenorMonths * (365 / 12)));
+        const autocallStartCalDay = Math.round(dealCfg.autocallStartMonth * (365 / 12));
+        const strikeFrac = dealCfg.strikePct / 100;
+        const autocallFrac = dealCfg.autocallPct / 100;
+        const kiFrac = dealCfg.kiPct / 100;
+        const kiType = dealCfg.kiType || 'none';
+        const periods = buildPeriods(dealCfg.tenorMonths, dealCfg.dayCount, dealCfg.couponRate, dealCfg.notional);
+
+        // Precompute cumulative period end days
+        const periodEnds = [];
+        let accD = 0;
+        for (const p of periods) {
+          accD += p.days;
+          periodEnds.push({ endDay: accD, coupon: p.coupon });
+        }
+
+        const remembered = dealCfg.assets.map(() => false);
+        let kiBreached = false;
+        let terminated = false;
+        let prevTotalValue = dealCfg.notional;
+
+        const dailyRows = [];
+        // Use 800 paths per day for smooth, fast multi-month daily MtM calculation
+        const fastPaths = 800;
+
+        for (let idx = 0; idx < commonDates.length; idx++) {
+          const dStr = commonDates[idx];
+          const elapsed = diffCalendarDays(effDate, dStr);
+          if (terminated) break;
+
+          const closes = dealCfg.assets.map((a, i) => histories[i].prices.get(dStr));
+          const ratios = closes.map((c, i) => c / dealCfg.assets[i].initial);
+          let worstIdx = 0;
+          for (let i = 1; i < ratios.length; i++) {
+            if (ratios[i] < ratios[worstIdx]) worstIdx = i;
+          }
+          const worstRatio = ratios[worstIdx];
+
+          // Update AKI status
+          if (kiType === 'aki' && !kiBreached) {
+            if (ratios.some(r => r < kiFrac)) kiBreached = true;
+          }
+
+          // Update Autocall status (with Step-Down KO support)
+          let autocalledToday = false;
+          const curPeriodMO = Math.min(dealCfg.tenorMonths, Math.max(1, Math.floor((elapsed / totalCalDays) * dealCfg.tenorMonths) + 1));
+          const koPctToday = getKoBarrierPctForMonth(dealCfg, curPeriodMO);
+          const koFracToday = koPctToday !== null ? (koPctToday / 100) : autocallFrac;
+          if (dealCfg.autocallType !== 'none' && elapsed >= autocallStartCalDay && elapsed <= totalCalDays) {
+            if (dealCfg.autocallType === 'memory') {
+              ratios.forEach((r, i) => {
+                if (r >= koFracToday) remembered[i] = true;
+              });
+              if (remembered.every(Boolean)) autocalledToday = true;
+            } else if (dealCfg.autocallType === 'standard') {
+              if (ratios.every(r => r >= koFracToday)) autocalledToday = true;
+            }
+          }
+
+          // Realized coupons paid up to elapsed day
+          let realizedCoupons = 0;
+          for (const pe of periodEnds) {
+            if (elapsed >= pe.endDay) realizedCoupons += pe.coupon;
+          }
+
+          let mtmTWD = 0;
+          let mtmPct = 0;
+          let statusLabel = '\u5B58\u7E8C\u4E2D';
+          let statusClass = 'bg-sky-100 text-sky-800';
+
+          if (autocalledToday) {
+            // Accrued coupon in current period up to autocall day
+            let prevEnd = 0;
+            for (let pIdx = 0; pIdx < periodEnds.length; pIdx++) {
+              const pe = periodEnds[pIdx];
+              if (elapsed < pe.endDay) {
+                const daysIn = Math.max(0, elapsed - prevEnd);
+                if (dealCfg.dayCount === 'monthly12') {
+                  const totalDaysInPeriod = Math.max(1, pe.endDay - prevEnd);
+                  const estBizTotal = (periods[pIdx] && periods[pIdx].bizDays) ? periods[pIdx].bizDays : 21;
+                  const estBizElapsed = Math.max(1, Math.min(estBizTotal, Math.round((daysIn / totalDaysInPeriod) * estBizTotal)));
+                  realizedCoupons += dealCfg.notional * ((dealCfg.couponRate / 100) / 12) * (estBizElapsed / estBizTotal);
+                } else {
+                  realizedCoupons += dealCfg.notional * (dealCfg.couponRate / 100) * (daysIn / dealCfg.dayCount);
+                }
+                break;
+              }
+              prevEnd = pe.endDay;
+            }
+            mtmTWD = dealCfg.notional;
+            mtmPct = 100.0;
+            statusLabel = '\u63D0\u524D\u51FA\u5834\u7D50\u7B97';
+            statusClass = 'bg-emerald-100 text-emerald-800';
+            terminated = true;
+          } else if (elapsed >= totalCalDays) {
+            // Matured
+            let needsDelivery = false;
+            if (kiType === 'none') needsDelivery = worstRatio < strikeFrac;
+            else if (kiType === 'aki') needsDelivery = kiBreached && worstRatio < strikeFrac;
+            else if (kiType === 'eki') needsDelivery = worstRatio < kiFrac;
+
+            if (needsDelivery) {
+              const unitAmt = 10000;
+              const units = dealCfg.notional / unitAmt;
+              const strikePx = dealCfg.assets[worstIdx].initial * strikeFrac;
+              const exactSharesUnit = Math.floor((unitAmt / strikePx) * 10000) / 10000;
+              const intSharesUnit = Math.floor(exactSharesUnit);
+              const oddLot = exactSharesUnit - intSharesUnit;
+              const oddCashUnit = Math.round(oddLot * closes[worstIdx]);
+              mtmTWD = units * (intSharesUnit * closes[worstIdx] + oddCashUnit);
+              mtmPct = (mtmTWD / dealCfg.notional) * 100;
+              statusLabel = `\u5230\u671F\u5BE6\u7269\u4EA4\u5272 (${extractStockCode(dealCfg.assets[worstIdx].ticker)})`;
+              statusClass = 'bg-rose-100 text-rose-800';
+            } else {
+              mtmTWD = dealCfg.notional;
+              mtmPct = 100.0;
+              statusLabel = '\u5230\u671F\u4FDD\u672C\u7D50\u7B97';
+              statusClass = 'bg-emerald-100 text-emerald-800';
+            }
+            terminated = true;
+          } else {
+            // Active day: run Monte Carlo MtM with path-dependent flags
+            const dayCfg = JSON.parse(JSON.stringify(dealCfg));
+            dayCfg.elapsedDays = elapsed;
+            dayCfg.paths = fastPaths;
+            dayCfg.kiBreached = kiBreached;
+            dayCfg.assets.forEach((a, i) => {
+              a.spot = closes[i];
+              a.remembered = remembered[i];
+            });
+            const dayRes = runMonteCarlo(dayCfg, 20251224, false);
+            mtmTWD = dayRes.fairValueTWD;
+            mtmPct = dayRes.fairValuePct;
+
+            const memCount = remembered.filter(Boolean).length;
+            if (kiBreached) {
+              statusLabel = memCount > 0 ? `AKI\u5DF2\u89F8\u53CA\u00B7\u8A18\u61B6${memCount}\u6A94` : 'AKI \u5DF2\u89F8\u53CA';
+              statusClass = 'bg-purple-100 text-purple-800';
+            } else if (memCount > 0) {
+              statusLabel = `\u5B58\u7E8C\u4E2D (\u5DF2\u8A18\u61B6 ${memCount}/${dealCfg.assets.length} \u6A94)`;
+              statusClass = 'bg-amber-100 text-amber-800';
+            }
+          }
+
+          const totalValue = mtmTWD + realizedCoupons;
+          const dailyPnL = idx === 0 ? (totalValue - dealCfg.notional) : (totalValue - prevTotalValue);
+          prevTotalValue = totalValue;
+
+          dailyRows.push({
+            date: dStr,
+            elapsed,
+            closes,
+            ratiosPct: ratios.map(r => r * 100),
+            worstTicker: extractStockCode(dealCfg.assets[worstIdx].ticker),
+            worstPct: worstRatio * 100,
+            mtmPct,
+            mtmTWD,
+            realizedCoupons,
+            totalValue,
+            dailyPnL,
+            statusLabel,
+            statusClass
+          });
+        }
+
+        lastLifecycleRows = dailyRows;
+        csvBtn.disabled = dailyRows.length === 0;
+        renderLifecycleResults(dealCfg, dailyRows);
+
+        const lastRow = dailyRows[dailyRows.length - 1];
+        statusEl.className = 'text-[11px] text-emerald-900 bg-emerald-50 border border-emerald-300 rounded-lg p-2.5';
+        statusEl.innerHTML = `\u5B8C\u6210\u300C<strong>${dealCfg.code}</strong>\u300D\u751F\u547D\u9031\u671F\u6BCF\u65E5 MtM \u8A66\u7B97\uFF1A\u5340\u9593 <strong>${dailyRows[0].date} ~ ${lastRow.date}</strong>\uFF08\u5171 ${dailyRows.length} \u500B\u4EA4\u6613\u65E5\uFF09\uFF0C\u6700\u65B0\u72C0\u614B\u70BA <strong>${lastRow.statusLabel}</strong>\uFF0C\u6700\u65B0 MtM <strong>${lastRow.mtmPct.toFixed(2)}%</strong>\uFF08${fmtTWD(lastRow.mtmTWD)}\uFF09\uFF0C\u542B\u5DF2\u5BE6\u73FE\u914D\u606F\u7E3D\u50F9\u503C <strong>${fmtTWD(lastRow.totalValue)}</strong>\u3002`;
+        showToast(`\u5DF2\u5B8C\u6210 ${dailyRows.length} \u500B\u4EA4\u6613\u65E5\u4E4B\u6BCF\u65E5 MtM \u8A08\u7B97`, 'success');
+      } catch (err) {
+        statusEl.className = 'text-[11px] text-rose-800 bg-rose-50 border border-rose-300 rounded-lg p-2.5';
+        statusEl.textContent = `\u6BCF\u65E5 MtM \u8A66\u7B97\u5931\u6557\uFF1A${err.message || '\u7121\u6CD5\u53D6\u5F97\u6B77\u53F2\u6536\u76E4\u50F9'}`;
+        showToast('\u751F\u547D\u9031\u671F\u6BCF\u65E5 MtM \u8A66\u7B97\u5931\u6557', 'error');
+      } finally {
+        btn.disabled = false;
+        label.textContent = '\u6293\u53D6\u8B49\u4EA4\u6240\u6BCF\u65E5\u6536\u76E4\u4E26\u8A08\u7B97\u6BCF\u65E5 MtM';
+      }
+    }
+
+    function renderLifecycleResults(dealCfg, rows) {
+      const chartBox = document.getElementById('mo-mtm-chart-box');
+      const badges = document.getElementById('mo-mtm-summary-badges');
+      const tableWrap = document.getElementById('mo-mtm-table-wrap');
+
+      if (!rows.length) {
+        chartBox.classList.add('hidden');
+        tableWrap.innerHTML = '';
+        return;
+      }
+
+      const latest = rows[rows.length - 1];
+      badges.innerHTML = `
+        <span class="px-2 py-0.5 rounded bg-slate-900 text-white font-semibold tabular-nums">\u6700\u65B0 MtM: ${latest.mtmPct.toFixed(2)}%</span>
+        <span class="px-2 py-0.5 rounded ${latest.statusClass} font-semibold">${latest.statusLabel}</span>
+      `;
+
+      // Render Line Chart
+      if (typeof Chart !== 'undefined') {
+        chartBox.classList.remove('hidden');
+        if (charts.lifecycle) charts.lifecycle.destroy();
+        charts.lifecycle = new Chart(document.getElementById('chart-lifecycle-mtm'), {
+          type: 'line',
+          data: {
+            labels: rows.map(r => r.date),
+            datasets: [
+              {
+                label: '\u6BCF\u65E5 MtM (%)',
+                data: rows.map(r => Number(r.mtmPct.toFixed(2))),
+                borderColor: '#991b1b',
+                backgroundColor: 'rgba(153, 27, 27, 0.08)',
+                borderWidth: 2.5,
+                tension: 0.2,
+                pointRadius: 2,
+                fill: true
+              },
+              {
+                label: '\u6700\u5DEE\u8868\u73FE\u6A19\u7684 (%)',
+                data: rows.map(r => Number(r.worstPct.toFixed(2))),
+                borderColor: '#0284c7',
+                borderWidth: 1.8,
+                tension: 0.2,
+                pointRadius: 1.5
+              },
+              {
+                label: `\u5C65\u7D04\u50F9 (${dealCfg.strikePct}%)`,
+                data: rows.map(() => dealCfg.strikePct),
+                borderColor: '#e11d48',
+                borderDash: [5, 4],
+                borderWidth: 1.5,
+                pointRadius: 0
+              },
+              {
+                label: `\u63D0\u524D\u51FA\u5834 (${dealCfg.autocallPct}%)`,
+                data: rows.map(() => dealCfg.autocallPct),
+                borderColor: '#059669',
+                borderDash: [5, 4],
+                borderWidth: 1.5,
+                pointRadius: 0
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { font: { size: 11 } } } },
+            scales: {
+              x: { ticks: { maxTicksLimit: 10, font: { size: 10 } } },
+              y: { ticks: { callback: v => v + '%', font: { size: 10 } } }
+            }
+          }
+        });
+      }
+
+      // Render Daily Table (newest first for Middle Office readability)
+      const reversed = rows.slice().reverse();
+      tableWrap.innerHTML = `
+        <table class="w-full text-[11px] border-collapse tabular-nums">
+          <thead class="sticky top-0 bg-slate-100 text-slate-700 z-10">
+            <tr>
+              <th class="p-2 border-b border-slate-200 text-left">\u8A55\u50F9\u65E5</th>
+              <th class="p-2 border-b border-slate-200 text-right">\u5DF2\u904E\u5929\u6578</th>
+              ${dealCfg.assets.map(a => `<th class="p-2 border-b border-slate-200 text-right">${extractStockCode(a.ticker)} \u6536\u76E4 (%)</th>`).join('')}
+              <th class="p-2 border-b border-slate-200 text-right">\u6700\u5DEE\u6A19\u7684</th>
+              <th class="p-2 border-b border-slate-200 text-center">\u751F\u547D\u9031\u671F\u72C0\u614B</th>
+              <th class="p-2 border-b border-slate-200 text-right">MtM (%)</th>
+              <th class="p-2 border-b border-slate-200 text-right">MtM (TWD)</th>
+              <th class="p-2 border-b border-slate-200 text-right">\u7D2F\u8A08\u5DF2\u914D\u606F</th>
+              <th class="p-2 border-b border-slate-200 text-right">\u65E5\u640D\u76CA (P&amp;L)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${reversed.map(r => `
+              <tr class="hover:bg-slate-50">
+                <td class="p-2 font-semibold text-slate-800 whitespace-nowrap">${r.date}</td>
+                <td class="p-2 text-right text-slate-600">${r.elapsed} \u5929</td>
+                ${r.closes.map((c, i) => `<td class="p-2 text-right">${c.toFixed(2)} <span class="text-slate-400">(${r.ratiosPct[i].toFixed(1)}%)</span></td>`).join('')}
+                <td class="p-2 text-right font-semibold ${r.worstPct < dealCfg.strikePct ? 'text-rose-700' : 'text-slate-800'}">${r.worstTicker} ${r.worstPct.toFixed(1)}%</td>
+                <td class="p-2 text-center"><span class="inline-block px-1.5 py-0.5 rounded font-medium ${r.statusClass}">${r.statusLabel}</span></td>
+                <td class="p-2 text-right font-bold text-slate-900">${r.mtmPct.toFixed(2)}%</td>
+                <td class="p-2 text-right font-medium text-slate-900">${fmtTWD(r.mtmTWD)}</td>
+                <td class="p-2 text-right text-emerald-700">${fmtTWD(r.realizedCoupons)}</td>
+                <td class="p-2 text-right font-semibold ${r.dailyPnL >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${r.dailyPnL >= 0 ? '+' : ''}${fmtTWD(r.dailyPnL)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function exportLifecycleCSV() {
+      if (!lastLifecycleRows.length) return;
+      const headers = [
+        '\u8A55\u50F9\u65E5', '\u5DF2\u904E\u5929\u6578',
+        ...state.assets.flatMap(a => [`${extractStockCode(a.ticker)}_\u6536\u76E4\u50F9`, `${extractStockCode(a.ticker)}_\u76F8\u5C0D\u9032\u5834\u50F9%`]),
+        '\u6700\u5DEE\u6A19\u7684', '\u6700\u5DEE\u8868\u73FE%', '\u751F\u547D\u9031\u671F\u72C0\u614B', 'MtM(%)', 'MtM(TWD)', '\u7D2F\u8A08\u5DF2\u914D\u606F(TWD)', '\u7E3D\u90E8\u4F4D\u50F9\u503C(TWD)', '\u65E5\u640D\u76CA(TWD)'
+      ];
+      const lines = [headers.join(',')];
+      for (const r of lastLifecycleRows) {
+        const assetCols = [];
+        for (let i = 0; i < r.closes.length; i++) {
+          assetCols.push(r.closes[i].toFixed(2), r.ratiosPct[i].toFixed(2) + '%');
+        }
+        lines.push([
+          r.date, r.elapsed, ...assetCols,
+          r.worstTicker, r.worstPct.toFixed(2) + '%', `"${r.statusLabel}"`,
+          r.mtmPct.toFixed(4), Math.round(r.mtmTWD), Math.round(r.realizedCoupons),
+          Math.round(r.totalValue), Math.round(r.dailyPnL)
+        ].join(','));
+      }
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${state.code.replace(/\s+/g, '_')}_daily_mtm.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('\u5DF2\u532F\u51FA\u6BCF\u65E5 MtM CSV \u5831\u8868', 'success');
+    }
+
+    // ==============================
+    // Event Listeners & Init
+    // ==============================
+    document.getElementById('tab-btn-terms').addEventListener('click', () => {
+      document.getElementById('panel-terms').classList.remove('hidden');
+      document.getElementById('panel-basket').classList.add('hidden');
+      document.getElementById('tab-btn-terms').classList.add('text-red-800', 'border-red-800', 'bg-white');
+      document.getElementById('tab-btn-terms').classList.remove('text-slate-600', 'border-transparent');
+      document.getElementById('tab-btn-basket').classList.remove('text-red-800', 'border-red-800', 'bg-white');
+      document.getElementById('tab-btn-basket').classList.add('text-slate-600', 'border-transparent');
+    });
+
+    document.getElementById('tab-btn-basket').addEventListener('click', () => {
+      document.getElementById('panel-basket').classList.remove('hidden');
+      document.getElementById('panel-terms').classList.add('hidden');
+      document.getElementById('tab-btn-basket').classList.add('text-red-800', 'border-red-800', 'bg-white');
+      document.getElementById('tab-btn-basket').classList.remove('text-slate-600', 'border-transparent');
+      document.getElementById('tab-btn-terms').classList.remove('text-red-800', 'border-red-800', 'bg-white');
+      document.getElementById('tab-btn-terms').classList.add('text-slate-600', 'border-transparent');
+    });
+
+    document.querySelectorAll('.analysis-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.analysisTab;
+        document.querySelectorAll('.analysis-tab-btn').forEach(b => {
+          b.classList.remove('text-red-800', 'border-red-800', 'bg-white');
+          b.classList.add('text-slate-600', 'border-transparent');
+        });
+        btn.classList.add('text-red-800', 'border-red-800', 'bg-white');
+        btn.classList.remove('text-slate-600', 'border-transparent');
+
+        ['middleoffice', 'stress', 'scenarios', 'schedule'].forEach(p => {
+          document.getElementById(`analysis-panel-${p}`).classList.toggle('hidden', p !== target);
+        });
+      });
+    });
+
+    document.getElementById('inp-ki-type').addEventListener('change', (e) => {
+      const val = e.target.value;
+      document.getElementById('ki-level-wrap').classList.toggle('hidden', val === 'none');
+      document.getElementById('ki-breached-wrap').classList.toggle('hidden', val !== 'aki');
+    });
+
+    document.getElementById('inp-vol-model').addEventListener('change', (e) => {
+      const val = e.target.value;
+      document.getElementById('smile-params-wrap').classList.toggle('hidden', val !== 'smile');
+      readTermsIntoState();
+      renderSmileChart();
+    });
+
+    ['inp-effective-date', 'inp-daycount', 'inp-autocall', 'inp-autocall-stepdown', 'inp-autocall-start-month', 'inp-tenor-months', 'inp-autocall-type'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        readTermsIntoState();
+        renderCouponSchedule();
+      });
+    });
+
+    ['inp-skew', 'inp-convexity'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        readTermsIntoState();
+        renderSmileChart();
+      });
+    });
+
+    document.getElementById('preset-select').addEventListener('change', (e) => {
+      const key = e.target.value;
+      if (!PRESETS[key]) return;
+      state = JSON.parse(JSON.stringify(PRESETS[key]));
+      syncInputsFromState();
+      evaluateAll(true);
+      showToast('\u5DF2\u5207\u63DB\u9810\u8A2D\u5546\u54C1\u53C3\u6578\u8207\u5E02\u5834\u60C5\u5883', 'success');
+    });
+
+    document.getElementById('btn-add-asset').addEventListener('click', () => {
+      if (state.assets.length >= 5) {
+        showToast('\u6700\u591A\u652F\u63F4 5 \u6A94\u9023\u7D50\u6A19\u7684', 'error');
+        return;
+      }
+      const idx = state.assets.length + 1;
+      state.assets.push({ ticker: `STOCK${idx}`, name: `\u6A19\u7684 ${idx}`, initial: 100, spot: 100, vol: 40, div: 2.0, remembered: false });
+      state.corr.forEach(row => row.push(0.45));
+      const newRow = Array(state.assets.length).fill(0.45);
+      newRow[state.assets.length - 1] = 1.0;
+      state.corr.push(newRow);
+      renderAssetsEditor();
+      renderCorrMatrix();
+      renderSidebarSummary();
+    });
+
+    document.getElementById('btn-reset-corr').addEventListener('click', () => {
+      const n = state.assets.length;
+      state.corr = Array.from({ length: n }, (_, i) =>
+        Array.from({ length: n }, (_, j) => (i === j ? 1.0 : 0.45))
+      );
+      renderCorrMatrix();
+      showToast('\u5DF2\u91CD\u8A2D\u76F8\u95DC\u4FC2\u6578\u77E9\u9663\u70BA 0.45');
+    });
+
+    document.getElementById('inp-currency').addEventListener('change', (e) => {
+      state.currency = e.target.value;
+      syncInputsFromState();
+      evaluateAll(true);
+    });
+
+    document.getElementById('btn-dl-yahoo-py').addEventListener('click', () => {
+      const tickerArr = state.assets.map(a => a.ticker.split('.')[0]);
+      const defaultSymsPS = tickerArr.map(t => `'${t}'`).join(',');
+      const rfStr = (state.rfRate / 100).toFixed(4);
+      const psScript = [
+        `param([string[]]$Symbols = @(${defaultSymsPS}), [double]$Rf = ${rfStr})`,
+        `[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12`,
+        `[Net.WebRequest]::DefaultWebProxy.Credentials = [Net.CredentialCache]::DefaultCredentials`,
+        `$ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"`,
+        `$sess = New-Object Microsoft.PowerShell.Commands.WebRequestSession`,
+        `try { Invoke-WebRequest -Uri "https://fc.yahoo.com" -WebSession $sess -UserAgent $ua -UseBasicParsing -ErrorAction SilentlyContinue | Out-Null } catch {}`,
+        `$crumb = (Invoke-WebRequest -Uri "https://query1.finance.yahoo.com/v1/test/getcrumb" -WebSession $sess -UserAgent $ua -UseBasicParsing).Content.Trim()`,
+        `Write-Host "Yahoo Finance connected. Fetching $($Symbols -join ', ')..." -ForegroundColor Cyan`,
+        ``,
+        `function Get-Erf([double]$x) {`,
+        `  $sign = if ($x -lt 0) { -1.0 } else { 1.0 }`,
+        `  $ax = [Math]::Abs($x)`,
+        `  $t = 1.0 / (1.0 + 0.3275911 * $ax)`,
+        `  $y = 1.0 - (((((1.061405429 * $t - 1.453152027) * $t) + 1.421413741) * $t - 0.284496736) * $t + 0.254829592) * $t * [Math]::Exp(-$ax * $ax)`,
+        `  return $sign * $y`,
+        `}`,
+        `function Get-NormCdf([double]$x) { return 0.5 * (1.0 + (Get-Erf ($x / [Math]::Sqrt(2.0)))) }`,
+        `function Get-BSPrice([double]$S,[double]$K,[double]$T,[double]$r,[double]$q,[double]$sig,[bool]$isCall) {`,
+        `  $d1 = ([Math]::Log($S / $K) + ($r - $q + 0.5 * $sig * $sig) * $T) / ($sig * [Math]::Sqrt($T))`,
+        `  $d2 = $d1 - $sig * [Math]::Sqrt($T)`,
+        `  if ($isCall) { return $S * [Math]::Exp(-$q * $T) * (Get-NormCdf $d1) - $K * [Math]::Exp(-$r * $T) * (Get-NormCdf $d2) }`,
+        `  return $K * [Math]::Exp(-$r * $T) * (Get-NormCdf (-$d2)) - $S * [Math]::Exp(-$q * $T) * (Get-NormCdf (-$d1))`,
+        `}`,
+        `function Solve-IV([double]$px,[double]$S,[double]$K,[double]$T,[double]$r,[double]$q,[bool]$isCall) {`,
+        `  $lo = 0.01; $hi = 3.0`,
+        `  for ($i = 0; $i -lt 55; $i++) {`,
+        `    $mid = 0.5 * ($lo + $hi)`,
+        `    if ((Get-BSPrice $S $K $T $r $q $mid $isCall) -gt $px) { $hi = $mid } else { $lo = $mid }`,
+        `  }`,
+        `  return 0.5 * ($lo + $hi)`,
+        `}`,
+        ``,
+        `$pmaps = @{}; $assetsOut = @(); $alphas = @(); $betas = @()`,
+        `$nowTs = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()`,
+        `foreach ($sym in $Symbols) {`,
+        `  $cJson = (Invoke-WebRequest -Uri "https://query1.finance.yahoo.com/v8/finance/chart/\${sym}?range=6mo&interval=1d" -WebSession $sess -UserAgent $ua -UseBasicParsing).Content | ConvertFrom-Json`,
+        `  $res = $cJson.chart.result[0]`,
+        `  $pm = @{}`,
+        `  for ($k = 0; $k -lt $res.timestamp.Count; $k++) {`,
+        `    $cl = $res.indicators.quote[0].close[$k]`,
+        `    if ($null -ne $cl) {`,
+        `      $dstr = [DateTimeOffset]::FromUnixTimeSeconds([long]$res.timestamp[$k]).UtcDateTime.ToString("yyyy-MM-dd")`,
+        `      $pm[$dstr] = [double]$cl`,
+        `    }`,
+        `  }`,
+        `  $pmaps[$sym] = $pm`,
+        `  $lastDate = ($pm.Keys | Sort-Object)[-1]`,
+        `  $spot = $pm[$lastDate]`,
+        `  $encCrumb = [Uri]::EscapeDataString($crumb)`,
+        `  $oJson = (Invoke-WebRequest -Uri "https://query1.finance.yahoo.com/v7/finance/options/\${sym}?crumb=\${encCrumb}" -WebSession $sess -UserAgent $ua -UseBasicParsing).Content | ConvertFrom-Json`,
+        `  $exps = $oJson.optionChain.result[0].expirationDates`,
+        `  $targetExp = ($exps | Sort-Object { [Math]::Abs(($_ - $nowTs)/86400.0 - 150.0) })[0]`,
+        `  $T = [Math]::Max(1.0/365.0, ($targetExp - $nowTs) / (86400.0 * 365.0))`,
+        `  $oJson2 = (Invoke-WebRequest -Uri "https://query1.finance.yahoo.com/v7/finance/options/\${sym}?date=\${targetExp}&crumb=\${encCrumb}" -WebSession $sess -UserAgent $ua -UseBasicParsing).Content | ConvertFrom-Json`,
+        `  $chain = $oJson2.optionChain.result[0].options[0]`,
+        `  $puts = @($chain.puts | Where-Object { $_.lastPrice -gt 0.1 })`,
+        `  $calls = @($chain.calls | Where-Object { $_.lastPrice -gt 0.1 })`,
+        `  $atmP = ($puts | Sort-Object { [Math]::Abs([double]$_.strike - $spot) })[0]`,
+        `  $p85  = ($puts | Sort-Object { [Math]::Abs([double]$_.strike - $spot * 0.85) })[0]`,
+        `  $c115 = ($calls | Sort-Object { [Math]::Abs([double]$_.strike - $spot * 1.15) })[0]`,
+        `  function Opt-Px($o) { if ($o.bid -gt 0 -and $o.ask -gt 0) { return 0.5*([double]$o.bid + [double]$o.ask) } else { return [double]$o.lastPrice } }`,
+        `  $ivAtm = Solve-IV (Opt-Px $atmP) $spot ([double]$atmP.strike) $T $Rf 0.002 $false`,
+        `  $iv85  = Solve-IV (Opt-Px $p85)  $spot ([double]$p85.strike)  $T $Rf 0.002 $false`,
+        `  $iv115 = Solve-IV (Opt-Px $c115) $spot ([double]$c115.strike) $T $Rf 0.002 $true`,
+        `  $m1 = [Math]::Log([double]$p85.strike / $spot); $m2 = [Math]::Log([double]$c115.strike / $spot)`,
+        `  $y1 = $iv85 - $ivAtm; $y2 = $iv115 - $ivAtm; $det = $m1*$m2*$m2 - $m2*$m1*$m1`,
+        `  if ([Math]::Abs($det) -gt 1e-8) { $alphas += (($y1*$m2*$m2 - $y2*$m1*$m1)/$det); $betas += ([Math]::Max(0.0, ($m1*$y2 - $m2*$y1)/$det)) }`,
+        `  $assetsOut += @{ ticker=$sym; name="$sym (IV $([Math]::Round($ivAtm*100,1))%)"; initial=[Math]::Round($spot,2); spot=[Math]::Round($spot,2); vol=[Math]::Round($ivAtm*100,2); div=0.2; remembered=$false }`,
+        `  Write-Host ("  {0}: Spot={1:N2}, ATM IV={2:N2}%, 85%Put IV={3:N2}%" -f $sym, $spot, ($ivAtm*100), ($iv85*100)) -ForegroundColor Green`,
+        `}`,
+        ``,
+        `$common = $pmaps[$Symbols[0]].Keys | Where-Object { $d=$_; $ok=$true; foreach($s in $Symbols){ if(-not $pmaps[$s].ContainsKey($d)){ $ok=$false } }; $ok } | Sort-Object`,
+        `$rets = @{}; $means = @{}; $stds = @{}`,
+        `foreach ($sym in $Symbols) {`,
+        `  $arr = @(); for ($i = 1; $i -lt $common.Count; $i++) { $arr += [Math]::Log($pmaps[$sym][$common[$i]] / $pmaps[$sym][$common[$i-1]]) }`,
+        `  $rets[$sym] = $arr; $m = ($arr | Measure-Object -Average).Average; $means[$sym] = $m`,
+        `  $v = 0.0; foreach ($x in $arr) { $v += [Math]::Pow($x - $m, 2) }; $stds[$sym] = [Math]::Sqrt($v / [Math]::Max(1, $arr.Count - 1))`,
+        `}`,
+        `$corr = @()`,
+        `for ($i = 0; $i -lt $Symbols.Count; $i++) {`,
+        `  $row = @()`,
+        `  for ($j = 0; $j -lt $Symbols.Count; $j++) {`,
+        `    if ($i -eq $j) { $row += 1.0 } else {`,
+        `      $s1=$Symbols[$i]; $s2=$Symbols[$j]; $cov=0.0`,
+        `      for ($k = 0; $k -lt $rets[$s1].Count; $k++) { $cov += ($rets[$s1][$k] - $means[$s1]) * ($rets[$s2][$k] - $means[$s2]) }`,
+        `      $cov /= [Math]::Max(1, $rets[$s1].Count - 1)`,
+        `      $row += [Math]::Round($cov / ($stds[$s1] * $stds[$s2]), 2)`,
+        `    }`,
+        `  }`,
+        `  $corr += ,$row`,
+        `}`,
+        `$avgAlpha = if ($alphas.Count -gt 0) { [Math]::Round(($alphas | Measure-Object -Average).Average, 2) } else { -0.30 }`,
+        `$avgBeta  = if ($betas.Count -gt 0)  { [Math]::Round(($betas | Measure-Object -Average).Average, 2) } else { 0.15 }`,
+        `$outObj = @{ currency="USD"; asOf=$common[-1]; skewAlpha=$avgAlpha; smileBeta=$avgBeta; assets=$assetsOut; corr=$corr }`,
+        `$outPath = Join-Path $PSScriptRoot "yahoo_fcn_market.json"`,
+        `[System.IO.File]::WriteAllText($outPath, ($outObj | ConvertTo-Json -Depth 6), (New-Object System.Text.UTF8Encoding $false))`,
+        `Write-Host "Done! Saved to $outPath" -ForegroundColor Yellow`,
+        `Read-Host "Press Enter to exit"`
+      ].join('\r\n');
+      const blob = new Blob([psScript], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'fetch_yahoo_fcn.ps1';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('\u5DF2\u4E0B\u8F09 Windows \u5167\u5EFA PowerShell \u6293\u6A94\u8173\u672C fetch_yahoo_fcn.ps1 (\u514D\u88DD Python)', 'success');
+    });
+
+    document.getElementById('input-import-yahoo-json').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const d = JSON.parse(ev.target.result);
+          if (!Array.isArray(d.assets) || !Array.isArray(d.corr)) throw new Error('\u683C\u5F0F\u4E0D\u7B26');
+          state.currency = 'USD';
+          state.assets = d.assets;
+          state.corr = d.corr;
+          if (Number.isFinite(d.skewAlpha)) state.skewAlpha = d.skewAlpha;
+          if (Number.isFinite(d.smileBeta)) state.smileBeta = d.smileBeta;
+          if (d.asOf) state.effectiveDate = d.asOf;
+          syncInputsFromState();
+          evaluateAll(true);
+          showToast(`\u5DF2\u532F\u5165 Yahoo Finance \u7F8E\u80A1\u671F\u6B0A IV \u8207\u76F8\u95DC\u4FC2\u6578 (${d.asOf || '\u6700\u65B0'})`, 'success');
+        } catch (err) {
+          showToast('\u532F\u5165\u5931\u6557\uFF1A\u8ACB\u78BA\u8A8D\u6A94\u6848\u70BA fetch_yahoo_fcn.py \u7522\u751F\u4E4B JSON', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-run').addEventListener('click', () => {
+      evaluateAll(true);
+      showToast('\u8499\u5730\u5361\u7F85\u8A55\u50F9\u8207\u58D3\u529B\u6E2C\u8A66\u5B8C\u6210', 'success');
+    });
+
+    // ==============================
+    // UF (%) -> Coupon Rate Reverse Solver
+    // ==============================
+    function solveCouponFromTargetUF() {
+      readTermsIntoState();
+      const targetInput = document.getElementById('inp-target-uf');
+      const resultEl = document.getElementById('lbl-solve-uf-result');
+      const targetUF = Number(targetInput.value);
+      if (!Number.isFinite(targetUF) || targetUF < -50 || targetUF > 80) {
+        showToast('請輸入有效的目標 UF (%)（建議介於 -20% 至 50%）', 'error');
+        return;
+      }
+
+      const targetFV = 100 - targetUF;
+      const evalFV = (cRate) => {
+        const testCfg = Object.assign({}, state, { couponRate: cRate });
+        return runMonteCarlo(testCfg, 20251224, false).fairValuePct;
+      };
+
+      const fv0 = evalFV(0);
+      const fv10 = evalFV(10);
+      const slope = (fv10 - fv0) / 10;
+
+      if (!Number.isFinite(slope) || slope <= 1e-6) {
+        resultEl.classList.remove('hidden');
+        resultEl.className = 'text-[11px] text-red-700 leading-relaxed';
+        resultEl.textContent = '無法倒算：目前條件下剩餘配息期數為 0，調整配息率不會改變理論價。';
+        showToast('目前條件無剩餘配息現金流，無法倒算 Coupon', 'error');
+        return;
+      }
+
+      if (fv0 > targetFV + 1e-4) {
+        const minUF = 100 - fv0;
+        resultEl.classList.remove('hidden');
+        resultEl.className = 'text-[11px] text-red-700 leading-relaxed';
+        resultEl.textContent = `無法達成目標 UF ${targetUF.toFixed(2)}%：即使配息率降至 0.00%，理論價仍達 ${fv0.toFixed(2)}%（最大可達成 UF 為 ${minUF.toFixed(2)}%）。請調降目標 UF 或調整 Strike / KO 條件。`;
+        showToast(`配息率 0% 時 UF 為 ${minUF.toFixed(2)}%，低於目標值`, 'error');
+        return;
+      }
+
+      // Initial analytical linear estimate (exact for fixed-coupon MC under CRN)
+      let cEst = Math.max(0, (targetFV - fv0) / slope);
+      let fvEst = evalFV(cEst);
+
+      // Safeguarded bisection refinement if any non-linearity remains
+      if (Math.abs(fvEst - targetFV) > 0.0005) {
+        let lo = 0;
+        let hi = Math.max(100, cEst * 1.5 + 10);
+        while (evalFV(hi) < targetFV && hi < 500) hi *= 2;
+        for (let iter = 0; iter < 24; iter++) {
+          const mid = 0.5 * (lo + hi);
+          const fvMid = evalFV(mid);
+          if (Math.abs(fvMid - targetFV) < 0.0005 || (hi - lo) < 0.001) {
+            cEst = mid;
+            fvEst = fvMid;
+            break;
+          }
+          if (fvMid < targetFV) lo = mid;
+          else hi = mid;
+          cEst = mid;
+          fvEst = fvMid;
+        }
+      }
+
+      const solvedCoupon = Number(cEst.toFixed(2));
+      state.couponRate = solvedCoupon;
+      document.getElementById('inp-coupon').value = solvedCoupon.toFixed(2);
+
+      // Run full valuation so KPIs, Greeks, Charts, and Coupon Schedule reflect the solved coupon
+      evaluateAll(true);
+
+      const actualFV = lastResult ? lastResult.fairValuePct : fvEst;
+      const actualUF = lastResult ? lastResult.impliedMarginPct : (100 - actualFV);
+      resultEl.classList.remove('hidden');
+      resultEl.className = 'text-[11px] text-emerald-800 font-medium leading-relaxed';
+      resultEl.textContent = `倒算完成：年化配息率 = ${solvedCoupon.toFixed(2)}% → 理論價 ${actualFV.toFixed(2)}%（實際 UF ${actualUF >= 0 ? '+' : ''}${actualUF.toFixed(2)}%）`;
+      showToast(`已依目標 UF ${targetUF.toFixed(2)}% 倒算年化配息率為 ${solvedCoupon.toFixed(2)}%`, 'success');
+    }
+
+    document.getElementById('btn-solve-coupon').addEventListener('click', solveCouponFromTargetUF);
+    document.getElementById('inp-target-uf').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        solveCouponFromTargetUF();
+      }
+    });
+
+
+    const MD_TOKEN_KEY = 'quant_marketdata_iv_token_v1';
+
+    async function fetchUSOptionIVFromMarketData(symbol, spot, tenorMonths, token) {
+      const sym = extractStockCode(symbol).toUpperCase();
+      const targetDte = Math.max(30, Math.min(365, Math.round((tenorMonths || 6) * 30)));
+      const params = new URLSearchParams({ dte: String(targetDte) });
+      if (token) params.set('token', token);
+      const url = `https://api.marketdata.app/v1/options/chain/${encodeURIComponent(sym)}/?${params.toString()}`;
+      const resp = await fetch(url);
+      const json = await resp.json().catch(() => null);
+      if (!resp.ok || !json || json.s !== 'ok' || !Array.isArray(json.strike) || !Array.isArray(json.iv)) {
+        return { ok: false, reason: (json && json.errmsg) ? json.errmsg : `HTTP ${resp.status}` };
+      }
+
+      const puts = [];
+      const calls = [];
+      for (let i = 0; i < json.strike.length; i++) {
+        const iv = Number(json.iv[i]);
+        const k = Number(json.strike[i]);
+        const side = String(json.side[i] || '').toLowerCase();
+        if (Number.isFinite(iv) && iv > 0.03 && iv < 3.0 && Number.isFinite(k) && k > 0) {
+          if (side === 'put') puts.push({ k, iv });
+          else if (side === 'call') calls.push({ k, iv });
+        }
+      }
+      if (puts.length === 0) return { ok: false, reason: '\u7121\u6709\u6548\u9078\u64C7\u6B0A IV \u5831\u50F9' };
+
+      const pickNearest = (arr, targetK) => arr.reduce((best, cur) => Math.abs(cur.k - targetK) < Math.abs(best.k - targetK) ? cur : best, arr[0]);
+      const atmP = pickNearest(puts, spot);
+      const p85 = pickNearest(puts, spot * 0.85);
+      const c115 = calls.length > 0 ? pickNearest(calls, spot * 1.15) : null;
+
+      let alpha = null, beta = null;
+      if (c115 && p85.k !== atmP.k && c115.k !== atmP.k) {
+        const m1 = Math.log(p85.k / spot);
+        const m2 = Math.log(c115.k / spot);
+        const y1 = p85.iv - atmP.iv;
+        const y2 = c115.iv - atmP.iv;
+        const det = m1 * m2 * m2 - m2 * m1 * m1;
+        if (Math.abs(det) > 1e-7) {
+          alpha = Math.max(-1.2, Math.min(0.8, (y1 * m2 * m2 - y2 * m1 * m1) / det));
+          beta = Math.max(0, Math.min(1.5, (m1 * y2 - m2 * y1) / det));
+        }
+      }
+      return { ok: true, atmIV: atmP.iv * 100, p85IV: p85.iv * 100, alpha, beta, dte: json.dte?.[0] || targetDte };
+    }
+
+    async function handleFetchUSDirectHistory() {
+      const btn = document.getElementById('btn-fetch-us-direct');
+      const btnTop = document.getElementById('btn-fetch-twse-top');
+      const label = document.getElementById('btn-fetch-us-label');
+      const statusEl = document.getElementById('us-fetch-status');
+      const monthsBack = Number(document.getElementById('inp-us-hist-months').value) || 6;
+      const updateSpot = document.getElementById('chk-us-update-spot').checked;
+      const updateInit = document.getElementById('chk-us-update-initial').checked;
+      const updateVol = document.getElementById('chk-us-update-vol').checked;
+
+      btn.disabled = true;
+      btnTop.disabled = true;
+      label.textContent = '\u6B63\u5728\u9023\u7DDA\u6293\u53D6\u7F8E\u80A1\u6536\u76E4\u50F9...';
+      statusEl.classList.remove('hidden');
+      statusEl.className = 'text-[11px] text-indigo-800 bg-white/80 rounded p-2 border border-indigo-200';
+      statusEl.textContent = `\u6B63\u5728\u64F7\u53D6 ${state.assets.map(a => extractStockCode(a.ticker).toUpperCase()).join('\u3001')} \u6700\u8FD1 ${monthsBack} \u500B\u6708\u7F8E\u80A1\u6536\u76E4\u50F9...`;
+
+      try {
+        const histories = await Promise.all(
+          state.assets.map(a => fetchStockHistory(a.ticker, monthsBack))
+        );
+        const dateSets = histories.map(h => new Set(h.prices.keys()));
+        const commonDates = Array.from(dateSets[0])
+          .filter(d => dateSets.every(ds => ds.has(d)))
+          .sort();
+
+        if (commonDates.length < 15) {
+          throw new Error(`\u5171\u540C\u4EA4\u6613\u65E5\u4E0D\u8DB3 (${commonDates.length} \u5929)\uFF0C\u7121\u6CD5\u8A08\u7B97\u7A69\u5B9A\u76F8\u95DC\u4FC2\u6578`);
+        }
+
+        const n = state.assets.length;
+        const logReturns = Array.from({ length: n }, () => []);
+        for (let i = 0; i < n; i++) {
+          const pMap = histories[i].prices;
+          for (let t = 1; t < commonDates.length; t++) {
+            logReturns[i].push(Math.log(pMap.get(commonDates[t]) / pMap.get(commonDates[t - 1])));
+          }
+          const latestClose = pMap.get(commonDates[commonDates.length - 1]);
+          if (updateSpot) state.assets[i].spot = Number(latestClose.toFixed(2));
+          if (updateInit) state.assets[i].initial = Number(latestClose.toFixed(2));
+        }
+
+        const means = logReturns.map(arr => arr.reduce((a, b) => a + b, 0) / arr.length);
+        const stds = logReturns.map((arr, i) => {
+          const m = means[i];
+          const v = arr.reduce((sum, r) => sum + Math.pow(r - m, 2), 0) / Math.max(1, arr.length - 1);
+          return Math.sqrt(v);
+        });
+
+        const mdToken = (document.getElementById('inp-md-token')?.value || '').trim();
+        try { if (mdToken) localStorage.setItem(MD_TOKEN_KEY, mdToken); } catch (e) {}
+
+        const ivResults = updateVol
+          ? await Promise.all(state.assets.map((a, idx) => fetchUSOptionIVFromMarketData(a.ticker, histories[idx].prices.get(commonDates[commonDates.length - 1]), state.tenorMonths, mdToken).catch(() => ({ ok: false, reason: '\u9023\u7DDA\u5931\u6557' }))))
+          : state.assets.map(() => ({ ok: false, reason: '\u672A\u52FE\u9078\u66F4\u65B0' }));
+
+        const fittedAlphas = [];
+        const fittedBetas = [];
+        let ivSuccessCount = 0;
+        if (updateVol) {
+          for (let i = 0; i < n; i++) {
+            if (ivResults[i].ok) {
+              ivSuccessCount++;
+              state.assets[i].vol = Number(ivResults[i].atmIV.toFixed(2));
+              if (Number.isFinite(ivResults[i].alpha)) fittedAlphas.push(ivResults[i].alpha);
+              if (Number.isFinite(ivResults[i].beta)) fittedBetas.push(ivResults[i].beta);
+            }
+          }
+          if (fittedAlphas.length > 0) {
+            state.skewAlpha = Number((fittedAlphas.reduce((a, b) => a + b, 0) / fittedAlphas.length).toFixed(2));
+          }
+          if (fittedBetas.length > 0) {
+            state.smileBeta = Number((fittedBetas.reduce((a, b) => a + b, 0) / fittedBetas.length).toFixed(2));
+          }
+        }
+
+        const newCorr = Array.from({ length: n }, () => Array(n).fill(1.0));
+        const mLen = logReturns[0].length;
+        for (let i = 0; i < n; i++) {
+          for (let j = i + 1; j < n; j++) {
+            let cov = 0;
+            for (let t = 0; t < mLen; t++) cov += (logReturns[i][t] - means[i]) * (logReturns[j][t] - means[j]);
+            cov /= Math.max(1, mLen - 1);
+            const denom = stds[i] * stds[j];
+            let rho = denom > 0 ? cov / denom : 0;
+            rho = Math.max(-0.95, Math.min(0.99, Number(rho.toFixed(2))));
+            newCorr[i][j] = rho;
+            newCorr[j][i] = rho;
+          }
+        }
+        state.corr = newCorr;
+
+        syncInputsFromState();
+        evaluateAll(true);
+
+        const firstDate = commonDates[0];
+        const lastDate = commonDates[commonDates.length - 1];
+        const lines = state.assets.map((a, idx) => {
+          const sym = extractStockCode(a.ticker).toUpperCase();
+          const px = histories[idx].prices.get(lastDate).toFixed(2);
+          const ivInfo = ivResults[idx].ok
+            ? `<span class="text-emerald-700 font-semibold">\u671F\u6B0A IV ${ivResults[idx].atmIV.toFixed(2)}% (85%Put ${ivResults[idx].p85IV.toFixed(2)}%)</span>`
+            : `<span class="text-amber-700">\u4FDD\u7559\u539F IV ${a.vol.toFixed(2)}%\uFF08\u672A\u6293\u5230\u5373\u6642 IV\uFF1A\u9700\u586B MarketData \u514D\u8CBB Token\uFF09</span>`;
+          return `${sym}\uFF1A\u6536\u76E4 US$${px} \uFF5C ${ivInfo}`;
+        }).join('<br/>');
+        statusEl.className = 'text-[11px] text-indigo-950 bg-white rounded p-2.5 border border-indigo-300 space-y-1';
+        statusEl.innerHTML = `<div class="font-semibold">\u5DF2\u76F4\u9023\u66F4\u65B0\u7F8E\u80A1\u6536\u76E4\u8207\u534A\u5E74\u76F8\u95DC\u4FC2\u6578 (${firstDate} ~ ${lastDate}\uFF0C${commonDates.length} \u4EA4\u6613\u65E5)\uFF1A</div><div>${lines}</div>`;
+        showToast(ivSuccessCount > 0 ? `\u5DF2\u66F4\u65B0\u7F8E\u80A1\u6536\u76E4\u3001${ivSuccessCount} \u6A94\u671F\u6B0A IV \u8207\u76F8\u95DC\u4FC2\u6578` : '\u5DF2\u66F4\u65B0\u7F8E\u80A1\u6536\u76E4\u8207\u534A\u5E74\u76F8\u95DC\u4FC2\u6578\uFF08\u671F\u6B0A IV \u4FDD\u7559\u539F\u503C\uFF09', 'success');
+      } catch (err) {
+        statusEl.className = 'text-[11px] text-rose-800 bg-rose-50 rounded p-2.5 border border-rose-300';
+        statusEl.textContent = `\u7F8E\u80A1\u67E5\u8A62\u5931\u6557\uFF1A${err.message || '\u7DB2\u8DEF\u9023\u7DDA\u53D7\u9650'}\u3002\u8ACB\u78BA\u8A8D\u7F8E\u80A1\u4EE3\u865F\uFF08\u5982 NVDA\u3001AAPL\u3001TSLA\uFF09\u662F\u5426\u6B63\u78BA\u3002`;
+        showToast('\u7F8E\u80A1\u884C\u60C5\u76F4\u9023\u67E5\u8A62\u5931\u6557', 'error');
+      } finally {
+        btn.disabled = false;
+        btnTop.disabled = false;
+        label.textContent = '\u76F4\u9023\u6293\u53D6\u7F8E\u80A1\u6536\u76E4\u3001\u671F\u6B0A IV & \u76F8\u95DC\u4FC2\u6578';
+      }
+    }
+
+    document.getElementById('btn-fetch-us-direct').addEventListener('click', handleFetchUSDirectHistory);
+    document.getElementById('btn-fetch-twse').addEventListener('click', handleFetchTWSEHistory);
+    document.getElementById('btn-fetch-twse-top').addEventListener('click', () => {
+      document.getElementById('tab-btn-basket').click();
+      handleFetchUSDirectHistory();
+    });
+
+    document.getElementById('btn-run-stress').addEventListener('click', () => {
+      readTermsIntoState();
+      renderStressMatrix();
+      showToast('\u58D3\u529B\u6E2C\u8A66\u77E9\u9663\u5DF2\u66F4\u65B0', 'success');
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      readTermsIntoState();
+      const payload = { exportedAt: new Date().toISOString(), config: state, valuation: lastResult };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${state.code.replace(/\s+/g, '_')}_valuation.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('\u5DF2\u532F\u51FA JSON \u8A55\u50F9\u8A2D\u5B9A\u6A94', 'success');
+    });
+
+    document.getElementById('input-import-json').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const cfg = parsed.config || parsed;
+          if (!cfg.assets || !Array.isArray(cfg.assets) || cfg.assets.length === 0) {
+            throw new Error('\u7121\u6548\u7684\u53C3\u6578\u7D50\u69CB');
+          }
+          state = cfg;
+          syncInputsFromState();
+          evaluateAll(true);
+          showToast('\u6210\u529F\u532F\u5165 JSON \u53C3\u6578\u4E26\u5B8C\u6210\u8A55\u50F9', 'success');
+        } catch (err) {
+          showToast('\u532F\u5165\u5931\u6557\uFF1AJSON \u683C\u5F0F\u4E0D\u7B26', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('inp-hedge-side').addEventListener('change', () => {
+      if (window._lastGreeks) renderHedgeTable(window._lastGreeks);
+    });
+
+    document.getElementById('btn-print').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('btn-open-mo-top').addEventListener('click', () => {
+      const tabBtn = document.querySelector('[data-analysis-tab="middleoffice"]');
+      if (tabBtn) tabBtn.click();
+      document.getElementById('section-analysis-tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('btn-save-deal').addEventListener('click', () => {
+      readTermsIntoState();
+      const snap = JSON.parse(JSON.stringify(state));
+      snap.id = 'DEAL-' + Date.now();
+      snap.savedAt = formatYYYYMMDD(new Date());
+      const existingIdx = dealBlotter.findIndex(d => d.code === snap.code && d.effectiveDate === snap.effectiveDate);
+      if (existingIdx >= 0) {
+        dealBlotter[existingIdx] = snap;
+        showToast(`\u5DF2\u66F4\u65B0\u90E8\u4F4D\u7C3F\u4E2D\u7684\u300C${snap.code}\u300D\u9032\u5834\u50F9\u8207\u689D\u6B3E`, 'success');
+      } else {
+        dealBlotter.unshift(snap);
+        showToast(`\u5DF2\u5C07\u300C${snap.code}\u300D\u5EFA\u6A94\u81F3\u4E2D\u53F0\u90E8\u4F4D\u7C3F`, 'success');
+      }
+      saveBlotterToStorage();
+      renderDealBlotter();
+    });
+
+    document.getElementById('btn-export-blotter').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), deals: dealBlotter }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `quant_eli_blotter_${formatYYYYMMDD(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('\u5DF2\u532F\u51FA\u4E2D\u53F0\u90E8\u4F4D\u7C3F JSON \u5099\u4EFD', 'success');
+    });
+
+    document.getElementById('input-import-blotter').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const list = Array.isArray(parsed) ? parsed : parsed.deals;
+          if (!Array.isArray(list)) throw new Error('\u683C\u5F0F\u932F\u8AA4');
+          dealBlotter = list;
+          saveBlotterToStorage();
+          renderDealBlotter();
+          showToast(`\u5DF2\u9084\u539F ${list.length} \u6A94\u5546\u54C1\u81F3\u4E2D\u53F0\u90E8\u4F4D\u7C3F`, 'success');
+        } catch (err) {
+          showToast('\u9084\u539F\u5931\u6557\uFF1A\u90E8\u4F4D\u7C3F JSON \u683C\u5F0F\u4E0D\u7B26', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-run-lifecycle-mtm').addEventListener('click', runLifecycleDailyMtM);
+    document.getElementById('btn-export-mtm-csv').addEventListener('click', exportLifecycleCSV);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== "undefined") lucide.createIcons();
+      try {
+        const savedTok = localStorage.getItem(MD_TOKEN_KEY);
+        if (savedTok && document.getElementById('inp-md-token')) document.getElementById('inp-md-token').value = savedTok;
+      } catch (e) {}
+      loadBlotterFromStorage();
+      renderDealBlotter();
+      syncInputsFromState();
+      evaluateAll(true);
+    });
+  </script>
+</body>
+</html>
