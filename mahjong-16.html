@@ -26,6 +26,95 @@
     @media (orientation: landscape) and (max-height: 540px) {
       .tile-btn { transform: scale(0.92); transform-origin: bottom center; }
     }
+
+    /* 麻將牌背與摸牌/排牌動畫 */
+    .tile-back-mini {
+      width: 12px;
+      height: 18px;
+      border-radius: 3px;
+      background: linear-gradient(145deg, #10b981 0%, #047857 100%);
+      border: 1px solid #a7f3d0;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.45);
+      display: inline-block;
+    }
+    .tile-back-wall {
+      width: 14px;
+      height: 20px;
+      border-radius: 3px;
+      background: linear-gradient(155deg, #059669 0%, #065f46 100%);
+      border: 1px solid #6ee7b7;
+      box-shadow: 0 2px 3px rgba(0,0,0,0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tile-back-wall.dead {
+      background: linear-gradient(155deg, #991b1b 0%, #7f1d1d 100%);
+      border-color: #fca5a5;
+    }
+    .tile-back-wall.drawing {
+      transform: translateY(-6px) scale(1.15);
+      box-shadow: 0 0 0 2px #fbbf24, 0 0 12px rgba(251,191,36,0.9);
+    }
+    @keyframes drawPop {
+      0% { transform: translateY(-14px) scale(0.9); opacity: 0.4; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .just-drawn-tile {
+      animation: drawPop 0.25s ease-out;
+      box-shadow: 0 0 0 2px #fbbf24, 0 4px 12px rgba(251,191,36,0.35);
+    }
+    /* 全螢幕或橫向：鎖定單一螢幕 (100dvh)、不可捲動，並轉為四方位麻將桌佈局 */
+    html.is-fs, html.is-fs body {
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+      padding: 4px 8px !important;
+    }
+    html.is-fs header { margin-bottom: 4px !important; gap: 4px !important; }
+    html.is-fs main { flex: 1 !important; min-height: 0 !important; gap: 4px !important; overflow: hidden !important; }
+    html.is-fs #mjTableGrid {
+      display: grid !important;
+      grid-template-columns: 128px 1fr 128px !important;
+      grid-template-rows: auto 1fr !important;
+      gap: 4px !important;
+      flex: 1 !important;
+      min-height: 0 !important;
+    }
+    html.is-fs #opp2Box { grid-column: 2 !important; grid-row: 1 !important; padding: 3px 8px !important; }
+    html.is-fs #opp3Box { grid-column: 1 !important; grid-row: 1 / span 2 !important; display: flex !important; flex-direction: column !important; justify-content: center !important; padding: 4px !important; }
+    html.is-fs #opp1Box { grid-column: 3 !important; grid-row: 1 / span 2 !important; display: flex !important; flex-direction: column !important; justify-content: center !important; padding: 4px !important; }
+    html.is-fs #centerTableBox { grid-column: 2 !important; grid-row: 2 !important; min-height: 0 !important; padding: 6px 8px !important; overflow: hidden !important; }
+    html.is-fs #myHandSection { padding: 5px 8px !important; }
+    html.is-fs #riverDiv { max-height: 76px !important; overflow-y: auto !important; }
+    html.is-fs .tile-btn { width: 32px !important; height: 46px !important; }
+
+    @media (orientation: landscape) and (max-height: 540px) {
+      html, body {
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
+        padding: 4px 8px !important;
+      }
+      header { margin-bottom: 3px !important; gap: 4px !important; }
+      header h1 { font-size: 0.95rem !important; line-height: 1.1 !important; }
+      main { flex: 1 !important; min-height: 0 !important; gap: 3px !important; overflow: hidden !important; }
+      #mjTableGrid {
+        display: grid !important;
+        grid-template-columns: 112px 1fr 112px !important;
+        grid-template-rows: auto 1fr !important;
+        gap: 4px !important;
+        flex: 1 !important;
+        min-height: 0 !important;
+      }
+      #opp2Box { grid-column: 2 !important; grid-row: 1 !important; padding: 3px 6px !important; }
+      #opp3Box { grid-column: 1 !important; grid-row: 1 / span 2 !important; display: flex !important; flex-direction: column !important; justify-content: center !important; padding: 3px !important; }
+      #opp1Box { grid-column: 3 !important; grid-row: 1 / span 2 !important; display: flex !important; flex-direction: column !important; justify-content: center !important; padding: 3px !important; }
+      #centerTableBox { grid-column: 2 !important; grid-row: 2 !important; min-height: 0 !important; padding: 5px 6px !important; overflow: hidden !important; }
+      #myHandSection { padding: 4px 8px !important; }
+      #riverDiv { max-height: 64px !important; overflow-y: auto !important; }
+      .tile-btn { width: 30px !important; height: 42px !important; transform: none !important; }
+      .tile-back-mini { width: 8px; height: 12px; }
+      .tile-back-wall { width: 10px; height: 15px; }
+    }
   </style>
 </head>
 <body class="bg-emerald-950 text-slate-100 min-h-screen flex flex-col items-center py-4 px-2 sm:px-3">
@@ -89,49 +178,93 @@
     <div id="seatList" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
   </section>
 
-  <main class="w-full max-w-5xl flex-1 flex flex-col gap-3">
-    <div class="grid grid-cols-3 gap-2 text-center">
+  <main class="w-full max-w-5xl flex-1 flex flex-col gap-2">
+    <!-- 四方位麻將桌主區（桌面/橫式全螢幕自動排列為 上北、左西、右南、中牌牆海底） -->
+    <div id="mjTableGrid" class="grid grid-cols-3 gap-2 text-center">
+      <!-- 上家（西） -->
       <div id="opp3Box" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2">
-        <div class="flex items-center justify-center gap-1.5"><span id="opp3Avatar" class="w-7 h-7 rounded-full overflow-hidden ring-2 ring-emerald-600 bg-slate-900 shrink-0 inline-block"></span><span id="opp3Name" class="text-xs text-emerald-300 font-bold truncate">上家（西）</span></div>
-        <div id="opp3Info" class="text-xs sm:text-sm font-semibold mt-0.5">16 張</div>
-        <div id="opp3Score" class="text-[11px] font-mono text-emerald-300">分數：0</div>
-        <div id="opp3Melds" class="text-[11px] text-amber-300 mt-0.5 truncate"></div>
+        <div class="flex items-center justify-center gap-1">
+          <span class="px-1 py-0.5 rounded bg-slate-950/80 text-amber-300 text-[10px] font-black">西</span>
+          <span id="opp3Avatar" class="w-6 h-6 rounded-full overflow-hidden ring-2 ring-emerald-600 bg-slate-900 shrink-0 inline-block"></span>
+          <span id="opp3Name" class="text-[11px] text-emerald-300 font-bold truncate">上家</span>
+        </div>
+        <div id="opp3TilesBack" class="flex flex-wrap justify-center gap-0.5 my-1"></div>
+        <div id="opp3Info" class="text-[11px] font-semibold">16 張</div>
+        <div id="opp3Score" class="text-[10px] font-mono text-emerald-300">分數：0</div>
+        <div id="opp3Melds" class="text-[10px] text-amber-300 mt-0.5 truncate"></div>
       </div>
+
+      <!-- 對家（北） -->
       <div id="opp2Box" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2">
-        <div class="flex items-center justify-center gap-1.5"><span id="opp2Avatar" class="w-7 h-7 rounded-full overflow-hidden ring-2 ring-emerald-600 bg-slate-900 shrink-0 inline-block"></span><span id="opp2Name" class="text-xs text-emerald-300 font-bold truncate">對家（北）</span></div>
-        <div id="opp2Info" class="text-xs sm:text-sm font-semibold mt-0.5">16 張</div>
-        <div id="opp2Score" class="text-[11px] font-mono text-emerald-300">分數：0</div>
-        <div id="opp2Melds" class="text-[11px] text-amber-300 mt-0.5 truncate"></div>
+        <div class="flex items-center justify-center gap-1">
+          <span class="px-1 py-0.5 rounded bg-slate-950/80 text-amber-300 text-[10px] font-black">北</span>
+          <span id="opp2Avatar" class="w-6 h-6 rounded-full overflow-hidden ring-2 ring-emerald-600 bg-slate-900 shrink-0 inline-block"></span>
+          <span id="opp2Name" class="text-[11px] text-emerald-300 font-bold truncate">對家</span>
+        </div>
+        <div id="opp2TilesBack" class="flex flex-wrap justify-center gap-0.5 my-1"></div>
+        <div id="opp2Info" class="text-[11px] font-semibold">16 張</div>
+        <div id="opp2Score" class="text-[10px] font-mono text-emerald-300">分數：0</div>
+        <div id="opp2Melds" class="text-[10px] text-amber-300 mt-0.5 truncate"></div>
       </div>
+
+      <!-- 下家（南） -->
       <div id="opp1Box" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2">
-        <div class="flex items-center justify-center gap-1.5"><span id="opp1Avatar" class="w-7 h-7 rounded-full overflow-hidden ring-2 ring-emerald-600 bg-slate-900 shrink-0 inline-block"></span><span id="opp1Name" class="text-xs text-emerald-300 font-bold truncate">下家（南）</span></div>
-        <div id="opp1Info" class="text-xs sm:text-sm font-semibold mt-0.5">16 張</div>
-        <div id="opp1Score" class="text-[11px] font-mono text-emerald-300">分數：0</div>
-        <div id="opp1Melds" class="text-[11px] text-amber-300 mt-0.5 truncate"></div>
+        <div class="flex items-center justify-center gap-1">
+          <span class="px-1 py-0.5 rounded bg-slate-950/80 text-amber-300 text-[10px] font-black">南</span>
+          <span id="opp1Avatar" class="w-6 h-6 rounded-full overflow-hidden ring-2 ring-emerald-600 bg-slate-900 shrink-0 inline-block"></span>
+          <span id="opp1Name" class="text-[11px] text-emerald-300 font-bold truncate">下家</span>
+        </div>
+        <div id="opp1TilesBack" class="flex flex-wrap justify-center gap-0.5 my-1"></div>
+        <div id="opp1Info" class="text-[11px] font-semibold">16 張</div>
+        <div id="opp1Score" class="text-[10px] font-mono text-emerald-300">分數：0</div>
+        <div id="opp1Melds" class="text-[10px] text-amber-300 mt-0.5 truncate"></div>
       </div>
+
+      <!-- 中央牌桌：抓位排牌指示 + 蓋住被摸的牌牆 + 海底棄牌區 -->
+      <section id="centerTableBox" class="col-span-3 rounded-2xl bg-emerald-900/55 border border-emerald-700/70 p-2.5 min-h-[165px] flex flex-col justify-between gap-1.5 text-left relative">
+        <!-- 抓位置與排牌過場提示 -->
+        <div id="seatingBanner" class="hidden rounded-xl bg-slate-950/90 border border-amber-400/80 px-3 py-2 text-xs text-amber-200 flex items-center justify-between gap-2 shadow-lg">
+          <span id="seatingBannerText" class="font-bold">🎲 搬風抓位 &amp; 排牌中...</span>
+          <span id="diceBadge" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-300 font-mono text-[11px]"></span>
+        </div>
+
+        <!-- 蓋住的牌牆（顯示牌山被摸走的動態流程） -->
+        <div class="rounded-xl bg-emerald-950/70 border border-emerald-800/80 px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-bold text-emerald-300 shrink-0">🀄 牌牆（蓋牌）</span>
+            <div id="wallVisual" class="flex items-center gap-0.5 flex-wrap"></div>
+          </div>
+          <span id="drawFlowBadge" class="text-[11px] font-semibold text-amber-300 shrink-0">等待開局</span>
+        </div>
+
+        <!-- 海底棄牌區 -->
+        <div class="flex-1 flex flex-col justify-start min-h-0">
+          <div class="flex items-center justify-between text-[11px] text-emerald-300 mb-1">
+            <span>海底棄牌區（已丟出的牌）</span>
+            <span id="lastDiscardInfo" class="text-amber-300 font-semibold"></span>
+          </div>
+          <div id="riverDiv" class="flex flex-wrap gap-1 items-start"></div>
+          <div id="resultBanner" class="hidden mt-2 p-2.5 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-100 text-xs sm:text-sm font-semibold"></div>
+        </div>
+      </section>
     </div>
 
-    <section class="rounded-2xl bg-emerald-900/50 border border-emerald-700/60 p-3 min-h-[175px] flex flex-col justify-between">
-      <div class="flex items-center justify-between text-xs text-emerald-300 mb-2">
-        <span>海底棄牌區</span>
-        <span id="lastDiscardInfo" class="text-amber-300 font-semibold"></span>
-      </div>
-      <div id="riverDiv" class="flex flex-wrap gap-1 items-start"></div>
-      <div id="resultBanner" class="hidden mt-3 p-3 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-100 text-sm font-semibold"></div>
-    </section>
+    <!-- 吃 / 碰 / 槓 / 胡 浮動動作列 -->
+    <div id="actionBar" class="hidden flex flex-wrap items-center justify-center gap-2 py-0.5"></div>
 
-    <div id="actionBar" class="hidden flex flex-wrap items-center justify-center gap-2 py-1"></div>
-
-    <section class="rounded-2xl bg-emerald-900/70 border border-emerald-800 p-3 sm:p-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs text-emerald-200">
-        <div>
-          <span id="myAvatar" class="w-7 h-7 rounded-full overflow-hidden ring-2 ring-amber-400 bg-slate-900 shrink-0 inline-block align-middle mr-1.5"></span><span id="myNameBadge" class="font-bold text-amber-300">你（東／莊家）</span>
-          <span id="myScoreBadge" class="ml-2 px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700 font-mono text-amber-300">分數：0</span>
-          <span id="myFlowers" class="ml-2 text-pink-300"></span>
+    <!-- 下方自己座位（東）與 16+1 張手牌 -->
+    <section id="myHandSection" class="rounded-2xl bg-emerald-900/75 border border-emerald-800 p-2.5 sm:p-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5 text-xs text-emerald-200">
+        <div class="flex items-center flex-wrap gap-1.5">
+          <span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black">東・莊</span>
+          <span id="myAvatar" class="w-6 h-6 rounded-full overflow-hidden ring-2 ring-amber-400 bg-slate-900 shrink-0 inline-block"></span>
+          <span id="myNameBadge" class="font-bold text-amber-300">你（東／莊家）</span>
+          <span id="myScoreBadge" class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700 font-mono text-amber-300">分數：0</span>
+          <span id="myFlowers" class="text-pink-300"></span>
         </div>
         <div id="myMelds" class="text-amber-300 font-medium"></div>
       </div>
-      <div id="myHand" class="flex flex-wrap gap-1.5 justify-center pt-1"></div>
+      <div id="myHand" class="flex flex-wrap gap-1 justify-center items-end pt-0.5"></div>
     </section>
   </main>
 
@@ -157,6 +290,9 @@
     let pendingClaim = null;
     let afterKong = false;
     let kongCount = 0;
+    let lastDrawInfo = null; // { seat, fromWall: true, ts }
+    let seatingBannerText = '';
+    let diceRollText = '';
     let gameOver = false;
     let resultMessage = '';
     let scores = [0, 0, 0, 0];
@@ -393,7 +529,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             hands, counts: hands.map(h => h.length), melds, flowers, river,
-            wallCount: playableWallCount(), deadWall: deadWallSize(), kongCount, turn, lastDiscard,
+            wallCount: playableWallCount(), deadWall: deadWallSize(), kongCount, turn, lastDiscard, lastDrawInfo, seatingBannerText, diceRollText,
             optionsBySeat: pendingClaim ? pendingClaim.optionsBySeat : {},
             gameOver, resultMessage, scores, basePt, taiPt, seats, updatedAt: Date.now()
           })
@@ -421,7 +557,17 @@
         if (t) hands[p].push(t);
       }
       hands.forEach(sortHand);
-      beginTurn(0);
+      const d1 = 1 + Math.floor(Math.random() * 6);
+      const d2 = 1 + Math.floor(Math.random() * 6);
+      const d3 = 1 + Math.floor(Math.random() * 6);
+      diceRollText = `🎲 ${d1}+${d2}+${d3} = ${d1 + d2 + d3} 點`;
+      seatingBannerText = `抓風位完成：東(${seats[0].name}) 南(${seats[1].name}) 北(${seats[2].name}) 西(${seats[3].name}) ｜ 16 張排牌完成`;
+      lastDrawInfo = null;
+      render();
+      setTimeout(() => {
+        seatingBannerText = '';
+        beginTurn(0);
+      }, 950);
     }
 
     function beginTurn(p) {
@@ -431,9 +577,10 @@
       const t = drawFromWall(p);
       if (!t) { endGame(`已摸至海底保留牌（剩餘 ${deadWallSize()} 張），流局（臭莊）！`); return; }
       hands[p].push(t);
+      lastDrawInfo = { seat: p, seatName: seats[p].name, ts: Date.now() };
       syncStateToCloud();
       render();
-      if (seats[p].isAI) setTimeout(() => aiDiscard(p), 420);
+      if (seats[p].isAI) setTimeout(() => aiDiscard(p), 650);
     }
 
     function getSelfKongOptions(hand, playerMelds) {
@@ -692,8 +839,50 @@
         const oSc = (st.scores && st.scores[sIdx]) || 0;
         document.getElementById(`opp${off}Score`).textContent = `分數：${oSc >= 0 ? '+' + oSc : oSc}`;
         document.getElementById(`opp${off}Melds`).textContent = mList.map(m => m.type === 'ankong' ? '[暗槓]' : (m.type === 'kong' ? `[槓]${tileLabel(m.tiles[0])}` : m.tiles.map(tileLabel).join(''))).join(' ');
+        const backEl = document.getElementById(`opp${off}TilesBack`);
+        if (backEl) {
+          const cnt = Math.min(17, Math.max(0, st.counts[sIdx] || 0));
+          backEl.innerHTML = Array.from({ length: cnt }, () => '<span class="tile-back-mini"></span>').join('');
+        }
         document.getElementById(`opp${off}Box`).classList.toggle('ring-2', st.turn === sIdx && !st.gameOver);
         document.getElementById(`opp${off}Box`).classList.toggle('ring-amber-400', st.turn === sIdx && !st.gameOver);
+      }
+
+      // 抓位置 & 排牌過場列
+      const sBanner = document.getElementById('seatingBanner');
+      if (st.seatingBannerText) {
+        sBanner.classList.remove('hidden');
+        document.getElementById('seatingBannerText').textContent = st.seatingBannerText;
+        document.getElementById('diceBadge').textContent = st.diceRollText || '';
+      } else {
+        sBanner.classList.add('hidden');
+      }
+
+      // 蓋住的牌牆視覺條（顯示可摸牌山 + 摸牌亮起 + 尾端海底保留牌）
+      const wallVis = document.getElementById('wallVisual');
+      if (wallVis) {
+        const playableTiles = Math.max(0, st.wallCount || 0);
+        const deadTiles = Math.max(0, st.deadWall ?? 16);
+        const shownPlayable = Math.min(20, Math.ceil(playableTiles / 3));
+        const shownDead = Math.min(6, Math.ceil(deadTiles / 3));
+        const isFreshDraw = st.lastDrawInfo && (Date.now() - st.lastDrawInfo.ts < 1400);
+        let wHtml = '';
+        for (let i = 0; i < shownPlayable; i++) {
+          wHtml += `<span class="tile-back-wall ${i === 0 && isFreshDraw ? 'drawing' : ''}"></span>`;
+        }
+        if (shownPlayable > 0 && shownDead > 0) {
+          wHtml += '<span class="mx-1 text-[10px] text-rose-300 font-bold">|</span>';
+        }
+        for (let i = 0; i < shownDead; i++) {
+          wHtml += '<span class="tile-back-wall dead" title="海底保留牌"></span>';
+        }
+        wallVis.innerHTML = wHtml;
+      }
+      const dfBadge = document.getElementById('drawFlowBadge');
+      if (dfBadge) {
+        if (st.gameOver) dfBadge.textContent = '本局結束';
+        else if (st.lastDrawInfo) dfBadge.textContent = `🀫 ${st.lastDrawInfo.seatName} 摸進 1 張蓋牌（剩 ${st.wallCount} 張）`;
+        else dfBadge.textContent = `可摸 ${st.wallCount} 張`;
       }
 
       const riverDiv = document.getElementById('riverDiv');
@@ -980,6 +1169,7 @@
     if (fsBtn) {
       const updateFsBtn = () => {
         const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        document.documentElement.classList.toggle('is-fs', isFs);
         fsBtn.textContent = isFs ? '🗗 退出全螢幕' : '⛶ 全螢幕';
       };
       fsBtn.addEventListener('click', async () => {
@@ -989,8 +1179,14 @@
           if (!isFs) {
             if (el.requestFullscreen) await el.requestFullscreen();
             else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
-            else alert('此瀏覽器不支援網頁自動全螢幕，可「加入主畫面」以全螢幕開啟');
+            else alert('此瀏覽器不支援自動全螢幕，請將手機橫放或加入主畫面');
+            if (screen.orientation && screen.orientation.lock) {
+              screen.orientation.lock('landscape').catch(() => {});
+            }
           } else {
+            if (screen.orientation && screen.orientation.unlock) {
+              try { screen.orientation.unlock(); } catch (err) {}
+            }
             if (document.exitFullscreen) await document.exitFullscreen();
             else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
           }

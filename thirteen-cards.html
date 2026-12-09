@@ -57,13 +57,37 @@
     @media (max-width: 1023px), (max-height: 619px) {
       header, main, #lobbyPanel { max-width: 100% !important; }
     }
+
     @media (orientation: landscape) and (max-height: 540px) {
-      body { padding: 6px 10px !important; }
-      header { margin-bottom: 6px !important; gap: 4px !important; }
-      header h1 { font-size: 1rem !important; line-height: 1.2 !important; }
-      main { gap: 6px !important; }
-      .mini-card { width: 32px !important; height: 44px !important; }
+      html, body { height: 100dvh !important; max-height: 100dvh !important; overflow: hidden !important; padding: 4px 8px !important; }
+      header { margin-bottom: 4px !important; gap: 4px !important; }
+      header h1 { font-size: 0.95rem !important; line-height: 1.1 !important; }
+      main { gap: 4px !important; overflow: hidden !important; flex: 1 !important; }
+      #playersBar > div { padding: 3px 6px !important; font-size: 11px !important; }
+      #arrangeView { display: flex !important; flex-direction: column !important; gap: 4px !important; height: 100% !important; }
+      #lanesWrap { padding: 6px 8px !important; gap: 4px !important; }
+      #lanesGrid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+      .lane-box { padding: 4px 6px !important; }
+      #frontCards, #midCards, #backCards { min-height: 40px !important; gap: 2px !important; }
+      #trayBox { padding: 5px 8px !important; }
+      #trayCards { min-height: 46px !important; gap: 3px !important; }
+      .card-btn { width: 34px !important; height: 48px !important; font-size: 11px !important; }
+      .mini-card { width: 28px !important; height: 38px !important; }
+      .compact-hide-fs { display: none !important; }
     }
+    html.is-fs, html.is-fs body {
+      height: 100dvh !important; max-height: 100dvh !important; overflow: hidden !important; padding: 4px 8px !important;
+    }
+    html.is-fs header { margin-bottom: 4px !important; }
+    html.is-fs main { gap: 4px !important; overflow: hidden !important; }
+    html.is-fs #lanesWrap { padding: 6px 8px !important; gap: 4px !important; }
+    html.is-fs #lanesGrid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+    html.is-fs .lane-box { padding: 4px 6px !important; }
+    html.is-fs #frontCards, html.is-fs #midCards, html.is-fs #backCards { min-height: 40px !important; gap: 2px !important; }
+    html.is-fs #trayBox { padding: 5px 8px !important; }
+    html.is-fs #trayCards { min-height: 46px !important; gap: 3px !important; }
+    html.is-fs .card-btn { width: 34px !important; height: 48px !important; font-size: 11px !important; }
+    html.is-fs .compact-hide-fs { display: none !important; }
   </style>
 </head>
 <body class="bg-emerald-950 text-slate-100 min-h-screen flex flex-col items-center py-4 px-2 sm:px-3">
@@ -137,14 +161,15 @@
       </div>
 
       <!-- 3 Lanes -->
-      <div class="rounded-2xl bg-emerald-900/60 border border-emerald-700/70 p-3 sm:p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <div id="lanesWrap" class="rounded-2xl bg-emerald-900/60 border border-emerald-700/70 p-3 sm:p-4 space-y-3">
+        <div class="compact-hide-fs flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs text-emerald-200">
             規則：<strong>尾墩 ≥ 中墩 ≥ 頭墩</strong>（點選下方手牌後，點各墩即可放入；點墩內牌可退回）
           </div>
           <div id="foulBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">請擺放 13 張牌</div>
         </div>
 
+        <div id="lanesGrid" class="space-y-2.5">
         <!-- Front (3) -->
         <div data-lane="front" class="lane-box rounded-xl bg-emerald-950/70 border border-emerald-700/80 p-2.5 cursor-pointer hover:border-amber-400/70 transition">
           <div class="flex items-center justify-between text-xs mb-1.5">
@@ -172,6 +197,7 @@
           <div id="backCards" class="flex flex-wrap gap-1.5 min-h-[60px] items-center"></div>
         </div>
 
+        </div>
         <!-- Controls -->
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
           <div class="flex flex-wrap gap-2">
@@ -185,7 +211,7 @@
       </div>
 
       <!-- Staging Hand Tray -->
-      <div class="rounded-2xl bg-emerald-900/70 border border-emerald-800 p-3 sm:p-4">
+      <div id="trayBox" class="rounded-2xl bg-emerald-900/70 border border-emerald-800 p-3 sm:p-4">
         <div class="flex items-center justify-between text-xs text-emerald-200 mb-2">
           <span>待擺放手牌（<span id="trayCount">13</span> 張）</span>
           <span class="text-emerald-300">可多選後一次點上方墩位放入</span>
@@ -1384,6 +1410,7 @@
     if (fsBtn) {
       const updateFsBtn = () => {
         const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        document.documentElement.classList.toggle('is-fs', isFs);
         fsBtn.textContent = isFs ? '🗗 退出全螢幕' : '⛶ 全螢幕';
       };
       fsBtn.addEventListener('click', async () => {
@@ -1393,8 +1420,14 @@
           if (!isFs) {
             if (el.requestFullscreen) await el.requestFullscreen();
             else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
-            else alert('此瀏覽器不支援網頁自動全螢幕，可「加入主畫面」以全螢幕開啟');
+            else alert('此瀏覽器不支援自動全螢幕，請將手機橫放或加入主畫面');
+            if (screen.orientation && screen.orientation.lock) {
+              screen.orientation.lock('landscape').catch(() => {});
+            }
           } else {
+            if (screen.orientation && screen.orientation.unlock) {
+              try { screen.orientation.unlock(); } catch (err) {}
+            }
             if (document.exitFullscreen) await document.exitFullscreen();
             else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
           }

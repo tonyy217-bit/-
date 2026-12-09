@@ -90,30 +90,83 @@
         transform: translate(-50%, -50%);
       }
     }
-    /* 手機橫向全螢幕緊湊最佳化 */
+    /* 全螢幕或手機橫向：鎖定單一螢幕高度 (100dvh)、禁止往下捲動並等比縮小內容 */
+    html.is-fs, html.is-fs body {
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+    }
+    html.is-fs header { padding: 4px 10px !important; }
+    html.is-fs #tableView {
+      height: calc(100dvh - 44px) !important;
+      padding: 4px 8px !important;
+      gap: 4px !important;
+      overflow: hidden !important;
+    }
+    html.is-fs .mobile-hide-landscape { display: none !important; }
+    html.is-fs .felt-desktop {
+      padding: 6px 12px !important;
+      min-height: 98px !important;
+      border-radius: 26px !important;
+      gap: 4px !important;
+    }
+    html.is-fs .poker-card {
+      width: 38px !important;
+      height: 52px !important;
+      padding: 2px 3px !important;
+    }
+    html.is-fs .poker-card .card-suit-big { font-size: 14px !important; }
+    html.is-fs #communityCards > div.border-dashed {
+      width: 38px !important;
+      height: 52px !important;
+    }
+    html.is-fs #mySeatPanel, html.is-fs #actionPanel {
+      padding: 6px 8px !important;
+    }
+    html.is-fs #actionPanel button {
+      padding-top: 5px !important;
+      padding-bottom: 5px !important;
+      font-size: 11px !important;
+    }
     @media (orientation: landscape) and (max-height: 540px) {
+      html, body {
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
+      }
+      header { padding: 4px 8px !important; }
+      header p { display: none !important; }
       #tableView {
-        padding: 4px 8px !important;
+        height: calc(100dvh - 42px) !important;
+        padding: 3px 8px !important;
+        gap: 3px !important;
+        overflow: hidden !important;
+      }
+      .arena-wrapper { gap: 4px !important; margin: 0 !important; }
+      .felt-desktop {
+        padding: 6px 10px !important;
+        min-height: 92px !important;
+        border-radius: 24px !important;
         gap: 4px !important;
       }
-      .felt-desktop {
-        padding: 8px 12px !important;
-        min-height: 112px !important;
-        border-radius: 28px !important;
-        gap: 6px !important;
-      }
       .poker-card {
-        width: 42px;
-        height: 58px;
-        padding: 3px 4px;
+        width: 36px !important;
+        height: 50px !important;
+        padding: 2px 3px !important;
       }
-      .poker-card .card-suit-big { font-size: 16px; }
+      .poker-card .card-suit-big { font-size: 13px !important; }
       #communityCards > div.border-dashed {
-        width: 42px !important;
-        height: 58px !important;
+        width: 36px !important;
+        height: 50px !important;
       }
+      .seat-pod { padding: 3px 6px !important; }
       #mySeatPanel, #actionPanel {
-        padding: 8px 10px !important;
+        padding: 5px 8px !important;
+      }
+      #actionPanel button {
+        padding-top: 5px !important;
+        padding-bottom: 5px !important;
+        font-size: 11px !important;
       }
       .mobile-hide-landscape {
         display: none !important;
@@ -1861,6 +1914,7 @@
     const btnFs = document.getElementById('btnFullscreen');
     function updateFsLabel() {
       const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      document.documentElement.classList.toggle('is-fs', isFs);
       btnFs.textContent = isFs ? '🗗 退出全螢幕' : '⛶ 全螢幕';
     }
     btnFs.addEventListener('click', async () => {
@@ -1870,13 +1924,19 @@
         if (!isFs) {
           if (el.requestFullscreen) await el.requestFullscreen();
           else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
-          else showToast('此瀏覽器不支援網頁自動全螢幕，可「加入主畫面」以全螢幕開啟', 'info');
+          else showToast('此瀏覽器不支援自動全螢幕，請將手機橫放或加入主畫面', 'info');
+          if (screen.orientation && screen.orientation.lock) {
+            screen.orientation.lock('landscape').catch(() => {});
+          }
         } else {
+          if (screen.orientation && screen.orientation.unlock) {
+            try { screen.orientation.unlock(); } catch (err) {}
+          }
           if (document.exitFullscreen) await document.exitFullscreen();
           else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
         }
       } catch (e) {
-        showToast('可透過瀏覽器「加入主畫面」以全螢幕執行', 'info');
+        showToast('可將手機轉為橫向以全螢幕遊玩', 'info');
       }
       updateFsLabel();
     });
