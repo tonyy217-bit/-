@@ -239,8 +239,24 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.6);
     }
     .just-drawn-gap {
-      margin-left: 12px !important;
-      box-shadow: 0 0 0 2px #fde047, 0 4px 0 #b45309, 0 8px 16px rgba(251,191,36,0.5) !important;
+      margin-left: 18px !important;
+      position: relative;
+      box-shadow: 0 0 0 2.5px #fde047, 0 4px 0 #b45309, 0 8px 16px rgba(251,191,36,0.55) !important;
+    }
+    .just-drawn-gap::after {
+      content: '摸';
+      position: absolute;
+      top: -7px;
+      right: -5px;
+      background: #f59e0b;
+      color: #0f172a;
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1;
+      padding: 2px 3px;
+      border-radius: 99px;
+      border: 1px solid #fef08a;
+      pointer-events: none;
     }
   </style>
 </head>
@@ -358,7 +374,7 @@
         <!-- 蓋住的牌牆（上方金黃牌山 + 右側海底保留 16+槓牌張數） -->
         <div class="rounded-xl bg-black/35 border border-amber-400/30 px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span id="dealerCubeBadge" class="dealer-cube" title="莊家">莊</span>
+            <span id="dealerCubeBadge" class="dealer-cube" title="莊家">莊</span><span id="streakBadge" class="hidden px-2 py-0.5 rounded-full bg-gradient-to-r from-rose-600 to-amber-500 text-white text-[10px] font-black shadow border border-amber-300/70">🔥 連莊</span>
             <span class="text-[11px] font-bold text-amber-200 shrink-0">牌牆</span>
             <div id="wallVisual" class="flex items-center gap-0.5 flex-wrap"></div>
           </div>
@@ -442,7 +458,8 @@
     let nextRoundTimerMj = null;
     let nextRoundCountdownMj = 0;
     let diceSpinInterval = null;
-    let lastDrawInfo = null; // { seat, fromWall: true, ts }
+    let lastDrawInfo = null;
+    let justDrewSeat = -1; // { seat, fromWall: true, ts }
     let seatingBannerText = '';
     let diceRollText = '';
     let gameOver = false;
@@ -714,7 +731,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             hands, counts: hands.map(h => h.length), melds, flowers, river,
-            wallCount: playableWallCount(), deadWall: deadWallSize(), kongCount, dealerSeat, dealerStreak, diceFacesArr, isRollingDice, turn, lastDiscard, lastDrawInfo, seatingBannerText, diceRollText,
+            wallCount: playableWallCount(), deadWall: deadWallSize(), kongCount, dealerSeat, dealerStreak, diceFacesArr, isRollingDice, justDrewSeat, turn, lastDiscard, lastDrawInfo, seatingBannerText, diceRollText,
             optionsBySeat: pendingClaim ? pendingClaim.optionsBySeat : {},
             gameOver, resultMessage, scores, basePt, taiPt, seats, updatedAt: Date.now()
           })
@@ -809,6 +826,7 @@
         return;
       }
       hands[p].push(t);
+      justDrewSeat = p;
       lastDrawInfo = { seat: p, seatName: seats[p].name, ts: Date.now() };
       syncStateToCloud();
       render();
@@ -836,6 +854,8 @@
       const t = drawFromWall(seat);
       if (!t) { endGame(`已摸至海底保留牌（剩餘 ${deadWallSize()} 張），流局（臭莊）！`); return; }
       hands[seat].push(t);
+      justDrewSeat = seat;
+      lastDrawInfo = { seat, seatName: seats[seat].name, ts: Date.now() };
       syncStateToCloud();
       render();
       if (seats[seat].isAI) setTimeout(() => aiDiscard(seat), 420);
@@ -937,14 +957,14 @@
         pendingClaim = null; let rem = 0;
         hands[seat] = hands[seat].filter(x => { if (x === tile && rem < 2) { rem++; return false; } return true; });
         melds[seat].push({ type: 'pong', tiles: [tile, tile, tile] });
-        river.pop(); turn = seat; playTone(620, 0.09); syncStateToCloud(); render(); return;
+        river.pop(); turn = seat; justDrewSeat = -1; playTone(620, 0.09); syncStateToCloud(); render(); return;
       }
       if (cmd.action === 'CHOW') {
         pendingClaim = null;
         hands[seat].splice(hands[seat].indexOf(cmd.t1), 1);
         hands[seat].splice(hands[seat].indexOf(cmd.t2), 1);
         melds[seat].push({ type: 'chow', tiles: [cmd.t1, tile, cmd.t2].sort((a,b) => sortKey(a) - sortKey(b)) });
-        river.pop(); turn = seat; playTone(580, 0.09); syncStateToCloud(); render();
+        river.pop(); turn = seat; justDrewSeat = -1; playTone(580, 0.09); syncStateToCloud(); render();
       }
     }
 
@@ -998,8 +1018,13 @@
           });
         } catch (e) {}
       } else if (msg.type === 'DISCARD') {
-        const idx = hands[mySeat].indexOf(msg.tile);
-        if (idx !== -1) { hands[mySeat].splice(idx, 1); sortHand(hands[mySeat]); handleDiscard(mySeat, msg.tile); }
+        const idx = (typeof msg.index === 'number' && hands[mySeat][msg.index] === msg.tile) ? msg.index : hands[mySeat].indexOf(msg.tile);
+        if (idx !== -1) {
+          hands[mySeat].splice(idx, 1);
+          justDrewSeat = -1;
+          sortHand(hands[mySeat]);
+          handleDiscard(mySeat, msg.tile);
+        }
       } else if (msg.type === 'ZIMO') declareWin(mySeat, true);
       else if (msg.type === 'ANKONG' || msg.type === 'ADDKONG') executeSelfKong(mySeat, msg.type, msg.tile);
       else if (msg.type === 'CLAIM') resolveClaim(mySeat, msg.cmd);
@@ -1010,7 +1035,7 @@
       el.className = 'tile-btn tile-3d-hand w-10 sm:w-12 h-14 sm:h-[68px] rounded-lg p-0.5 flex items-center justify-center';
       el.innerHTML = tileSVG(t);
       el.title = tileLabel(t);
-      if (clickable) el.addEventListener('click', () => sendMyAction({ type: 'DISCARD', tile: t }));
+      if (clickable) el.addEventListener('click', () => sendMyAction({ type: 'DISCARD', tile: t, index: el.dataset.handIdx !== undefined ? Number(el.dataset.handIdx) : undefined }));
       else el.disabled = true;
       return el;
     }
@@ -1110,6 +1135,15 @@
         myW.textContent = '門風' + windLabelForSeat(mySeat, dSeat, dStreak);
         const dc = document.getElementById('dealerCubeBadge');
         if (dc) dc.textContent = dStreak > 0 ? `莊${dStreak}` : '莊';
+        const sb = document.getElementById('streakBadge');
+        if (sb) {
+          if (dStreak > 0) {
+            sb.classList.remove('hidden');
+            sb.textContent = `🔥 ${st.seats[dSeat].name} 連${dStreak}拉${dStreak} (+${dStreak * 2}台)`;
+          } else {
+            sb.classList.add('hidden');
+          }
+        }
         myW.className = mySeat === dSeat
           ? 'px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black'
           : 'px-1.5 py-0.5 rounded bg-slate-950/80 border border-emerald-700 text-amber-300 text-[10px] font-black';
@@ -1264,7 +1298,16 @@
 
       const myHandDiv = document.getElementById('myHand');
       myHandDiv.innerHTML = '';
-      myHand.forEach(t => myHandDiv.appendChild(makeTileEl(t, isMyTurnDiscard)));
+      myHand.forEach((t, idx) => {
+        const tileBtn = makeTileEl(t, isMyTurnDiscard);
+        tileBtn.dataset.handIdx = String(idx);
+        const isDrawnSlot = (myHand.length % 3 === 2) && (idx === myHand.length - 1) && ((st.justDrewSeat === mySeat) || isMyTurnDiscard);
+        if (isDrawnSlot) {
+          tileBtn.classList.add('just-drawn-gap');
+          tileBtn.title = tileLabel(t) + '（剛摸進，可直接打出）';
+        }
+        myHandDiv.appendChild(tileBtn);
+      });
 
       if (st.gameOver) document.getElementById('statusMsg').textContent = '本局結束';
       else if (st.myClaims.length > 0) document.getElementById('statusMsg').textContent = `有玩家打出 ${tileLabel(st.lastDiscard.tile)}，請選擇吃／碰／槓／胡或過`;
