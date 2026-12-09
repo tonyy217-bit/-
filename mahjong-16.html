@@ -123,9 +123,77 @@
       100% { transform: rotate(360deg) scale(1); }
     }
     .dice-rolling { animation: diceRollSpin 0.45s linear infinite; }
+
+    /* 藍天山巒遠景 + 3D 透視木框深紅麻將桌風格 */
+    .mj-scenic-bg {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.35) 0%, transparent 55%),
+        linear-gradient(180deg, #0c4a6e 0%, #0369a1 22%, #065f46 38%, #022c22 68%, #020617 100%);
+    }
+    .mj-3d-stage {
+      perspective: 1100px;
+    }
+    .mj-red-table {
+      background: radial-gradient(ellipse at 50% 45%, #991b1b 0%, #7f1d1d 55%, #450a0a 100%);
+      border: 8px solid #5c2d16;
+      box-shadow:
+        inset 0 0 42px rgba(0, 0, 0, 0.6),
+        0 0 0 2px #92400e,
+        0 16px 36px rgba(0, 0, 0, 0.75);
+    }
+    .tile-3d-hand {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 12%, #fffbeb 14%, #ffffff 100%);
+      border: 1.5px solid #d97706;
+      box-shadow: 0 4px 0 #b45309, 0 6px 12px rgba(0, 0, 0, 0.55);
+    }
+    .tile-gold-wall {
+      width: 14px;
+      height: 20px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 55%, #b45309 100%);
+      border: 1px solid #fde047;
+      box-shadow: 0 2px 0 #78350f, 0 3px 4px rgba(0,0,0,0.45);
+      display: inline-block;
+    }
+    .tile-gold-wall.dead {
+      background: linear-gradient(180deg, #94a3b8 0%, #475569 55%, #1e293b 100%);
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 0 #0f172a;
+    }
+    .tile-gold-wall.drawing {
+      transform: translateY(-6px) scale(1.18);
+      box-shadow: 0 0 0 2px #ffffff, 0 0 12px rgba(251,191,36,0.95);
+    }
+    .tile-back-mini {
+      width: 11px;
+      height: 16px;
+      border-radius: 2.5px;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 65%, #b45309 100%);
+      border: 1px solid #fef08a;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+      display: inline-block;
+    }
+    .dealer-cube {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background: linear-gradient(145deg, #f43f5e, #be123c);
+      border: 1.5px solid #fda4af;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+    .just-drawn-gap {
+      margin-left: 12px !important;
+      box-shadow: 0 0 0 2px #fde047, 0 4px 0 #b45309, 0 8px 16px rgba(251,191,36,0.5) !important;
+    }
   </style>
 </head>
-<body class="bg-emerald-950 text-slate-100 min-h-screen flex flex-col items-center py-4 px-2 sm:px-3">
+<body class="mj-scenic-bg text-slate-100 min-h-screen flex flex-col items-center py-2 px-2 sm:px-3">
   <header class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-2 mb-3">
     <div class="flex items-center gap-2.5">
       <a href="index.html" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-emerald-100 text-xs font-medium shrink-0">← 回主頁</a>
@@ -190,7 +258,7 @@
     <!-- 四方位麻將桌主區（桌面/橫式全螢幕自動排列為 上北、左西、右南、中牌牆海底） -->
     <div id="mjTableGrid" class="grid grid-cols-3 gap-2 text-center">
       <!-- 上家（西） -->
-      <div id="opp3Box" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2">
+      <div id="opp3Box" class="rounded-xl bg-slate-950/70 backdrop-blur border border-amber-500/40 p-1.5 shadow-lg">
         <div class="flex items-center justify-center gap-1">
           <span id="opp3Wind" class="px-1 py-0.5 rounded bg-slate-950/80 text-amber-300 text-[10px] font-black">西</span>
           <span id="opp3Avatar" class="w-6 h-6 rounded-full overflow-hidden ring-2 ring-emerald-600 bg-slate-900 shrink-0 inline-block"></span>
@@ -203,7 +271,7 @@
       </div>
 
       <!-- 對家（北） -->
-      <div id="opp2Box" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2">
+      <div id="opp2Box" class="rounded-xl bg-slate-950/70 backdrop-blur border border-amber-500/40 p-1.5 shadow-lg">
         <div class="flex items-center justify-center gap-1">
           <span id="opp2Wind" class="px-1 py-0.5 rounded bg-slate-950/80 text-amber-300 text-[10px] font-black">北</span>
           <span id="opp2Avatar" class="w-6 h-6 rounded-full overflow-hidden ring-2 ring-emerald-600 bg-slate-900 shrink-0 inline-block"></span>
@@ -216,7 +284,7 @@
       </div>
 
       <!-- 下家（南） -->
-      <div id="opp1Box" class="rounded-xl bg-emerald-900/70 border border-emerald-800 p-2">
+      <div id="opp1Box" class="rounded-xl bg-slate-950/70 backdrop-blur border border-amber-500/40 p-1.5 shadow-lg">
         <div class="flex items-center justify-center gap-1">
           <span id="opp1Wind" class="px-1 py-0.5 rounded bg-slate-950/80 text-amber-300 text-[10px] font-black">南</span>
           <span id="opp1Avatar" class="w-6 h-6 rounded-full overflow-hidden ring-2 ring-emerald-600 bg-slate-900 shrink-0 inline-block"></span>
@@ -229,20 +297,21 @@
       </div>
 
       <!-- 中央牌桌：抓位排牌指示 + 蓋住被摸的牌牆 + 海底棄牌區 -->
-      <section id="centerTableBox" class="col-span-3 rounded-2xl bg-emerald-900/55 border border-emerald-700/70 p-2.5 min-h-[165px] flex flex-col justify-between gap-1.5 text-left relative">
+      <section id="centerTableBox" class="mj-red-table col-span-3 rounded-2xl p-2.5 min-h-[175px] flex flex-col justify-between gap-1.5 text-left relative">
         <!-- 抓位置與排牌過場提示 -->
         <div id="seatingBanner" class="hidden rounded-xl bg-slate-950/90 border border-amber-400/80 px-3 py-2 text-xs text-amber-200 flex items-center justify-between gap-2 shadow-lg">
           <span id="seatingBannerText" class="font-bold">🎲 搬風抓位 &amp; 排牌中...</span>
           <span id="diceBadge" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-300 font-mono text-[11px]"></span>
         </div>
 
-        <!-- 蓋住的牌牆（顯示牌山被摸走的動態流程） -->
-        <div class="rounded-xl bg-emerald-950/70 border border-emerald-800/80 px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5">
-            <span class="text-[11px] font-bold text-emerald-300 shrink-0">🀄 牌牆（蓋牌）</span>
+        <!-- 蓋住的牌牆（上方金黃牌山 + 右側海底保留 16+槓牌張數） -->
+        <div class="rounded-xl bg-black/35 border border-amber-400/30 px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="dealerCubeBadge" class="dealer-cube" title="莊家">莊</span>
+            <span class="text-[11px] font-bold text-amber-200 shrink-0">牌牆</span>
             <div id="wallVisual" class="flex items-center gap-0.5 flex-wrap"></div>
           </div>
-          <span id="drawFlowBadge" class="text-[11px] font-semibold text-amber-300 shrink-0">等待開局</span>
+          <span id="drawFlowBadge" class="text-[11px] font-bold text-amber-300 shrink-0">等待開局</span>
         </div>
 
         <!-- 海底棄牌區 -->
@@ -266,19 +335,23 @@
     <!-- 吃 / 碰 / 槓 / 胡 浮動動作列 -->
     <div id="actionBar" class="hidden flex flex-wrap items-center justify-center gap-2 py-0.5"></div>
 
-    <!-- 下方自己座位（東）與 16+1 張手牌 -->
-    <section id="myHandSection" class="rounded-2xl bg-emerald-900/75 border border-emerald-800 p-2.5 sm:p-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5 text-xs text-emerald-200">
-        <div class="flex items-center flex-wrap gap-1.5">
-          <span id="myWindBadge" class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black">東・莊</span>
-          <span id="myAvatar" class="w-6 h-6 rounded-full overflow-hidden ring-2 ring-amber-400 bg-slate-900 shrink-0 inline-block"></span>
-          <span id="myNameBadge" class="font-bold text-amber-300">你（東／莊家）</span>
-          <span id="myScoreBadge" class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700 font-mono text-amber-300">分數：0</span>
+    <!-- 下方自己座位與 16+1 張立體麻將手牌 -->
+    <section id="myHandSection" class="rounded-2xl bg-slate-950/85 border border-amber-500/40 px-2.5 py-2 shadow-2xl">
+      <div id="myHand" class="flex flex-wrap gap-1 justify-center items-end pb-1.5"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800 text-[11px] text-slate-200">
+        <div class="flex items-center flex-wrap gap-2">
+          <span id="myRoundRuleLbl" class="font-bold text-amber-300">東風東局 30底10台</span>
+          <span id="myAvatar" class="w-5 h-5 rounded-full overflow-hidden ring-2 ring-amber-400 bg-slate-900 shrink-0 inline-block"></span>
+          <span id="myNameBadge" class="font-bold text-white">你</span>
+          <span id="myScoreBadge" class="px-2 py-0.5 rounded bg-slate-900 border border-amber-500/40 font-mono text-amber-300">分 0</span>
+          <span id="myWallRemainFooter" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-emerald-300 font-mono">牌牆 0</span>
           <span id="myFlowers" class="text-pink-300"></span>
         </div>
-        <div id="myMelds" class="text-amber-300 font-medium"></div>
+        <div class="flex items-center gap-2">
+          <div id="myMelds" class="text-amber-300 font-medium"></div>
+          <span id="myWindBadge" class="px-2 py-0.5 rounded bg-emerald-700 text-white text-[11px] font-black">門風東</span>
+        </div>
       </div>
-      <div id="myHand" class="flex flex-wrap gap-1 justify-center items-end pt-0.5"></div>
     </section>
   </main>
 
@@ -554,7 +627,7 @@
     }
 
     function deadWallSize() {
-      return Math.max(0, 16 - kongCount);
+      return 16 + kongCount;
     }
 
     function playableWallCount() {
@@ -845,7 +918,7 @@
 
     function makeTileEl(t, clickable = false) {
       const el = document.createElement('button');
-      el.className = 'tile-btn w-10 sm:w-12 h-14 sm:h-[68px] rounded-lg bg-amber-50 border-2 border-amber-200 shadow-md p-0.5 flex items-center justify-center';
+      el.className = 'tile-btn tile-3d-hand w-10 sm:w-12 h-14 sm:h-[68px] rounded-lg p-0.5 flex items-center justify-center';
       el.innerHTML = tileSVG(t);
       el.title = tileLabel(t);
       if (clickable) el.addEventListener('click', () => sendMyAction({ type: 'DISCARD', tile: t }));
@@ -907,7 +980,11 @@
         gameOver, resultMessage, scores, basePt, taiPt, seats
       };
 
-      document.getElementById('wallCount').textContent = `可摸：${st.wallCount} 張（海底留 ${st.deadWall ?? 16} 張）`;
+      document.getElementById('wallCount').textContent = `可摸 ${st.wallCount} 張｜海底 ${st.deadWall ?? 16} 張`;
+      const wrf = document.getElementById('myWallRemainFooter');
+      if (wrf) wrf.textContent = `牌牆 ${st.wallCount}（海底 ${st.deadWall ?? 16}）`;
+      const rrl = document.getElementById('myRoundRuleLbl');
+      if (rrl) rrl.textContent = `東風東局 ${st.basePt ?? basePt}底${st.taiPt ?? taiPt}台`;
       for (let off = 1; off <= 3; off++) {
         const sIdx = (mySeat + off) % 4;
         document.getElementById(`opp${off}Name`).textContent = st.seats[sIdx].name;
@@ -941,7 +1018,9 @@
       const dStreak = st.dealerStreak ?? 0;
       const myW = document.getElementById('myWindBadge');
       if (myW) {
-        myW.textContent = windLabelForSeat(mySeat, dSeat, dStreak);
+        myW.textContent = '門風' + windLabelForSeat(mySeat, dSeat, dStreak);
+        const dc = document.getElementById('dealerCubeBadge');
+        if (dc) dc.textContent = dStreak > 0 ? `莊${dStreak}` : '莊';
         myW.className = mySeat === dSeat
           ? 'px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black'
           : 'px-1.5 py-0.5 rounded bg-slate-950/80 border border-emerald-700 text-amber-300 text-[10px] font-black';
@@ -981,13 +1060,13 @@
         const isFreshDraw = st.lastDrawInfo && (Date.now() - st.lastDrawInfo.ts < 1400);
         let wHtml = '';
         for (let i = 0; i < shownPlayable; i++) {
-          wHtml += `<span class="tile-back-wall ${i === 0 && isFreshDraw ? 'drawing' : ''}"></span>`;
+          wHtml += `<span class="tile-gold-wall ${i === 0 && isFreshDraw ? 'drawing' : ''}"></span>`;
         }
-        if (shownPlayable > 0 && shownDead > 0) {
-          wHtml += '<span class="mx-1 text-[10px] text-rose-300 font-bold">|</span>';
+        if (shownDead > 0) {
+          wHtml += `<span class="mx-1 text-[10px] text-slate-300 font-bold">海底(${deadTiles})</span>`;
         }
         for (let i = 0; i < shownDead; i++) {
-          wHtml += '<span class="tile-back-wall dead" title="海底保留牌"></span>';
+          wHtml += '<span class="tile-gold-wall dead" title="海底保留牌（槓牌會增加）"></span>';
         }
         wallVis.innerHTML = wHtml;
       }
