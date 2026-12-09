@@ -62,68 +62,119 @@
       animation: drawPop 0.25s ease-out;
       box-shadow: 0 0 0 2px #fbbf24, 0 4px 12px rgba(251,191,36,0.35);
     }
-    /* 全螢幕或橫向：鎖定單一螢幕 (100dvh)、不可捲動，並轉為四方位麻將桌佈局 */
+    /* 全螢幕或橫向：鎖定單一螢幕 (100dvh)、單行精簡 Header 與對家，讓海底棄牌區完整不截斷 */
     html.is-fs, html.is-fs body {
       height: 100dvh !important;
       max-height: 100dvh !important;
       overflow: hidden !important;
-      padding: 4px 8px !important;
+      padding: 2px 6px !important;
     }
-    html.is-fs header { margin-bottom: 4px !important; gap: 4px !important; }
-    html.is-fs main { flex: 1 !important; min-height: 0 !important; gap: 4px !important; overflow: hidden !important; }
+    html.is-fs header {
+      margin-bottom: 2px !important;
+      gap: 4px !important;
+      flex-wrap: nowrap !important;
+    }
+    html.is-fs header h1 { font-size: 0.88rem !important; line-height: 1.1 !important; white-space: nowrap !important; }
+    html.is-fs header #statusMsg { font-size: 10px !important; white-space: nowrap !important; }
+    html.is-fs header button, html.is-fs header a, html.is-fs header #wallCount, html.is-fs header > div > div {
+      padding-top: 2px !important;
+      padding-bottom: 2px !important;
+      font-size: 10px !important;
+    }
+    html.is-fs main { flex: 1 !important; min-height: 0 !important; gap: 3px !important; overflow: hidden !important; }
     html.is-fs #mjTableGrid {
       display: grid !important;
-      grid-template-columns: 128px 1fr 128px !important;
+      grid-template-columns: 108px 1fr 108px !important;
       grid-template-rows: auto 1fr !important;
       gap: 4px !important;
       flex: 1 !important;
       min-height: 0 !important;
     }
-    html.is-fs #opp2Box { grid-column: 2 !important; grid-row: 1 !important; padding: 3px 8px !important; }
-    html.is-fs #opp3Box { grid-column: 1 !important; grid-row: 1 / span 2 !important; display: flex !important; flex-direction: column !important; justify-content: center !important; padding: 4px !important; }
-    html.is-fs #opp1Box { grid-column: 3 !important; grid-row: 1 / span 2 !important; display: flex !important; flex-direction: column !important; justify-content: center !important; padding: 4px !important; }
-    html.is-fs #centerTableBox { grid-column: 2 !important; grid-row: 2 !important; min-height: 0 !important; padding: 6px 8px !important; overflow: hidden !important; }
-    html.is-fs #myHandSection { padding: 5px 8px !important; }
-    html.is-fs #riverDiv { max-height: 76px !important; overflow-y: auto !important; }
-    html.is-fs .tile-btn { width: 32px !important; height: 46px !important; }
+    html.is-fs #opp2Box {
+      grid-column: 2 !important; grid-row: 1 !important;
+      padding: 2px 8px !important;
+      display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 6px !important;
+    }
+    html.is-fs #opp2TilesBack { margin: 0 !important; }
+    html.is-fs #opp3Box, html.is-fs #opp1Box {
+      grid-row: 1 / span 2 !important;
+      display: flex !important; flex-direction: column !important; justify-content: center !important;
+      padding: 4px !important;
+    }
+    html.is-fs #opp3Box { grid-column: 1 !important; }
+    html.is-fs #opp1Box { grid-column: 3 !important; }
+    html.is-fs #centerTableBox {
+      grid-column: 2 !important; grid-row: 2 !important;
+      min-height: 0 !important; padding: 4px 6px !important; gap: 3px !important;
+      border-width: 4px !important;
+    }
+    html.is-fs #centerTableBox > div:nth-child(2) { padding: 2px 6px !important; }
+    html.is-fs .tile-gold-wall { width: 9px !important; height: 13px !important; }
+    html.is-fs .tile-back-mini { width: 8px !important; height: 12px !important; }
+    html.is-fs #riverDiv {
+      flex: 1 !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow-y: auto !important;
+      gap: 2px !important;
+    }
+    html.is-fs #riverDiv > span { width: 22px !important; height: 30px !important; }
+    html.is-fs #myHandSection { padding: 4px 8px !important; flex-shrink: 0 !important; }
+    html.is-fs #myHand { padding-bottom: 3px !important; }
+    html.is-fs .tile-btn { width: 32px !important; height: 44px !important; }
 
     @media (orientation: landscape) and (max-height: 540px) {
       html, body {
         height: 100dvh !important;
         max-height: 100dvh !important;
         overflow: hidden !important;
-        padding: 4px 8px !important;
+        padding: 2px 6px !important;
       }
-      header { margin-bottom: 3px !important; gap: 4px !important; }
-      header h1 { font-size: 0.95rem !important; line-height: 1.1 !important; }
+      header { margin-bottom: 2px !important; gap: 4px !important; flex-wrap: nowrap !important; }
+      header h1 { font-size: 0.85rem !important; line-height: 1.1 !important; white-space: nowrap !important; }
+      header #statusMsg { font-size: 10px !important; white-space: nowrap !important; }
+      header button, header a, header #wallCount, header > div > div {
+        padding-top: 2px !important;
+        padding-bottom: 2px !important;
+        font-size: 10px !important;
+      }
       main { flex: 1 !important; min-height: 0 !important; gap: 3px !important; overflow: hidden !important; }
       #mjTableGrid {
         display: grid !important;
-        grid-template-columns: 112px 1fr 112px !important;
+        grid-template-columns: 104px 1fr 104px !important;
         grid-template-rows: auto 1fr !important;
         gap: 4px !important;
         flex: 1 !important;
         min-height: 0 !important;
       }
-      #opp2Box { grid-column: 2 !important; grid-row: 1 !important; padding: 3px 6px !important; }
+      #opp2Box {
+        grid-column: 2 !important; grid-row: 1 !important;
+        padding: 2px 8px !important;
+        display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 6px !important;
+      }
+      #opp2TilesBack { margin: 0 !important; }
       #opp3Box { grid-column: 1 !important; grid-row: 1 / span 2 !important; display: flex !important; flex-direction: column !important; justify-content: center !important; padding: 3px !important; }
       #opp1Box { grid-column: 3 !important; grid-row: 1 / span 2 !important; display: flex !important; flex-direction: column !important; justify-content: center !important; padding: 3px !important; }
-      #centerTableBox { grid-column: 2 !important; grid-row: 2 !important; min-height: 0 !important; padding: 5px 6px !important; overflow: hidden !important; }
-      #myHandSection { padding: 4px 8px !important; }
-      #riverDiv { max-height: 64px !important; overflow-y: auto !important; }
+      #centerTableBox {
+        grid-column: 2 !important; grid-row: 2 !important;
+        min-height: 0 !important; padding: 4px 6px !important; gap: 3px !important;
+        border-width: 4px !important;
+      }
+      #centerTableBox > div:nth-child(2) { padding: 2px 6px !important; }
+      .tile-gold-wall { width: 8px !important; height: 12px !important; }
+      .tile-back-mini { width: 7px !important; height: 11px !important; }
+      #riverDiv {
+        flex: 1 !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow-y: auto !important;
+        gap: 2px !important;
+      }
+      #riverDiv > span { width: 21px !important; height: 28px !important; }
+      #myHandSection { padding: 3px 6px !important; flex-shrink: 0 !important; }
+      #myHand { padding-bottom: 2px !important; }
       .tile-btn { width: 30px !important; height: 42px !important; transform: none !important; }
-      .tile-back-mini { width: 8px; height: 12px; }
-      .tile-back-wall { width: 10px; height: 15px; }
     }
-
-    @keyframes diceRollSpin {
-      0% { transform: rotate(0deg) scale(0.85); }
-      35% { transform: rotate(160deg) scale(1.15); }
-      70% { transform: rotate(300deg) scale(0.95); }
-      100% { transform: rotate(360deg) scale(1); }
-    }
-    .dice-rolling { animation: diceRollSpin 0.45s linear infinite; }
-
     /* 藍天山巒遠景 + 3D 透視木框深紅麻將桌風格 */
     .mj-scenic-bg {
       background:
