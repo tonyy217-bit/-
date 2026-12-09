@@ -2,13 +2,30 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>台灣 16 張麻將 — 圖案牌面／雲端連線</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     body { font-family: "Inter", "Noto Sans TC", system-ui, sans-serif; user-select: none; }
     .tile-btn { transition: transform 0.12s ease; }
     .tile-btn:hover:not(:disabled) { transform: translateY(-6px); }
+
+    /* 手機直向/橫向一律滿版，僅真正電腦大螢幕才套用固定最大寬度 */
+    @media (max-width: 1023px), (max-height: 619px) {
+      header, main, #lobbyPanel { max-width: 100% !important; }
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      body { padding: 6px 10px !important; }
+      header { margin-bottom: 6px !important; gap: 4px !important; }
+      header h1 { font-size: 1rem !important; line-height: 1.2 !important; }
+      main { gap: 6px !important; }
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      .tile-btn { transform: scale(0.92); transform-origin: bottom center; }
+    }
   </style>
 </head>
 <body class="bg-emerald-950 text-slate-100 min-h-screen flex flex-col items-center py-4 px-2 sm:px-3">
@@ -29,6 +46,7 @@
         <input id="taiPtInput" type="number" min="1" max="10000" value="10" class="w-11 bg-emerald-950 border border-emerald-700 rounded px-1 py-0.5 text-center text-amber-300 font-bold" />
       </div>
       <button id="multiBtn" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs">多人連線</button>
+      <button id="fullscreenBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-amber-300 font-semibold text-xs cursor-pointer">⛶ 全螢幕</button>
       <button id="muteBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-xs">音效：開</button>
       <button id="newBtn" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm">單機新局</button>
     </div>
@@ -956,6 +974,32 @@
         document.getElementById('nickInput').focus();
       }
     };
+
+    // 手機/網頁全螢幕切換
+    const fsBtn = document.getElementById('fullscreenBtn');
+    if (fsBtn) {
+      const updateFsBtn = () => {
+        const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        fsBtn.textContent = isFs ? '🗗 退出全螢幕' : '⛶ 全螢幕';
+      };
+      fsBtn.addEventListener('click', async () => {
+        const el = document.documentElement;
+        const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        try {
+          if (!isFs) {
+            if (el.requestFullscreen) await el.requestFullscreen();
+            else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+            else alert('此瀏覽器不支援網頁自動全螢幕，可「加入主畫面」以全螢幕開啟');
+          } else {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+          }
+        } catch (e) {}
+        updateFsBtn();
+      });
+      document.addEventListener('fullscreenchange', updateFsBtn);
+      document.addEventListener('webkitfullscreenchange', updateFsBtn);
+    }
   </script>
 </body>
 </html>

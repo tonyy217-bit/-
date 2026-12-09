@@ -2,7 +2,10 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>德州撲克 Texas Hold'em — 單機 AI &amp; 線上多人對戰</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
@@ -63,12 +66,57 @@
     .seat-pod {
       width: 100%;
     }
-    @media (min-width: 768px) {
+    /* 僅限真正電腦大螢幕啟用外圍環繞；手機直向/橫向一律維持手機滿版排版 */
+    @media (min-width: 1024px) and (min-height: 620px) and (hover: hover) {
+      .arena-wrapper {
+        display: block !important;
+        padding: 6rem 6rem 2.5rem 6rem !important;
+      }
+      .opponents-layer {
+        display: block !important;
+        position: absolute !important;
+        inset: 0 !important;
+        pointer-events: none !important;
+      }
+      .felt-desktop {
+        border-radius: 110px !important;
+        padding: 2.25rem 3.5rem !important;
+        min-height: 235px !important;
+      }
       .seat-pod {
         position: absolute;
         z-index: 20;
         width: 152px;
         transform: translate(-50%, -50%);
+      }
+    }
+    /* 手機橫向全螢幕緊湊最佳化 */
+    @media (orientation: landscape) and (max-height: 540px) {
+      #tableView {
+        padding: 4px 8px !important;
+        gap: 4px !important;
+      }
+      .felt-desktop {
+        padding: 8px 12px !important;
+        min-height: 112px !important;
+        border-radius: 28px !important;
+        gap: 6px !important;
+      }
+      .poker-card {
+        width: 42px;
+        height: 58px;
+        padding: 3px 4px;
+      }
+      .poker-card .card-suit-big { font-size: 16px; }
+      #communityCards > div.border-dashed {
+        width: 42px !important;
+        height: 58px !important;
+      }
+      #mySeatPanel, #actionPanel {
+        padding: 8px 10px !important;
+      }
+      .mobile-hide-landscape {
+        display: none !important;
       }
     }
     .poker-card.back {
@@ -118,6 +166,7 @@
       <div class="flex items-center gap-2">
         <span id="hdrRoomBadge" class="hidden px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-bold tabular-nums"></span>
         <button id="btnCopyInvite" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-semibold cursor-pointer transition">📋 複製邀請連結</button>
+        <button id="btnFullscreen" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 text-xs font-semibold cursor-pointer transition" title="切換全螢幕">⛶ 全螢幕</button>
         <button id="btnSoundToggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs cursor-pointer transition" title="音效開關">🔊 音效</button>
         <button id="btnRules" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs cursor-pointer transition">📖 牌型說明</button>
         <button id="btnLeaveTable" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-950/80 hover:bg-rose-900 border border-rose-700/60 text-rose-200 text-xs font-semibold cursor-pointer transition">離開牌桌</button>
@@ -286,7 +335,7 @@
   </section>
 
   <!-- ==================== GAME TABLE VIEW ==================== -->
-  <section id="tableView" class="hidden flex-1 max-w-6xl w-full mx-auto px-2 sm:px-4 py-3 flex flex-col gap-3">
+  <section id="tableView" class="hidden flex-1 w-full lg:max-w-6xl mx-auto px-2 lg:px-4 py-2 lg:py-3 flex flex-col gap-2 lg:gap-3">
     <!-- Top Info Strip -->
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-slate-950/70 border border-emerald-900/60 rounded-xl px-3.5 py-2">
       <div class="flex items-center gap-3 flex-wrap">
@@ -301,13 +350,13 @@
 
     <!-- Main Poker Table Arena -->
     <div class="relative flex-1 flex flex-col justify-between gap-2.5">
-      <!-- Oval Table Wrapper with Opponents Positioned Outside the Community Card Zone -->
-      <div class="relative w-full flex flex-col gap-2.5 md:block md:pt-24 md:pb-10 md:px-24 my-0.5">
-        <!-- Opponent Seats: Compact Row on Mobile, Around Table Perimeter on Desktop -->
-        <div id="opponentsRow" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 md:block md:absolute md:inset-0 md:pointer-events-none"></div>
+      <!-- Oval Table Wrapper: Mobile Stays Full-Width Compact in Portrait & Landscape; Desktop Uses Perimeter -->
+      <div class="arena-wrapper relative w-full flex flex-col gap-2 my-0.5">
+        <!-- Opponent Seats: Compact Strip on Mobile (Portrait & Landscape), Perimeter on Desktop -->
+        <div id="opponentsRow" class="opponents-layer grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-1.5"></div>
 
         <!-- Center Felt Table: Pot + Community Cards + Showdown Banner -->
-        <div class="felt-table rounded-[40px] md:rounded-[110px] px-4 md:px-14 py-5 md:py-9 flex flex-col items-center justify-center gap-3 min-h-[175px] md:min-h-[235px] relative z-10">
+        <div class="felt-table felt-desktop rounded-[34px] px-3 py-4 flex flex-col items-center justify-center gap-2.5 min-h-[160px] relative z-10">
           <!-- Pot Display -->
           <div class="flex flex-wrap items-center justify-center gap-1.5">
             <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-950/80 border border-amber-400/50 shadow-lg">
@@ -334,9 +383,9 @@
       </div>
 
       <!-- My Seat + Action Controls -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 lg:gap-3 items-stretch">
         <!-- My Cards & Status -->
-        <div id="mySeatPanel" class="lg:col-span-5 rounded-2xl border border-emerald-800/80 bg-slate-900/90 p-3.5 flex items-center justify-between gap-3">
+        <div id="mySeatPanel" class="sm:col-span-5 rounded-2xl border border-emerald-800/80 bg-slate-900/90 p-3.5 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <div id="myHoleCards" class="flex items-center gap-1.5"></div>
             <div>
@@ -353,7 +402,7 @@
         </div>
 
         <!-- Action Controls -->
-        <div id="actionPanel" class="lg:col-span-7 rounded-2xl border border-slate-800 bg-slate-900/90 p-3.5 flex flex-col justify-between gap-2.5">
+        <div id="actionPanel" class="sm:col-span-7 rounded-2xl border border-slate-800 bg-slate-900/90 p-3.5 flex flex-col justify-between gap-2.5">
           <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
             <button id="btnFold" type="button" class="py-2.5 rounded-xl bg-rose-700 hover:bg-rose-600 disabled:opacity-35 disabled:cursor-not-allowed text-white font-extrabold text-xs sm:text-sm cursor-pointer transition">棄牌 Fold</button>
             <button id="btnCheckCall" type="button" class="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 disabled:opacity-35 disabled:cursor-not-allowed text-white font-extrabold text-xs sm:text-sm cursor-pointer transition">過牌 Check</button>
@@ -376,7 +425,7 @@
       </div>
 
       <!-- Bottom Strip: Action Log & Quick Chat -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 text-xs">
+      <div class="mobile-hide-landscape grid grid-cols-1 md:grid-cols-12 gap-3 text-xs">
         <div class="md:col-span-7 rounded-xl border border-slate-800 bg-slate-950/75 p-2.5">
           <div class="text-[11px] font-bold text-slate-400 mb-1">📜 牌局動態紀錄</div>
           <div id="actionLog" class="h-16 overflow-y-auto custom-scroll space-y-0.5 text-[11px] text-slate-300"></div>
@@ -1807,6 +1856,32 @@
     }
     document.getElementById('btnCopyInvite').addEventListener('click', copyInviteLink);
     document.getElementById('btnWaitCopyLink').addEventListener('click', copyInviteLink);
+
+
+    const btnFs = document.getElementById('btnFullscreen');
+    function updateFsLabel() {
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      btnFs.textContent = isFs ? '🗗 退出全螢幕' : '⛶ 全螢幕';
+    }
+    btnFs.addEventListener('click', async () => {
+      const el = document.documentElement;
+      const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      try {
+        if (!isFs) {
+          if (el.requestFullscreen) await el.requestFullscreen();
+          else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+          else showToast('此瀏覽器不支援網頁自動全螢幕，可「加入主畫面」以全螢幕開啟', 'info');
+        } else {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+        }
+      } catch (e) {
+        showToast('可透過瀏覽器「加入主畫面」以全螢幕執行', 'info');
+      }
+      updateFsLabel();
+    });
+    document.addEventListener('fullscreenchange', updateFsLabel);
+    document.addEventListener('webkitfullscreenchange', updateFsLabel);
 
     document.getElementById('btnSoundToggle').addEventListener('click', (e) => {
       soundEnabled = !soundEnabled;
