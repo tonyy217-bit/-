@@ -1089,7 +1089,9 @@
       renderSeatsLobby();
       const st = netMode === 'guest' && guestState ? guestState : {
         hand: hands[mySeat], counts: hands.map(h => h.length), melds, flowers, river,
-        wallCount: playableWallCount(), deadWall: deadWallSize(), kongCount, turn, lastDiscard,
+        wallCount: playableWallCount(), deadWall: deadWallSize(), kongCount,
+        dealerSeat, dealerStreak, diceFacesArr, isRollingDice, justDrewSeat,
+        turn, lastDiscard, lastDrawInfo, seatingBannerText, diceRollText,
         myClaims: pendingClaim ? (pendingClaim.optionsBySeat[mySeat] || []) : [],
         gameOver, resultMessage, scores, basePt, taiPt, seats
       };
