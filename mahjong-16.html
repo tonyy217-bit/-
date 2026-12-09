@@ -388,20 +388,9 @@
             <span id="lastDiscardInfo" class="text-amber-300 font-semibold"></span>
           </div>
           <div id="riverDiv" class="flex flex-wrap gap-1 items-start"></div>
-          <div id="resultBanner" class="hidden fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[90%] max-w-md p-4 rounded-2xl bg-slate-950/95 backdrop-blur-md border-2 border-amber-400 text-amber-100 text-xs sm:text-sm font-semibold text-center shadow-2xl space-y-2.5">
-            <div id="resultBannerMsg" class="leading-relaxed"></div>
-            <div class="flex items-center justify-center gap-2">
-              <button id="btnNextRoundMj" type="button" class="hidden px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-lg cursor-pointer transition">▶ 下一局開始 (10s)</button>
-              <span id="lblWaitNextRoundMj" class="hidden text-[11px] text-amber-200">等待房主開始下一局...</span>
-            </div>
-          </div>
+
         </div>
-        <!-- 丟骰子動畫浮層 -->
-        <div id="diceOverlay" class="hidden fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[86%] max-w-sm bg-slate-950/95 backdrop-blur-md border-2 border-amber-400 rounded-2xl flex flex-col items-center justify-center gap-3 p-5 text-center shadow-2xl">
-          <div id="diceOverlayTitle" class="text-xs sm:text-sm font-black text-amber-300">莊家擲骰開門...</div>
-          <div id="diceFaces" class="flex items-center justify-center gap-3"></div>
-          <div id="diceOverlaySub" class="text-[11px] text-emerald-200 font-semibold"></div>
-        </div>
+
       </section>
     </div>
 
@@ -428,6 +417,20 @@
     </section>
   </main>
 
+  <!-- 結算與下一局浮層（置於 body 頂層，確保全螢幕與各局都不被裁切） -->
+  <div id="resultBanner" class="hidden fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[9998] w-[90%] max-w-md p-4 rounded-2xl bg-slate-950/95 backdrop-blur-md border-2 border-amber-400 text-amber-100 text-xs sm:text-sm font-semibold text-center shadow-2xl space-y-2.5">
+    <div id="resultBannerMsg" class="leading-relaxed"></div>
+    <div class="flex items-center justify-center gap-2">
+      <button id="btnNextRoundMj" type="button" class="hidden px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-lg cursor-pointer transition">▶ 下一局開始 (10s)</button>
+      <span id="lblWaitNextRoundMj" class="hidden text-[11px] text-amber-200">等待房主開始下一局...</span>
+    </div>
+  </div>
+  <!-- 丟骰子動畫浮層（置於 body 頂層，每一局開局都完整顯示） -->
+  <div id="diceOverlay" class="hidden fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[9999] w-[86%] max-w-sm bg-slate-950/95 backdrop-blur-md border-2 border-amber-400 rounded-2xl flex flex-col items-center justify-center gap-3 p-5 text-center shadow-2xl">
+    <div id="diceOverlayTitle" class="text-xs sm:text-sm font-black text-amber-300">莊家擲骰開門...</div>
+    <div id="diceFaces" class="flex items-center justify-center gap-3"></div>
+    <div id="diceOverlaySub" class="text-[11px] text-emerald-200 font-semibold"></div>
+  </div>
   <script>
     const DB_URL = 'https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app';
     const AVATAR_SVGS = [
@@ -452,12 +455,17 @@
     let kongCount = 0;
     let dealerSeat = 0;
     let dealerStreak = 0;
+    let prevailingWindIdx = 0;
+    let handWindIdx = 0;
     let roundCount = 0;
     let diceFacesArr = [1, 2, 3];
     let isRollingDice = false;
     let nextRoundTimerMj = null;
     let nextRoundCountdownMj = 0;
     let diceSpinInterval = null;
+    let diceHideTimer = null;
+    let diceBeginTimer = null;
+    let roundToken = 0;
     let lastDrawInfo = null;
     let justDrewSeat = -1; // { seat, fromWall: true, ts }
     let seatingBannerText = '';
@@ -497,6 +505,9 @@
 
 
     const SEAT_WINDS = ['東', '南', '西', '北'];
+    function roundWindLabel(pWind, hWind) {
+      return `${SEAT_WINDS[((pWind || 0) % 4 + 4) % 4]}風${SEAT_WINDS[((hWind || 0) % 4 + 4) % 4]}局`;
+    }
     function windLabelForSeat(seatIdx, dSeat, dStreak) {
       const w = SEAT_WINDS[(seatIdx - dSeat + 4) % 4];
       if (seatIdx === dSeat) {
@@ -731,7 +742,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             hands, counts: hands.map(h => h.length), melds, flowers, river,
-            wallCount: playableWallCount(), deadWall: deadWallSize(), kongCount, dealerSeat, dealerStreak, diceFacesArr, isRollingDice, justDrewSeat, turn, lastDiscard, lastDrawInfo, seatingBannerText, diceRollText,
+            wallCount: playableWallCount(), deadWall: deadWallSize(), kongCount, dealerSeat, dealerStreak, prevailingWindIdx, handWindIdx, roundCount, diceFacesArr, isRollingDice, justDrewSeat, turn, lastDiscard, lastDrawInfo, seatingBannerText, diceRollText,
             optionsBySeat: pendingClaim ? pendingClaim.optionsBySeat : {},
             gameOver, resultMessage, scores, basePt, taiPt, seats, updatedAt: Date.now()
           })
@@ -745,7 +756,7 @@
         stopCloudListeners();
         netMode = 'solo';
         mySeat = 0;
-        if (!wasSolo) { dealerSeat = 0; dealerStreak = 0; roundCount = 0; }
+        if (!wasSolo) { dealerSeat = 0; dealerStreak = 0; prevailingWindIdx = 0; handWindIdx = 0; roundCount = 0; }
         seats = [
           { isAI: false, name: (document.getElementById('nickInput') && document.getElementById('nickInput').value.trim()) || '你', token: myToken },
           { isAI: true, name: '阿明', token: '' },
@@ -767,11 +778,12 @@
       diceRollText = isFirstRound
         ? `🎲 骰出 ${d1}+${d2}+${d3} = ${totalDice} 點 → 由【${seats[dealerSeat].name}】坐東（第一局莊家）！`
         : `🎲 ${d1}+${d2}+${d3} = ${totalDice} 點（${openDir}家開門）`;
-      seatingBannerText = `第 ${roundCount} 局｜東家（莊）：${seats[dealerSeat].name}${dealerStreak > 0 ? `（連${dealerStreak}莊）` : ''} ｜ 16 張排牌完成`;
+      const curWindLbl = roundWindLabel(prevailingWindIdx, handWindIdx);
+      seatingBannerText = `${curWindLbl}（第 ${roundCount} 局）｜莊家：${seats[dealerSeat].name}${dealerStreak > 0 ? `（連${dealerStreak}莊）` : ''} ｜ 16 張排牌完成`;
 
       wall = buildWall();
       hands = [[],[],[],[]]; melds = [[],[],[],[]]; flowers = [[],[],[],[]];
-      river = []; lastDiscard = null; pendingClaim = null; afterKong = false; kongCount = 0; gameOver = false; resultMessage = '';
+      river = []; lastDiscard = null; pendingClaim = null; afterKong = false; kongCount = 0; gameOver = false; resultMessage = ''; justDrewSeat = -1;
       for (let i = 0; i < 16; i++) for (let off = 0; off < 4; off++) {
         const p = (dealerSeat + off) % 4;
         const t = drawFromWall(p);
@@ -780,6 +792,9 @@
       hands.forEach(sortHand);
       if (nextRoundTimerMj) { clearInterval(nextRoundTimerMj); nextRoundTimerMj = null; }
       if (diceSpinInterval) { clearInterval(diceSpinInterval); diceSpinInterval = null; }
+      if (diceHideTimer) { clearTimeout(diceHideTimer); diceHideTimer = null; }
+      if (diceBeginTimer) { clearTimeout(diceBeginTimer); diceBeginTimer = null; }
+      const myRoundTok = ++roundToken;
       isRollingDice = true;
       lastDrawInfo = null;
       syncStateToCloud();
@@ -787,6 +802,7 @@
       playTone(520, 0.08);
       let ticks = 0;
       diceSpinInterval = setInterval(() => {
+        if (myRoundTok !== roundToken) { clearInterval(diceSpinInterval); diceSpinInterval = null; return; }
         ticks++;
         const facesEl = document.getElementById('diceFaces');
         if (facesEl && ticks < 7) {
@@ -804,15 +820,17 @@
           playTone(760, 0.12);
         }
       }, 130);
-      setTimeout(() => {
+      diceHideTimer = setTimeout(() => {
+        if (myRoundTok !== roundToken) return;
         isRollingDice = false;
         syncStateToCloud();
         render();
-      }, 1550);
-      setTimeout(() => {
+      }, 2200);
+      diceBeginTimer = setTimeout(() => {
+        if (myRoundTok !== roundToken) return;
         seatingBannerText = '';
         beginTurn(dealerSeat);
-      }, 2150);
+      }, 2450);
     }
 
     function beginTurn(p) {
@@ -852,7 +870,7 @@
       turn = seat;
       afterKong = true;
       const t = drawFromWall(seat);
-      if (!t) { endGame(`已摸至海底保留牌（剩餘 ${deadWallSize()} 張），流局（臭莊）！`); return; }
+      if (!t) { dealerStreak += 1; endGame(`已摸至海底保留牌（剩餘 ${deadWallSize()} 張），流局（臭莊）！莊家 ${seats[dealerSeat].name} 連莊（連${dealerStreak}）`); return; }
       hands[seat].push(t);
       justDrewSeat = seat;
       lastDrawInfo = { seat, seatName: seats[seat].name, ts: Date.now() };
@@ -998,7 +1016,12 @@
       } else {
         dealerSeat = (dealerSeat + 1) % 4;
         dealerStreak = 0;
-        dealerMsg = `｜🔄 閒家胡牌，換莊至 ${seats[dealerSeat].name}`;
+        handWindIdx += 1;
+        if (handWindIdx >= 4) {
+          handWindIdx = 0;
+          prevailingWindIdx = (prevailingWindIdx + 1) % 4;
+        }
+        dealerMsg = `｜🔄 閒家胡牌，換莊至 ${seats[dealerSeat].name}（下局 ${roundWindLabel(prevailingWindIdx, handWindIdx)}）`;
       }
       endGame(`${seats[p].name} ${isZimo ? '自摸' : '胡牌'}！共 ${tai} 台（${details.join('、')}）｜底${basePt}/台${taiPt} → ${scoreText}${dealerMsg}`);
       playTone(760, 0.25);
@@ -1090,7 +1113,7 @@
       const st = netMode === 'guest' && guestState ? guestState : {
         hand: hands[mySeat], counts: hands.map(h => h.length), melds, flowers, river,
         wallCount: playableWallCount(), deadWall: deadWallSize(), kongCount,
-        dealerSeat, dealerStreak, diceFacesArr, isRollingDice, justDrewSeat,
+        dealerSeat, dealerStreak, prevailingWindIdx, handWindIdx, roundCount, diceFacesArr, isRollingDice, justDrewSeat,
         turn, lastDiscard, lastDrawInfo, seatingBannerText, diceRollText,
         myClaims: pendingClaim ? (pendingClaim.optionsBySeat[mySeat] || []) : [],
         gameOver, resultMessage, scores, basePt, taiPt, seats
@@ -1100,7 +1123,11 @@
       const wrf = document.getElementById('myWallRemainFooter');
       if (wrf) wrf.textContent = `牌牆 ${st.wallCount}（海底 ${st.deadWall ?? 16}）`;
       const rrl = document.getElementById('myRoundRuleLbl');
-      if (rrl) rrl.textContent = `東風東局 ${st.basePt ?? basePt}底${st.taiPt ?? taiPt}台`;
+      const curPWind = st.prevailingWindIdx ?? 0;
+      const curHWind = st.handWindIdx ?? 0;
+      const curRoundWindStr = roundWindLabel(curPWind, curHWind);
+      const curDStreakForLbl = st.dealerStreak ?? 0;
+      if (rrl) rrl.textContent = `${curRoundWindStr}${curDStreakForLbl > 0 ? ` 連${curDStreakForLbl}` : ''}｜${st.basePt ?? basePt}底${st.taiPt ?? taiPt}台`;
       for (let off = 1; off <= 3; off++) {
         const sIdx = (mySeat + off) % 4;
         document.getElementById(`opp${off}Name`).textContent = st.seats[sIdx].name;
@@ -1157,7 +1184,8 @@
         if (st.isRollingDice) {
           dOverlay.classList.remove('hidden');
           const dArr = st.diceFacesArr || [1, 2, 3];
-          document.getElementById('diceOverlayTitle').textContent = (roundCount === 1 && dStreak === 0) ? '🎲 第一局丟骰子決定誰坐東（莊家）...' : `🎲 ${st.seats[dSeat].name} 擲骰開門${dStreak > 0 ? `（連 ${dStreak} 莊）` : ''}...`;
+          const rCnt = st.roundCount ?? roundCount;
+          document.getElementById('diceOverlayTitle').textContent = (rCnt <= 1 && dStreak === 0) ? '🎲 第一局丟骰子決定誰坐東（莊家）...' : `🎲 ${curRoundWindStr}｜${st.seats[dSeat].name} 擲骰開門${dStreak > 0 ? `（連 ${dStreak} 莊）` : ''}...`;
           document.getElementById('diceFaces').innerHTML = dArr.map(v => dieSVG(v, true)).join('');
           document.getElementById('diceOverlaySub').textContent = st.diceRollText || '';
         } else {
@@ -1326,7 +1354,7 @@
       else document.getElementById('statusMsg').textContent = `等待 ${st.seats[st.turn].name} 出牌…`;
     }
 
-    document.getElementById('newBtn').addEventListener('click', () => { if (netMode === 'host') startDeal(true); else startDeal(false); });
+    document.getElementById('newBtn').addEventListener('click', () => { dealerSeat = 0; dealerStreak = 0; prevailingWindIdx = 0; handWindIdx = 0; roundCount = 0; scores = [0, 0, 0, 0]; if (netMode === 'host') startDeal(true); else startDeal(false); });
     document.getElementById('basePtInput').addEventListener('change', (e) => {
       basePt = Math.max(0, Number(e.target.value) || 0);
       e.target.value = basePt;
@@ -1407,7 +1435,7 @@
               melds: st.melds || [[],[],[],[]],
               flowers: st.flowers || [[],[],[],[]],
               river: st.river || [],
-              wallCount: st.wallCount || 0, deadWall: st.deadWall ?? 16, kongCount: st.kongCount || 0, dealerSeat: st.dealerSeat ?? 0, dealerStreak: st.dealerStreak ?? 0, diceFacesArr: st.diceFacesArr || [1,2,3], isRollingDice: !!st.isRollingDice, justDrewSeat: st.justDrewSeat ?? -1, lastDrawInfo: st.lastDrawInfo || null, seatingBannerText: st.seatingBannerText || '', diceRollText: st.diceRollText || '',
+              wallCount: st.wallCount || 0, deadWall: st.deadWall ?? 16, kongCount: st.kongCount || 0, dealerSeat: st.dealerSeat ?? 0, dealerStreak: st.dealerStreak ?? 0, prevailingWindIdx: st.prevailingWindIdx ?? 0, handWindIdx: st.handWindIdx ?? 0, roundCount: st.roundCount ?? 1, diceFacesArr: st.diceFacesArr || [1,2,3], isRollingDice: !!st.isRollingDice, justDrewSeat: st.justDrewSeat ?? -1, lastDrawInfo: st.lastDrawInfo || null, seatingBannerText: st.seatingBannerText || '', diceRollText: st.diceRollText || '',
               turn: st.turn, lastDiscard: st.lastDiscard || null,
               myClaims: (st.optionsBySeat && st.optionsBySeat[mySeat]) ? st.optionsBySeat[mySeat] : [],
               gameOver: st.gameOver, resultMessage: st.resultMessage || '', scores: st.scores || [0,0,0,0], basePt: st.basePt ?? 30, taiPt: st.taiPt ?? 10, seats: st.seats || seats
