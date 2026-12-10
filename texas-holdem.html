@@ -279,6 +279,90 @@
       .mobile-hide-landscape { display: none !important; }
     }
   </style>
+<!-- SITE-THEME-SYSTEM-HEAD-START -->
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('site_theme') || 'dark';
+        document.documentElement.dataset.theme = t;
+        document.documentElement.classList.toggle('theme-light', t === 'light');
+        document.documentElement.classList.toggle('theme-dark', t !== 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <style id="site-theme-css">
+    .site-theme-float {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 9000;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      backdrop-filter: blur(8px);
+      transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .site-theme-float:hover { transform: translateY(-1px); }
+    html.theme-light .site-theme-float {
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      border-color: #cbd5e1;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+    }
+    html.is-fs .site-theme-float { display: none !important; }
+
+    /* Game pages -> Daytime Light Mode (preserves felt tables, cards & mahjong tiles) */
+    html.theme-light, html.theme-light body {
+      background-color: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+    html.theme-light header {
+      background-color: rgba(255, 255, 255, 0.9) !important;
+      border-color: #cbd5e1 !important;
+      border-radius: 14px;
+      padding: 6px 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    html.theme-light header h1,
+    html.theme-light header .text-white { color: #0f172a !important; }
+    html.theme-light header .text-emerald-200,
+    html.theme-light header .text-slate-300,
+    html.theme-light header .text-slate-400 { color: #334155 !important; }
+    html.theme-light header a,
+    html.theme-light header button[class*="bg-slate-8"],
+    html.theme-light header button[class*="bg-emerald-9"] {
+      background-color: #f1f5f9 !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.theme-light #lobbyPanel,
+    html.theme-light #rulesModal > div,
+    html.theme-light #setupScreen {
+      background-color: rgba(255, 255, 255, 0.96) !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.theme-light #lobbyPanel .text-white,
+    html.theme-light #setupScreen .text-white { color: #0f172a !important; }
+    html.theme-light #lobbyPanel input,
+    html.theme-light #setupScreen input,
+    html.theme-light #setupScreen select {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+
+  </style>
+  <!-- SITE-THEME-SYSTEM-HEAD-END -->
 </head>
 <body class="flex flex-col">
 
@@ -2070,5 +2154,45 @@
       }
     });
   </script>
+<!-- SITE-THEME-SYSTEM-BODY-START -->
+  <script>
+    (function(){
+      function applyTheme(t) {
+        var mode = (t === 'light') ? 'light' : 'dark';
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.classList.toggle('theme-light', mode === 'light');
+        document.documentElement.classList.toggle('theme-dark', mode !== 'light');
+        try { localStorage.setItem('site_theme', mode); } catch (e) {}
+        document.querySelectorAll('[data-site-theme-btn]').forEach(function(btn){
+          btn.innerHTML = mode === 'light' ? '🌙 切換深色' : '☀️ 切換淺色';
+          btn.setAttribute('aria-label', mode === 'light' ? '切換為深色模式' : '切換為淺色模式');
+        });
+      }
+      window.toggleSiteTheme = function() {
+        var cur = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        applyTheme(cur === 'light' ? 'dark' : 'light');
+      };
+      window.addEventListener('storage', function(e) {
+        if (e.key === 'site_theme' && e.newValue) applyTheme(e.newValue);
+      });
+      var initMode = 'dark';
+      try { initMode = localStorage.getItem('site_theme') || 'dark'; } catch (e) {}
+      if (!document.querySelector('[data-site-theme-btn]')) {
+        var fab = document.createElement('button');
+        fab.type = 'button';
+        fab.id = 'siteThemeToggle';
+        fab.className = 'site-theme-float';
+        fab.setAttribute('data-site-theme-btn', '1');
+        fab.addEventListener('click', window.toggleSiteTheme);
+        document.body.appendChild(fab);
+      } else {
+        document.querySelectorAll('[data-site-theme-btn]').forEach(function(btn){
+          btn.addEventListener('click', window.toggleSiteTheme);
+        });
+      }
+      applyTheme(initMode);
+    })();
+  </script>
+  <!-- SITE-THEME-SYSTEM-BODY-END -->
 </body>
 </html>
