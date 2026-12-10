@@ -177,6 +177,8 @@
     }
     html.theme-light header h1,
     html.theme-light header .text-white { color: #0f172a !important; }
+    html.theme-light header #tutorialBtn,
+    html.theme-light header #multiBtn { color: #ffffff !important; }
     html.theme-light header .text-emerald-200,
     html.theme-light header .text-slate-300,
     html.theme-light header .text-slate-400 { color: #334155 !important; }
@@ -189,16 +191,59 @@
     }
     html.theme-light #lobbyPanel,
     html.theme-light #rulesModal > div {
-      background-color: rgba(255, 255, 255, 0.96) !important;
+      background-color: #ffffff !important;
       color: #0f172a !important;
       border-color: #cbd5e1 !important;
     }
-    html.theme-light #lobbyPanel .text-white,
-    html.theme-light #rulesModal .text-white { color: #0f172a !important; }
+    html.theme-light #rulesModal h2 {
+      color: #b45309 !important;
+    }
+    html.theme-light #rulesModal ul,
+    html.theme-light #rulesModal li,
+    html.theme-light #rulesModal .text-slate-200,
+    html.theme-light #rulesModal .text-slate-300,
+    html.theme-light #lobbyPanel .text-slate-200,
+    html.theme-light #lobbyPanel .text-slate-300 {
+      color: #1e293b !important;
+    }
+    html.theme-light #rulesModal strong {
+      color: #0f172a !important;
+    }
+    html.theme-light #rulesModal code {
+      background-color: #f1f5f9 !important;
+      color: #be123c !important;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    html.theme-light #rulesModal #closeRulesBtn {
+      color: #475569 !important;
+    }
+    html.theme-light #rulesModal #closeRulesBtn:hover {
+      color: #0f172a !important;
+    }
+    html.theme-light #rulesModal #rulesToTutBtn {
+      background-color: #fef3c7 !important;
+      color: #92400e !important;
+      border-color: #f59e0b !important;
+    }
+    html.theme-light #rulesModal #okRulesBtn {
+      background-color: #059669 !important;
+      color: #ffffff !important;
+    }
+    html.theme-light #lobbyPanel .text-slate-400 {
+      color: #475569 !important;
+    }
     html.theme-light #lobbyPanel input {
       background-color: #f8fafc !important;
       color: #0f172a !important;
       border-color: #cbd5e1 !important;
+    }
+    /* Keep interactive tutorial modal crisp high-contrast in both light & dark themes */
+    html.theme-light #tutorialModal > div {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #10b981 !important;
     }
   </style>
   <!-- SITE-THEME-SYSTEM-HEAD-END -->
@@ -217,6 +262,7 @@
     <div class="flex flex-wrap items-center gap-1.5 text-xs">
       <span id="roundBadge" class="px-2.5 py-1 rounded-lg bg-slate-900/80 border border-emerald-700/70 text-amber-300 font-bold">第 1 局｜第 1 墩</span>
       <button id="multiBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold cursor-pointer">多人連線</button>
+      <button id="tutorialBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/50 text-white font-bold cursor-pointer">🎓 玩法教學</button>
       <button id="rulesBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-medium cursor-pointer">📖 規則</button>
       <button id="fullscreenBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 font-medium cursor-pointer">⛶ 全螢幕</button>
       <button id="muteBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-medium cursor-pointer">音效：開</button>
@@ -358,8 +404,40 @@
         </li>
         <li><strong>本版設定</strong>：無開局亮牌加倍，節奏明快直接開打。</li>
       </ul>
-      <div class="text-right">
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button id="rulesToTutBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-300 font-bold cursor-pointer">🎓 開啟互動教學 →</button>
         <button id="okRulesBtn" type="button" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 互動玩法教學彈窗 -->
+  <div id="tutorialModal" class="hidden fixed inset-0 z-[10000] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="w-full max-w-xl max-h-[90vh] rounded-2xl bg-slate-900 border border-emerald-500/45 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-800 bg-slate-950/70 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-xl leading-none">🎓</span>
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-base font-black text-white truncate">台灣拱豬・新手互動教學</h2>
+            <p id="tutSubtitle" class="text-[11px] text-emerald-400 truncate">步驟 1 / 6・認識四大主角牌與計分</p>
+          </div>
+        </div>
+        <button id="closeTutBtn" type="button" class="text-slate-400 hover:text-white text-lg leading-none px-2 py-1 rounded-lg hover:bg-slate-800 cursor-pointer">✕</button>
+      </div>
+
+      <div class="px-5 pt-3 pb-2 bg-slate-900/95 border-b border-slate-800/80">
+        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-2.5">
+          <div id="tutProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-amber-400 transition-all duration-300" style="width: 16.66%"></div>
+        </div>
+        <div id="tutStepPills" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+      </div>
+
+      <div id="tutBody" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed"></div>
+
+      <div class="px-5 py-3 border-t border-slate-800 bg-slate-950/70 flex items-center justify-between gap-2">
+        <button id="tutPrevBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium border border-slate-700 cursor-pointer">← 上一步</button>
+        <span id="tutStepCounter" class="text-xs text-slate-400 font-semibold">1 / 6</span>
+        <button id="tutNextBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-black cursor-pointer shadow">下一步 →</button>
       </div>
     </div>
   </div>
@@ -1217,6 +1295,391 @@
         document.getElementById('netStatus').textContent = `已帶入房號 ${r.toUpperCase()}，輸入暱稱後按「加入房間」即可入桌！`;
       }
     };
+  </script>
+  <script>
+    (function initGongZhuTutorial() {
+      const TUT_SYM = { C: '♣', D: '♦', S: '♠', H: '♥' };
+      const TUT_STEPS = [
+        { short: '1. 核心牌', title: '認識四大主角牌與計分' },
+        { short: '2. 練習搶羊', title: '互動練習一：跟花與搶羊' },
+        { short: '3. 練習拱豬', title: '互動練習二：缺門把豬塞給對手' },
+        { short: '4. 計分試算', title: '變壓器倍率與互動計分試算機' },
+        { short: '5. 大逆轉', title: '全紅反轉、豬羊變色與先手規則' },
+        { short: '6. 實戰心法', title: '新手必勝 4 大實戰心法' }
+      ];
+
+      const tState = {
+        step: 0,
+        q1Solved: false, q1Msg: '', q1Ok: false,
+        q2Solved: false, q2Msg: '', q2Ok: false,
+        calc: { pig: true, sheep: false, trans: true, hearts: false, allHearts: false }
+      };
+
+      let tutAudioCtx = null;
+      function tutBeep(freq, dur, type = 'triangle', vol = 0.06, delay = 0) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!tutAudioCtx) tutAudioCtx = new AC();
+          if (tutAudioCtx.state === 'suspended') tutAudioCtx.resume().catch(() => {});
+          const o = tutAudioCtx.createOscillator();
+          const g = tutAudioCtx.createGain();
+          o.type = type;
+          o.frequency.setValueAtTime(freq, tutAudioCtx.currentTime + delay);
+          g.gain.setValueAtTime(vol, tutAudioCtx.currentTime + delay);
+          g.gain.exponentialRampToValueAtTime(0.001, tutAudioCtx.currentTime + delay + dur);
+          o.connect(g); g.connect(tutAudioCtx.destination);
+          o.start(tutAudioCtx.currentTime + delay);
+          o.stop(tutAudioCtx.currentTime + delay + dur);
+        } catch (e) {}
+      }
+
+      function miniCard(rank, suit, borderBg, tag, tagCls) {
+        const red = suit === 'H' || suit === 'D';
+        const sym = TUT_SYM[suit];
+        return `
+          <div class="w-14 h-20 rounded-lg border-2 ${borderBg} flex flex-col justify-between p-1.5 shadow-md shrink-0 relative select-none">
+            <div class="leading-none font-extrabold text-xs ${red ? 'text-rose-600' : 'text-slate-900'}">
+              <div>${rank}</div>
+              <div class="text-sm">${sym}</div>
+            </div>
+            <div class="text-center text-lg leading-none ${red ? 'text-rose-600' : 'text-slate-900'} -mt-1">${sym}</div>
+            ${tag ? `<span class="absolute bottom-1 right-1 text-[9px] font-extrabold px-1 rounded ${tagCls}">${tag}</span>` : '<div class="h-1"></div>'}
+          </div>
+        `;
+      }
+
+      const CALC_ON_CLS = {
+        rose: 'bg-rose-500/25 border-rose-400 text-rose-200 font-bold',
+        emerald: 'bg-emerald-500/25 border-emerald-400 text-emerald-200 font-bold',
+        violet: 'bg-violet-500/25 border-violet-400 text-violet-200 font-bold',
+        pink: 'bg-pink-500/25 border-pink-400 text-pink-200 font-bold',
+        amber: 'bg-amber-500/25 border-amber-400 text-amber-200 font-bold'
+      };
+
+      function renderTut() {
+        const idx = tState.step;
+        const total = TUT_STEPS.length;
+        document.getElementById('tutSubtitle').textContent = `步驟 ${idx + 1} / ${total}・${TUT_STEPS[idx].title}`;
+        document.getElementById('tutStepCounter').textContent = `${idx + 1} / ${total}`;
+        document.getElementById('tutProgressBar').style.width = `${((idx + 1) / total) * 100}%`;
+
+        const pillsEl = document.getElementById('tutStepPills');
+        pillsEl.innerHTML = TUT_STEPS.map((s, i) => `
+          <button type="button" data-step="${i}" class="px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap border cursor-pointer transition ${
+            i === idx
+              ? 'bg-emerald-500/25 text-emerald-300 border-emerald-400/60'
+              : 'bg-slate-800/80 text-slate-400 border-slate-700 hover:text-slate-200'
+          }">${s.short}</button>
+        `).join('');
+        pillsEl.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            tState.step = Number(b.dataset.step);
+            renderTut();
+          });
+        });
+
+        const prevBtn = document.getElementById('tutPrevBtn');
+        const nextBtn = document.getElementById('tutNextBtn');
+        prevBtn.disabled = idx === 0;
+        prevBtn.classList.toggle('opacity-40', idx === 0);
+        nextBtn.textContent = idx === total - 1 ? '學會了！開始實戰 →' : '下一步 →';
+
+        const body = document.getElementById('tutBody');
+
+        if (idx === 0) {
+          body.innerHTML = `
+            <div class="bg-emerald-950/60 border border-emerald-500/35 rounded-xl p-3 text-emerald-100">
+              <strong class="text-amber-300">一句話看懂拱豬：</strong>4 人各拿 13 張牌，每輪各出 1 張比大小（同花色最大者收墩）。<strong>躲開「豬」和「紅心」，搶下「羊」，活用「變壓器」</strong>，總分越高越贏！
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="bg-slate-800/80 border border-rose-500/30 rounded-xl p-3 flex items-center gap-3">
+                ${miniCard('Q', 'S', 'border-rose-400 bg-rose-50', '豬', 'bg-rose-600 text-white')}
+                <div>
+                  <div class="font-bold text-rose-400">♠Q 黑桃 Q（豬）</div>
+                  <div class="text-base font-extrabold text-white">-100 分</div>
+                  <p class="text-[11px] text-slate-300 mt-0.5">最大地雷！千萬別吃到，想辦法「拱」給對手。</p>
+                </div>
+              </div>
+              <div class="bg-slate-800/80 border border-emerald-500/30 rounded-xl p-3 flex items-center gap-3">
+                ${miniCard('J', 'D', 'border-emerald-400 bg-emerald-50', '羊', 'bg-emerald-600 text-white')}
+                <div>
+                  <div class="font-bold text-emerald-400">♦J 方塊 J（羊）</div>
+                  <div class="text-base font-extrabold text-white">+100 分</div>
+                  <p class="text-[11px] text-slate-300 mt-0.5">唯一正分寶物！有機會就用大牌搶進口袋。</p>
+                </div>
+              </div>
+              <div class="bg-slate-800/80 border border-violet-500/30 rounded-xl p-3 flex items-center gap-3">
+                ${miniCard('10', 'C', 'border-violet-400 bg-violet-50', '×2', 'bg-violet-600 text-white')}
+                <div>
+                  <div class="font-bold text-violet-400">♣10 梅花 10（變壓器）</div>
+                  <div class="text-base font-extrabold text-white">總分 ×2（單收 +50）</div>
+                  <p class="text-[11px] text-slate-300 mt-0.5">有吃其他分牌時總分翻倍；只單拿它直接 +50！</p>
+                </div>
+              </div>
+              <div class="bg-slate-800/80 border border-pink-500/30 rounded-xl p-3 flex items-center gap-3">
+                ${miniCard('A', 'H', 'border-pink-400 bg-rose-50', '-50', 'bg-rose-500 text-white')}
+                <div>
+                  <div class="font-bold text-pink-300">♥ 紅心全套</div>
+                  <div class="text-base font-extrabold text-white">共 -200 分</div>
+                  <p class="text-[11px] text-slate-300 mt-0.5">A(-50)、K(-40)、Q(-30)、J(-20)、10~5(各-10)、4~2(0分)。</p>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (idx === 1) {
+          body.innerHTML = `
+            <p class="text-slate-300"><strong>規則核心：</strong>每墩第一個出牌的人決定「首攻花色」，後面的人<strong>只要手上有該花色，就必須跟出</strong>，同花色點數最大者（A 最大、2 最小）收走這墩牌。</p>
+            <div class="rounded-2xl p-3.5 text-center space-y-3 border border-emerald-700/60" style="background: radial-gradient(ellipse at center, #14532d 0%, #0b2e1a 100%);">
+              <div class="text-xs font-bold text-amber-300">🎯 實戰演練 1：場上出現方塊 J（羊 +100）！</div>
+              <div class="flex items-center justify-center gap-4">
+                <div class="flex flex-col items-center gap-1">
+                  <span class="text-[11px] text-slate-200">阿明領出</span>
+                  ${miniCard('9', 'D', 'border-slate-300 bg-white', '', '')}
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <span class="text-[11px] text-slate-200">大壯跟出</span>
+                  ${miniCard('J', 'D', 'border-emerald-400 bg-emerald-50', '羊', 'bg-emerald-600 text-white')}
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <span class="text-[11px] text-amber-300 font-bold">你出牌</span>
+                  ${tState.q1Solved
+                    ? miniCard('K', 'D', 'border-amber-400 bg-amber-50', '收羊!', 'bg-emerald-600 text-white')
+                    : '<div class="w-14 h-20 rounded-lg border-2 border-dashed border-amber-400/70 bg-black/25 flex items-center justify-center text-amber-300 text-xs font-bold">?</div>'
+                  }
+                </div>
+              </div>
+              <div class="pt-1">
+                <div class="text-[11px] text-emerald-200 mb-2">請點選下方你的手牌，把 +100 分的羊搶過來：</div>
+                <div class="flex items-center justify-center gap-3">
+                  <button type="button" data-q1="DK" class="hover:-translate-y-1.5 transition cursor-pointer">${miniCard('K', 'D', 'border-slate-300 bg-white', '', '')}</button>
+                  <button type="button" data-q1="D4" class="hover:-translate-y-1.5 transition cursor-pointer">${miniCard('4', 'D', 'border-slate-300 bg-white', '', '')}</button>
+                  <button type="button" data-q1="SQ" class="hover:-translate-y-1.5 transition cursor-pointer">${miniCard('Q', 'S', 'border-rose-400 bg-rose-50', '豬', 'bg-rose-600 text-white')}</button>
+                </div>
+              </div>
+            </div>
+            ${tState.q1Msg ? `<div class="rounded-xl p-3 text-xs sm:text-sm font-medium border ${tState.q1Ok ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200' : 'bg-amber-500/15 border-amber-500/40 text-amber-200'}">${tState.q1Msg}</div>` : ''}
+          `;
+          body.querySelectorAll('[data-q1]').forEach(b => {
+            b.addEventListener('click', () => {
+              const pick = b.dataset.q1;
+              if (pick === 'SQ') {
+                tutBeep(280, 0.08);
+                tState.q1Ok = false;
+                tState.q1Msg = '⚠️ 不能墊牌喔！這墩首攻是方塊（♦），你手上還有 ♦K 和 ♦4，必須先跟出方塊。';
+              } else if (pick === 'D4') {
+                tutBeep(320, 0.08);
+                tState.q1Ok = false;
+                tState.q1Msg = '😅 出 ♦4 合法，但比場上的 ♦J 小，羊會被大壯收走！試試看用更大的方塊搶下來。';
+              } else {
+                tutBeep(587, 0.1, 'sine', 0.07, 0);
+                tutBeep(880, 0.18, 'sine', 0.07, 0.09);
+                tState.q1Solved = true;
+                tState.q1Ok = true;
+                tState.q1Msg = '🎉 答對了！♦K 壓過 ♦J 與 ♦9，你成功收下 +100 分的羊，並取得下一墩的領出權！';
+              }
+              renderTut();
+            });
+          });
+        } else if (idx === 2) {
+          body.innerHTML = `
+            <p class="text-slate-300"><strong>拱豬精髓（缺門墊牌）：</strong>當你手上<strong>完全沒有首攻花色（缺門）</strong>時，可以打出任意一張手牌！墊出去的牌不會贏墩，但分數會全算在贏墩者頭上。</p>
+            <div class="rounded-2xl p-3.5 text-center space-y-3 border border-emerald-700/60" style="background: radial-gradient(ellipse at center, #14532d 0%, #0b2e1a 100%);">
+              <div class="text-xs font-bold text-amber-300">🎯 實戰演練 2：小美領出 ♣A，你手上沒有梅花！</div>
+              <div class="flex items-center justify-center gap-3 sm:gap-4">
+                <div class="flex flex-col items-center gap-1">
+                  <span class="text-[11px] text-rose-300 font-bold">小美 (最大)</span>
+                  ${miniCard('A', 'C', 'border-slate-300 bg-white', '', '')}
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <span class="text-[11px] text-slate-200">阿明</span>
+                  ${miniCard('8', 'C', 'border-slate-300 bg-white', '', '')}
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <span class="text-[11px] text-amber-300 font-bold">你 (缺門)</span>
+                  ${tState.q2Solved
+                    ? miniCard('Q', 'S', 'border-rose-400 bg-rose-50', '拱豬!', 'bg-rose-600 text-white')
+                    : '<div class="w-14 h-20 rounded-lg border-2 border-dashed border-amber-400/70 bg-black/25 flex items-center justify-center text-amber-300 text-xs font-bold">?</div>'
+                  }
+                </div>
+              </div>
+              <div class="pt-1">
+                <div class="text-[11px] text-emerald-200 mb-2">小美鐵定吃下這墩，你要把哪張手牌「送」給她？</div>
+                <div class="flex items-center justify-center gap-3">
+                  <button type="button" data-q2="SQ" class="hover:-translate-y-1.5 transition cursor-pointer">${miniCard('Q', 'S', 'border-rose-400 bg-rose-50', '豬', 'bg-rose-600 text-white')}</button>
+                  <button type="button" data-q2="DJ" class="hover:-translate-y-1.5 transition cursor-pointer">${miniCard('J', 'D', 'border-emerald-400 bg-emerald-50', '羊', 'bg-emerald-600 text-white')}</button>
+                  <button type="button" data-q2="H3" class="hover:-translate-y-1.5 transition cursor-pointer">${miniCard('3', 'H', 'border-slate-300 bg-white', '0分', 'bg-slate-500 text-white')}</button>
+                </div>
+              </div>
+            </div>
+            ${tState.q2Msg ? `<div class="rounded-xl p-3 text-xs sm:text-sm font-medium border ${tState.q2Ok ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200' : 'bg-amber-500/15 border-amber-500/40 text-amber-200'}">${tState.q2Msg}</div>` : ''}
+          `;
+          body.querySelectorAll('[data-q2]').forEach(b => {
+            b.addEventListener('click', () => {
+              const pick = b.dataset.q2;
+              if (pick === 'DJ') {
+                tutBeep(280, 0.08);
+                tState.q2Ok = false;
+                tState.q2Msg = '😱 等等！♦J 是 +100 分的羊，墊出去等於白白送小美 100 分！留著自己收吧。';
+              } else if (pick === 'H3') {
+                tutBeep(320, 0.08);
+                tState.q2Ok = false;
+                tState.q2Msg = '🤔 ♥3 是 0 分安全牌，趁現在缺門，快把最危險的 -100 分黑桃 Q 塞出去吧！';
+              } else {
+                tutBeep(220, 0.14, 'sawtooth', 0.07, 0);
+                tutBeep(165, 0.2, 'sawtooth', 0.07, 0.12);
+                tState.q2Solved = true;
+                tState.q2Ok = true;
+                tState.q2Msg = '🐷 漂亮拱豬！你趁缺門把 ♠Q 塞給吃墩的小美，她重傷 -100 分，而你全身而退！';
+              }
+              renderTut();
+            });
+          });
+        } else if (idx === 3) {
+          const c = tState.calc;
+          const grandSlam = c.allHearts && c.pig && c.sheep;
+          let finalPts = 0;
+          let formula = '';
+          if (grandSlam) {
+            finalPts = c.trans ? 800 : 400;
+            formula = c.trans
+              ? '🏆 豬羊變色大滿貫（全紅+豬+羊+變壓器） → +800 分！'
+              : '🏆 豬羊變色（全紅+豬+羊，豬轉正分） → +400 分！';
+          } else {
+            const pigVal = c.pig ? -100 : 0;
+            const sheepVal = c.sheep ? 100 : 0;
+            const heartVal = c.allHearts ? 200 : (c.hearts ? -80 : 0);
+            const hasOther = c.pig || c.sheep || c.hearts || c.allHearts;
+            if (c.trans) {
+              if (!hasOther) {
+                finalPts = 50;
+                formula = '只單吃 ♣10 變壓器（無其他分牌） → 單收獎勵 +50 分';
+              } else {
+                const base = pigVal + sheepVal + heartVal;
+                finalPts = base * 2;
+                formula = `基本分 (${base > 0 ? '+' : ''}${base}) × 變壓器 2 倍 = ${finalPts > 0 ? '+' : ''}${finalPts} 分`;
+              }
+            } else {
+              finalPts = pigVal + sheepVal + heartVal;
+              formula = !hasOther ? '未吃到任何分牌 → 安全下莊 0 分' : `基本分加總 = ${finalPts > 0 ? '+' : ''}${finalPts} 分`;
+            }
+          }
+          const btnCls = (on, col) => on ? CALC_ON_CLS[col] : 'bg-slate-800/80 border-slate-700 text-slate-400 hover:text-slate-200';
+
+          body.innerHTML = `
+            <p class="text-slate-300">本版採<strong>明快節奏（無亮牌加倍）</strong>，計分重點在於 <strong>♣10 變壓器</strong>與<strong>全紅反轉</strong>的加乘效果。點點看下方牌組，立刻掌握怎麼算分：</p>
+            <div class="bg-slate-950/75 border border-slate-700 rounded-2xl p-3.5 space-y-3">
+              <div>
+                <div class="text-[11px] text-slate-400 mb-1.5">點選本局收進來的牌（可複選試算）：</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-calc="pig" class="px-2.5 py-1.5 rounded-lg border text-xs cursor-pointer transition ${btnCls(c.pig, 'rose')}">🐷 ♠Q 豬 (-100)</button>
+                  <button type="button" data-calc="sheep" class="px-2.5 py-1.5 rounded-lg border text-xs cursor-pointer transition ${btnCls(c.sheep, 'emerald')}">🐑 ♦J 羊 (+100)</button>
+                  <button type="button" data-calc="trans" class="px-2.5 py-1.5 rounded-lg border text-xs cursor-pointer transition ${btnCls(c.trans, 'violet')}">⚡ ♣10 變壓器 (×2 / +50)</button>
+                  <button type="button" data-calc="hearts" class="px-2.5 py-1.5 rounded-lg border text-xs cursor-pointer transition ${btnCls(c.hearts, 'pink')}">❤️ 部分紅心 (-80)</button>
+                  <button type="button" data-calc="allHearts" class="px-2.5 py-1.5 rounded-lg border text-xs cursor-pointer transition ${btnCls(c.allHearts, 'amber')}">🔥 全紅 13張 (+200)</button>
+                </div>
+              </div>
+              <div class="bg-slate-900 border border-slate-700/80 rounded-xl p-3 flex items-center justify-between gap-2">
+                <div class="text-xs text-slate-300">${formula}</div>
+                <div class="text-xl font-extrabold shrink-0 ${finalPts > 0 ? 'text-emerald-400' : (finalPts < 0 ? 'text-rose-400' : 'text-slate-300')}">${finalPts > 0 ? '+' : ''}${finalPts} 分</div>
+              </div>
+              <div class="text-[11px] text-slate-400">💡 試試看同時點選「全紅 + 豬 + 羊 + 變壓器」，看看大滿貫會變幾分！</div>
+            </div>
+          `;
+          body.querySelectorAll('[data-calc]').forEach(b => {
+            b.addEventListener('click', () => {
+              tutBeep(480, 0.05);
+              const k = b.dataset.calc;
+              tState.calc[k] = !tState.calc[k];
+              if (k === 'allHearts' && tState.calc.allHearts) tState.calc.hearts = false;
+              if (k === 'hearts' && tState.calc.hearts) tState.calc.allHearts = false;
+              renderTut();
+            });
+          });
+        } else if (idx === 4) {
+          body.innerHTML = `
+            <div class="space-y-3">
+              <div class="bg-gradient-to-br from-rose-950/60 to-slate-900 border border-rose-500/35 rounded-xl p-3.5">
+                <div class="font-bold text-rose-300 text-sm mb-1">🔥 收全紅（獨吞 13 張 ♥）</div>
+                <p class="text-xs text-slate-300">單獨一人收齊全部 <strong>13 張紅心（♥2 ~ ♥A）</strong>，原本 -200 分會瞬間反轉成 <strong class="text-emerald-400">+200 分</strong>！</p>
+              </div>
+              <div class="bg-gradient-to-br from-amber-950/60 to-slate-900 border border-amber-500/35 rounded-xl p-3.5">
+                <div class="font-bold text-amber-300 text-sm mb-1">🏆 豬羊變色（大滿貫）</div>
+                <p class="text-xs text-slate-300">收齊 <strong>13 張紅心 + ♠Q 豬 + ♦J 羊</strong>，豬也轉為正分，直接獲得 <strong class="text-emerald-400">+400 分</strong>；若連 <strong>♣10 變壓器</strong>也一併收下，更狂飆至 <strong class="text-amber-300">+800 分</strong>！看到對手狂吃紅心時，務必留一張紅心破他的全紅。</p>
+              </div>
+              <div class="bg-slate-800/70 border border-slate-700 rounded-xl p-3.5">
+                <div class="font-bold text-sky-300 text-sm mb-1">🃏 每局誰先出牌？</div>
+                <ul class="list-disc pl-4 space-y-1 text-xs text-slate-300">
+                  <li><strong>第 1 局</strong>：由拿到 <strong>♣2（梅花 2）</strong> 的玩家先出 ♣2。</li>
+                  <li><strong>第 2 局起</strong>：由<strong>上一局吃到 ♠Q（豬）</strong>的玩家先攻。</li>
+                  <li><strong>每墩之後</strong>：誰贏下上一墩，就由誰領出下一墩的新花色。</li>
+                </ul>
+              </div>
+            </div>
+          `;
+        } else {
+          body.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+                <div class="font-bold text-amber-300 mb-1">1. 早造缺門，隨時拱豬</div>
+                <p class="text-xs text-slate-300">開局優先打光張數最少的花色，快速造出「缺門」，就能趁別人出大牌時把 ♠Q 或 ♥A 塞給他。</p>
+              </div>
+              <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+                <div class="font-bold text-emerald-300 mb-1">2. 用 ♦A / ♦K 釣羊出來</div>
+                <p class="text-xs text-slate-300">握有 ♦A 或 ♦K 但沒拿到 ♦J 時，主動領出方塊常能逼出別人的羊直接收網；握有 ♦J 則記得先留保護牌。</p>
+              </div>
+              <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+                <div class="font-bold text-violet-300 mb-1">3. 變壓器是雙面刃</div>
+                <p class="text-xs text-slate-300">吃到豬或大紅心時千萬別碰 ♣10；若已拿到 ♦J 羊且無負分，搶下 ♣10 直接變 <strong>+200 分</strong>！</p>
+              </div>
+              <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+                <div class="font-bold text-sky-300 mb-1">4. 單機練手感，多人開房揪戰</div>
+                <p class="text-xs text-slate-300">熟悉節奏後，點上方「多人連線」就能建立雲端房間，傳連結給朋友一起四人連線拱豬！</p>
+              </div>
+            </div>
+            <div class="bg-emerald-500/15 border border-emerald-500/35 rounded-xl p-3 text-center text-xs sm:text-sm text-emerald-200 font-medium">
+              準備好了嗎？點擊右下角立即回到牌桌開戰，隨時都可再按上方「🎓 玩法教學」複習！
+            </div>
+          `;
+        }
+      }
+
+      function openTutorial(step = 0) {
+        tState.step = step;
+        renderTut();
+        document.getElementById('tutorialModal').classList.remove('hidden');
+      }
+
+      document.getElementById('tutorialBtn').addEventListener('click', () => openTutorial(0));
+      document.getElementById('rulesToTutBtn').addEventListener('click', () => {
+        document.getElementById('rulesModal').classList.add('hidden');
+        openTutorial(0);
+      });
+      document.getElementById('closeTutBtn').addEventListener('click', () => {
+        document.getElementById('tutorialModal').classList.add('hidden');
+      });
+      document.getElementById('tutPrevBtn').addEventListener('click', () => {
+        if (tState.step > 0) { tState.step -= 1; renderTut(); }
+      });
+      document.getElementById('tutNextBtn').addEventListener('click', () => {
+        if (tState.step < TUT_STEPS.length - 1) {
+          tState.step += 1;
+          renderTut();
+        } else {
+          document.getElementById('tutorialModal').classList.add('hidden');
+        }
+      });
+      document.getElementById('tutorialModal').addEventListener('click', (e) => {
+        if (e.target.id === 'tutorialModal') document.getElementById('tutorialModal').classList.add('hidden');
+      });
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('tutorialModal');
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') modal.classList.add('hidden');
+        else if (e.key === 'ArrowRight' && tState.step < TUT_STEPS.length - 1) { tState.step += 1; renderTut(); }
+        else if (e.key === 'ArrowLeft' && tState.step > 0) { tState.step -= 1; renderTut(); }
+      });
+    })();
   </script>
 <!-- SITE-THEME-SYSTEM-BODY-START -->
   <script>
