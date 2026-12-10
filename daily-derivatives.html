@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>衍商日報｜TXO × QQQ 跨市場波動率與低風險策略</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: "Inter", "Noto Sans TC", system-ui, -apple-system, sans-serif; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0 16px 0; }
+    .tab-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #1e293b;
+      background: rgba(15, 23, 42, 0.85);
+      color: #cbd5e1;
+      transition: all 0.18s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .tab-btn:hover { border-color: #d946ef; color: #ffffff; }
+    .tab-btn.active {
+      background: #a21caf;
+      border-color: #d946ef;
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .report-body table { min-width: 600px; }
+  </style>
+<!-- SITE-THEME-SYSTEM-HEAD-START -->
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('site_theme') || 'dark';
+        document.documentElement.dataset.theme = t;
+        document.documentElement.classList.toggle('theme-light', t === 'light');
+        document.documentElement.classList.toggle('theme-dark', t !== 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <style id="site-theme-css">
+    .site-theme-float {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 9000;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      backdrop-filter: blur(8px);
+      transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .site-theme-float:hover { transform: translateY(-1px); }
+    html.theme-light .site-theme-float {
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      border-color: #cbd5e1;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+    }
+    html.is-fs .site-theme-float { display: none !important; }
+
+    /* Dark-native content pages -> Crisp High-Contrast Light Mode */
+    html.theme-light, html.theme-light body {
+      background-color: #f8fafc !important;
+      background-image: none !important;
+      color: #0f172a !important;
+    }
+    html.theme-light header {
+      background-color: rgba(255, 255, 255, 0.94) !important;
+      border-color: #e2e8f0 !important;
+    }
+    html.theme-light footer {
+      background-color: #f1f5f9 !important;
+      border-color: #e2e8f0 !important;
+      color: #475569 !important;
+    }
+    /* Match solid AND gradient dark cards (e.g., bg-gradient-to-b from-slate-900/95) */
+    html.theme-light [class*="bg-slate-950"],
+    html.theme-light [class*="bg-slate-900"],
+    html.theme-light [class*="from-slate-900"],
+    html.theme-light [class*="from-slate-950"] {
+      background-color: #ffffff !important;
+      background-image: none !important;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.07) !important;
+    }
+    html.theme-light [class*="bg-slate-800"] {
+      background-color: #f1f5f9 !important;
+      background-image: none !important;
+    }
+    html.theme-light [class*="border-slate-800"],
+    html.theme-light [class*="border-slate-700"] {
+      border-color: #cbd5e1 !important;
+    }
+    /* High-contrast typography overrides in Light Mode */
+    html.theme-light .text-white:not(.tab-btn.active):not([class*="bg-blue-6"]):not([class*="bg-indigo-6"]):not([class*="bg-emerald-6"]):not([class*="bg-sky-6"]):not([class*="bg-amber-5"]):not([class*="bg-rose-6"]):not([class*="bg-purple-6"]):not([class*="bg-teal-6"]),
+    html.theme-light .text-slate-100,
+    html.theme-light .text-slate-200 {
+      color: #0f172a !important;
+    }
+    html.theme-light .text-slate-300,
+    html.theme-light .text-slate-400,
+    html.theme-light .text-slate-500 {
+      color: #334155 !important;
+    }
+    html.theme-light .text-emerald-200, html.theme-light .text-emerald-300, html.theme-light .text-emerald-400,
+    html.theme-light .text-teal-200, html.theme-light .text-teal-300, html.theme-light .text-teal-400 {
+      color: #047857 !important;
+    }
+    html.theme-light .text-sky-200, html.theme-light .text-sky-300, html.theme-light .text-sky-400,
+    html.theme-light .text-cyan-200, html.theme-light .text-cyan-300, html.theme-light .text-cyan-400,
+    html.theme-light .text-blue-200, html.theme-light .text-blue-300, html.theme-light .text-blue-400 {
+      color: #0369a1 !important;
+    }
+    html.theme-light .text-amber-200, html.theme-light .text-amber-300, html.theme-light .text-amber-400 {
+      color: #b45309 !important;
+    }
+    html.theme-light .text-indigo-200, html.theme-light .text-indigo-300, html.theme-light .text-indigo-400,
+    html.theme-light .text-violet-200, html.theme-light .text-violet-300, html.theme-light .text-violet-400,
+    html.theme-light .text-purple-200, html.theme-light .text-purple-300, html.theme-light .text-purple-400 {
+      color: #4338ca !important;
+    }
+    html.theme-light [class*="text-rose-200"], html.theme-light [class*="text-rose-300"], html.theme-light [class*="text-rose-400"] {
+      color: #be123c !important;
+    }
+    html.theme-light .tab-btn {
+      background: #ffffff !important;
+      color: #334155 !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.theme-light .tab-btn:hover {
+      border-color: #0284c7 !important;
+      color: #0f172a !important;
+    }
+    html.theme-light .tab-btn.active {
+      background: #0284c7 !important;
+      border-color: #0284c7 !important;
+      color: #ffffff !important;
+    }
+    html.theme-light input, html.theme-light select, html.theme-light textarea {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    /* Report pages: crisp Dark Mode AND Light Mode even when Firebase HTML has inline light colors */
+    html.theme-light .report-body,
+    html.theme-light .report-body p,
+    html.theme-light .report-body li,
+    html.theme-light .report-body td {
+      color: #1e293b !important;
+    }
+    html.theme-light .report-body h1,
+    html.theme-light .report-body h2,
+    html.theme-light .report-body h3,
+    html.theme-light .report-body h4,
+    html.theme-light .report-body strong,
+    html.theme-light .report-body b {
+      color: #0f172a !important;
+    }
+    html.theme-light .report-body th {
+      background-color: #f1f5f9 !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.theme-light .report-body td {
+      border-color: #cbd5e1 !important;
+    }
+    html.theme-light .report-body a {
+      color: #0369a1 !important;
+    }
+    html.theme-light .report-body tr[style*="#0f172a"] th,
+    html.theme-light .report-body tr[style*="#3b0764"] th {
+      background-color: #1e293b !important;
+      color: #ffffff !important;
+    }
+
+    /* Dark Mode: fix inline light-mode styles (e.g. #0f172a text / #f8fafc boxes inside Firebase reports!) */
+    html.theme-dark .stock-article,
+    html.theme-dark .fx-article {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+    html.theme-dark .report-body,
+    html.theme-dark .report-body p,
+    html.theme-dark .report-body li,
+    html.theme-dark .report-body td,
+    html.theme-dark .report-body div {
+      color: #e2e8f0 !important;
+    }
+    html.theme-dark .report-body h1,
+    html.theme-dark .report-body h2,
+    html.theme-dark .report-body h3,
+    html.theme-dark .report-body h4,
+    html.theme-dark .report-body strong,
+    html.theme-dark .report-body b {
+      color: #f8fafc !important;
+    }
+    html.theme-dark .report-body a {
+      color: #38bdf8 !important;
+    }
+    html.theme-dark .report-body table,
+    html.theme-dark .report-body th,
+    html.theme-dark .report-body td {
+      border-color: #475569 !important;
+    }
+    html.theme-dark .report-body tr[style*="#f1f3f4"],
+    html.theme-dark .report-body tr[style*="#f1f5f9"],
+    html.theme-dark .report-body tr[style*="#f8fafc"],
+    html.theme-dark .report-body th {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+    }
+    html.theme-dark .report-body tr[style*="#3b0764"] th {
+      background-color: #4c1d95 !important;
+      color: #ffffff !important;
+    }
+    html.theme-dark .report-body [style*="background:#f8fafc"],
+    html.theme-dark .report-body [style*="background-color:#f8fafc"],
+    html.theme-dark .report-body [style*="background:#f8f9fa"],
+    html.theme-dark .report-body [style*="background-color:#f8f9fa"],
+    html.theme-dark .report-body [style*="background:#f1f5f9"],
+    html.theme-dark .report-body [style*="background-color:#f1f5f9"],
+    html.theme-dark .report-body [style*="background:#ffffff"],
+    html.theme-dark .report-body [style*="background-color:#ffffff"] {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+    html.theme-dark .report-body [style*="background:#fff1f2"],
+    html.theme-dark .report-body [style*="background-color:#fff1f2"],
+    html.theme-dark .report-body [style*="background:#fdf2f2"],
+    html.theme-dark .report-body [style*="background-color:#fdf2f2"],
+    html.theme-dark .report-body [style*="background:#fce8e6"],
+    html.theme-dark .report-body [style*="background-color:#fce8e6"] {
+      background-color: rgba(136, 19, 55, 0.38) !important;
+      border-color: rgba(251, 113, 133, 0.45) !important;
+      color: #fecdd3 !important;
+    }
+    html.theme-dark .report-body [style*="background:#d1fae5"],
+    html.theme-dark .report-body [style*="background-color:#d1fae5"],
+    html.theme-dark .report-body [style*="background:#f0fdf4"],
+    html.theme-dark .report-body [style*="background-color:#f0fdf4"],
+    html.theme-dark .report-body [style*="background:#f1f8e9"],
+    html.theme-dark .report-body [style*="background-color:#f1f8e9"] {
+      background-color: rgba(6, 78, 59, 0.42) !important;
+      border-color: rgba(52, 211, 153, 0.45) !important;
+      color: #a7f3d0 !important;
+    }
+    html.theme-dark .report-body [style*="background:#fef7e0"],
+    html.theme-dark .report-body [style*="background-color:#fef7e0"] {
+      background-color: rgba(120, 53, 15, 0.42) !important;
+      border-color: rgba(251, 191, 36, 0.45) !important;
+      color: #fde68a !important;
+    }
+    html.theme-dark .report-body [style*="background:#e8f0fe"],
+    html.theme-dark .report-body [style*="background-color:#e8f0fe"] {
+      background-color: rgba(30, 58, 138, 0.45) !important;
+      border-color: rgba(96, 165, 250, 0.45) !important;
+      color: #bfdbfe !important;
+    }
+    /* AI Disclaimer banner in dark mode */
+    html.theme-dark .stock-article > div[style*="#fff1f2"],
+    html.theme-dark .fx-article > div[style*="#fff1f2"] {
+      background-color: rgba(136, 19, 55, 0.4) !important;
+      border-color: rgba(251, 113, 133, 0.5) !important;
+      color: #fecdd3 !important;
+    }
+
+  </style>
+  <!-- SITE-THEME-SYSTEM-HEAD-END -->
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+  <header class="sticky top-0 z-30 backdrop-blur bg-slate-950/85 border-b border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="index.html" class="text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition shrink-0">← 回首頁</a>
+        <span class="text-slate-700">|</span>
+        <span class="text-sm sm:text-base font-bold text-white truncate">衍商日報｜TXO × QQQ 跨市場波動率</span>
+      </div>
+      <span id="sync-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 shrink-0">載入中…</span>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div class="space-y-1.5">
+      <div class="inline-flex items-center gap-2 text-xs font-semibold text-fuchsia-400">
+        <span class="w-2 h-2 rounded-full bg-fuchsia-400"></span>
+        DERIVATIVES DAILY・OPTIONS &amp; VOLATILITY RELATIVE VALUE
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">衍商日報：台指選 × QQQ 波動率與低風險策略</h1>
+      <p class="text-sm text-slate-400">每日追蹤台指選擇權（VIXTWN）與 Nasdaq-100（VXN / QQQ）隱含與已實現波動率利差、籌碼結構與限定風險收益策略。</p>
+    </div>
+
+    <div id="tabs-bar" class="flex gap-2.5 overflow-x-auto pb-1" role="tablist" aria-label="日報期數切換"></div>
+
+    <!-- Interactive Cross-Market Volatility Chart -->
+    <section class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white">VIXTWN vs VXN 波動率與跨市場利差走勢</h2>
+          <p class="text-xs text-slate-400">左軸：VIXTWN／VXN（%）；右軸：跨市場利差 VIXTWN − VXN（波動率點）</p>
+        </div>
+        <span id="chart-latest-tag" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30">最新利差 +11.73 pt</span>
+      </div>
+      <div class="h-64 sm:h-72 w-full">
+        <canvas id="volSpreadChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Main Report Container -->
+    <article id="reports-container" class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5 sm:p-7"></article>
+
+    <!-- Interactive TXO x QQQ Vega-Neutral Sizing Calculator -->
+    <section class="rounded-2xl border border-fuchsia-500/30 bg-slate-900/75 p-5 sm:p-6 space-y-4">
+      <div>
+        <div class="text-xs font-bold text-fuchsia-400 uppercase tracking-wider">Cross-Market Sizing Tool</div>
+        <h2 class="text-base sm:text-lg font-bold text-white mt-0.5">TXO × QQQ 跨市場 Vega 中性配比試算器</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">以平價選擇權（ATM）近似公式計算雙邊每 1% 波動率變動之損益曝險（Vega），協助對齊跨市場對沖口數。</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+        <label class="block">
+          <span class="text-slate-400">台指期點數</span>
+          <input id="calc-tx" type="number" value="38930" step="10" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold" />
+        </label>
+        <label class="block">
+          <span class="text-slate-400">QQQ 現價 (USD)</span>
+          <input id="calc-qqq" type="number" value="653.69" step="0.5" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold" />
+        </label>
+        <label class="block">
+          <span class="text-slate-400">USD/TWD 匯率</span>
+          <input id="calc-fx" type="number" value="32.50" step="0.05" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold" />
+        </label>
+        <label class="block">
+          <span class="text-slate-400">剩餘天數 (DTE)</span>
+          <input id="calc-dte" type="number" value="30" min="1" max="180" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold" />
+        </label>
+        <label class="block">
+          <span class="text-slate-400">TXO 賣方口數</span>
+          <input id="calc-tx-lots" type="number" value="2" min="1" max="100" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold" />
+        </label>
+        <label class="block">
+          <span class="text-slate-400">對沖比例 (Beta/係數)</span>
+          <input id="calc-hedge" type="number" value="0.75" step="0.05" min="0.1" max="1.5" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold" />
+        </label>
+      </div>
+
+      <div id="vega-output" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1"></div>
+    </section>
+  </main>
+
+  <script>
+    const FIREBASE_URL = "https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app/daily_reports/derivatives.json";
+    const FALLBACK_REPORTS = [{"id": "2026-12-10", "date_label": "2026/12/10", "badge": "創刊號・TXO × QQQ 波動率", "badge_class": "bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30", "title": "TXO（VIXTWN 40.60）vs QQQ（VXN 28.87）：+11.73 點跨市場波動率利差與低風險對沖結構", "summary": "VIXTWN 較 VXN 溢價 +11.73 點（1.41x）開始收斂，隔夜相關係數 0.54；拆解「TXO 鐵禿鷹＋QQQ 便宜波動保護」的 Vega 中性配比與三大實戰風險。", "metrics": {"vixtwn": 40.6, "vxn": 28.87, "spread": 11.73, "taiex": 38880.12, "qqq": 653.69, "corr20": 0.541, "pc_oi": 54.83, "chart": {"labels": ["12/01", "12/02", "12/03", "12/04", "12/07", "12/08", "12/09", "12/10"], "vixtwn": [42.46, 42.01, 39.96, 42.77, 46.12, 43.41, 42.59, 40.6], "vxn": [26.1, 26.35, 26.46, 30.33, 32.44, 30.5, 28.87, 28.87], "spread": [16.36, 15.66, 13.5, 12.44, 13.68, 12.91, 13.72, 11.73]}}, "preview": "2026/12/10 VIXTWN 40.60% vs VXN 28.87%（利差 +11.73 pt，1.41x），隔夜相關係數 0.541。建議採限定風險 TXO 鐵禿鷹搭配 QQQ 輕倉保護腳。", "html": "<div class=\"report-body space-y-6\">\n  <div class=\"border-b border-slate-700/60 pb-4\">\n    <div class=\"inline-flex items-center gap-2 text-xs font-bold px-2.5 py-1 rounded-full bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30 mb-2\">\n      創刊號・TXO × QQQ 跨市場波動率相對價值\n    </div>\n    <h2 class=\"text-xl sm:text-2xl font-extrabold text-white leading-snug\">【衍商日報】台指選（VIXTWN 40.60）vs QQQ（VXN 28.87）：+11.73 點跨市場波動率利差，現在適合做空台指波動／做多美股波動嗎？</h2>\n    <p class=\"mt-1.5 text-xs sm:text-sm text-slate-400\">出刊日期：2026 年 12 月 10 日（週四）｜ 標的：台指選擇權（TXO）× Nasdaq-100 ETF 選擇權（QQQ）｜ 資料基準：台股 12/10 收盤、美股 12/09 收盤</p>\n  </div>\n\n  <div class=\"grid grid-cols-2 lg:grid-cols-4 gap-3\">\n    <div class=\"rounded-xl border border-slate-800 bg-slate-900/70 p-3.5\">\n      <div class=\"text-[11px] text-slate-400\">VIXTWN（台指選 30D IV）</div>\n      <div class=\"mt-1 text-2xl font-extrabold text-rose-400\">40.60%</div>\n      <div class=\"text-xs text-emerald-400 mt-0.5\">▼ -1.99 點（12/07 高點 46.12）</div>\n    </div>\n    <div class=\"rounded-xl border border-slate-800 bg-slate-900/70 p-3.5\">\n      <div class=\"text-[11px] text-slate-400\">VXN（Nasdaq-100 30D IV）</div>\n      <div class=\"mt-1 text-2xl font-extrabold text-sky-400\">28.87%</div>\n      <div class=\"text-xs text-emerald-400 mt-0.5\">▼ -1.63 點（QQQ 收 653.69）</div>\n    </div>\n    <div class=\"rounded-xl border border-slate-800 bg-slate-900/70 p-3.5\">\n      <div class=\"text-[11px] text-slate-400\">跨市場 IV 利差（VIXTWN − VXN）</div>\n      <div class=\"mt-1 text-2xl font-extrabold text-fuchsia-300\">+11.73 pt</div>\n      <div class=\"text-xs text-slate-400 mt-0.5\">比值 1.41x（前日 +13.72 pt）</div>\n    </div>\n    <div class=\"rounded-xl border border-slate-800 bg-slate-900/70 p-3.5\">\n      <div class=\"text-[11px] text-slate-400\">隔夜相關係數（QQQ<sub>t-1</sub> → 台指<sub>t</sub>）</div>\n      <div class=\"mt-1 text-2xl font-extrabold text-amber-300\">0.541</div>\n      <div class=\"text-xs text-slate-400 mt-0.5\">20日 Beta 0.81｜60日相關 0.512</div>\n    </div>\n  </div>\n\n  <div class=\"rounded-xl border border-fuchsia-500/30 bg-fuchsia-500/10 p-4\">\n    <h3 class=\"text-sm font-bold text-fuchsia-300 mb-1.5\">今日核心結論（Executive Verdict）</h3>\n    <p class=\"text-sm text-slate-200 leading-relaxed\">\n      <strong>可以進行「限定風險」的跨市場波動率相對價值交易，但不建議裸賣台指選。</strong>目前 VIXTWN（40.60%）較 VXN（28.87%）溢價高達 <strong>+11.73 個波動率點（1.41 倍）</strong>，已從 12/09 的 +13.72 點開始收斂；然而兩邊 20 日已實現波動率（台指 60.08%、QQQ 41.01%）受 11 月底至 12/07 跳空急跌影響仍高於隱含波動率，加上隔夜相關係數僅 <strong>0.54</strong>，QQQ 多頭波動只能對沖約一半的台股系統性風險。最佳低風險切入方式為<strong>「TXO 鐵禿鷹（鎖死尾端風險）＋ QQQ 輕倉價外賣權／跨月時間價差」</strong>，在收斂期賺取台指高 Theta 溢價並防範美股科技股二次衝擊。\n    </p>\n  </div>\n\n  <div>\n    <h3 class=\"text-base font-bold text-white border-l-4 border-fuchsia-500 pl-3 mb-3\">一、雙市場波動率體制與籌碼對照（Vol Regime & Positioning）</h3>\n    <div class=\"table-wrap\">\n      <table class=\"w-full text-sm text-left border-collapse\">\n        <thead>\n          <tr class=\"border-b border-slate-700 text-slate-300 bg-slate-900/80\">\n            <th class=\"py-2.5 px-3\">核心指標</th>\n            <th class=\"py-2.5 px-3\">台指選擇權（TXO / 加權指數）</th>\n            <th class=\"py-2.5 px-3\">美股科技（QQQ / Nasdaq-100）</th>\n            <th class=\"py-2.5 px-3\">跨市場解讀</th>\n          </tr>\n        </thead>\n        <tbody class=\"divide-y divide-slate-800 text-slate-300\">\n          <tr>\n            <td class=\"py-2.5 px-3 font-semibold text-white\">標的收盤價</td>\n            <td class=\"py-2.5 px-3\">38,880.12（+0.64%）；台指期 38,930（正價差 +50）</td>\n            <td class=\"py-2.5 px-3\">653.69（+0.61%，12/09 收盤）</td>\n            <td class=\"py-2.5 px-3\">雙雙自 12/07 急跌低點反彈回穩</td>\n          </tr>\n          <tr>\n            <td class=\"py-2.5 px-3 font-semibold text-white\">30 日隱含波動率（IV）</td>\n            <td class=\"py-2.5 px-3 text-rose-300 font-bold\">VIXTWN 40.60%（日跌 -1.99）</td>\n            <td class=\"py-2.5 px-3 text-sky-300 font-bold\">VXN 28.87%（日跌 -1.63）</td>\n            <td class=\"py-2.5 px-3\">台指 IV 溢價 +11.73 pt（1.41x）</td>\n          </tr>\n          <tr>\n            <td class=\"py-2.5 px-3 font-semibold text-white\">20 日 / 60 日已實現波動率（HV）</td>\n            <td class=\"py-2.5 px-3\">HV20 <strong>60.08%</strong>｜HV60 <strong>42.48%</strong></td>\n            <td class=\"py-2.5 px-3\">HV20 <strong>41.01%</strong>｜HV60 <strong>32.46%</strong></td>\n            <td class=\"py-2.5 px-3\">兩地 HV20 均大於 IV（受跳空影響），HV60 則與 IV 接近</td>\n          </tr>\n          <tr>\n            <td class=\"py-2.5 px-3 font-semibold text-white\">波動率風險溢酬（IV − HV60）</td>\n            <td class=\"py-2.5 px-3\">-1.88%（中性偏合理）</td>\n            <td class=\"py-2.5 px-3\">-3.59%（QQQ 買方相對便宜）</td>\n            <td class=\"py-2.5 px-3\">相較 60 日基準，<strong>QQQ IV 折價更深</strong></td>\n          </tr>\n          <tr>\n            <td class=\"py-2.5 px-3 font-semibold text-white\">選擇權籌碼結構</td>\n            <td class=\"py-2.5 px-3\">成交 P/C <strong>87.72%</strong>｜未平倉 OI P/C <strong>54.83%</strong>（Call OI 14.7 萬口 vs Put 8.1 萬口）</td>\n            <td class=\"py-2.5 px-3\">VIX 21.82%、VXN 28.87%（科技股偏態溢價 +7.05 pt）</td>\n            <td class=\"py-2.5 px-3\">TXO 上檔賣 Call 壓盤極重，反彈易遇壓、有利高檔賣 Call</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </div>\n\n  <div>\n    <h3 class=\"text-base font-bold text-white border-l-4 border-sky-500 pl-3 mb-3\">二、跨市場波動率交易可行性拆解（三大真實風險）</h3>\n    <ul class=\"space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-5\">\n      <li><strong>風險 1｜相關係數不是 1.0（實測僅 0.51～0.54）</strong>：過去 20 日與 60 日「QQQ 前一日收盤報酬 → 台指隔日報酬」的相關係數分別為 <strong>0.541</strong> 與 <strong>0.512</strong>（Beta 約 0.68–0.81）。這意味著若台灣出現獨立的地緣政治、匯率或權值股單一事件，QQQ 多頭波動無法完全對沖 TXO 空頭波動的跳空損失——因此 <strong>TXO 端必須強制掛保護腳（買進深價外翅膀）</strong>。</li>\n      <li><strong>風險 2｜已實現波動率比值仍高</strong>：雖然 VIXTWN 比 VXN 貴了 1.41 倍，但台指 60 日已實現波動率也確實是 QQQ 的 <strong>1.31 倍</strong>（42.48% vs 32.46%），代表這 +11.73 點利差並非「無風險套利」，其中約 9 點反映基本面結構差異，真正可收斂的「超額恐慌溢價」約 <strong>2.5～4.0 個波動率點</strong>。</li>\n      <li><strong>風險 3｜跨幣別與保證金不互通</strong>：TXO 為新台幣計價（1 點 = NT$50）、QQQ 為美元計價（1 口 = 100 股），兩邊券商保證金無法互抵。實務上建議以 <strong>Vega 等值配比</strong> 控制雙邊曝險，並各保留至少 2.5 倍維持保證金的現金緩衝。</li>\n    </ul>\n  </div>\n\n  <div>\n    <h3 class=\"text-base font-bold text-white border-l-4 border-emerald-500 pl-3 mb-3\">三、今日低風險策略拆解（教學與模擬情境）</h3>\n    <div class=\"grid grid-cols-1 md:grid-cols-2 gap-4\">\n      <div class=\"rounded-xl border border-emerald-500/30 bg-slate-900/75 p-4 space-y-2\">\n        <div class=\"flex items-center justify-between\">\n          <span class=\"text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300\">策略 A｜跨市場波動率收斂（主策略）</span>\n          <span class=\"text-xs text-slate-400\">限定風險・Vega 中性</span>\n        </div>\n        <h4 class=\"text-base font-bold text-white\">TXO 賣方鐵禿鷹 ＋ QQQ 買方保護腳</h4>\n        <ul class=\"text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc pl-4\">\n          <li><strong>台指選端（收租＋鎖風險）</strong>：月選賣出 20-Delta Call（約 40,200～40,500，順應 Call OI 壓盤）＋ 賣出 15-Delta Put（約 37,200～37,500），並各自在外側 600 點買進保護腳組成 <strong>Iron Condor</strong>。</li>\n          <li><strong>QQQ 端（買便宜波動對沖尾端）</strong>：利用下方 Vega 配比試算器對齊曝險，買進約 30–45 天期 QQQ 25-Delta <strong>Long Put Spread 或 OTM Put</strong>（VXN 28.87% 低於 60 日 HV，保護成本相對便宜）。</li>\n          <li><strong>獲利來源</strong>：VIXTWN 持續自 40.6% 向 34%–36% 均值回歸，或台指維持區間震盪賺取高 Theta；若美股科技股大跌，QQQ Put 獲利緩衝台指跳空。</li>\n          <li><strong>風控紀律</strong>：利差收斂至 +7.5 pt 以下或獲利達最大權利金 50% 分批平倉；若台指有效跌破 37,500 立即減碼。</li>\n        </ul>\n      </div>\n\n      <div class=\"rounded-xl border border-amber-500/30 bg-slate-900/75 p-4 space-y-2\">\n        <div class=\"flex items-center justify-between\">\n          <span class=\"text-xs font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300\">策略 B｜純台指單邊低風險（無美股帳戶替代）</span>\n          <span class=\"text-xs text-slate-400\">順勢壓盤・高勝率</span>\n        </div>\n        <h4 class=\"text-base font-bold text-white\">TXO 看空賣權價差（Bear Call Spread）</h4>\n        <ul class=\"text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc pl-4\">\n          <li><strong>籌碼依據</strong>：12/10 TXO 未平倉 P/C Ratio 僅 <strong>54.83%</strong>（Call OI 146,930 口遠高於 Put OI 80,564 口），12/07 跳空缺口（40,000–40,960）形成厚重套牢與賣方防線。</li>\n          <li><strong>結構設定</strong>：賣出月選 40,200 Call ＋ 買進 40,800 Call（最大風險鎖死為 600 點 − 收取權利金）。</li>\n          <li><strong>優勢</strong>：即使大盤小漲或盤整皆可全收時間價值，且完全免除下檔急跌爆倉風險。</li>\n          <li><strong>風控紀律</strong>：收盤站上 40,000 停損，或時間價值耗損達 60% 提前落袋。</li>\n        </ul>\n      </div>\n    </div>\n  </div>\n\n  <div class=\"rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-xs text-slate-400 leading-relaxed\">\n    <strong class=\"text-slate-300\">資料來源與聲明：</strong>台指選擇權波動率指數（VIXTWN）與買賣權比取自台灣期貨交易所（TAIFEX）2026/12/10 公開統計；QQQ 與 VXN 取自 Yahoo Finance 2026/12/09 美股收盤資料。本報告內容僅為衍生性商品波動率數據整理與選擇權結構教學模擬，不構成任何投資建議或個別商品買賣邀約。\n  </div>\n</div>"}];
+    let currentReports = [...FALLBACK_REPORTS];
+    let activeId = null;
+    let volChart = null;
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+
+    function normalizeReports(data) {
+      if (!data) return [...FALLBACK_REPORTS];
+      const arr = Array.isArray(data) ? data : Object.values(data);
+      const valid = arr.filter(x => x && x.id && x.html);
+      if (!valid.length) return [...FALLBACK_REPORTS];
+      valid.sort((a, b) => String(b.id).localeCompare(String(a.id)));
+      return valid;
+    }
+
+    function renderChart(report) {
+      const ctx = document.getElementById("volSpreadChart");
+      const ch = report && report.metrics && report.metrics.chart;
+      if (!ctx || !ch || typeof Chart === "undefined") return;
+      const latestSpread = ch.spread[ch.spread.length - 1];
+      const tag = document.getElementById("chart-latest-tag");
+      if (tag) tag.textContent = `最新利差 ${latestSpread >= 0 ? "+" : ""}${Number(latestSpread).toFixed(2)} pt`;
+
+      const isLight = document.documentElement.dataset.theme === "light";
+      const gridCol = isLight ? "rgba(15,23,42,0.08)" : "rgba(148,163,184,0.12)";
+      const tickCol = isLight ? "#475569" : "#94a3b8";
+
+      if (volChart) volChart.destroy();
+      volChart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: ch.labels,
+          datasets: [
+            {
+              label: "VIXTWN (台指選 IV %)",
+              data: ch.vixtwn,
+              borderColor: "#fb7185",
+              backgroundColor: "rgba(251,113,133,0.12)",
+              borderWidth: 2.5,
+              tension: 0.25,
+              yAxisID: "y"
+            },
+            {
+              label: "VXN (Nasdaq-100 IV %)",
+              data: ch.vxn,
+              borderColor: "#38bdf8",
+              backgroundColor: "rgba(56,189,248,0.12)",
+              borderWidth: 2.5,
+              tension: 0.25,
+              yAxisID: "y"
+            },
+            {
+              label: "利差 (VIXTWN − VXN)",
+              data: ch.spread,
+              type: "bar",
+              backgroundColor: "rgba(217,70,239,0.28)",
+              borderColor: "rgba(217,70,239,0.7)",
+              borderWidth: 1,
+              borderRadius: 4,
+              yAxisID: "y1"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { labels: { color: tickCol, boxWidth: 12, font: { size: 11 } } }
+          },
+          scales: {
+            x: { ticks: { color: tickCol }, grid: { color: gridCol } },
+            y: {
+              position: "left",
+              ticks: { color: tickCol, callback: v => v + "%" },
+              grid: { color: gridCol }
+            },
+            y1: {
+              position: "right",
+              min: 0,
+              max: 25,
+              ticks: { color: "#e879f9", callback: v => "+" + v + "pt" },
+              grid: { drawOnChartArea: false }
+            }
+          }
+        }
+      });
+    }
+
+    function renderAll(preferredId) {
+      const tabsBar = document.getElementById("tabs-bar");
+      const container = document.getElementById("reports-container");
+      const hashId = (window.location.hash || "").replace(/^#/, "");
+      const targetId = (preferredId && currentReports.some(r => r.id === preferredId))
+        ? preferredId
+        : (currentReports.some(r => r.id === hashId) ? hashId : currentReports[0].id);
+
+      tabsBar.innerHTML = currentReports.map(r => `
+        <button type="button" class="tab-btn ${r.id === targetId ? "active" : ""}" data-target="${esc(r.id)}">
+          <div class="text-[11px] opacity-80">${esc(r.date_label || r.id)}</div>
+          <div class="text-xs font-bold mt-0.5">${esc(r.badge || "衍商日報")}</div>
+        </button>
+      `).join("");
+
+      tabsBar.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => selectReport(btn.dataset.target, true));
+      });
+
+      selectReport(targetId, false);
+    }
+
+    function selectReport(id, updateHash) {
+      const rep = currentReports.find(r => r.id === id) || currentReports[0];
+      if (!rep) return;
+      activeId = rep.id;
+      document.getElementById("reports-container").innerHTML = rep.html;
+      renderChart(rep);
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.target === rep.id);
+      });
+      if (updateHash && window.location.hash !== "#" + rep.id) {
+        history.replaceState(null, "", "#" + rep.id);
+      }
+    }
+
+    function updateVegaCalc() {
+      const tx = parseFloat(document.getElementById("calc-tx").value) || 38930;
+      const qqq = parseFloat(document.getElementById("calc-qqq").value) || 653.69;
+      const fx = parseFloat(document.getElementById("calc-fx").value) || 32.5;
+      const dte = Math.max(1, parseFloat(document.getElementById("calc-dte").value) || 30);
+      const txLots = Math.max(1, parseFloat(document.getElementById("calc-tx-lots").value) || 2);
+      const hedgeRatio = Math.max(0.1, parseFloat(document.getElementById("calc-hedge").value) || 0.75);
+
+      const T = dte / 365.0;
+      const coeff = 0.39894228 * Math.sqrt(T); // N'(0) * sqrt(T)
+      // ATM Vega per 1% (0.01) IV move:
+      const txVegaPerLotTWD = tx * 50 * coeff * 0.01;
+      const txTotalVegaTWD = txVegaPerLotTWD * txLots;
+      const qqqVegaPerLotUSD = qqq * 100 * coeff * 0.01;
+      const qqqVegaPerLotTWD = qqqVegaPerLotUSD * fx;
+
+      const exactQqqLots = (txTotalVegaTWD * hedgeRatio) / qqqVegaPerLotTWD;
+      const recQqqLots = Math.max(1, Math.round(exactQqqLots));
+
+      document.getElementById("vega-output").innerHTML = `
+        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+          <div class="text-[11px] text-slate-400">TXO 總 Vega（${txLots} 口 ATM）</div>
+          <div class="text-lg font-extrabold text-rose-400 mt-0.5">NT$ ${Math.round(txTotalVegaTWD).toLocaleString()} / 1% IV</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">單口名目 NT$ ${(tx * 50).toLocaleString()}｜單口 Vega NT$ ${Math.round(txVegaPerLotTWD).toLocaleString()}</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+          <div class="text-[11px] text-slate-400">QQQ 單口 Vega（100 股 ATM）</div>
+          <div class="text-lg font-extrabold text-sky-400 mt-0.5">US$ ${qqqVegaPerLotUSD.toFixed(1)}（NT$ ${Math.round(qqqVegaPerLotTWD).toLocaleString()}）</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">單口名目 US$ ${Math.round(qqq * 100).toLocaleString()}</div>
+        </div>
+        <div class="rounded-xl border border-fuchsia-500/40 bg-fuchsia-500/10 p-3.5">
+          <div class="text-[11px] text-fuchsia-300">建議對沖 QQQ 口數（乘數 ${hedgeRatio}）</div>
+          <div class="text-lg font-extrabold text-white mt-0.5">${exactQqqLots.toFixed(2)} 口 → 實務約 ${recQqqLots} 口</div>
+          <div class="text-[11px] text-slate-300 mt-0.5">若 TXO 為價外鐵禿鷹（Vega 約 ATM 60%），可再乘 0.6 調整</div>
+        </div>
+      `;
+    }
+
+    async function loadFromFirebase() {
+      const badge = document.getElementById("sync-badge");
+      try {
+        const res = await fetch(FIREBASE_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        currentReports = normalizeReports(data);
+        renderAll(activeId);
+        badge.textContent = `雲端已同步（共 ${currentReports.length} 期）`;
+        badge.className = "text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0";
+      } catch (e) {
+        badge.textContent = `離線快取（${currentReports.length} 期）`;
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+      updateVegaCalc();
+      ["calc-tx","calc-qqq","calc-fx","calc-dte","calc-tx-lots","calc-hedge"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", updateVegaCalc);
+      });
+      loadFromFirebase();
+    });
+  </script>
+<!-- SITE-THEME-SYSTEM-BODY-START -->
+  <script>
+    (function(){
+      function applyTheme(t) {
+        var mode = (t === 'light') ? 'light' : 'dark';
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.classList.toggle('theme-light', mode === 'light');
+        document.documentElement.classList.toggle('theme-dark', mode !== 'light');
+        try { localStorage.setItem('site_theme', mode); } catch (e) {}
+        document.querySelectorAll('[data-site-theme-btn]').forEach(function(btn){
+          btn.innerHTML = mode === 'light' ? '🌙 切換深色' : '☀️ 切換淺色';
+          btn.setAttribute('aria-label', mode === 'light' ? '切換為深色模式' : '切換為淺色模式');
+        });
+      }
+      window.toggleSiteTheme = function() {
+        var cur = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        applyTheme(cur === 'light' ? 'dark' : 'light');
+      };
+      window.addEventListener('storage', function(e) {
+        if (e.key === 'site_theme' && e.newValue) applyTheme(e.newValue);
+      });
+      var initMode = 'dark';
+      try { initMode = localStorage.getItem('site_theme') || 'dark'; } catch (e) {}
+      if (!document.querySelector('[data-site-theme-btn]')) {
+        var fab = document.createElement('button');
+        fab.type = 'button';
+        fab.id = 'siteThemeToggle';
+        fab.className = 'site-theme-float';
+        fab.setAttribute('data-site-theme-btn', '1');
+        fab.addEventListener('click', window.toggleSiteTheme);
+        document.body.appendChild(fab);
+      } else {
+        document.querySelectorAll('[data-site-theme-btn]').forEach(function(btn){
+          btn.addEventListener('click', window.toggleSiteTheme);
+        });
+      }
+      applyTheme(initMode);
+    })();
+  </script>
+  <!-- SITE-THEME-SYSTEM-BODY-END -->
+</body>
+</html>

@@ -264,6 +264,26 @@
       </p>
 
       <!-- 股市週報 -->
+      <div class="report-group space-y-4" data-category="derivatives">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base sm:text-lg font-semibold text-slate-200 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-fuchsia-400"></span>
+            衍商日報（TXO × QQQ 跨市場波動率 &amp; 低風險策略）
+          </h3>
+          <a id="derivatives-archive-link" href="daily-derivatives.html" class="text-xs sm:text-sm font-medium text-fuchsia-400 hover:text-fuchsia-300 transition">進入完整專區（1 期）→</a>
+        </div>
+        <div id="derivatives-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a href="daily-derivatives.html#2026-12-10" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-fuchsia-500/60 hover:bg-slate-900 transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30">2026/12/10・創刊號・TXO × QQQ 波動率</span>
+              <span class="text-slate-500 group-hover:text-fuchsia-400 text-xs transition shrink-0">閱讀 →</span>
+            </div>
+            <h4 class="mt-2.5 text-base font-bold text-white leading-snug">TXO（VIXTWN 40.60）vs QQQ（VXN 28.87）：+11.73 點跨市場波動率利差與低風險對沖結構</h4>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">VIXTWN 較 VXN 溢價 +11.73 點（1.41x）開始收斂，隔夜相關係數 0.54；拆解「TXO 鐵禿鷹＋QQQ 便宜波動保護」的 Vega 中性配比與三大實戰風險。</p>
+          </a>
+        </div>
+      </div>
+
       <div class="report-group space-y-4" data-category="stocks">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-base sm:text-lg font-semibold text-slate-200 flex items-center gap-2">
@@ -653,6 +673,11 @@
         if (data.fx) renderCards("fx-cards-grid", "fx-archive-link", "weekly-fx.html", "border-violet-500/60", Object.values(data.fx));
         if (data.rates) renderCards("rates-cards-grid", "rates-archive-link", "weekly-rates.html", "border-emerald-500/60", Object.values(data.rates));
         if (data.commodities) renderCards("commodities-cards-grid", "commodities-archive-link", "weekly-commodities.html", "border-amber-500/60", Object.values(data.commodities));
+        const dRes = await fetch("https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app/daily_reports/derivatives.json", { cache: "no-store" });
+        if (dRes.ok) {
+          const dData = await dRes.json();
+          if (dData) renderCards("derivatives-cards-grid", "derivatives-archive-link", "daily-derivatives.html", "border-fuchsia-500/60", Object.values(dData));
+        }
       } catch (_) {}
     })();
   </script>
