@@ -189,15 +189,15 @@
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-2xl">📊</span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">4 大分類週報</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">5 大分類（日報＋週報）</span>
             </div>
             <h3 class="text-xl font-bold text-white group-hover:text-sky-300 transition">研究報告</h3>
             <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-              整合跨市場股市與 AI 專題、外匯選擇權策略、美台公債／IRS 利率分析及大宗商品週報，自動同步最新期數。
+              整合 TXO × QQQ 跨市場波動率衍商日報、跨市場股市與 AI 專題、外匯選擇權策略、美台公債／IRS 利率分析及大宗商品週報，自動同步最新期數。
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-            <span>股市・外匯・利率・商品</span>
+            <span>衍商日報・股市・外匯・利率・商品</span>
             <span class="text-sky-400 font-semibold group-hover:translate-x-0.5 transition">進入分類 →</span>
           </div>
         </button>
@@ -246,12 +246,13 @@
         <div>
           <button onclick="navigateTo('home')" class="text-xs font-medium text-sky-400 hover:text-sky-300 transition">← 返回三大主區</button>
           <h2 class="mt-1.5 text-2xl font-bold text-white flex items-center gap-2.5">
-            <span>📊</span> 每週市場研究報告
+            <span>📊</span> 市場研究報告（日報 &amp; 週報）
           </h2>
         </div>
         <!-- 子分類篩選 -->
         <div class="flex flex-wrap gap-2 text-xs sm:text-sm" id="report-filters">
           <button onclick="filterReports('all')" data-filter="all" class="px-3 py-1.5 rounded-full border border-sky-500/60 bg-sky-500/20 text-sky-200 font-medium transition">全部報告</button>
+          <button onclick="filterReports('derivatives')" data-filter="derivatives" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-fuchsia-500/40 transition">衍商日報</button>
           <button onclick="filterReports('stocks')" data-filter="stocks" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-sky-500/40 transition">跨市場股市</button>
           <button onclick="filterReports('fx')" data-filter="fx" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-violet-500/40 transition">外匯選擇權</button>
           <button onclick="filterReports('rates')" data-filter="rates" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-emerald-500/40 transition">美台利率市場</button>
@@ -758,5 +759,77 @@
     })();
   </script>
   <!-- SITE-THEME-SYSTEM-BODY-END -->
+<!-- SITE-BACK-BTN-START -->
+<style id="site-back-css">
+  .site-back-float {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 9000;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: rgba(15, 23, 42, 0.92);
+    color: #f8fafc;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .site-back-float:hover {
+    transform: translateY(-1px);
+    border-color: rgba(56, 189, 248, 0.75);
+  }
+  html.theme-light .site-back-float {
+    background: rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+    border-color: rgba(100, 116, 139, 0.42);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+  }
+  html.theme-light .site-back-float:hover {
+    border-color: #0284c7;
+    color: #0284c7;
+  }
+  html.is-fs .site-back-float {
+    display: none !important;
+  }
+</style>
+<script>
+  (function() {
+    if (document.getElementById('siteBackBtn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'siteBackBtn';
+    btn.className = 'site-back-float';
+    btn.setAttribute('aria-label', '回上一頁');
+    btn.textContent = '← 回上頁';
+    btn.addEventListener('click', function() {
+      var isIndex = /(^|\/)(index\.html)?$/i.test(window.location.pathname || '');
+      if (isIndex && typeof window.navigateTo === 'function') {
+        var curHash = (window.location.hash || '').replace(/^#/, '');
+        if (curHash && curHash !== 'home') {
+          if (window.history.length > 1) window.history.back();
+          else window.navigateTo('home');
+          return;
+        }
+      }
+      if (window.history.length > 1 && document.referrer) {
+        window.history.back();
+      } else if (!isIndex) {
+        window.location.href = 'index.html';
+      } else if (window.history.length > 1) {
+        window.history.back();
+      }
+    });
+    document.body.appendChild(btn);
+  })();
+</script>
+<!-- SITE-BACK-BTN-END -->
 </body>
 </html>

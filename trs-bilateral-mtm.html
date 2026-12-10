@@ -1846,5 +1846,77 @@
     })();
   </script>
   <!-- SITE-THEME-SYSTEM-BODY-END -->
+<!-- SITE-BACK-BTN-START -->
+<style id="site-back-css">
+  .site-back-float {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 9000;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: rgba(15, 23, 42, 0.92);
+    color: #f8fafc;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .site-back-float:hover {
+    transform: translateY(-1px);
+    border-color: rgba(56, 189, 248, 0.75);
+  }
+  html.theme-light .site-back-float {
+    background: rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+    border-color: rgba(100, 116, 139, 0.42);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+  }
+  html.theme-light .site-back-float:hover {
+    border-color: #0284c7;
+    color: #0284c7;
+  }
+  html.is-fs .site-back-float {
+    display: none !important;
+  }
+</style>
+<script>
+  (function() {
+    if (document.getElementById('siteBackBtn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'siteBackBtn';
+    btn.className = 'site-back-float';
+    btn.setAttribute('aria-label', '回上一頁');
+    btn.textContent = '← 回上頁';
+    btn.addEventListener('click', function() {
+      var isIndex = /(^|\/)(index\.html)?$/i.test(window.location.pathname || '');
+      if (isIndex && typeof window.navigateTo === 'function') {
+        var curHash = (window.location.hash || '').replace(/^#/, '');
+        if (curHash && curHash !== 'home') {
+          if (window.history.length > 1) window.history.back();
+          else window.navigateTo('home');
+          return;
+        }
+      }
+      if (window.history.length > 1 && document.referrer) {
+        window.history.back();
+      } else if (!isIndex) {
+        window.location.href = 'index.html';
+      } else if (window.history.length > 1) {
+        window.history.back();
+      }
+    });
+    document.body.appendChild(btn);
+  })();
+</script>
+<!-- SITE-BACK-BTN-END -->
 </body>
 </html>
