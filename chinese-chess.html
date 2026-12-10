@@ -259,8 +259,8 @@
       if (bAv && !bAv.innerHTML) bAv.innerHTML = CHESS_AVATARS[1];
       const nick = (document.getElementById('nickInput') && document.getElementById('nickInput').value.trim()) || '';
       const modeVal = document.getElementById('modeSelect') ? document.getElementById('modeSelect').value : 'ai';
-      const rDisp = (netMode !== 'offline') ? redName : (nick || '紅方');
-      const bDisp = (netMode !== 'offline') ? blackName : (modeVal === 'ai' ? '棋聖老王 (AI)' : '黑方');
+      const rDisp = (onlineSide !== 0) ? redName : (nick || '紅方');
+      const bDisp = (onlineSide !== 0) ? blackName : (modeVal === 'ai' ? '棋聖老王 (AI)' : '黑方');
       const rLbl = document.getElementById('redNameLabel');
       const bLbl = document.getElementById('blackNameLabel');
       if (rLbl) rLbl.textContent = rDisp;
