@@ -817,28 +817,184 @@
       return false;
     }
 
-    function calcTai(player, isZimo) {
-      let tai = 0; const details = [];
-      if (player === dealerSeat) {
-        tai += 1;
-        details.push('莊家 1台');
-        if (dealerStreak > 0) {
-          const streakTai = dealerStreak * 2;
-          tai += streakTai;
-          details.push(`連${dealerStreak}拉${dealerStreak} ${streakTai}台`);
+    function decomposeHandMelds(handTiles) {
+      const cnt = {};
+      handTiles.forEach(t => cnt[t] = (cnt[t] || 0) + 1);
+      const keys = Object.keys(cnt).sort((a, b) => sortKey(a) - sortKey(b));
+      const results = [];
+
+      function dfs(rem, acc) {
+        const first = keys.find(k => rem[k] > 0);
+        if (!first) { results.push(acc.slice()); return; }
+        if (results.length >= 24) return;
+        if (rem[first] >= 3) {
+          rem[first] -= 3;
+          acc.push({ type: 'pung', tiles: [first, first, first], concealed: true });
+          dfs(rem, acc);
+          acc.pop();
+          rem[first] += 3;
+        }
+        const s = first[0], n = Number(first.slice(1));
+        if ('mps'.includes(s) && n <= 7) {
+          const t2 = s + (n + 1), t3 = s + (n + 2);
+          if (rem[t2] > 0 && rem[t3] > 0) {
+            rem[first]--; rem[t2]--; rem[t3]--;
+            acc.push({ type: 'chow', tiles: [first, t2, t3], concealed: true });
+            dfs(rem, acc);
+            acc.pop();
+            rem[first]++; rem[t2]++; rem[t3]++;
+          }
         }
       }
-      if (isZimo) { tai += 1; details.push('自摸 1台'); }
-      if (isZimo && afterKong) { tai += 1; details.push('槓上開花 1台'); }
-      if (isZimo && playableWallCount() === 0) { tai += 1; details.push('海底撈月 1台'); }
-      if (melds[player].every(m => m.type === 'ankong')) { tai += 1; details.push('門清 1台'); }
-      if (flowers[player].length > 0) { tai += flowers[player].length; details.push(`花牌 ${flowers[player].length}台`); }
-      const allTiles = [...hands[player], ...melds[player].flatMap(m => m.tiles)];
+
+      for (const k of keys) {
+        if (cnt[k] >= 2) {
+          cnt[k] -= 2;
+          const prevLen = results.length;
+          dfs(cnt, []);
+          for (let i = prevLen; i < results.length; i++) {
+            results[i] = { pair: k, handMelds: results[i] };
+          }
+          cnt[k] += 2;
+        }
+      }
+      return results;
+    }
+
+    function isTwoSidedWaitForTile(handMelds, winTile) {
+      if (!winTile || !'mps'.includes(winTile[0])) return false;
+      const n = Number(winTile.slice(1));
+      return handMelds.some(m => {
+        if (m.type !== 'chow' || !m.tiles.includes(winTile)) return false;
+        const nums = m.tiles.map(x => Number(x.slice(1))).sort((a, b) => a - b);
+        // 邊張 12[3] 或 [7]89、坎張 1[2]3 皆非兩面聽
+        if (n === nums[1]) return false;
+        if (nums[0] === 1 && n === 3) return false;
+        if (nums[2] === 9 && n === 7) return false;
+        return true;
+      });
+    }
+
+    function calcTai(player, isZimo, winTile = null) {
+      const pMelds = melds[player] || [];
+      const pFlowers = flowers[player] || [];
+      const pHand = hands[player] || [];
+      const seatWindIdx = (player - dealerSeat + 4) % 4; // 0=東,1=南,2=西,3=北
+      const isConcealed = pMelds.every(m => m.type === 'ankong');
+      const allTiles = [...pHand, ...pMelds.flatMap(m => m.tiles)];
       const suits = new Set(allTiles.filter(t => 'mps'.includes(t[0])).map(t => t[0]));
       const hasZ = allTiles.some(t => t[0] === 'z');
-      if (suits.size === 1 && !hasZ) { tai += 8; details.push('清一色 8台'); }
-      else if (suits.size === 1 && hasZ) { tai += 4; details.push('混一色 4台'); }
-      return { tai: Math.max(1, tai), details: details.length ? details : ['平胡/底台 1台'] };
+
+      // 1. 共通固定台（門清／自摸／槓上／海底／正花／花槓／一色）
+      let fixedTai = 0;
+      const fixedDetails = [];
+
+      if (isConcealed && isZimo) {
+        fixedTai += 3;
+        fixedDetails.push('門清自摸 3台');
+      } else {
+        if (isConcealed) { fixedTai += 1; fixedDetails.push('門清 1台'); }
+        if (isZimo) { fixedTai += 1; fixedDetails.push('自摸 1台'); }
+      }
+      if (isZimo && afterKong) { fixedTai += 1; fixedDetails.push('槓上開花 1台'); }
+      if (isZimo && playableWallCount() === 0) { fixedTai += 1; fixedDetails.push('海底撈月 1台'); }
+      if (!isZimo && pMelds.length === 5 && pMelds.every(m => m.type !== 'ankong')) {
+        fixedTai += 2; fixedDetails.push('全求人 2台');
+      }
+
+      // 花牌（正統台灣麻將：僅計本門正花每張 1 台；四季或四君子成花槓 2 台；八張全齊八仙過海 8 台）
+      if (pFlowers.length === 8) {
+        fixedTai += 8; fixedDetails.push('八仙過海 8台');
+      } else if (pFlowers.length > 0) {
+        const hasSeasons = ['f1','f2','f3','f4'].every(f => pFlowers.includes(f));
+        const hasPlants = ['f5','f6','f7','f8'].every(f => pFlowers.includes(f));
+        const mySeason = 'f' + (seatWindIdx + 1);
+        const myPlant = 'f' + (seatWindIdx + 5);
+        if (hasSeasons) { fixedTai += 2; fixedDetails.push('花槓(四季) 2台'); }
+        else if (pFlowers.includes(mySeason)) { fixedTai += 1; fixedDetails.push(`正花(${F_NAMES[seatWindIdx + 1]}) 1台`); }
+        if (hasPlants) { fixedTai += 2; fixedDetails.push('花槓(四君子) 2台'); }
+        else if (pFlowers.includes(myPlant)) { fixedTai += 1; fixedDetails.push(`正花(${F_NAMES[seatWindIdx + 5]}) 1台`); }
+      }
+
+      if (suits.size === 0 && hasZ) { fixedTai += 8; fixedDetails.push('字一色 8台'); }
+      else if (suits.size === 1 && !hasZ) { fixedTai += 8; fixedDetails.push('清一色 8台'); }
+      else if (suits.size === 1 && hasZ) { fixedTai += 4; fixedDetails.push('混一色 4台'); }
+
+      // 2. 依最佳拆牌計算面子相關台數（三元、四喜、圈門風、碰碰胡、暗刻、平胡）
+      const decomps = decomposeHandMelds(pHand);
+      const effectiveDecomps = decomps.length > 0 ? decomps : [{ pair: null, handMelds: [] }];
+      let bestVarTai = -1;
+      let bestVarDetails = [];
+
+      for (const dec of effectiveDecomps) {
+        let vTai = 0;
+        const vDetails = [];
+        const allMelds = [
+          ...pMelds.map(m => ({ type: m.type === 'chow' ? 'chow' : 'pung', tiles: m.tiles, concealed: m.type === 'ankong' })),
+          ...dec.handMelds
+        ];
+        const pungTiles = allMelds.filter(m => m.type === 'pung').map(m => m.tiles[0]);
+        const pairTile = dec.pair;
+
+        // 三元牌（z5=中, z6=發, z7=白）
+        const dragonPungs = ['z5','z6','z7'].filter(z => pungTiles.includes(z));
+        const dragonPair = ['z5','z6','z7'].includes(pairTile);
+        if (dragonPungs.length === 3) { vTai += 8; vDetails.push('大三元 8台'); }
+        else if (dragonPungs.length === 2 && dragonPair) { vTai += 4; vDetails.push('小三元 4台'); }
+        else {
+          for (const dz of dragonPungs) {
+            const dn = Z_NAMES[Number(dz.slice(1))];
+            vTai += 1; vDetails.push(`${dn} 1台`);
+          }
+        }
+
+        // 四喜／圈風／門風（z1=東, z2=南, z3=西, z4=北）
+        const windPungs = ['z1','z2','z3','z4'].filter(z => pungTiles.includes(z));
+        const windPair = ['z1','z2','z3','z4'].includes(pairTile);
+        if (windPungs.length === 4) { vTai += 16; vDetails.push('大四喜 16台'); }
+        else if (windPungs.length === 3 && windPair) { vTai += 8; vDetails.push('小四喜 8台'); }
+        else {
+          const prevWindTile = 'z' + ((prevailingWindIdx % 4) + 1);
+          const seatWindTile = 'z' + (seatWindIdx + 1);
+          if (windPungs.includes(prevWindTile)) { vTai += 1; vDetails.push(`圈風${SEAT_WINDS[prevailingWindIdx % 4]} 1台`); }
+          if (windPungs.includes(seatWindTile)) { vTai += 1; vDetails.push(`門風${SEAT_WINDS[seatWindIdx]} 1台`); }
+        }
+
+        // 碰碰胡（5 組皆刻/槓）
+        if (allMelds.length === 5 && allMelds.every(m => m.type === 'pung')) {
+          vTai += 4; vDetails.push('碰碰胡 4台');
+        }
+
+        // 暗刻數（放槍胡牌若剛好湊成手上該組刻子，該組不計暗刻）
+        let concealedPungs = pMelds.filter(m => m.type === 'ankong').length;
+        let usedDiscardForPung = false;
+        for (const hm of dec.handMelds) {
+          if (hm.type === 'pung') {
+            if (!isZimo && winTile && hm.tiles[0] === winTile && !usedDiscardForPung) {
+              usedDiscardForPung = true;
+            } else {
+              concealedPungs++;
+            }
+          }
+        }
+        if (concealedPungs >= 5) { vTai += 8; vDetails.push('五暗刻 8台'); }
+        else if (concealedPungs === 4) { vTai += 5; vDetails.push('四暗刻 5台'); }
+        else if (concealedPungs === 3) { vTai += 2; vDetails.push('三暗刻 2台'); }
+
+        // 平胡 2 台（無花、無字、全順子、非自摸、非單吊/邊張/坎張）
+        if (!isZimo && pFlowers.length === 0 && !hasZ && allMelds.length === 5 && allMelds.every(m => m.type === 'chow') && isTwoSidedWaitForTile(dec.handMelds, winTile)) {
+          vTai += 2; vDetails.push('平胡 2台');
+        }
+
+        if (vTai > bestVarTai) {
+          bestVarTai = vTai;
+          bestVarDetails = vDetails;
+        }
+      }
+
+      const totalTai = fixedTai + Math.max(0, bestVarTai);
+      const allDetails = [...fixedDetails, ...bestVarDetails];
+      return { tai: totalTai, details: allDetails.length ? allDetails : ['屁胡 0台（僅計底）'] };
     }
 
     function deadWallSize() {
@@ -1402,17 +1558,48 @@
     function declareWin(p, isZimo) {
       basePt = Math.max(0, Number(document.getElementById('basePtInput').value) || 0);
       taiPt = Math.max(1, Number(document.getElementById('taiPtInput').value) || 10);
-      const { tai, details } = calcTai(p, isZimo);
-      const unitPay = basePt + tai * taiPt;
+      const winTile = isZimo ? (hands[p][hands[p].length - 1] || null) : (lastDiscard ? lastDiscard.tile : null);
+      const { tai: baseTai, details } = calcTai(p, isZimo, winTile);
+      const dealerExtraTai = 1 + dealerStreak * 2;
+      const dealerExtraLabel = dealerStreak > 0 ? `莊家 1台、連${dealerStreak}拉${dealerStreak} ${dealerStreak * 2}台` : '莊家 1台';
+
+      let displayTai = baseTai;
+      let displayDetails = details.slice();
       let scoreText = '';
+
       if (isZimo) {
-        for (let i = 0; i < 4; i++) {
-          if (i === p) scores[i] += unitPay * 3;
-          else scores[i] -= unitPay;
+        if (p === dealerSeat) {
+          // 莊家自摸：三家皆付（牌型台 + 莊家 + 連N拉N）
+          displayTai = baseTai + dealerExtraTai;
+          displayDetails = [dealerExtraLabel, ...details.filter(d => !d.startsWith('屁胡'))];
+          const payEach = basePt + displayTai * taiPt;
+          for (let i = 0; i < 4; i++) {
+            if (i === p) scores[i] += payEach * 3;
+            else scores[i] -= payEach;
+          }
+          scoreText = `三家各付 ${payEach} 分，${seats[p].name} +${payEach * 3} 分`;
+        } else {
+          // 閒家自摸：兩位閒家付 baseTai，莊家多付（莊家 1台 + 連N拉N）
+          const nonDealerPay = basePt + baseTai * taiPt;
+          const dealerPay = basePt + (baseTai + dealerExtraTai) * taiPt;
+          let totalGain = 0;
+          for (let i = 0; i < 4; i++) {
+            if (i === p) continue;
+            const pay = (i === dealerSeat) ? dealerPay : nonDealerPay;
+            scores[i] -= pay;
+            totalGain += pay;
+          }
+          scores[p] += totalGain;
+          scoreText = `閒家各付 ${nonDealerPay} 分、莊家(${seats[dealerSeat].name})付 ${dealerPay} 分（含${dealerExtraLabel}），${seats[p].name} +${totalGain} 分`;
         }
-        scoreText = `每人付 ${unitPay} 分，${seats[p].name} +${unitPay * 3} 分`;
       } else {
         const loser = lastDiscard ? lastDiscard.player : -1;
+        const involvesDealer = (p === dealerSeat || loser === dealerSeat);
+        if (involvesDealer) {
+          displayTai = baseTai + dealerExtraTai;
+          displayDetails = [dealerExtraLabel, ...details.filter(d => !d.startsWith('屁胡'))];
+        }
+        const unitPay = basePt + displayTai * taiPt;
         if (loser >= 0 && loser !== p) {
           scores[loser] -= unitPay;
           scores[p] += unitPay;
@@ -1422,6 +1609,7 @@
           scoreText = `${seats[p].name} +${unitPay} 分`;
         }
       }
+
       let dealerMsg = '';
       if (p === dealerSeat) {
         dealerStreak += 1;
@@ -1436,7 +1624,7 @@
         }
         dealerMsg = `｜🔄 閒家胡牌，換莊至 ${seats[dealerSeat].name}（下局 ${roundWindLabel(prevailingWindIdx, handWindIdx)}）`;
       }
-      endGame(`${seats[p].name} ${isZimo ? '自摸' : '胡牌'}！共 ${tai} 台（${details.join('、')}）｜底${basePt}/台${taiPt} → ${scoreText}${dealerMsg}`);
+      endGame(`${seats[p].name} ${isZimo ? '自摸' : '胡牌'}！共 ${displayTai} 台（${displayDetails.join('、')}）｜底${basePt}/台${taiPt} → ${scoreText}${dealerMsg}`);
       playTone(760, 0.25);
     }
 
