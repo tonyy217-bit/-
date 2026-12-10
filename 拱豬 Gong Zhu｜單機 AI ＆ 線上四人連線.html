@@ -189,16 +189,59 @@
     }
     html.theme-light #lobbyPanel,
     html.theme-light #rulesModal > div {
-      background-color: rgba(255, 255, 255, 0.96) !important;
+      background-color: #ffffff !important;
       color: #0f172a !important;
       border-color: #cbd5e1 !important;
     }
-    html.theme-light #lobbyPanel .text-white,
-    html.theme-light #rulesModal .text-white { color: #0f172a !important; }
+    html.theme-light #rulesModal h2 {
+      color: #b45309 !important;
+    }
+    html.theme-light #rulesModal ul,
+    html.theme-light #rulesModal li,
+    html.theme-light #rulesModal .text-slate-200,
+    html.theme-light #rulesModal .text-slate-300,
+    html.theme-light #lobbyPanel .text-slate-200,
+    html.theme-light #lobbyPanel .text-slate-300 {
+      color: #1e293b !important;
+    }
+    html.theme-light #rulesModal strong {
+      color: #0f172a !important;
+    }
+    html.theme-light #rulesModal code {
+      background-color: #f1f5f9 !important;
+      color: #be123c !important;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    html.theme-light #rulesModal #closeRulesBtn {
+      color: #475569 !important;
+    }
+    html.theme-light #rulesModal #closeRulesBtn:hover {
+      color: #0f172a !important;
+    }
+    html.theme-light #rulesModal #rulesToTutBtn {
+      background-color: #fef3c7 !important;
+      color: #92400e !important;
+      border-color: #f59e0b !important;
+    }
+    html.theme-light #rulesModal #okRulesBtn {
+      background-color: #059669 !important;
+      color: #ffffff !important;
+    }
+    html.theme-light #lobbyPanel .text-slate-400 {
+      color: #475569 !important;
+    }
     html.theme-light #lobbyPanel input {
       background-color: #f8fafc !important;
       color: #0f172a !important;
       border-color: #cbd5e1 !important;
+    }
+    /* Keep interactive tutorial modal crisp high-contrast in both light & dark themes */
+    html.theme-light #tutorialModal > div {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #10b981 !important;
     }
   </style>
   <!-- SITE-THEME-SYSTEM-HEAD-END -->
