@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>衍商日報｜TXO × QQQ 跨市場波動率與低風險策略</title>
+  <title>衍商日報｜TXO × 小日經 × 納斯達克選擇權 跨市場波動率</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
@@ -27,7 +27,7 @@
       color: #ffffff;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
     }
-    .report-body table { min-width: 600px; }
+    .report-body table { min-width: 640px; }
   </style>
 <!-- SITE-THEME-SYSTEM-HEAD-START -->
   <script>
@@ -287,7 +287,7 @@
       <div class="flex items-center gap-3 min-w-0">
         <a href="index.html" class="text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition shrink-0">← 回首頁</a>
         <span class="text-slate-700">|</span>
-        <span class="text-sm sm:text-base font-bold text-white truncate">衍商日報｜TXO × QQQ 跨市場波動率</span>
+        <span class="text-sm sm:text-base font-bold text-white truncate">衍商日報｜TXO × 小日經 × 納斯達克選擇權</span>
       </div>
       <span id="sync-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 shrink-0">載入中…</span>
     </div>
@@ -297,22 +297,22 @@
     <div class="space-y-1.5">
       <div class="inline-flex items-center gap-2 text-xs font-semibold text-fuchsia-400">
         <span class="w-2 h-2 rounded-full bg-fuchsia-400"></span>
-        DERIVATIVES DAILY・OPTIONS &amp; VOLATILITY RELATIVE VALUE
+        DERIVATIVES DAILY・TAIWAN × JAPAN × US INDEX OPTIONS
       </div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">衍商日報：台指選 × QQQ 波動率與低風險策略</h1>
-      <p class="text-sm text-slate-400">每日追蹤台指選擇權（VIXTWN）與 Nasdaq-100（VXN / QQQ）隱含與已實現波動率利差、籌碼結構與限定風險收益策略。</p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">衍商日報：台指選 × 小日經 × 納斯達克選擇權</h1>
+      <p class="text-sm text-slate-400">每日追蹤台指選擇權（VIXTWN）、小日經選擇權（日經 VI）與納斯達克 100 選擇權（VXN）波動率利差、籌碼與限定風險跨市場策略。</p>
     </div>
 
     <div id="tabs-bar" class="flex gap-2.5 overflow-x-auto pb-1" role="tablist" aria-label="日報期數切換"></div>
 
-    <!-- Interactive Cross-Market Volatility Chart -->
+    <!-- 3-Market Cross-Market Volatility Chart -->
     <section class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
-          <h2 class="text-sm sm:text-base font-bold text-white">VIXTWN vs VXN 波動率與跨市場利差走勢</h2>
-          <p class="text-xs text-slate-400">左軸：VIXTWN／VXN（%）；右軸：跨市場利差 VIXTWN − VXN（波動率點）</p>
+          <h2 class="text-sm sm:text-base font-bold text-white">台・日・美三市場隱含波動率走勢（VIXTWN / 日經 VI / VXN）</h2>
+          <p class="text-xs text-slate-400">左軸：三市場 30 日 IV（%）；右軸：台日利差 VIXTWN − 日經 VI（波動率點）</p>
         </div>
-        <span id="chart-latest-tag" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30">最新利差 +11.73 pt</span>
+        <span id="chart-latest-tag" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30">台日利差 +7.09 pt</span>
       </div>
       <div class="h-64 sm:h-72 w-full">
         <canvas id="volSpreadChart"></canvas>
@@ -322,38 +322,51 @@
     <!-- Main Report Container -->
     <article id="reports-container" class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5 sm:p-7"></article>
 
-    <!-- Interactive TXO x QQQ Vega-Neutral Sizing Calculator -->
+    <!-- 3-Market TXO x N225 Mini x Nasdaq Options Vega-Neutral Sizing Calculator -->
     <section class="rounded-2xl border border-fuchsia-500/30 bg-slate-900/75 p-5 sm:p-6 space-y-4">
       <div>
-        <div class="text-xs font-bold text-fuchsia-400 uppercase tracking-wider">Cross-Market Sizing Tool</div>
-        <h2 class="text-base sm:text-lg font-bold text-white mt-0.5">TXO × QQQ 跨市場 Vega 中性配比試算器</h2>
-        <p class="text-xs sm:text-sm text-slate-400 mt-1">以平價選擇權（ATM）近似公式計算雙邊每 1% 波動率變動之損益曝險（Vega），協助對齊跨市場對沖口數。</p>
+        <div class="text-xs font-bold text-fuchsia-400 uppercase tracking-wider">3-Market Cross-Market Sizing Tool</div>
+        <h2 class="text-base sm:text-lg font-bold text-white mt-0.5">台指選 × 小日經 × 納斯達克選擇權 Vega 中性配比試算器</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">依平價選擇權（ATM）計算三市場每 1% IV 變動之損益曝險（Vega），自動換算小日經與納斯達克選擇權對沖口數。</p>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
         <label class="block">
-          <span class="text-slate-400">台指期點數</span>
+          <span class="text-slate-400">台指期點數（NT$50）</span>
           <input id="calc-tx" type="number" value="38930" step="10" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold" />
         </label>
         <label class="block">
-          <span class="text-slate-400">QQQ 現價 (USD)</span>
-          <input id="calc-qqq" type="number" value="653.69" step="0.5" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold" />
+          <span class="text-slate-400">日經 225 點數（¥100）</span>
+          <input id="calc-nk" type="number" value="59355" step="50" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold" />
+        </label>
+        <label class="block">
+          <span class="text-slate-400">納斯達克 100 點數</span>
+          <input id="calc-ndx" type="number" value="25980" step="20" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold" />
+        </label>
+        <label class="block">
+          <span class="text-slate-400">納斯達克選擇權規格</span>
+          <select id="calc-nasdaq-spec" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold">
+            <option value="2">MNQ 微型小那 ($2/點)</option>
+            <option value="20">NQ 小那期貨選 ($20/點)</option>
+            <option value="1">XND 迷你那指 ($1/點×100)</option>
+            <option value="100">NDX 標準那指 ($100/點)</option>
+          </select>
         </label>
         <label class="block">
           <span class="text-slate-400">USD/TWD 匯率</span>
-          <input id="calc-fx" type="number" value="32.50" step="0.05" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold" />
+          <input id="calc-usdt" type="number" value="32.50" step="0.05" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold" />
+        </label>
+        <label class="block">
+          <span class="text-slate-400">USD/JPY 匯率</span>
+          <input id="calc-usdj" type="number" value="161.46" step="0.1" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold" />
         </label>
         <label class="block">
           <span class="text-slate-400">剩餘天數 (DTE)</span>
           <input id="calc-dte" type="number" value="30" min="1" max="180" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold" />
         </label>
         <label class="block">
-          <span class="text-slate-400">TXO 賣方口數</span>
+          <span class="text-slate-400">TXO 基準口數</span>
           <input id="calc-tx-lots" type="number" value="2" min="1" max="100" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold" />
-        </label>
-        <label class="block">
-          <span class="text-slate-400">對沖比例 (Beta/係數)</span>
-          <input id="calc-hedge" type="number" value="0.75" step="0.05" min="0.1" max="1.5" class="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-2 text-white font-semibold" />
         </label>
       </div>
 
@@ -363,7 +376,7 @@
 
   <script>
     const FIREBASE_URL = "https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app/daily_reports/derivatives.json";
-    const FALLBACK_REPORTS = [{"id": "2026-12-10", "date_label": "2026/12/10", "badge": "創刊號・TXO × QQQ 波動率", "badge_class": "bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30", "title": "TXO（VIXTWN 40.60）vs QQQ（VXN 28.87）：+11.73 點跨市場波動率利差與低風險對沖結構", "summary": "VIXTWN 較 VXN 溢價 +11.73 點（1.41x）開始收斂，隔夜相關係數 0.54；拆解「TXO 鐵禿鷹＋QQQ 便宜波動保護」的 Vega 中性配比與三大實戰風險。", "metrics": {"vixtwn": 40.6, "vxn": 28.87, "spread": 11.73, "taiex": 38880.12, "qqq": 653.69, "corr20": 0.541, "pc_oi": 54.83, "chart": {"labels": ["12/01", "12/02", "12/03", "12/04", "12/07", "12/08", "12/09", "12/10"], "vixtwn": [42.46, 42.01, 39.96, 42.77, 46.12, 43.41, 42.59, 40.6], "vxn": [26.1, 26.35, 26.46, 30.33, 32.44, 30.5, 28.87, 28.87], "spread": [16.36, 15.66, 13.5, 12.44, 13.68, 12.91, 13.72, 11.73]}}, "preview": "2026/12/10 VIXTWN 40.60% vs VXN 28.87%（利差 +11.73 pt，1.41x），隔夜相關係數 0.541。建議採限定風險 TXO 鐵禿鷹搭配 QQQ 輕倉保護腳。", "html": "<div class=\"report-body space-y-6\">\n  <div class=\"border-b border-slate-700/60 pb-4\">\n    <div class=\"inline-flex items-center gap-2 text-xs font-bold px-2.5 py-1 rounded-full bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30 mb-2\">\n      創刊號・TXO × QQQ 跨市場波動率相對價值\n    </div>\n    <h2 class=\"text-xl sm:text-2xl font-extrabold text-white leading-snug\">【衍商日報】台指選（VIXTWN 40.60）vs QQQ（VXN 28.87）：+11.73 點跨市場波動率利差，現在適合做空台指波動／做多美股波動嗎？</h2>\n    <p class=\"mt-1.5 text-xs sm:text-sm text-slate-400\">出刊日期：2026 年 12 月 10 日（週四）｜ 標的：台指選擇權（TXO）× Nasdaq-100 ETF 選擇權（QQQ）｜ 資料基準：台股 12/10 收盤、美股 12/09 收盤</p>\n  </div>\n\n  <div class=\"grid grid-cols-2 lg:grid-cols-4 gap-3\">\n    <div class=\"rounded-xl border border-slate-800 bg-slate-900/70 p-3.5\">\n      <div class=\"text-[11px] text-slate-400\">VIXTWN（台指選 30D IV）</div>\n      <div class=\"mt-1 text-2xl font-extrabold text-rose-400\">40.60%</div>\n      <div class=\"text-xs text-emerald-400 mt-0.5\">▼ -1.99 點（12/07 高點 46.12）</div>\n    </div>\n    <div class=\"rounded-xl border border-slate-800 bg-slate-900/70 p-3.5\">\n      <div class=\"text-[11px] text-slate-400\">VXN（Nasdaq-100 30D IV）</div>\n      <div class=\"mt-1 text-2xl font-extrabold text-sky-400\">28.87%</div>\n      <div class=\"text-xs text-emerald-400 mt-0.5\">▼ -1.63 點（QQQ 收 653.69）</div>\n    </div>\n    <div class=\"rounded-xl border border-slate-800 bg-slate-900/70 p-3.5\">\n      <div class=\"text-[11px] text-slate-400\">跨市場 IV 利差（VIXTWN − VXN）</div>\n      <div class=\"mt-1 text-2xl font-extrabold text-fuchsia-300\">+11.73 pt</div>\n      <div class=\"text-xs text-slate-400 mt-0.5\">比值 1.41x（前日 +13.72 pt）</div>\n    </div>\n    <div class=\"rounded-xl border border-slate-800 bg-slate-900/70 p-3.5\">\n      <div class=\"text-[11px] text-slate-400\">隔夜相關係數（QQQ<sub>t-1</sub> → 台指<sub>t</sub>）</div>\n      <div class=\"mt-1 text-2xl font-extrabold text-amber-300\">0.541</div>\n      <div class=\"text-xs text-slate-400 mt-0.5\">20日 Beta 0.81｜60日相關 0.512</div>\n    </div>\n  </div>\n\n  <div class=\"rounded-xl border border-fuchsia-500/30 bg-fuchsia-500/10 p-4\">\n    <h3 class=\"text-sm font-bold text-fuchsia-300 mb-1.5\">今日核心結論（Executive Verdict）</h3>\n    <p class=\"text-sm text-slate-200 leading-relaxed\">\n      <strong>可以進行「限定風險」的跨市場波動率相對價值交易，但不建議裸賣台指選。</strong>目前 VIXTWN（40.60%）較 VXN（28.87%）溢價高達 <strong>+11.73 個波動率點（1.41 倍）</strong>，已從 12/09 的 +13.72 點開始收斂；然而兩邊 20 日已實現波動率（台指 60.08%、QQQ 41.01%）受 11 月底至 12/07 跳空急跌影響仍高於隱含波動率，加上隔夜相關係數僅 <strong>0.54</strong>，QQQ 多頭波動只能對沖約一半的台股系統性風險。最佳低風險切入方式為<strong>「TXO 鐵禿鷹（鎖死尾端風險）＋ QQQ 輕倉價外賣權／跨月時間價差」</strong>，在收斂期賺取台指高 Theta 溢價並防範美股科技股二次衝擊。\n    </p>\n  </div>\n\n  <div>\n    <h3 class=\"text-base font-bold text-white border-l-4 border-fuchsia-500 pl-3 mb-3\">一、雙市場波動率體制與籌碼對照（Vol Regime & Positioning）</h3>\n    <div class=\"table-wrap\">\n      <table class=\"w-full text-sm text-left border-collapse\">\n        <thead>\n          <tr class=\"border-b border-slate-700 text-slate-300 bg-slate-900/80\">\n            <th class=\"py-2.5 px-3\">核心指標</th>\n            <th class=\"py-2.5 px-3\">台指選擇權（TXO / 加權指數）</th>\n            <th class=\"py-2.5 px-3\">美股科技（QQQ / Nasdaq-100）</th>\n            <th class=\"py-2.5 px-3\">跨市場解讀</th>\n          </tr>\n        </thead>\n        <tbody class=\"divide-y divide-slate-800 text-slate-300\">\n          <tr>\n            <td class=\"py-2.5 px-3 font-semibold text-white\">標的收盤價</td>\n            <td class=\"py-2.5 px-3\">38,880.12（+0.64%）；台指期 38,930（正價差 +50）</td>\n            <td class=\"py-2.5 px-3\">653.69（+0.61%，12/09 收盤）</td>\n            <td class=\"py-2.5 px-3\">雙雙自 12/07 急跌低點反彈回穩</td>\n          </tr>\n          <tr>\n            <td class=\"py-2.5 px-3 font-semibold text-white\">30 日隱含波動率（IV）</td>\n            <td class=\"py-2.5 px-3 text-rose-300 font-bold\">VIXTWN 40.60%（日跌 -1.99）</td>\n            <td class=\"py-2.5 px-3 text-sky-300 font-bold\">VXN 28.87%（日跌 -1.63）</td>\n            <td class=\"py-2.5 px-3\">台指 IV 溢價 +11.73 pt（1.41x）</td>\n          </tr>\n          <tr>\n            <td class=\"py-2.5 px-3 font-semibold text-white\">20 日 / 60 日已實現波動率（HV）</td>\n            <td class=\"py-2.5 px-3\">HV20 <strong>60.08%</strong>｜HV60 <strong>42.48%</strong></td>\n            <td class=\"py-2.5 px-3\">HV20 <strong>41.01%</strong>｜HV60 <strong>32.46%</strong></td>\n            <td class=\"py-2.5 px-3\">兩地 HV20 均大於 IV（受跳空影響），HV60 則與 IV 接近</td>\n          </tr>\n          <tr>\n            <td class=\"py-2.5 px-3 font-semibold text-white\">波動率風險溢酬（IV − HV60）</td>\n            <td class=\"py-2.5 px-3\">-1.88%（中性偏合理）</td>\n            <td class=\"py-2.5 px-3\">-3.59%（QQQ 買方相對便宜）</td>\n            <td class=\"py-2.5 px-3\">相較 60 日基準，<strong>QQQ IV 折價更深</strong></td>\n          </tr>\n          <tr>\n            <td class=\"py-2.5 px-3 font-semibold text-white\">選擇權籌碼結構</td>\n            <td class=\"py-2.5 px-3\">成交 P/C <strong>87.72%</strong>｜未平倉 OI P/C <strong>54.83%</strong>（Call OI 14.7 萬口 vs Put 8.1 萬口）</td>\n            <td class=\"py-2.5 px-3\">VIX 21.82%、VXN 28.87%（科技股偏態溢價 +7.05 pt）</td>\n            <td class=\"py-2.5 px-3\">TXO 上檔賣 Call 壓盤極重，反彈易遇壓、有利高檔賣 Call</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </div>\n\n  <div>\n    <h3 class=\"text-base font-bold text-white border-l-4 border-sky-500 pl-3 mb-3\">二、跨市場波動率交易可行性拆解（三大真實風險）</h3>\n    <ul class=\"space-y-2 text-sm text-slate-300 leading-relaxed list-disc pl-5\">\n      <li><strong>風險 1｜相關係數不是 1.0（實測僅 0.51～0.54）</strong>：過去 20 日與 60 日「QQQ 前一日收盤報酬 → 台指隔日報酬」的相關係數分別為 <strong>0.541</strong> 與 <strong>0.512</strong>（Beta 約 0.68–0.81）。這意味著若台灣出現獨立的地緣政治、匯率或權值股單一事件，QQQ 多頭波動無法完全對沖 TXO 空頭波動的跳空損失——因此 <strong>TXO 端必須強制掛保護腳（買進深價外翅膀）</strong>。</li>\n      <li><strong>風險 2｜已實現波動率比值仍高</strong>：雖然 VIXTWN 比 VXN 貴了 1.41 倍，但台指 60 日已實現波動率也確實是 QQQ 的 <strong>1.31 倍</strong>（42.48% vs 32.46%），代表這 +11.73 點利差並非「無風險套利」，其中約 9 點反映基本面結構差異，真正可收斂的「超額恐慌溢價」約 <strong>2.5～4.0 個波動率點</strong>。</li>\n      <li><strong>風險 3｜跨幣別與保證金不互通</strong>：TXO 為新台幣計價（1 點 = NT$50）、QQQ 為美元計價（1 口 = 100 股），兩邊券商保證金無法互抵。實務上建議以 <strong>Vega 等值配比</strong> 控制雙邊曝險，並各保留至少 2.5 倍維持保證金的現金緩衝。</li>\n    </ul>\n  </div>\n\n  <div>\n    <h3 class=\"text-base font-bold text-white border-l-4 border-emerald-500 pl-3 mb-3\">三、今日低風險策略拆解（教學與模擬情境）</h3>\n    <div class=\"grid grid-cols-1 md:grid-cols-2 gap-4\">\n      <div class=\"rounded-xl border border-emerald-500/30 bg-slate-900/75 p-4 space-y-2\">\n        <div class=\"flex items-center justify-between\">\n          <span class=\"text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300\">策略 A｜跨市場波動率收斂（主策略）</span>\n          <span class=\"text-xs text-slate-400\">限定風險・Vega 中性</span>\n        </div>\n        <h4 class=\"text-base font-bold text-white\">TXO 賣方鐵禿鷹 ＋ QQQ 買方保護腳</h4>\n        <ul class=\"text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc pl-4\">\n          <li><strong>台指選端（收租＋鎖風險）</strong>：月選賣出 20-Delta Call（約 40,200～40,500，順應 Call OI 壓盤）＋ 賣出 15-Delta Put（約 37,200～37,500），並各自在外側 600 點買進保護腳組成 <strong>Iron Condor</strong>。</li>\n          <li><strong>QQQ 端（買便宜波動對沖尾端）</strong>：利用下方 Vega 配比試算器對齊曝險，買進約 30–45 天期 QQQ 25-Delta <strong>Long Put Spread 或 OTM Put</strong>（VXN 28.87% 低於 60 日 HV，保護成本相對便宜）。</li>\n          <li><strong>獲利來源</strong>：VIXTWN 持續自 40.6% 向 34%–36% 均值回歸，或台指維持區間震盪賺取高 Theta；若美股科技股大跌，QQQ Put 獲利緩衝台指跳空。</li>\n          <li><strong>風控紀律</strong>：利差收斂至 +7.5 pt 以下或獲利達最大權利金 50% 分批平倉；若台指有效跌破 37,500 立即減碼。</li>\n        </ul>\n      </div>\n\n      <div class=\"rounded-xl border border-amber-500/30 bg-slate-900/75 p-4 space-y-2\">\n        <div class=\"flex items-center justify-between\">\n          <span class=\"text-xs font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300\">策略 B｜純台指單邊低風險（無美股帳戶替代）</span>\n          <span class=\"text-xs text-slate-400\">順勢壓盤・高勝率</span>\n        </div>\n        <h4 class=\"text-base font-bold text-white\">TXO 看空賣權價差（Bear Call Spread）</h4>\n        <ul class=\"text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc pl-4\">\n          <li><strong>籌碼依據</strong>：12/10 TXO 未平倉 P/C Ratio 僅 <strong>54.83%</strong>（Call OI 146,930 口遠高於 Put OI 80,564 口），12/07 跳空缺口（40,000–40,960）形成厚重套牢與賣方防線。</li>\n          <li><strong>結構設定</strong>：賣出月選 40,200 Call ＋ 買進 40,800 Call（最大風險鎖死為 600 點 − 收取權利金）。</li>\n          <li><strong>優勢</strong>：即使大盤小漲或盤整皆可全收時間價值，且完全免除下檔急跌爆倉風險。</li>\n          <li><strong>風控紀律</strong>：收盤站上 40,000 停損，或時間價值耗損達 60% 提前落袋。</li>\n        </ul>\n      </div>\n    </div>\n  </div>\n\n  <div class=\"rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-xs text-slate-400 leading-relaxed\">\n    <strong class=\"text-slate-300\">資料來源與聲明：</strong>台指選擇權波動率指數（VIXTWN）與買賣權比取自台灣期貨交易所（TAIFEX）2026/12/10 公開統計；QQQ 與 VXN 取自 Yahoo Finance 2026/12/09 美股收盤資料。本報告內容僅為衍生性商品波動率數據整理與選擇權結構教學模擬，不構成任何投資建議或個別商品買賣邀約。\n  </div>\n</div>"}];
+    const FALLBACK_REPORTS = [{"id": "2026-12-10", "date_label": "2026/12/10", "badge": "創刊號・台日美三市場波動率", "badge_class": "bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30", "title": "TXO（40.60）× 小日經（33.51）× 納斯達克（34.14）：三市場波動率三角與低風險跨市場對沖", "summary": "台日同日相關係數高達 0.833、VIXTWN 較日經 VI 溢價 +7.09 點；搭配納斯達克 100（VXN 急升至 34.14%）拆解台日美三市場指數選擇權 Vega 配比與對沖策略。", "metrics": {"vixtwn": 40.6, "jniv": 33.51, "vxn": 34.14, "spread_tw_jp": 7.09, "spread_tw_us": 6.46, "taiex": 38880.12, "n225": 59354.99, "ndx": 25980.12, "corr_tw_jp": 0.833, "corr_tw_us": 0.541, "pc_oi": 54.83, "chart": {"labels": ["12/01", "12/02", "12/03", "12/04", "12/07", "12/08", "12/09", "12/10"], "vixtwn": [42.46, 42.01, 39.96, 42.77, 46.12, 43.41, 42.59, 40.6], "jniv": [33.1, 31.16, 30.6, 32.15, 35.75, 35.4, 35.27, 33.51], "vxn": [27.26, 26.46, 26.46, 30.33, 32.44, 30.5, 28.87, 34.14], "spread_tw_jp": [9.36, 10.85, 9.36, 10.62, 10.37, 8.01, 7.32, 7.09]}}, "preview": "2026/12/10 VIXTWN 40.60% vs 日經 VI 33.51%（利差 +7.09 pt，同日相關 0.833）vs 納斯達克 VXN 34.14%。", "html": "<div class=\"report-body space-y-6\">\n  <div class=\"border-b border-slate-700/60 pb-4\">\n    <div class=\"inline-flex items-center gap-2 text-xs font-bold px-2.5 py-1 rounded-full bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30 mb-2\">\n      創刊號・台日美三市場指數選擇權波動率\n    </div>\n    <h2 class=\"text-xl sm:text-2xl font-extrabold text-white leading-snug\">【衍商日報】台指選（40.60）× 小日經（33.51）× 納斯達克（34.14）：三市場波動率三角與低風險跨市場對沖</h2>\n    <p class=\"mt-1.5 text-xs sm:text-sm text-slate-400\">出刊日期：2026 年 12 月 10 日（週四）｜ 標的：台指選擇權（TXO）× 小日經選擇權（N225 Mini）× 納斯達克 100 選擇權（NDX / NQ / MNQ）</p>\n  </div>\n\n  <div class=\"grid grid-cols-2 lg:grid-cols-4 gap-3\">\n    <div class=\"rounded-xl border border-slate-800 bg-slate-900/70 p-3.5\">\n      <div class=\"text-[11px] text-slate-400\">VIXTWN（台指選 30D IV）</div>\n      <div class=\"mt-1 text-2xl font-extrabold text-rose-400\">40.60%</div>\n      <div class=\"text-xs text-emerald-400 mt-0.5\">▼ -1.99 點（加權 38,880）</div>\n    </div>\n    <div class=\"rounded-xl border border-slate-800 bg-slate-900/70 p-3.5\">\n      <div class=\"text-[11px] text-slate-400\">日經 VI（小日經 30D IV）</div>\n      <div class=\"mt-1 text-2xl font-extrabold text-amber-300\">33.51%</div>\n      <div class=\"text-xs text-emerald-400 mt-0.5\">▼ -1.76 點（日經 59,355）</div>\n    </div>\n    <div class=\"rounded-xl border border-slate-800 bg-slate-900/70 p-3.5\">\n      <div class=\"text-[11px] text-slate-400\">VXN（納斯達克 100 IV）</div>\n      <div class=\"mt-1 text-2xl font-extrabold text-sky-400\">34.14%</div>\n      <div class=\"text-xs text-rose-400 mt-0.5\">▲ +5.27 點（NDX 25,980 -3.25%）</div>\n    </div>\n    <div class=\"rounded-xl border border-slate-800 bg-slate-900/70 p-3.5\">\n      <div class=\"text-[11px] text-slate-400\">台日同日相關 / 台日 IV 利差</div>\n      <div class=\"mt-1 text-2xl font-extrabold text-fuchsia-300\">0.833 / +7.09</div>\n      <div class=\"text-xs text-slate-400 mt-0.5\">台日 60D 相關 0.779（遠勝台美 0.54）</div>\n    </div>\n  </div>\n\n  <div class=\"rounded-xl border border-fuchsia-500/30 bg-fuchsia-500/10 p-4\">\n    <h3 class=\"text-sm font-bold text-fuchsia-300 mb-1.5\">今日核心結論（Executive Verdict）</h3>\n    <p class=\"text-sm text-slate-200 leading-relaxed\">\n      <strong>「台指選 × 小日經選擇權」是亞洲盤高相關主戰場（20 日同日相關係數達 0.833），納斯達克選擇權（NQ / MNQ / XND）則扮演隔夜預警與 23 小時尾部保護。</strong>12/10 美股納斯達克 100 指數重挫 -3.25%（25,980）、VXN 一口氣由 28.87% 急拉至 <strong>34.14%</strong>，短線台股與日股開盤將面臨跳空壓力。現階段切忌裸賣任何一邊，建議以<strong>「TXO 限定風險賣方（鐵禿鷹／Bear Call Spread）＋ 小日經平價附近買方保護」</strong>捕捉 VIXTWN 較日經 VI 溢價 <strong>+7.09 點</strong> 的收斂機會，並利用 23 小時交易的 <strong>MNQ / NQ 選擇權</strong> 在美盤事件前補上動態尾端防護。\n    </p>\n  </div>\n\n  <div>\n    <h3 class=\"text-base font-bold text-white border-l-4 border-fuchsia-500 pl-3 mb-3\">一、台・日・美三市場波動率與規格對照（Vol Regime & Specs）</h3>\n    <div class=\"table-wrap\">\n      <table class=\"w-full text-sm text-left border-collapse\">\n        <thead>\n          <tr class=\"border-b border-slate-700 text-slate-300 bg-slate-900/80\">\n            <th class=\"py-2.5 px-3\">核心指標</th>\n            <th class=\"py-2.5 px-3\">台指選擇權（TXO）</th>\n            <th class=\"py-2.5 px-3\">小日經選擇權（N225 Mini）</th>\n            <th class=\"py-2.5 px-3\">納斯達克選擇權（NDX / NQ / MNQ）</th>\n          </tr>\n        </thead>\n        <tbody class=\"divide-y divide-slate-800 text-slate-300\">\n          <tr>\n            <td class=\"py-2.5 px-3 font-semibold text-white\">指數／期貨價位</td>\n            <td class=\"py-2.5 px-3\">加權 38,880｜台指期 38,930</td>\n            <td class=\"py-2.5 px-3\">日經 225 59,355</td>\n            <td class=\"py-2.5 px-3\">NDX 25,980（-3.25%）｜NQ 25,934</td>\n          </tr>\n          <tr>\n            <td class=\"py-2.5 px-3 font-semibold text-white\">30 日隱含波動率（IV）</td>\n            <td class=\"py-2.5 px-3 text-rose-300 font-bold\">VIXTWN 40.60%</td>\n            <td class=\"py-2.5 px-3 text-amber-300 font-bold\">日經 VI 33.51%</td>\n            <td class=\"py-2.5 px-3 text-sky-300 font-bold\">VXN 34.14%（單日 +5.27 pt）</td>\n          </tr>\n          <tr>\n            <td class=\"py-2.5 px-3 font-semibold text-white\">20D / 60D 已實現波動率</td>\n            <td class=\"py-2.5 px-3\">HV20 60.38%｜HV60 42.43%</td>\n            <td class=\"py-2.5 px-3\">HV20 <strong>33.20%</strong>｜HV60 <strong>30.96%</strong></td>\n            <td class=\"py-2.5 px-3\">HV20 40.95%｜HV60 32.77%</td>\n          </tr>\n          <tr>\n            <td class=\"py-2.5 px-3 font-semibold text-white\">與台指相關係數（20D / 60D）</td>\n            <td class=\"py-2.5 px-3\">1.00</td>\n            <td class=\"py-2.5 px-3 text-emerald-300 font-bold\">0.833 / 0.779（同日高相關）</td>\n            <td class=\"py-2.5 px-3\">0.541 / 0.512（隔夜領先滯後）</td>\n          </tr>\n          <tr>\n            <td class=\"py-2.5 px-3 font-semibold text-white\">合約乘數與結算特性</td>\n            <td class=\"py-2.5 px-3\">NT$50／點（現金結算・歐式）</td>\n            <td class=\"py-2.5 px-3\">¥100／點（約 NT$119 萬・有週選）</td>\n            <td class=\"py-2.5 px-3\">MNQ $2／NQ $20（23H 交易）；NDX/XND 歐式現金結算</td>\n          </tr>\n          <tr>\n            <td class=\"py-2.5 px-3 font-semibold text-white\">籌碼與匯率備註</td>\n            <td class=\"py-2.5 px-3\">未平倉 P/C 54.83%（上檔賣 Call 重）</td>\n            <td class=\"py-2.5 px-3\">USD/JPY 161.46（避險時日圓急升＋VI 急拉）</td>\n            <td class=\"py-2.5 px-3\">無 ETF 除息提前履約風險，適合跨日持倉</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </div>\n\n  <div>\n    <h3 class=\"text-base font-bold text-white border-l-4 border-emerald-500 pl-3 mb-3\">二、三市場低風險策略拆解（教學與模擬情境）</h3>\n    <div class=\"grid grid-cols-1 md:grid-cols-2 gap-4\">\n      <div class=\"rounded-xl border border-emerald-500/30 bg-slate-900/75 p-4 space-y-2\">\n        <div class=\"flex items-center justify-between\">\n          <span class=\"text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300\">策略 A｜亞洲同盤高相關收斂（主力）</span>\n          <span class=\"text-xs text-slate-400\">TXO × 小日經</span>\n        </div>\n        <h4 class=\"text-base font-bold text-white\">TXO 限定風險鐵禿鷹 ＋ 小日經 ATM/輕價外買方保護</h4>\n        <ul class=\"text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc pl-4\">\n          <li><strong>邏輯</strong>：VIXTWN（40.60%）高於日經 VI（33.51%）達 <strong>+7.09 點</strong>，兩地同日相關係數 0.833 且盤中交易時段高度重疊。</li>\n          <li><strong>結構</strong>：TXO 賣出 20-Delta Call / 15-Delta Put 並在外側 600 點掛保護腳鎖死風險；同時以「1 口 TXO ≈ 1.5～1.6 口小日經」Vega 配比，買進小日經週選或近月 25-Delta Put（流動性佳、避免深價外滑價）。</li>\n          <li><strong>優勢</strong>：若發生亞股系統性下殺，小日經 Put 同時吃到「方向＋日經 VI 急升＋日圓升值」三重緩衝。</li>\n        </ul>\n      </div>\n\n      <div class=\"rounded-xl border border-sky-500/30 bg-slate-900/75 p-4 space-y-2\">\n        <div class=\"flex items-center justify-between\">\n          <span class=\"text-xs font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-300\">策略 B｜跨時區尾部事件防護</span>\n          <span class=\"text-xs text-slate-400\">TXO × MNQ / NQ</span>\n        </div>\n        <h4 class=\"text-base font-bold text-white\">以 MNQ 期貨選擇權對沖美盤跳空風險</h4>\n        <ul class=\"text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc pl-4\">\n          <li><strong>邏輯</strong>：CME 微型小那期貨選擇權（MNQ，$2／點，名目約 US$5.2 萬）近乎 23 小時交易，與 TXO 單口名目高度匹配（1 口 TXO ≈ 1.15 口 MNQ），且沒有美股 ETF 提前指派問題。</li>\n          <li><strong>結構</strong>：在美國 CPI／FOMC 或科技巨頭財報夜前，當 VXN 回落至 26%–29% 區間時，建立 MNQ 價外賣權價差（Bear Put Spread）對沖台股隔日跳空；今日 VXN 已急升至 34.14%，則改採<strong>等待反彈賣出高 IV 價差（Bear Call Spread）</strong>而非追高買波動。</li>\n        </ul>\n      </div>\n    </div>\n  </div>\n\n  <div class=\"rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-xs text-slate-400 leading-relaxed\">\n    <strong class=\"text-slate-300\">資料來源與聲明：</strong>VIXTWN 與 TXO 買賣權比取自台灣期貨交易所（TAIFEX）2026/12/10 公開統計；日經 VI 取自日本市場 2026/12/10 盤中／收盤報導；NDX、NQ、VXN 與日經 225 歷史收盤取自 Yahoo Finance。本報告僅為衍生性商品波動率數據整理與選擇權結構教學模擬，不構成任何投資建議。\n  </div>\n</div>"}];
     let currentReports = [...FALLBACK_REPORTS];
     let activeId = null;
     let volChart = null;
@@ -385,50 +398,63 @@
       const ctx = document.getElementById("volSpreadChart");
       const ch = report && report.metrics && report.metrics.chart;
       if (!ctx || !ch || typeof Chart === "undefined") return;
-      const latestSpread = ch.spread[ch.spread.length - 1];
+      const spreadArr = ch.spread_tw_jp || ch.spread || [];
+      const latestSpread = spreadArr.length ? spreadArr[spreadArr.length - 1] : 0;
       const tag = document.getElementById("chart-latest-tag");
-      if (tag) tag.textContent = `最新利差 ${latestSpread >= 0 ? "+" : ""}${Number(latestSpread).toFixed(2)} pt`;
+      if (tag) tag.textContent = `台日利差 ${latestSpread >= 0 ? "+" : ""}${Number(latestSpread).toFixed(2)} pt`;
 
       const isLight = document.documentElement.dataset.theme === "light";
       const gridCol = isLight ? "rgba(15,23,42,0.08)" : "rgba(148,163,184,0.12)";
       const tickCol = isLight ? "#475569" : "#94a3b8";
 
+      const datasets = [
+        {
+          label: "VIXTWN (台指選 %)",
+          data: ch.vixtwn || [],
+          borderColor: "#fb7185",
+          backgroundColor: "rgba(251,113,133,0.1)",
+          borderWidth: 2.5,
+          tension: 0.25,
+          yAxisID: "y"
+        }
+      ];
+      if (ch.jniv && ch.jniv.length) {
+        datasets.push({
+          label: "日經 VI (小日經 %)",
+          data: ch.jniv,
+          borderColor: "#fbbf24",
+          backgroundColor: "rgba(251,191,36,0.1)",
+          borderWidth: 2.5,
+          tension: 0.25,
+          yAxisID: "y"
+        });
+      }
+      datasets.push({
+        label: "VXN (納斯達克 100 %)",
+        data: ch.vxn || [],
+        borderColor: "#38bdf8",
+        backgroundColor: "rgba(56,189,248,0.1)",
+        borderWidth: 2.5,
+        tension: 0.25,
+        yAxisID: "y"
+      });
+      if (spreadArr.length) {
+        datasets.push({
+          label: ch.spread_tw_jp ? "台日利差 (VIXTWN − 日經 VI)" : "台美利差",
+          data: spreadArr,
+          type: "bar",
+          backgroundColor: "rgba(217,70,239,0.26)",
+          borderColor: "rgba(217,70,239,0.7)",
+          borderWidth: 1,
+          borderRadius: 4,
+          yAxisID: "y1"
+        });
+      }
+
       if (volChart) volChart.destroy();
       volChart = new Chart(ctx, {
         type: "line",
-        data: {
-          labels: ch.labels,
-          datasets: [
-            {
-              label: "VIXTWN (台指選 IV %)",
-              data: ch.vixtwn,
-              borderColor: "#fb7185",
-              backgroundColor: "rgba(251,113,133,0.12)",
-              borderWidth: 2.5,
-              tension: 0.25,
-              yAxisID: "y"
-            },
-            {
-              label: "VXN (Nasdaq-100 IV %)",
-              data: ch.vxn,
-              borderColor: "#38bdf8",
-              backgroundColor: "rgba(56,189,248,0.12)",
-              borderWidth: 2.5,
-              tension: 0.25,
-              yAxisID: "y"
-            },
-            {
-              label: "利差 (VIXTWN − VXN)",
-              data: ch.spread,
-              type: "bar",
-              backgroundColor: "rgba(217,70,239,0.28)",
-              borderColor: "rgba(217,70,239,0.7)",
-              borderWidth: 1,
-              borderRadius: 4,
-              yAxisID: "y1"
-            }
-          ]
-        },
+        data: { labels: ch.labels || [], datasets },
         options: {
           responsive: true,
           maintainAspectRatio: false,
@@ -446,7 +472,7 @@
             y1: {
               position: "right",
               min: 0,
-              max: 25,
+              max: 20,
               ticks: { color: "#e879f9", callback: v => "+" + v + "pt" },
               grid: { drawOnChartArea: false }
             }
@@ -457,7 +483,6 @@
 
     function renderAll(preferredId) {
       const tabsBar = document.getElementById("tabs-bar");
-      const container = document.getElementById("reports-container");
       const hashId = (window.location.hash || "").replace(/^#/, "");
       const targetId = (preferredId && currentReports.some(r => r.id === preferredId))
         ? preferredId
@@ -473,7 +498,6 @@
       tabsBar.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => selectReport(btn.dataset.target, true));
       });
-
       selectReport(targetId, false);
     }
 
@@ -494,38 +518,48 @@
 
     function updateVegaCalc() {
       const tx = parseFloat(document.getElementById("calc-tx").value) || 38930;
-      const qqq = parseFloat(document.getElementById("calc-qqq").value) || 653.69;
-      const fx = parseFloat(document.getElementById("calc-fx").value) || 32.5;
+      const nk = parseFloat(document.getElementById("calc-nk").value) || 59355;
+      const ndx = parseFloat(document.getElementById("calc-ndx").value) || 25980;
+      const nqSpec = parseFloat(document.getElementById("calc-nasdaq-spec").value) || 2;
+      const usdt = parseFloat(document.getElementById("calc-usdt").value) || 32.5;
+      const usdj = parseFloat(document.getElementById("calc-usdj").value) || 161.46;
       const dte = Math.max(1, parseFloat(document.getElementById("calc-dte").value) || 30);
       const txLots = Math.max(1, parseFloat(document.getElementById("calc-tx-lots").value) || 2);
-      const hedgeRatio = Math.max(0.1, parseFloat(document.getElementById("calc-hedge").value) || 0.75);
 
-      const T = dte / 365.0;
-      const coeff = 0.39894228 * Math.sqrt(T); // N'(0) * sqrt(T)
-      // ATM Vega per 1% (0.01) IV move:
-      const txVegaPerLotTWD = tx * 50 * coeff * 0.01;
-      const txTotalVegaTWD = txVegaPerLotTWD * txLots;
-      const qqqVegaPerLotUSD = qqq * 100 * coeff * 0.01;
-      const qqqVegaPerLotTWD = qqqVegaPerLotUSD * fx;
+      const jpyToTwd = usdt / usdj;
+      const coeff = 0.39894228 * Math.sqrt(dte / 365.0) * 0.01;
 
-      const exactQqqLots = (txTotalVegaTWD * hedgeRatio) / qqqVegaPerLotTWD;
-      const recQqqLots = Math.max(1, Math.round(exactQqqLots));
+      // TXO: 50 TWD/pt
+      const txNotionalTWD = tx * 50;
+      const txTotalVegaTWD = txNotionalTWD * coeff * txLots;
+
+      // Nikkei 225 Mini: 100 JPY/pt
+      const nkNotionalTWD = nk * 100 * jpyToTwd;
+      const nkVegaTWD = nkNotionalTWD * coeff;
+      const nkMatchLots = txTotalVegaTWD / nkVegaTWD;
+
+      // Nasdaq Options: XND is NDX/100 * 100 = NDX * 1 USD; MNQ is NDX * 2 USD; NQ is NDX * 20 USD; NDX is NDX * 100 USD
+      const nqNotionalUSD = ndx * nqSpec;
+      const nqNotionalTWD = nqNotionalUSD * usdt;
+      const nqVegaTWD = nqNotionalTWD * coeff;
+      const nqMatchLots = txTotalVegaTWD / nqVegaTWD;
+      const specLabel = document.getElementById("calc-nasdaq-spec").selectedOptions[0].text.split(" ")[0];
 
       document.getElementById("vega-output").innerHTML = `
         <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
           <div class="text-[11px] text-slate-400">TXO 總 Vega（${txLots} 口 ATM）</div>
           <div class="text-lg font-extrabold text-rose-400 mt-0.5">NT$ ${Math.round(txTotalVegaTWD).toLocaleString()} / 1% IV</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">單口名目 NT$ ${(tx * 50).toLocaleString()}｜單口 Vega NT$ ${Math.round(txVegaPerLotTWD).toLocaleString()}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">單口名目 NT$ ${Math.round(txNotionalTWD).toLocaleString()}</div>
         </div>
-        <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
-          <div class="text-[11px] text-slate-400">QQQ 單口 Vega（100 股 ATM）</div>
-          <div class="text-lg font-extrabold text-sky-400 mt-0.5">US$ ${qqqVegaPerLotUSD.toFixed(1)}（NT$ ${Math.round(qqqVegaPerLotTWD).toLocaleString()}）</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">單口名目 US$ ${Math.round(qqq * 100).toLocaleString()}</div>
+        <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-3.5">
+          <div class="text-[11px] text-amber-300">等值小日經選擇權（100% Vega 對沖）</div>
+          <div class="text-lg font-extrabold text-white mt-0.5">${nkMatchLots.toFixed(2)} 口 → 約 ${Math.max(1, Math.round(nkMatchLots))} 口</div>
+          <div class="text-[11px] text-slate-300 mt-0.5">單口名目 NT$ ${Math.round(nkNotionalTWD).toLocaleString()}｜Vega NT$ ${Math.round(nkVegaTWD).toLocaleString()}</div>
         </div>
-        <div class="rounded-xl border border-fuchsia-500/40 bg-fuchsia-500/10 p-3.5">
-          <div class="text-[11px] text-fuchsia-300">建議對沖 QQQ 口數（乘數 ${hedgeRatio}）</div>
-          <div class="text-lg font-extrabold text-white mt-0.5">${exactQqqLots.toFixed(2)} 口 → 實務約 ${recQqqLots} 口</div>
-          <div class="text-[11px] text-slate-300 mt-0.5">若 TXO 為價外鐵禿鷹（Vega 約 ATM 60%），可再乘 0.6 調整</div>
+        <div class="rounded-xl border border-sky-500/35 bg-sky-500/10 p-3.5">
+          <div class="text-[11px] text-sky-300">等值 ${specLabel} 選擇權（100% Vega 對沖）</div>
+          <div class="text-lg font-extrabold text-white mt-0.5">${nqMatchLots.toFixed(2)} 口 → 約 ${Math.max(1, Math.round(nqMatchLots))} 口</div>
+          <div class="text-[11px] text-slate-300 mt-0.5">單口名目 US$ ${Math.round(nqNotionalUSD).toLocaleString()}｜Vega NT$ ${Math.round(nqVegaTWD).toLocaleString()}</div>
         </div>
       `;
     }
@@ -548,9 +582,12 @@
     document.addEventListener("DOMContentLoaded", () => {
       renderAll();
       updateVegaCalc();
-      ["calc-tx","calc-qqq","calc-fx","calc-dte","calc-tx-lots","calc-hedge"].forEach(id => {
+      ["calc-tx","calc-nk","calc-ndx","calc-nasdaq-spec","calc-usdt","calc-usdj","calc-dte","calc-tx-lots"].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.addEventListener("input", updateVegaCalc);
+        if (el) {
+          el.addEventListener("input", updateVegaCalc);
+          el.addEventListener("change", updateVegaCalc);
+        }
       });
       loadFromFirebase();
     });
