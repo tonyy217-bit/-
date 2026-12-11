@@ -247,7 +247,14 @@
         <!-- Right: Order Instruction & Indicators -->
         <div class="lg:col-span-7 space-y-5">
           <!-- Main Action Card -->
-          <div id="orderCard" class="rounded-2xl border border-emerald-500/40 bg-gradient-to-br from-slate-900 to-slate-950 p-5 space-y-4">
+          <div id="activeParamsBanner" class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-2 text-xs text-slate-300">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold border border-emerald-500/30">目前指標套用參數</span>
+            <span id="activeParamsSummary" class="font-mono text-slate-200">N=5｜k=0.40｜Tn=0.00%｜槓桿 1.0x+0.0x</span>
+          </div>
+          <button type="button" id="btnJumpParams" class="text-sky-400 hover:text-sky-300 font-semibold transition">修改／儲存參數 →</button>
+        </div>
+        <div id="orderCard" class="rounded-2xl border border-emerald-500/40 bg-gradient-to-br from-slate-900 to-slate-950 p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-base font-bold text-white">二、13:45 前小台指 (MTX) 執行下單指令</h2>
               <span id="orderSignalBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">--</span>
@@ -460,9 +467,15 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-900/80 p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-white">模型參數設定（即時重算回測與下單面板）</h3>
-            <button id="btnResetParams" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition">恢復預設</button>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-white">模型參數設定（即時重算回測與下單面板）</h3>
+              <div id="paramSaveStatus" class="text-[11px] text-slate-400 mt-0.5">目前使用預設參數</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btnSaveParams" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white shadow transition">💾 儲存參數</button>
+              <button id="btnResetParams" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition">恢復預設</button>
+            </div>
           </div>
           <div class="grid grid-cols-2 gap-3 text-xs">
             <div>
@@ -640,17 +653,100 @@
       try { localStorage.setItem(LIVE_STORAGE_KEY, JSON.stringify(liveState)); } catch (e) {}
     }
 
-    function getParams() {
+    const PARAMS_STORAGE_KEY = 'taiex_model_params_v1';
+    const FIREBASE_PARAMS_URL = 'https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app/taiex_model/saved_params.json';
+    const DEFAULT_RAW_PARAMS = { N: 5, k: 0.40, TnPct: 0.00, baseLev: 1.0, addLev: 0.0, volThPct: 20.0, fee: 20, initCap: 5.0 };
+
+    function numVal(id, def) {
+      const v = parseFloat(document.getElementById(id).value);
+      return Number.isFinite(v) ? v : def;
+    }
+
+    function getRawParams() {
       return {
-        N: Math.max(2, parseInt(document.getElementById('pN').value, 10) || 5),
-        k: Math.max(0, parseFloat(document.getElementById('pK').value) || 0.4),
-        Tn: Math.max(0, parseFloat(document.getElementById('pTn').value) || 0) / 100,
-        baseLev: Math.max(0.1, parseFloat(document.getElementById('pBaseLev').value) || 1.0),
-        addLev: Math.max(0, parseFloat(document.getElementById('pAddLev').value) || 0.0),
-        volTh: Math.max(0.01, (parseFloat(document.getElementById('pVolTh').value) || 20) / 100),
-        fee: Math.max(0, parseFloat(document.getElementById('pFee').value) || 20),
+        N: Math.max(2, Math.round(numVal('pN', DEFAULT_RAW_PARAMS.N))),
+        k: Math.max(0, numVal('pK', DEFAULT_RAW_PARAMS.k)),
+        TnPct: Math.max(0, numVal('pTn', DEFAULT_RAW_PARAMS.TnPct)),
+        baseLev: Math.max(0.1, numVal('pBaseLev', DEFAULT_RAW_PARAMS.baseLev)),
+        addLev: Math.max(0, numVal('pAddLev', DEFAULT_RAW_PARAMS.addLev)),
+        volThPct: Math.max(1, numVal('pVolTh', DEFAULT_RAW_PARAMS.volThPct)),
+        fee: Math.max(0, numVal('pFee', DEFAULT_RAW_PARAMS.fee)),
+        initCap: Math.max(0.5, numVal('pInitCap', DEFAULT_RAW_PARAMS.initCap))
+      };
+    }
+
+    function applyRawParamsToInputs(rp) {
+      if (!rp || typeof rp !== 'object') return;
+      const m = { ...DEFAULT_RAW_PARAMS, ...rp };
+      document.getElementById('pN').value = m.N;
+      document.getElementById('pK').value = Number(m.k).toFixed(2);
+      document.getElementById('pTn').value = Number(m.TnPct).toFixed(2);
+      document.getElementById('pBaseLev').value = Number(m.baseLev).toFixed(1);
+      document.getElementById('pAddLev').value = Number(m.addLev).toFixed(1);
+      document.getElementById('pVolTh').value = Number(m.volThPct).toFixed(1);
+      document.getElementById('pFee').value = m.fee;
+      document.getElementById('pInitCap').value = Number(m.initCap).toFixed(1);
+    }
+
+    function updateActiveParamsBanner() {
+      const rp = getRawParams();
+      const el = document.getElementById('activeParamsSummary');
+      if (el) {
+        el.textContent = `N=${rp.N}日｜k=${rp.k.toFixed(2)}｜Tn=${rp.TnPct.toFixed(2)}%｜槓桿 ${rp.baseLev.toFixed(1)}x+${rp.addLev.toFixed(1)}x（門檻 ${rp.volThPct.toFixed(0)}%）`;
+      }
+    }
+
+    function loadSavedParamsLocal() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PARAMS_STORAGE_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          applyRawParamsToInputs(saved);
+          const st = document.getElementById('paramSaveStatus');
+          if (st) st.textContent = '✅ 已載入上次儲存的自訂參數';
+        }
+      } catch (e) {}
+      updateActiveParamsBanner();
+    }
+
+    async function saveParamsToStorageAndCloud(isReset = false) {
+      const rp = getRawParams();
+      rp.updatedAt = new Date().toISOString();
+      try { localStorage.setItem(PARAMS_STORAGE_KEY, JSON.stringify(rp)); } catch (e) {}
+      renderAll();
+      updateActiveParamsBanner();
+      const st = document.getElementById('paramSaveStatus');
+      if (st) st.textContent = isReset ? '↺ 恢復預設並同步雲端中…' : '💾 儲存並同步雲端中…';
+      try {
+        const res = await fetch(FIREBASE_PARAMS_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(rp)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (st) {
+          st.textContent = isReset ? '↺ 已恢復預設並同步至雲端與所有指標' : '✅ 已儲存參數至雲端，所有指標已同步重算';
+          st.className = 'text-[11px] text-emerald-400 mt-0.5 font-semibold';
+        }
+      } catch (e) {
+        if (st) {
+          st.textContent = isReset ? '↺ 已恢復預設（本機已儲存）' : '✅ 已儲存於本機，所有指標已同步重算';
+          st.className = 'text-[11px] text-sky-400 mt-0.5 font-semibold';
+        }
+      }
+    }
+
+    function getParams() {
+      const rp = getRawParams();
+      return {
+        N: rp.N,
+        k: rp.k,
+        Tn: rp.TnPct / 100,
+        baseLev: rp.baseLev,
+        addLev: rp.addLev,
+        volTh: rp.volThPct / 100,
+        fee: rp.fee,
         tax: 0.00002,
-        initCap: Math.max(0.5, parseFloat(document.getElementById('pInitCap').value) || 5.0)
+        initCap: rp.initCap
       };
     }
 
@@ -712,8 +808,8 @@
         if (i >= startIdx) {
           if (spread > posThresh) { sig = -1; reason = '正價差過熱放空'; }
           else if (spread < -p.Tn) { sig = 1; reason = '逆價差做多'; }
-          else if (vol > maVol) { sig = 1; reason = '5日均量偏多'; }
-          else { sig = -1; reason = '5日均量偏空'; }
+          else if (vol > maVol) { sig = 1; reason = `${p.N}日均量偏多`; }
+          else { sig = -1; reason = `${p.N}日均量偏空`; }
 
           if (i === startIdx) {
             cap = p.initCap;
@@ -956,8 +1052,8 @@
       let sig = -1, reason = '';
       if (spread > posThresh) { sig = -1; reason = '正價差過熱放空'; }
       else if (spread < -p.Tn) { sig = 1; reason = '逆價差做多'; }
-      else if (vol > maVol) { sig = 1; reason = '5日均量偏多'; }
-      else { sig = -1; reason = '5日均量偏空'; }
+      else if (vol > maVol) { sig = 1; reason = `${p.N}日均量偏多`; }
+      else { sig = -1; reason = `${p.N}日均量偏空`; }
 
       const targetPos = sig * Math.round(eqWan * dynLev / nomWan);
       lastTargetPos = targetPos;
@@ -1170,6 +1266,21 @@
       const badge = document.getElementById('syncBadge');
       badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> 同步最新盤後數據中…`;
       try {
+        try {
+          const pRes = await fetch(FIREBASE_PARAMS_URL + '?t=' + Date.now());
+          if (pRes.ok) {
+            const cloudParams = await pRes.json();
+            if (cloudParams && typeof cloudParams === 'object' && cloudParams.N) {
+              applyRawParamsToInputs(cloudParams);
+              try { localStorage.setItem(PARAMS_STORAGE_KEY, JSON.stringify(cloudParams)); } catch (_) {}
+              const st = document.getElementById('paramSaveStatus');
+              if (st) {
+                st.textContent = '☁️ 已自動載入雲端儲存的自訂參數';
+                st.className = 'text-[11px] text-emerald-400 mt-0.5';
+              }
+            }
+          }
+        } catch (_) {}
         const res = await fetch(FIREBASE_UPDATES_URL + '?t=' + Date.now());
         if (res.ok) {
           const updates = await res.json();
@@ -1309,7 +1420,31 @@
       document.getElementById(id).addEventListener('input', recalcPanel);
       document.getElementById(id).addEventListener('change', recalcPanel);
     });
-    document.querySelectorAll('.param-inp').forEach(el => el.addEventListener('change', renderAll));
+    document.querySelectorAll('.param-inp').forEach(el => {
+      const onParamEdit = () => {
+        renderAll();
+        updateActiveParamsBanner();
+        const st = document.getElementById('paramSaveStatus');
+        if (st) {
+          st.textContent = '● 參數已變更（指標已即時重算，請按「儲存參數」永久保留）';
+          st.className = 'text-[11px] text-amber-300 mt-0.5';
+        }
+      };
+      el.addEventListener('change', onParamEdit);
+      el.addEventListener('input', onParamEdit);
+    });
+    document.getElementById('btnSaveParams').addEventListener('click', () => saveParamsToStorageAndCloud(false));
+    const btnJump = document.getElementById('btnJumpParams');
+    if (btnJump) {
+      btnJump.addEventListener('click', () => {
+        const ovTab = document.querySelector('.tab-btn[data-tab="overview"]');
+        if (ovTab) ovTab.click();
+        setTimeout(() => {
+          const el = document.getElementById('pN');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 60);
+      });
+    }
     document.getElementById('btnLoadLatest').addEventListener('click', loadLatestIntoPanel);
     document.getElementById('btnSyncNow').addEventListener('click', syncFromFirebase);
     document.getElementById('selHistYear').addEventListener('change', renderHistoryTable);
@@ -1319,15 +1454,8 @@
       renderCharts();
     });
     document.getElementById('btnResetParams').addEventListener('click', () => {
-      document.getElementById('pN').value = 5;
-      document.getElementById('pK').value = 0.40;
-      document.getElementById('pTn').value = 0.00;
-      document.getElementById('pBaseLev').value = 1.0;
-      document.getElementById('pAddLev').value = 0.0;
-      document.getElementById('pVolTh').value = 20.0;
-      document.getElementById('pFee').value = 20;
-      document.getElementById('pInitCap').value = 5.0;
-      renderAll();
+      applyRawParamsToInputs(DEFAULT_RAW_PARAMS);
+      saveParamsToStorageAndCloud(true);
     });
     document.getElementById('btnExportCsv').addEventListener('click', () => {
       if (!btResult) return;
@@ -1343,6 +1471,7 @@
     });
 
     // Init
+    loadSavedParamsLocal();
     loadLiveState();
     syncFromFirebase();
   </script>
@@ -1388,15 +1517,6 @@
   <!-- SITE-THEME-SYSTEM-BODY-END -->
 <!-- SITE-BACK-BTN-START -->
 <style id="site-back-css">
-  /* FIX 2026-12-11: floating buttons must not cover page content */
-  html { scroll-padding-bottom: 96px; }
-  body { padding-bottom: 78px !important; }
-  main, .workspace { padding-bottom: 24px; }
-  .report-panel, article[id] { scroll-margin-bottom: 96px; }
-  @media (max-width: 640px) {
-    .site-back-float { left: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
-    .site-theme-float { right: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
-  }
   .site-back-float {
     position: fixed;
     left: 14px;
