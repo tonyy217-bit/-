@@ -283,6 +283,7 @@
           <p class="text-[11px] text-slate-400 mt-0.5">修改任意參數即時重跑 10 年回測；點擊「儲存參數」會同步至瀏覽器與雲端資料庫。</p>
         </div>
         <div class="flex items-center gap-2">
+          <span id="paramSaveInline" class="text-[11px] text-slate-400"></span>
           <button onclick="saveCurrentParams()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-sm">💾 儲存參數</button>
           <button onclick="resetDefaultParams()" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">↺ 恢復預設</button>
         </div>
@@ -514,50 +515,61 @@
       };
     }
 
-    async function saveCurrentParams() {
-      const p = getParamsFromUI();
-      try { localStorage.setItem(lsKey(currentMarket), JSON.stringify(p)); } catch (e) {}
+    function setSaveMsg(msg, cls = 'text-emerald-400') {
       const badge = document.getElementById('fbSyncBadge');
-      badge.textContent = '儲存中...';
+      const inline = document.getElementById('paramSaveInline');
+      if (badge) { badge.textContent = msg; badge.className = `ml-auto text-[11px] font-semibold ${cls}`; }
+      if (inline) { inline.textContent = msg; inline.className = `text-[11px] font-semibold ${cls}`; }
+    }
+
+    async function saveCurrentParams(isReset = false) {
+      const p = Object.assign({}, getParamsFromUI(), { updatedAt: new Date().toISOString() });
+      try { localStorage.setItem(lsKey(currentMarket), JSON.stringify(p)); } catch (e) {}
+      recompute();
+      setSaveMsg(isReset ? '↺ 恢復預設中...' : '💾 儲存中...', 'text-amber-400');
       try {
         const res = await fetch(`${FB_BASE}/global_futures_model/saved_params/${currentMarket}.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(Object.assign({}, p, { updatedAt: new Date().toISOString() }))
+          body: JSON.stringify(p)
         });
         if (res.ok) {
-          badge.textContent = '✓ 已同步雲端與本機';
-          badge.className = 'ml-auto text-[11px] text-emerald-400 font-semibold';
+          setSaveMsg(isReset ? '↺ 已恢復預設並同步雲端' : '✓ 已儲存並同步雲端與本機', 'text-emerald-400');
         } else {
-          badge.textContent = '✓ 已存本機（雲端略過）';
+          setSaveMsg(isReset ? '↺ 已恢復預設（存於本機）' : '✓ 已儲存於本機（雲端為唯讀）', 'text-sky-400');
         }
       } catch (e) {
-        badge.textContent = '✓ 已存本機';
+        setSaveMsg(isReset ? '↺ 已恢復預設（存於本機）' : '✓ 已儲存於本機', 'text-sky-400');
       }
-      recompute();
     }
 
     function resetDefaultParams() {
       applyParamsToUI(DEFAULT_PARAMS);
-      try { localStorage.removeItem(lsKey(currentMarket)); } catch (e) {}
-      document.getElementById('fbSyncBadge').textContent = '已恢復預設值';
-      recompute();
+      saveCurrentParams(true);
     }
 
     async function loadCloudParamsAndUpdates(mkt) {
-      const badge = document.getElementById('fbSyncBadge');
       try {
+        const ts = Date.now();
         const [pRes, uRes] = await Promise.all([
-          fetch(`${FB_BASE}/global_futures_model/saved_params/${mkt}.json`),
-          fetch(`${FB_BASE}/global_futures_model/updates/${mkt}.json`)
+          fetch(`${FB_BASE}/global_futures_model/saved_params/${mkt}.json?t=${ts}`),
+          fetch(`${FB_BASE}/global_futures_model/updates/${mkt}.json?t=${ts}`)
         ]);
         if (pRes.ok) {
           const cp = await pRes.json();
           if (cp && typeof cp.N === 'number') {
-            const merged = Object.assign({}, DEFAULT_PARAMS, cp);
-            try { localStorage.setItem(lsKey(mkt), JSON.stringify(merged)); } catch (e) {}
-            if (mkt === currentMarket) applyParamsToUI(merged);
-            badge.textContent = '☁ 已載入雲端參數';
+            let localSaved = null;
+            try { localSaved = JSON.parse(localStorage.getItem(lsKey(mkt)) || 'null'); } catch (_) {}
+            const localTs = localSaved && localSaved.updatedAt ? Date.parse(localSaved.updatedAt) : 0;
+            const cloudTs = cp.updatedAt ? Date.parse(cp.updatedAt) : 0;
+            if (!localSaved || (cloudTs && cloudTs > localTs)) {
+              const merged = Object.assign({}, DEFAULT_PARAMS, cp);
+              try { localStorage.setItem(lsKey(mkt), JSON.stringify(merged)); } catch (e) {}
+              if (mkt === currentMarket) applyParamsToUI(merged);
+              setSaveMsg('☁ 已載入雲端參數', 'text-emerald-400');
+            } else if (mkt === currentMarket) {
+              setSaveMsg('✓ 使用本機已儲存參數', 'text-sky-400');
+            }
           }
         }
         if (uRes.ok) {

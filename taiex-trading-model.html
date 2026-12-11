@@ -1271,12 +1271,18 @@
           if (pRes.ok) {
             const cloudParams = await pRes.json();
             if (cloudParams && typeof cloudParams === 'object' && cloudParams.N) {
-              applyRawParamsToInputs(cloudParams);
-              try { localStorage.setItem(PARAMS_STORAGE_KEY, JSON.stringify(cloudParams)); } catch (_) {}
-              const st = document.getElementById('paramSaveStatus');
-              if (st) {
-                st.textContent = '☁️ 已自動載入雲端儲存的自訂參數';
-                st.className = 'text-[11px] text-emerald-400 mt-0.5';
+              let localSaved = null;
+              try { localSaved = JSON.parse(localStorage.getItem(PARAMS_STORAGE_KEY) || 'null'); } catch (_) {}
+              const localTs = localSaved && localSaved.updatedAt ? Date.parse(localSaved.updatedAt) : 0;
+              const cloudTs = cloudParams.updatedAt ? Date.parse(cloudParams.updatedAt) : 0;
+              if (!localSaved || (cloudTs && cloudTs > localTs)) {
+                applyRawParamsToInputs(cloudParams);
+                try { localStorage.setItem(PARAMS_STORAGE_KEY, JSON.stringify(cloudParams)); } catch (_) {}
+                const st = document.getElementById('paramSaveStatus');
+                if (st) {
+                  st.textContent = '☁️ 已自動載入雲端儲存的自訂參數';
+                  st.className = 'text-[11px] text-emerald-400 mt-0.5';
+                }
               }
             }
           }
