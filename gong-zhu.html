@@ -43,6 +43,7 @@
     .play-card.special-sheep { border-color: #10b981; box-shadow: 0 3px 0 #047857, 0 0 10px rgba(16, 185, 129, 0.45); }
     .play-card.special-trans { border-color: #f59e0b; box-shadow: 0 3px 0 #b45309, 0 0 10px rgba(245, 158, 11, 0.45); }
     .trick-card {
+      position: relative;
       width: 54px;
       height: 78px;
       border-radius: 8px;
@@ -285,19 +286,13 @@
           <span id="specialRemainHint" class="flex items-center gap-1.5 font-semibold"></span>
         </div>
 
-        <!-- 四家本墩出牌十字配置 -->
+        <!-- 四家本墩出牌十字配置（固定 3×3 座標，避免訊息隱藏時格位左移） -->
         <div class="grid grid-cols-3 grid-rows-3 items-center justify-items-center gap-1 my-auto py-1">
-          <div></div>
-          <div id="slotOpp2" class="flex flex-col items-center gap-0.5 min-h-[66px] justify-center"></div>
-          <div></div>
-
-          <div id="slotOpp3" class="flex flex-col items-center gap-0.5 min-h-[66px] justify-center"></div>
-          <div id="trickCenterMsg" class="text-center text-xs font-black text-amber-200 px-2 py-1 rounded-lg bg-black/25"></div>
-          <div id="slotOpp1" class="flex flex-col items-center gap-0.5 min-h-[66px] justify-center"></div>
-
-          <div></div>
-          <div id="slotSelf" class="flex flex-col items-center gap-0.5 min-h-[66px] justify-center"></div>
-          <div></div>
+          <div id="slotOpp2" class="col-start-2 row-start-1 flex flex-col items-center gap-0.5 min-h-[82px] justify-center"></div>
+          <div id="slotOpp3" class="col-start-1 row-start-2 flex flex-col items-center gap-0.5 min-h-[82px] justify-center"></div>
+          <div id="trickCenterMsg" class="col-start-2 row-start-2 text-center text-xs font-black text-amber-200 px-2 py-1 rounded-lg bg-black/25 invisible"></div>
+          <div id="slotOpp1" class="col-start-3 row-start-2 flex flex-col items-center gap-0.5 min-h-[82px] justify-center"></div>
+          <div id="slotSelf" class="col-start-2 row-start-3 flex flex-col items-center gap-0.5 min-h-[82px] justify-center"></div>
         </div>
 
         <div class="text-center text-[11px] text-emerald-200/80" id="trickSubNote">無亮牌加倍｜♠Q 豬 -100 ・ ♦J 羊 +100 ・ ♣10 變壓器 ×2 ・ ♥A~5 負分</div>
@@ -903,9 +898,10 @@
       const msgEl = document.getElementById('trickCenterMsg');
       if (st.trickMsg) {
         msgEl.textContent = st.trickMsg;
-        msgEl.classList.remove('hidden');
+        msgEl.classList.remove('invisible');
       } else {
-        msgEl.classList.add('hidden');
+        msgEl.textContent = '';
+        msgEl.classList.add('invisible');
       }
 
       // 自己資訊與手牌
@@ -1260,15 +1256,6 @@
   <!-- SITE-THEME-SYSTEM-BODY-END -->
 <!-- SITE-BACK-BTN-START -->
 <style id="site-back-css">
-  /* FIX 2026-12-11: floating buttons must not cover page content */
-  html { scroll-padding-bottom: 96px; }
-  body { padding-bottom: 78px !important; }
-  main, .workspace { padding-bottom: 24px; }
-  .report-panel, article[id] { scroll-margin-bottom: 96px; }
-  @media (max-width: 640px) {
-    .site-back-float { left: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
-    .site-theme-float { right: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
-  }
   .site-back-float {
     position: fixed;
     left: 14px;
