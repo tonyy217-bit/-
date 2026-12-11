@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>說明書 vs Termshet 條件比對工具</title>
+<title>說明書 vs Termsheet 條件比對工具</title>
 <style>
   :root { --red:#c0392b; --amber:#b7791f; --green:#1e7d32; --gray:#888; --blue:#1a56db; }
   * { box-sizing: border-box; }
@@ -47,7 +47,7 @@
 <body>
 <header>
   <div style="margin-bottom:8px"><a href="index.html" style="color:#ffd54f;text-decoration:none;font-size:13px">← 回首頁</a></div>
-  <h1>說明書 vs Termshet 條件比對工具</h1>
+  <h1>說明書 vs Termsheet 條件比對工具</h1>
   <p>左邊放客戶產品說明書（中文），右邊放上手端避險 termsheet（英文），按「開始比對」檢查日期、配息、連結標的等 24 項條件是否一致。檔案只在你的電腦上處理，不會上傳。</p>
 </header>
 <main>
@@ -62,7 +62,7 @@
       <textarea id="text-client" placeholder="說明書內容會出現在這裡，也可以直接貼上文字…"></textarea>
     </div>
     <div class="panel" id="panel-hedge">
-      <h2>上手端避險 Termshet（英文）</h2>
+      <h2>上手端避險 Termsheet（英文）</h2>
       <div class="hint">選擇檔案（PDF / Word / 文字檔），或把檔案拖進來，或直接貼上文字。</div>
       <div class="file-row">
         <input type="file" id="file-hedge" accept=".pdf,.docx,.txt,.md,.html,.htm">
@@ -93,28 +93,28 @@
 const FIELDS = [
   ["product_name","產品名稱/代號","text",["產品名稱","商品名稱","產品代號","商品代號"],["Product Name","Note Description","Description of Notes"]],
   ["isin","ISIN","text",["ISIN"],["ISIN"]],
-  ["issuer","發行機構","text",["發行機構","發行人"],["Issuer","Issuing Entity"]],
+  ["issuer","發行機構","text",["發行機構","發行人"],["Issuer","Issuing Entity","Issuing Bank"]],
   ["currency","計價貨幣","currency",["計價貨幣","發行貨幣","幣別","貨幣"],["Currency","Denomination Currency","Settlement Currency"]],
-  ["denomination","面額/最低申購","money",["面額","最低申購金額","最低投資金額","單位面額"],["Denomination","Minimum Denomination","Specified Denomination","Minimum Investment"]],
-  ["notional","發行金額/名目本金","money",["發行總額","發行金額","名目本金","總發行金額"],["Notional Amount","Aggregate Nominal Amount","Issue Amount","Principal Amount"]],
+  ["denomination","面額/最低申購","money",["面額","最低申購金額","最低投資金額","單位面額"],["Denomination","Minimum Denomination","Specified Denomination","Minimum Investment","Calculation Amount","Denomination Amount"]],
+  ["notional","發行金額/名目本金","money",["發行總額","發行金額","名目本金","總發行金額"],["Notional Amount","Aggregate Nominal Amount","Aggregate Nominal","Issue Amount","Principal Amount","Total Notional"]],
   ["trade_date","交易日","date",["交易日","成交日"],["Trade Date"]],
   ["issue_date","發行日","date",["發行日","發行日期","生效日"],["Issue Date","Effective Date"]],
-  ["pricing_date","訂價日/初始觀察日","date",["訂價日","定價日","初始觀察日","期初觀察日","評價日"],["Pricing Date","Initial Valuation Date","Strike Date","Valuation Date (Initial)"]],
+  ["pricing_date","訂價日/初始觀察日","date",["訂價日","定價日","初始觀察日","期初觀察日","評價日"],["Pricing Date","Initial Valuation Date","Strike Date","Valuation Date (Initial)","Initial Fixing Date","Initial Observation Date"]],
   ["final_valuation_date","最後觀察日","date",["最後觀察日","到期觀察日","最終評價日","最後評價日"],["Final Valuation Date","Final Observation Date","Final Fixing Date"]],
-  ["maturity_date","到期日/贖回日","date",["到期日","到期日期","贖回日","還本日"],["Maturity Date","Redemption Date","Final Redemption Date"]],
-  ["coupon_rate","配息率","percent",["配息率","年息","票面利率","年配息率","收益率"],["Coupon Rate","Coupon","Interest Rate","Fixed Coupon"]],
+  ["maturity_date","到期日/贖回日","date",["到期日","到期日期","贖回日","還本日"],["Maturity Date","Redemption Date","Final Redemption Date","Scheduled Redemption Date"]],
+  ["coupon_rate","配息率","percent",["配息率","年息","票面利率","年配息率","收益率"],["Coupon Rate","Coupon","Interest Rate","Fixed Coupon","Fixed Rate"]],
   ["coupon_frequency","配息頻率","frequency",["配息頻率","付息頻率","配息週期"],["Coupon Frequency","Interest Frequency","Payment Frequency"]],
-  ["coupon_payment_dates","配息日","datelist",["配息日","付息日","利息支付日"],["Coupon Payment Dates","Interest Payment Dates","Coupon Dates"]],
+  ["coupon_payment_dates","配息日","datelist",["配息日","付息日","利息支付日"],["Coupon Payment Date","Interest Payment Date","Coupon Dates"]],
   ["day_count","計息方式","daycount",["計息方式","計息基礎","天數計算"],["Day Count Fraction","Day Count","Interest Basis"]],
-  ["underlying","連結標的","underlying",["連結標的","連結標的物","標的資產","參考標的"],["Underlying","Underlyings","Reference Asset","Reference Assets","Underlying Asset","Basket"]],
-  ["initial_price","期初價格","numlist",["期初價格","初始價格","參考價格","訂價價格"],["Initial Price","Reference Price","Initial Level","Strike Price Level"]],
+  ["underlying","連結標的","underlying",["連結標的","連結標的物","標的資產","參考標的"],["Underlying","Reference Asset","Underlying Asset","Reference Share","Underlying Share","Underlying Stock","Reference Stock","Linked Asset","Basket"]],
+  ["initial_price","期初價格","numlist",["期初價格","初始價格","參考價格","訂價價格"],["Initial Price","Reference Price","Initial Level","Strike Price Level","Initial Fixing Level","Initial Reference Price"]],
   ["strike","履約價/執行價","percent",["履約價","執行價","履約價格","執行價格"],["Strike","Strike Level","Exercise Price"]],
-  ["knock_in","敲入價","percent",["敲入價","下限價","敲入水準","保護價"],["Knock-in Level","Knock-In Level","Knock-in Barrier","KI Level","Barrier Level"]],
-  ["knock_out","敲出價/自動贖回價","percent",["敲出價","自動贖回價","提前贖回價","敲出水準"],["Knock-out Level","Knock-Out Level","Autocall Level","Call Level","KO Level"]],
-  ["observation_dates","觀察日（提前贖回）","datelist",["觀察日","提前贖回觀察日","自動贖回觀察日"],["Observation Dates","Autocall Observation Dates","Call Observation Dates","Valuation Dates"]],
+  ["knock_in","敲入價","percent",["敲入價","下限價","敲入水準","保護價"],["Knock-in Level","Knock-In Level","Knock-in Barrier","KI Level","KI Barrier","Barrier Level","Downside Barrier"]],
+  ["knock_out","敲出價/自動贖回價","percent",["敲出價","自動贖回價","提前贖回價","敲出水準"],["Knock-out Level","Knock-Out Level","Autocall Level","Autocall Barrier","Call Level","Call Barrier","KO Level","KO Barrier","Early Redemption Barrier"]],
+  ["observation_dates","觀察日（提前贖回）","datelist",["觀察日","提前贖回觀察日","自動贖回觀察日"],["Observation Date","Autocall Observation Date","Call Observation Date","Valuation Dates","Call Dates"]],
   ["structure","產品型態","structure",["產品型態","型態","結構"],["Structure","Product Type"]],
-  ["settlement","交割方式","settlement",["交割方式","結算方式","交割"],["Settlement","Settlement Type","Redemption Type"]],
-  ["barrier_type","敲入觀察方式","barriertype",["敲入觀察方式","敲入方式","障礙觀察"],["Barrier Observation","Knock-in Observation","Barrier Type"]]
+  ["settlement","交割方式","settlement",["交割方式","結算方式","交割"],["Settlement","Settlement Type","Redemption Type","Settlement Method","Redemption Method"]],
+  ["barrier_type","敲入觀察方式","barriertype",["敲入觀察方式","敲入方式","障礙觀察"],["Barrier Observation","Knock-in Observation","Barrier Type","Barrier Monitoring","Monitoring Period"]]
 ];
 const CURRENCY_MAP = {"美元":"USD","美金":"USD","USD":"USD","US$":"USD","歐元":"EUR","EUR":"EUR","日圓":"JPY","日幣":"JPY","JPY":"JPY","澳幣":"AUD","澳元":"AUD","AUD":"AUD","英鎊":"GBP","GBP":"GBP","人民幣":"CNY","CNY":"CNY","RMB":"CNY","新台幣":"TWD","台幣":"TWD","TWD":"TWD","NT$":"TWD","港幣":"HKD","港元":"HKD","HKD":"HKD","加幣":"CAD","CAD":"CAD","紐幣":"NZD","NZD":"NZD","瑞郎":"CHF","CHF":"CHF","南非幣":"ZAR","ZAR":"ZAR"};
 const FREQ_MAP = [[/每月|月配|monthly/,"monthly"],[/每季|季配|quarterly/,"quarterly"],[/每半年|半年配|semi-?annual|half-?yearly/,"semi-annual"],[/每年|年配|annual(ly)?/,"annual"],[/每週|週配|weekly/,"weekly"]];
@@ -144,6 +144,10 @@ function parseDate(s){
   if (m && MONTHS[m[2].toLowerCase()]) return iso(+m[3], MONTHS[m[2].toLowerCase()], +m[1]);
   m = s.match(/([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/);
   if (m && MONTHS[m[1].toLowerCase()]) return iso(+m[3], MONTHS[m[1].toLowerCase()], +m[2]);
+  m = s.match(/(\d{1,2})\s*[- ]\s*([A-Za-z]{3,9})\.?\s*[-, ]\s*(\d{2})(?!\d)/);
+  if (m && MONTHS[m[2].toLowerCase()]){ const yy = +m[3]; return iso(yy < 70 ? 2000 + yy : 1900 + yy, MONTHS[m[2].toLowerCase()], +m[1]); }
+  m = s.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+  if (m) return iso(+m[3], +m[2], +m[1]);
   m = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
   if (m) return iso(+m[3], +m[1], +m[2]);
   return null;
@@ -260,7 +264,7 @@ function extractFields(text){
       }
       if (!hitAlias) continue;
       const idx = low.indexOf(hitAlias.toLowerCase());
-      let val = trimVal(line.slice(idx + hitAlias.length));
+      let val = trimVal(line.slice(idx + hitAlias.length)).replace(/^\((?:s|es)\)\s*:?\s*/i, "");
       if (val.length < 2 && i + 1 < lines.length) val = trimVal(lines[i + 1]);
       if (typ === "datelist"){
         const extra = [];
@@ -270,9 +274,18 @@ function extractFields(text){
         }
         if (extra.length) val = val + " ; " + extra.join(" ; ");
       }
-      if (!val) continue;
       if (key === "initial_price" && val.includes("%")) continue;
-      const parsed = PARSERS[typ](val);
+      let parsed = val ? PARSERS[typ](val) : null;
+      if ((parsed === null || parsed === "" || (Array.isArray(parsed) && !parsed.length)) &&
+          i + 1 < lines.length){
+        // 兩欄版面：標籤和值被抽成上下兩行時，試下一行
+        const nextVal = trimVal(lines[i + 1]);
+        const nextParsed = nextVal ? PARSERS[typ](nextVal) : null;
+        if (nextParsed !== null && nextParsed !== "" &&
+            !(Array.isArray(nextParsed) && !nextParsed.length)){
+          val = nextVal; parsed = nextParsed;
+        }
+      }
       if (parsed === null || parsed === "" || (Array.isArray(parsed) && !parsed.length)) continue;
       found[key] = { raw: val.trim(), value: parsed, label: hitAlias };
       break;

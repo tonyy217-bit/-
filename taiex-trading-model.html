@@ -1100,7 +1100,7 @@
       document.getElementById('kpiPts').textContent = `${btResult.totalPts >= 0 ? '+' : ''}${Math.round(btResult.totalPts).toLocaleString()} 點`;
       document.getElementById('kpiPtsSub').textContent = `約 ${btResult.totalPts >= 0 ? '+' : ''}${fmtNum(btResult.totalPts * 50 / 10000, 1)} 萬元（含成本）`;
       document.getElementById('kpiMddSharpe').textContent = `${fmtPct(btResult.mdd, 1)} / ${btResult.sharpe.toFixed(2)}`;
-      document.getElementById('kpiLatestSigSub').textContent = `最新 (${btResult.last.date})：${btResult.last.sig === 1 ? '偏多 (+1)' : '偏空 (-1)'}｜${btResult.last.contracts} 口`;
+      document.getElementById('kpiLatestSigSub').textContent = `最新 (${btResult.last.date})：${btResult.last.sig === 1 ? '偏多 (+1)' : '偏空 (-1)'}｜回測口數 ${btResult.last.contracts} 口`;
 
       const rec10 = btResult.active.slice(-10).reverse();
       document.getElementById('recent10Body').innerHTML = rec10.map(r => `
@@ -1517,6 +1517,16 @@
   <!-- SITE-THEME-SYSTEM-BODY-END -->
 <!-- SITE-BACK-BTN-START -->
 <style id="site-back-css">
+  /* FIX 2026-12-11: floating buttons must not cover page content */
+  html { scroll-padding-bottom: 96px; }
+  body { padding-bottom: 78px !important; }
+  main, .workspace { padding-bottom: 24px; }
+  .report-panel, article[id] { scroll-margin-bottom: 96px; }
+  @media (max-width: 640px) {
+    .site-back-float { left: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
+    .site-theme-float { right: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
+  }
+
   .site-back-float {
     position: fixed;
     left: 14px;

@@ -291,9 +291,17 @@
             <span class="w-2 h-2 rounded-full bg-sky-400"></span>
             每週跨市場投資決策週報（美日台股市 &amp; AI 專題）
           </h3>
-          <a id="stocks-archive-link" href="weekly-stocks.html" class="text-xs sm:text-sm font-medium text-sky-400 hover:text-sky-300 transition">進入完整專區（4 期）→</a>
+          <a id="stocks-archive-link" href="weekly-stocks.html" class="text-xs sm:text-sm font-medium text-sky-400 hover:text-sky-300 transition">進入完整專區（5 期）→</a>
         </div>
         <div id="stocks-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a href="weekly-stocks.html#2026-12-09" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-sky-500/60 hover:bg-slate-900 transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-rose-500/15 text-rose-300 border-rose-500/30">2026/12/09・短線偏空防禦・改版試跑</span>
+              <span class="text-slate-500 group-hover:text-sky-400 text-xs transition shrink-0">閱讀 →</span>
+            </div>
+            <h4 class="mt-2.5 text-base font-bold text-white leading-snug">短線偏空防禦！12/9 FOMC 情境推演、量價跨資產訊號與 AI 現金流研判</h4>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed">明確定調短線偏空防禦：新增 12/9 FOMC 四大情境機率與股匯債反應矩陣，結合費半死亡交叉、台股縮量與外資 9.7 萬口空單、5% 美債殖利率、3.5% HY 信用利差及銅/比特幣訊號，提出清晰翻轉門檻與最終結論。</p>
+          </a>
           <a href="weekly-stocks.html#2026-12-07" class="group block rounded-xl border border-slate-800 bg-slate-900/80 p-5 hover:border-sky-500/60 hover:bg-slate-900 transition">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border bg-amber-500/15 text-amber-300 border-amber-500/30">2026/12/07・總經研判・AI 變現專題</span>
@@ -517,6 +525,7 @@
           <button onclick="filterDerivs('ir')" data-filter="ir" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-sky-500/40 transition">利率模型</button>
           <button onclick="filterDerivs('trs')" data-filter="trs" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-amber-500/40 transition">債券／TRS</button>
           <button onclick="filterDerivs('futures')" data-filter="futures" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-teal-500/40 transition">期貨模型</button>
+          <button onclick="filterDerivs('tools')" data-filter="tools" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-cyan-500/40 transition">條件比對</button>
         </div>
       </div>
 
@@ -594,6 +603,17 @@
           <h3 class="mt-2 text-lg font-bold text-white">結構型債券 &amp; TRS 雙邊 MTM 評價系統</h3>
           <p class="mt-2 text-sm text-slate-400 leading-relaxed">
             整合客戶端季度 TAIBOR 重設與上手 TRS 交割期程（Front Stub 畸零期對齊），提供雙邊評價差異檢核與中台管理。
+          </p>
+        </a>
+
+        <a href="termsheet-compare.html" data-category="tools" class="deriv-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-cyan-500/60 hover:bg-slate-900 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Document Compare / Termsheet</span>
+            <span class="text-slate-500 group-hover:text-cyan-400 transition">開啟 →</span>
+          </div>
+          <h3 class="mt-2 text-lg font-bold text-white">說明書 vs Termsheet 條件比對工具</h3>
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+            比對客戶產品說明書（中文）與上手避險 termsheet（英文）的日期、配息條件、連結標的等 24 項條件是否一致，檔案只在本機瀏覽器處理、不上傳。
           </p>
         </a>
       </div>
@@ -771,6 +791,16 @@
   <!-- SITE-THEME-SYSTEM-BODY-END -->
 <!-- SITE-BACK-BTN-START -->
 <style id="site-back-css">
+  /* FIX 2026-12-11: floating buttons must not cover page content */
+  html { scroll-padding-bottom: 96px; }
+  body { padding-bottom: 78px !important; }
+  main, .workspace { padding-bottom: 24px; }
+  .report-panel, article[id] { scroll-margin-bottom: 96px; }
+  @media (max-width: 640px) {
+    .site-back-float { left: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
+    .site-theme-float { right: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
+  }
+
   .site-back-float {
     position: fixed;
     left: 14px;
