@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>說明書 vs Termshet 條件比對工具</title>
+<style>
+  :root { --red:#c0392b; --amber:#b7791f; --green:#1e7d32; --gray:#888; --blue:#1a56db; }
+  * { box-sizing: border-box; }
+  body { font-family: "Microsoft JhengHei", "PingFang TC", sans-serif; margin: 0; background: #f4f6f9; color: #222; }
+  header { background: #12315e; color: #fff; padding: 16px 24px; }
+  header h1 { margin: 0; font-size: 20px; }
+  header p { margin: 6px 0 0; font-size: 13px; opacity: .85; }
+  main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 800px) { .panels { grid-template-columns: 1fr; } }
+  .panel { background: #fff; border: 1px solid #d9e0ea; border-radius: 10px; padding: 16px; }
+  .panel.dragover { border-color: var(--blue); background: #eef4ff; }
+  .panel h2 { margin: 0 0 4px; font-size: 16px; }
+  .panel .hint { font-size: 12px; color: #666; margin-bottom: 10px; }
+  .panel textarea { width: 100%; height: 260px; resize: vertical; font-size: 13px; line-height: 1.5;
+    border: 1px solid #ccd4e0; border-radius: 6px; padding: 8px; }
+  .file-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .status { font-size: 12px; color: #555; }
+  .actions { display: flex; gap: 10px; margin: 18px 0; flex-wrap: wrap; }
+  button { font-size: 15px; padding: 10px 22px; border: none; border-radius: 8px; cursor: pointer; }
+  button.primary { background: var(--blue); color: #fff; font-weight: bold; }
+  button.secondary { background: #e3e9f2; color: #12315e; }
+  button:hover { opacity: .88; }
+  #summary { font-size: 15px; font-weight: bold; margin: 8px 0 4px; }
+  .section { background: #fff; border: 1px solid #d9e0ea; border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+  .section h3 { margin: 0 0 10px; font-size: 16px; }
+  .section.mismatch { border-left: 6px solid var(--red); }
+  .section.review, .section.only_one { border-left: 6px solid var(--amber); }
+  .section.match { border-left: 6px solid var(--green); }
+  .section.missing_both { border-left: 6px solid #ccc; color: #666; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #e6ebf2; vertical-align: top; }
+  th { color: #445; font-size: 13px; }
+  td.field { font-weight: bold; white-space: nowrap; width: 170px; }
+  .raw { font-size: 12px; color: #777; margin-top: 2px; }
+  .diff { color: var(--red); font-weight: bold; }
+  footer { font-size: 12px; color: #777; padding: 0 24px 24px; max-width: 1200px; margin: 0 auto; }
+  @media print { .actions, .file-row { display: none; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<header>
+  <div style="margin-bottom:8px"><a href="index.html" style="color:#ffd54f;text-decoration:none;font-size:13px">← 回首頁</a></div>
+  <h1>說明書 vs Termshet 條件比對工具</h1>
+  <p>左邊放客戶產品說明書（中文），右邊放上手端避險 termsheet（英文），按「開始比對」檢查日期、配息、連結標的等 24 項條件是否一致。檔案只在你的電腦上處理，不會上傳。</p>
+</header>
+<main>
+  <div class="panels">
+    <div class="panel" id="panel-client">
+      <h2>客戶產品說明書（中文）</h2>
+      <div class="hint">選擇檔案（PDF / Word / 文字檔），或把檔案拖進來，或直接貼上文字。</div>
+      <div class="file-row">
+        <input type="file" id="file-client" accept=".pdf,.docx,.txt,.md,.html,.htm">
+        <span class="status" id="status-client"></span>
+      </div>
+      <textarea id="text-client" placeholder="說明書內容會出現在這裡，也可以直接貼上文字…"></textarea>
+    </div>
+    <div class="panel" id="panel-hedge">
+      <h2>上手端避險 Termshet（英文）</h2>
+      <div class="hint">選擇檔案（PDF / Word / 文字檔），或把檔案拖進來，或直接貼上文字。</div>
+      <div class="file-row">
+        <input type="file" id="file-hedge" accept=".pdf,.docx,.txt,.md,.html,.htm">
+        <span class="status" id="status-hedge"></span>
+      </div>
+      <textarea id="text-hedge" placeholder="Termsheet content will appear here, or paste text directly…"></textarea>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="primary" id="btn-compare">開始比對</button>
+    <button class="secondary" id="btn-sample">載入範例</button>
+    <button class="secondary" id="btn-clear">清除</button>
+    <button class="secondary" id="btn-download" style="display:none">下載報告（.md）</button>
+    <button class="secondary" id="btn-copy" style="display:none">複製報告</button>
+  </div>
+  <div id="summary"></div>
+  <div id="result"></div>
+</main>
+<footer>
+  注意：版面複雜的 PDF 文字抽取可能有漏，報告請再人工複核；名稱類欄位因語言不同會標示「需人工判讀」。
+  PDF / Word 解析元件第一次使用需要網路載入；若公司電腦擋住外部元件，請改用貼上文字的方式，離線也能比對。
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script id="core-logic">
+// ============ 核心比對邏輯（與 compare_terms.py 相同規則） ============
+const FIELDS = [
+  ["product_name","產品名稱/代號","text",["產品名稱","商品名稱","產品代號","商品代號"],["Product Name","Note Description","Description of Notes"]],
+  ["isin","ISIN","text",["ISIN"],["ISIN"]],
+  ["issuer","發行機構","text",["發行機構","發行人"],["Issuer","Issuing Entity"]],
+  ["currency","計價貨幣","currency",["計價貨幣","發行貨幣","幣別","貨幣"],["Currency","Denomination Currency","Settlement Currency"]],
+  ["denomination","面額/最低申購","money",["面額","最低申購金額","最低投資金額","單位面額"],["Denomination","Minimum Denomination","Specified Denomination","Minimum Investment"]],
+  ["notional","發行金額/名目本金","money",["發行總額","發行金額","名目本金","總發行金額"],["Notional Amount","Aggregate Nominal Amount","Issue Amount","Principal Amount"]],
+  ["trade_date","交易日","date",["交易日","成交日"],["Trade Date"]],
+  ["issue_date","發行日","date",["發行日","發行日期","生效日"],["Issue Date","Effective Date"]],
+  ["pricing_date","訂價日/初始觀察日","date",["訂價日","定價日","初始觀察日","期初觀察日","評價日"],["Pricing Date","Initial Valuation Date","Strike Date","Valuation Date (Initial)"]],
+  ["final_valuation_date","最後觀察日","date",["最後觀察日","到期觀察日","最終評價日","最後評價日"],["Final Valuation Date","Final Observation Date","Final Fixing Date"]],
+  ["maturity_date","到期日/贖回日","date",["到期日","到期日期","贖回日","還本日"],["Maturity Date","Redemption Date","Final Redemption Date"]],
+  ["coupon_rate","配息率","percent",["配息率","年息","票面利率","年配息率","收益率"],["Coupon Rate","Coupon","Interest Rate","Fixed Coupon"]],
+  ["coupon_frequency","配息頻率","frequency",["配息頻率","付息頻率","配息週期"],["Coupon Frequency","Interest Frequency","Payment Frequency"]],
+  ["coupon_payment_dates","配息日","datelist",["配息日","付息日","利息支付日"],["Coupon Payment Dates","Interest Payment Dates","Coupon Dates"]],
+  ["day_count","計息方式","daycount",["計息方式","計息基礎","天數計算"],["Day Count Fraction","Day Count","Interest Basis"]],
+  ["underlying","連結標的","underlying",["連結標的","連結標的物","標的資產","參考標的"],["Underlying","Underlyings","Reference Asset","Reference Assets","Underlying Asset","Basket"]],
+  ["initial_price","期初價格","numlist",["期初價格","初始價格","參考價格","訂價價格"],["Initial Price","Reference Price","Initial Level","Strike Price Level"]],
+  ["strike","履約價/執行價","percent",["履約價","執行價","履約價格","執行價格"],["Strike","Strike Level","Exercise Price"]],
+  ["knock_in","敲入價","percent",["敲入價","下限價","敲入水準","保護價"],["Knock-in Level","Knock-In Level","Knock-in Barrier","KI Level","Barrier Level"]],
+  ["knock_out","敲出價/自動贖回價","percent",["敲出價","自動贖回價","提前贖回價","敲出水準"],["Knock-out Level","Knock-Out Level","Autocall Level","Call Level","KO Level"]],
+  ["observation_dates","觀察日（提前贖回）","datelist",["觀察日","提前贖回觀察日","自動贖回觀察日"],["Observation Dates","Autocall Observation Dates","Call Observation Dates","Valuation Dates"]],
+  ["structure","產品型態","structure",["產品型態","型態","結構"],["Structure","Product Type"]],
+  ["settlement","交割方式","settlement",["交割方式","結算方式","交割"],["Settlement","Settlement Type","Redemption Type"]],
+  ["barrier_type","敲入觀察方式","barriertype",["敲入觀察方式","敲入方式","障礙觀察"],["Barrier Observation","Knock-in Observation","Barrier Type"]]
+];
+const CURRENCY_MAP = {"美元":"USD","美金":"USD","USD":"USD","US$":"USD","歐元":"EUR","EUR":"EUR","日圓":"JPY","日幣":"JPY","JPY":"JPY","澳幣":"AUD","澳元":"AUD","AUD":"AUD","英鎊":"GBP","GBP":"GBP","人民幣":"CNY","CNY":"CNY","RMB":"CNY","新台幣":"TWD","台幣":"TWD","TWD":"TWD","NT$":"TWD","港幣":"HKD","港元":"HKD","HKD":"HKD","加幣":"CAD","CAD":"CAD","紐幣":"NZD","NZD":"NZD","瑞郎":"CHF","CHF":"CHF","南非幣":"ZAR","ZAR":"ZAR"};
+const FREQ_MAP = [[/每月|月配|monthly/,"monthly"],[/每季|季配|quarterly/,"quarterly"],[/每半年|半年配|semi-?annual|half-?yearly/,"semi-annual"],[/每年|年配|annual(ly)?/,"annual"],[/每週|週配|weekly/,"weekly"]];
+const UNDERLYING_ALIASES = {"台積電":"TSMC","tsmc":"TSMC","taiwan semiconductor":"TSMC","2330":"TSMC","聯發科":"MEDIATEK","mediatek":"MEDIATEK","2454":"MEDIATEK","鴻海":"HON HAI","hon hai":"HON HAI","2317":"HON HAI","蘋果":"APPLE","apple":"APPLE","aapl":"APPLE","輝達":"NVIDIA","nvidia":"NVIDIA","nvda":"NVIDIA","微軟":"MICROSOFT","microsoft":"MICROSOFT","msft":"MICROSOFT","谷歌":"ALPHABET","alphabet":"ALPHABET","googl":"ALPHABET","goog":"ALPHABET","亞馬遜":"AMAZON","amazon":"AMAZON","amzn":"AMAZON","特斯拉":"TESLA","tesla":"TESLA","tsla":"TESLA","meta":"META","臉書":"META","博通":"BROADCOM","broadcom":"BROADCOM","avgo":"BROADCOM","超微":"AMD","amd":"AMD","美光":"MICRON","micron":"MICRON","mu":"MICRON","奈飛":"NETFLIX","netflix":"NETFLIX","nflx":"NETFLIX","阿里巴巴":"ALIBABA","alibaba":"ALIBABA","baba":"ALIBABA","9988":"ALIBABA","騰訊":"TENCENT","tencent":"TENCENT","0700":"TENCENT","700":"TENCENT","標普500":"S&P 500","s&p 500":"S&P 500","spx":"S&P 500","納斯達克":"NASDAQ-100","nasdaq":"NASDAQ-100","ndx":"NASDAQ-100","日經225":"NIKKEI 225","日經":"NIKKEI 225","nikkei":"NIKKEI 225","恒生":"HANG SENG","hang seng":"HANG SENG","hsi":"HANG SENG"};
+const MONTHS = {};
+["january","february","march","april","may","june","july","august","september","october","november","december"]
+  .forEach((m,i)=>{ MONTHS[m]=i+1; MONTHS[m.slice(0,3)]=i+1; });
+
+function normalizeChars(s){
+  return s.split("").map(ch=>{
+    const o = ch.codePointAt(0);
+    if (o === 0x3000) return " ";
+    if (o >= 0xFF01 && o <= 0xFF5E) return String.fromCharCode(o - 0xFEE0);
+    return ch;
+  }).join("");
+}
+function iso(y,m,d){ return y + "-" + String(m).padStart(2,"0") + "-" + String(d).padStart(2,"0"); }
+function parseDate(s){
+  s = normalizeChars(s).trim();
+  let m = s.match(/(民國)?\s*(\d{2,4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/);
+  if (m){ let y = parseInt(m[2]); if (m[1] || y < 500) y += 1911; return iso(y, +m[3], +m[4]); }
+  m = s.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  if (m) return iso(+m[1], +m[2], +m[3]);
+  m = s.match(/(\d{1,3})[-/](\d{1,2})[-/](\d{1,2})/);
+  if (m && +m[1] >= 90 && +m[1] <= 140) return iso(+m[1] + 1911, +m[2], +m[3]);
+  m = s.match(/(\d{1,2})\s*[- ]\s*([A-Za-z]{3,9})\.?\s*[-, ]\s*(\d{4})/);
+  if (m && MONTHS[m[2].toLowerCase()]) return iso(+m[3], MONTHS[m[2].toLowerCase()], +m[1]);
+  m = s.match(/([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/);
+  if (m && MONTHS[m[1].toLowerCase()]) return iso(+m[3], MONTHS[m[1].toLowerCase()], +m[2]);
+  m = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (m) return iso(+m[3], +m[1], +m[2]);
+  return null;
+}
+function parseDates(s){
+  const out = new Set();
+  for (const p of s.split(/[;；\n、]/)){
+    const d = parseDate(p);
+    if (d) out.add(d);
+    else {
+      const re = /\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}\s*[- ]\s*[A-Za-z]{3,9}\.?\s*[-, ]\s*\d{4}/g;
+      let m; while ((m = re.exec(p))){ const dd = parseDate(m[0]); if (dd) out.add(dd); }
+    }
+  }
+  return [...out].sort();
+}
+function parsePercent(s){
+  s = normalizeChars(s);
+  let m = s.match(/(\d+(?:\.\d+)?)\s*%/);
+  if (m) return parseFloat(m[1]);
+  m = s.match(/(?<![\d.])(\d+\.\d+)(?![\d%])/);
+  if (m){ const v = parseFloat(m[1]); return v < 1.5 ? v * 100 : v; }
+  return null;
+}
+function parseMoney(s){
+  s = normalizeChars(s).replace(/,/g, "");
+  let m = s.match(/(\d+(?:\.\d+)?)\s*萬/);
+  if (m) return parseFloat(m[1]) * 10000;
+  m = s.match(/(\d+(?:\.\d+)?)\s*(?:million|m\b)/i);
+  if (m) return parseFloat(m[1]) * 1000000;
+  m = s.match(/\d+(?:\.\d+)?/);
+  return m ? parseFloat(m[0]) : null;
+}
+function parseCurrency(s){
+  s = normalizeChars(s);
+  for (const [k,v] of Object.entries(CURRENCY_MAP))
+    if (s.includes(k) || s.toLowerCase().includes(k.toLowerCase())) return v;
+  return null;
+}
+function parseFrequency(s){
+  s = normalizeChars(s).toLowerCase();
+  for (const [pat,val] of FREQ_MAP) if (pat.test(s)) return val;
+  return null;
+}
+function parseDaycount(s){
+  s = normalizeChars(s).toUpperCase().replace(/ /g, "");
+  for (const dc of ["30/360","ACT/ACT","ACT/365","ACT/360","30E/360","ACTUAL/ACTUAL","ACTUAL/360","ACTUAL/365"])
+    if (s.includes(dc)) return dc.replace("ACTUAL","ACT");
+  if (s.includes("實際天數")) return "ACT";
+  return null;
+}
+function parseUnderlying(s){
+  s = normalizeChars(s);
+  const out = new Set();
+  for (const part of s.split(/[、,，;；/／\n]|\band\b|及|與/)){
+    const p = part.replace(/^[\s.()（）\[\]]+|[\s.()（）\[\]]+$/g, "");
+    if (!p || p.length > 60) continue;
+    const low = p.toLowerCase();
+    const lowClean = low.replace(/\b(tt|us|uw|hk|jp|ln)\b/g, "").replace(/^[\s.()]+|[\s.()]+$/g, "");
+    let hit = null;
+    for (const [alias,canon] of Object.entries(UNDERLYING_ALIASES))
+      if (low.includes(alias) || p.includes(alias)){ hit = canon; break; }
+    out.add(hit || lowClean.replace(/\s+/g, " ").toUpperCase());
+  }
+  return [...out].sort();
+}
+function parseNumlist(s){
+  s = normalizeChars(s).replace(/,/g, "");
+  return (s.match(/\d+(?:\.\d+)?/g) || []).map(Number).sort((a,b)=>a-b);
+}
+function parseStructure(s){
+  s = normalizeChars(s).toLowerCase();
+  const tags = new Set();
+  if (/worst|最差|表現最差/.test(s)) tags.add("worst-of");
+  if (/basket|一籃子|籃子/.test(s)) tags.add("basket");
+  if (/autocall|自動贖回|提前贖回/.test(s)) tags.add("autocallable");
+  if (/fcn|fixed coupon|固定配息/.test(s)) tags.add("FCN");
+  if (/eli|equity linked|股票連結/.test(s)) tags.add("ELI");
+  return tags.size ? [...tags].sort() : null;
+}
+function parseSettlement(s){
+  s = normalizeChars(s).toLowerCase();
+  if (/physical|實物|股票交割|股份交割/.test(s)) return "physical";
+  if (/cash|現金/.test(s)) return "cash";
+  return null;
+}
+function parseBarrierType(s){
+  s = normalizeChars(s).toLowerCase();
+  if (/european|僅.*到期|到期.*觀察|final.*only/.test(s)) return "european (final only)";
+  if (/american|連續|每日|daily|continuous/.test(s)) return "american (continuous)";
+  return null;
+}
+const PARSERS = { date: parseDate, datelist: parseDates, percent: parsePercent, money: parseMoney,
+  currency: parseCurrency, frequency: parseFrequency, daycount: parseDaycount,
+  underlying: parseUnderlying, numlist: parseNumlist, structure: parseStructure,
+  settlement: parseSettlement, barriertype: parseBarrierType,
+  text: s => normalizeChars(s).replace(/\s+/g, " ").trim() || null };
+
+function trimVal(s){ return s.replace(/^[\s:：|｜\-—]+|[\s:：|｜\-—]+$/g, ""); }
+function extractFields(text){
+  text = normalizeChars(text);
+  const lines = text.split(/\r?\n/).map(l => l.replace(/\s+$/, ""));
+  const found = {};
+  for (const [key, zh, typ, zhAliases, enAliases] of FIELDS){
+    const aliases = zhAliases.concat(enAliases);
+    for (let i = 0; i < lines.length; i++){
+      const line = lines[i], low = line.toLowerCase();
+      let hitAlias = null;
+      for (const a of aliases){
+        if (low.includes(a.toLowerCase())){
+          if (a === "觀察日" && ["最後觀察日","初始觀察日","期初觀察日","到期觀察日"].some(x => line.includes(x))) continue;
+          hitAlias = a; break;
+        }
+      }
+      if (!hitAlias) continue;
+      const idx = low.indexOf(hitAlias.toLowerCase());
+      let val = trimVal(line.slice(idx + hitAlias.length));
+      if (val.length < 2 && i + 1 < lines.length) val = trimVal(lines[i + 1]);
+      if (typ === "datelist"){
+        const extra = [];
+        for (let j = i + 1; j < Math.min(i + 8, lines.length); j++){
+          if (parseDate(lines[j])) extra.push(lines[j].trim());
+          else if (extra.length) break;
+        }
+        if (extra.length) val = val + " ; " + extra.join(" ; ");
+      }
+      if (!val) continue;
+      if (key === "initial_price" && val.includes("%")) continue;
+      const parsed = PARSERS[typ](val);
+      if (parsed === null || parsed === "" || (Array.isArray(parsed) && !parsed.length)) continue;
+      found[key] = { raw: val.trim(), value: parsed, label: hitAlias };
+      break;
+    }
+  }
+  return found;
+}
+function valuesEqual(typ, a, b){
+  if (typ === "percent") return Math.abs(a - b) <= 0.01;
+  if (typ === "money") return Math.abs(a - b) <= Math.max(0.01, Math.abs(a) * 1e-9);
+  if (["datelist","underlying","structure"].includes(typ))
+    return a.length === b.length && a.every(x => b.includes(x));
+  if (typ === "numlist")
+    return a.length === b.length && a.every((x,i) => Math.abs(x - b[i]) <= 0.01);
+  if (typ === "text"){
+    const na = a.toLowerCase(), nb = b.toLowerCase();
+    return na === nb || na.includes(nb) || nb.includes(na);
+  }
+  return a === b;
+}
+function compareFields(client, hedge){
+  return FIELDS.map(([key, zh, typ]) => {
+    const c = client[key], h = hedge[key];
+    let status;
+    if (c && h) status = valuesEqual(typ, c.value, h.value) ? "match" : (typ === "text" ? "review" : "mismatch");
+    else if (c || h) status = "only_one";
+    else status = "missing_both";
+    return { key, zh, type: typ, status, client: c || null, hedge: h || null };
+  });
+}
+function fmt(v){
+  if (Array.isArray(v)) return v.map(fmt).join(", ");
+  if (typeof v === "number") return v.toLocaleString("en-US", { maximumFractionDigits: 4 });
+  return String(v);
+}
+</script>
+<script>
+// ============ 介面與檔案讀取 ============
+const $ = id => document.getElementById(id);
+let lastMarkdown = "";
+
+const SAMPLE_CLIENT = `產品說明書
+產品名稱：美元計價固定配息連結台積電及輝達股票結構型商品
+發行機構：ABC Bank
+計價貨幣：美元
+面額：美元 10,000
+發行總額：美元 1,000,000
+交易日：2026年12月15日
+發行日：民國115年12月18日
+訂價日：2026年12月15日
+最後觀察日：2027年6月11日
+到期日：2027年6月18日
+配息率：年息 8.50%
+配息頻率：每月配息
+計息方式：30/360
+連結標的：台積電、輝達
+產品型態：最差表現（Worst-of），自動贖回
+履約價：期初價格之 80%
+敲入價：期初價格之 70%
+敲出價：期初價格之 100%
+敲入觀察方式：僅到期觀察
+交割方式：現金交割
+申購截止日：2026年12月14日`;
+const SAMPLE_HEDGE = `Indicative Termsheet
+Product Name: USD Fixed Coupon Note linked to TSMC and NVIDIA
+Issuer: ABC Bank
+Currency: USD
+Denomination: USD 10,000
+Notional Amount: USD 1,000,000
+Trade Date: 15 December 2026
+Issue Date: 18 December 2026
+Pricing Date: 15 December 2026
+Final Valuation Date: 11 June 2027
+Maturity Date: 18 June 2027
+Coupon Rate: 8.00% per annum
+Coupon Frequency: Monthly
+Day Count Fraction: 30/360
+Underlying: Taiwan Semiconductor Manufacturing (TSMC), NVIDIA Corp (NVDA)
+Structure: Worst-of, Autocallable
+Strike: 80% of Initial Price
+Knock-in Level: 65% of Initial Price
+Knock-out Level: 100% of Initial Price
+Barrier Observation: European (final valuation only)
+Settlement: Cash
+Observation Dates: 15 Jan 2027; 15 Feb 2027; 15 Mar 2027; 15 Apr 2027; 14 May 2027; 11 Jun 2027`;
+
+async function extractPdfText(file){
+  if (typeof pdfjsLib === "undefined") throw new Error("PDF 解析元件未載入（可能無網路或被擋），請改貼上文字。");
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const buf = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+  let out = [];
+  for (let p = 1; p <= pdf.numPages; p++){
+    const page = await pdf.getPage(p);
+    const tc = await page.getTextContent();
+    let lastY = null, line = "";
+    for (const item of tc.items){
+      const y = Math.round(item.transform[5]);
+      if (lastY !== null && Math.abs(y - lastY) > 2){ out.push(line); line = ""; }
+      line += (line && !line.endsWith(" ") ? " " : "") + item.str;
+      lastY = y;
+    }
+    if (line) out.push(line);
+  }
+  return out.join("\n");
+}
+async function extractDocxText(file){
+  if (typeof mammoth === "undefined") throw new Error("Word 解析元件未載入（可能無網路或被擋），請改貼上文字。");
+  const buf = await file.arrayBuffer();
+  const res = await mammoth.extractRawText({ arrayBuffer: buf });
+  return res.value;
+}
+async function loadFile(file, side){
+  const status = $("status-" + side), area = $("text-" + side);
+  status.textContent = "讀取中：" + file.name + " …";
+  try {
+    const ext = file.name.split(".").pop().toLowerCase();
+    let text;
+    if (ext === "pdf") text = await extractPdfText(file);
+    else if (ext === "docx") text = await extractDocxText(file);
+    else text = await file.text();
+    if (ext === "html" || ext === "htm"){
+      const doc = new DOMParser().parseFromString(text, "text/html");
+      text = doc.body.innerText;
+    }
+    area.value = text;
+    status.textContent = "已載入：" + file.name + "（" + text.length.toLocaleString() + " 字）";
+  } catch (e) {
+    status.textContent = "讀取失敗：" + e.message;
+  }
+}
+for (const side of ["client", "hedge"]){
+  $("file-" + side).addEventListener("change", e => {
+    if (e.target.files[0]) loadFile(e.target.files[0], side);
+  });
+  const panel = $("panel-" + side);
+  panel.addEventListener("dragover", e => { e.preventDefault(); panel.classList.add("dragover"); });
+  panel.addEventListener("dragleave", () => panel.classList.remove("dragover"));
+  panel.addEventListener("drop", e => {
+    e.preventDefault(); panel.classList.remove("dragover");
+    if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0], side);
+  });
+}
+$("btn-sample").addEventListener("click", () => {
+  $("text-client").value = SAMPLE_CLIENT;
+  $("text-hedge").value = SAMPLE_HEDGE;
+  $("status-client").textContent = "已載入範例（故意埋了配息率與敲入價兩個不一致）";
+  $("status-hedge").textContent = "";
+  runCompare();
+});
+$("btn-clear").addEventListener("click", () => {
+  $("text-client").value = ""; $("text-hedge").value = "";
+  $("status-client").textContent = ""; $("status-hedge").textContent = "";
+  $("result").innerHTML = ""; $("summary").textContent = "";
+  $("btn-download").style.display = "none"; $("btn-copy").style.display = "none";
+});
+$("btn-compare").addEventListener("click", runCompare);
+$("btn-download").addEventListener("click", () => {
+  const blob = new Blob([lastMarkdown], { type: "text/markdown;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "條件比對報告.md";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+$("btn-copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(lastMarkdown); $("btn-copy").textContent = "已複製"; }
+  catch (e) { $("btn-copy").textContent = "複製失敗"; }
+  setTimeout(() => $("btn-copy").textContent = "複製報告", 1500);
+});
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function runCompare(){
+  const clientText = $("text-client").value, hedgeText = $("text-hedge").value;
+  if (!clientText.trim() || !hedgeText.trim()){
+    $("summary").textContent = "請先放入兩邊的文件內容（選檔案、拖放，或貼上文字）。";
+    return;
+  }
+  const rows = compareFields(extractFields(clientText), extractFields(hedgeText));
+  const counts = {};
+  rows.forEach(r => counts[r.status] = (counts[r.status] || 0) + 1);
+  $("summary").innerHTML =
+    "比對結果：<span class='diff'>" + (counts.mismatch || 0) + " 項不一致</span>、" +
+    (counts.review || 0) + " 項需人工判讀、" + (counts.only_one || 0) + " 項僅一方有、" +
+    (counts.match || 0) + " 項一致。";
+  const titles = { mismatch: "❌ 不一致", review: "🔍 需人工判讀（名稱類，語言不同）",
+    only_one: "⚠️ 僅一方有", match: "✅ 一致", missing_both: "— 兩邊都沒找到" };
+  let html = "", md = "# 條件比對報告\n";
+  for (const status of ["mismatch", "review", "only_one", "match", "missing_both"]){
+    const sel = rows.filter(r => r.status === status);
+    if (!sel.length) continue;
+    html += "<div class='section " + status + "'><h3>" + titles[status] + "（" + sel.length + " 項）</h3>" +
+      "<table><tr><th>項目</th><th>客戶說明書</th><th>上手 termsheet</th></tr>";
+    md += "\n## " + titles[status] + "（" + sel.length + " 項）\n\n";
+    for (const r of sel){
+      const c = r.client ? fmt(r.client.value) : "（無）";
+      const h = r.hedge ? fmt(r.hedge.value) : "（無）";
+      const craw = r.client ? r.client.raw : "—";
+      const hraw = r.hedge ? r.hedge.raw : "—";
+      const showRaw = ["mismatch", "review", "only_one"].includes(status);
+      html += "<tr><td class='field'>" + esc(r.zh) + "</td>" +
+        "<td>" + esc(c) + (showRaw ? "<div class='raw'>原文：" + esc(craw) + "</div>" : "") + "</td>" +
+        "<td>" + esc(h) + (showRaw ? "<div class='raw'>原文：" + esc(hraw) + "</div>" : "") + "</td></tr>";
+      md += "- **" + r.zh + "**：說明書「" + c + "」 vs termsheet「" + h + "」" +
+        (showRaw ? "\n  - 原文：說明書「" + craw + "」；termsheet「" + hraw + "」" : "") + "\n";
+    }
+    html += "</table></div>";
+  }
+  $("result").innerHTML = html;
+  lastMarkdown = md;
+  $("btn-download").style.display = "";
+  $("btn-copy").style.display = "";
+}
+</script>
+</body>
+</html>
