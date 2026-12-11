@@ -324,6 +324,7 @@
 
     let currentReports = [...FALLBACK_REPORTS];
     let activeId = null;
+    let userPickedReport = false;
 
     function normalizeReports(raw) {
       const map = new Map();
@@ -413,6 +414,7 @@
     }
 
     function selectReport(id, updateHash = true) {
+      if (updateHash) userPickedReport = true;
       const validIds = currentReports.map(r => r.id);
       if (!validIds.includes(id)) id = validIds[0];
       activeId = id;
@@ -443,7 +445,8 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         currentReports = normalizeReports(data);
-        renderAll(activeId);
+        const wasAuto = !userPickedReport && !window.location.hash && (activeId === null || activeId === FALLBACK_REPORTS[0].id);
+        renderAll(wasAuto ? null : activeId);
         badge.textContent = `雲端已同步（共 ${currentReports.length} 期）`;
         badge.className = "text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
       } catch (e) {
@@ -499,6 +502,15 @@
   <!-- SITE-THEME-SYSTEM-BODY-END -->
 <!-- SITE-BACK-BTN-START -->
 <style id="site-back-css">
+  /* FIX 2026-12-11: floating buttons must not cover page content */
+  html { scroll-padding-bottom: 96px; }
+  body { padding-bottom: 78px !important; }
+  main, .workspace { padding-bottom: 24px; }
+  .report-panel, article[id] { scroll-margin-bottom: 96px; }
+  @media (max-width: 640px) {
+    .site-back-float { left: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
+    .site-theme-float { right: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
+  }
   .site-back-float {
     position: fixed;
     left: 14px;

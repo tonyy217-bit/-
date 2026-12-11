@@ -1126,6 +1126,15 @@
   <!-- SITE-THEME-SYSTEM-BODY-END -->
 <!-- SITE-BACK-BTN-START -->
 <style id="site-back-css">
+  /* FIX 2026-12-11: floating buttons must not cover page content */
+  html { scroll-padding-bottom: 96px; }
+  body { padding-bottom: 78px !important; }
+  main, .workspace { padding-bottom: 24px; }
+  .report-panel, article[id] { scroll-margin-bottom: 96px; }
+  @media (max-width: 640px) {
+    .site-back-float { left: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
+    .site-theme-float { right: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
+  }
   .site-back-float {
     position: fixed;
     left: 14px;

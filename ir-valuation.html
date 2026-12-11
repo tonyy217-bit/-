@@ -65,6 +65,22 @@
     .brand p { font-size: 11px; color: var(--text-muted); }
 
     .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    /* FIX 2026-12-11: narrow header no longer clips the QUANT badge */
+    .brand { flex-wrap: wrap; min-width: 0; }
+    .brand > div:last-child { min-width: 0; flex: 1 1 220px; }
+    .brand h1 { overflow-wrap: break-word; }
+    .brand-badge { flex-shrink: 0; }
+    @media (max-width: 640px) {
+      .header-inner { padding: 8px 12px; gap: 8px; }
+      .brand { flex: 1 1 100%; gap: 8px; }
+      .brand h1 { font-size: 13px; line-height: 1.35; }
+      .brand p { font-size: 10px; }
+      .toolbar-actions { flex: 1 1 100%; }
+      .toolbar-actions .btn { flex: 1 1 auto; justify-content: center; }
+      .tabs-bar { max-width: 100vw; scrollbar-width: thin; }
+      html, body { overflow-x: hidden; }
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -1727,6 +1743,15 @@
   <!-- SITE-THEME-SYSTEM-BODY-END -->
 <!-- SITE-BACK-BTN-START -->
 <style id="site-back-css">
+  /* FIX 2026-12-11: floating buttons must not cover page content */
+  html { scroll-padding-bottom: 96px; }
+  body { padding-bottom: 78px !important; }
+  main, .workspace { padding-bottom: 24px; }
+  .report-panel, article[id] { scroll-margin-bottom: 96px; }
+  @media (max-width: 640px) {
+    .site-back-float { left: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
+    .site-theme-float { right: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
+  }
   .site-back-float {
     position: fixed;
     left: 14px;
