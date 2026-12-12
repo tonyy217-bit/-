@@ -347,9 +347,9 @@
           <br>・<strong>♣10（變壓器）</strong>：本局有吃其他分牌時總分 <code>×2</code>；若只單吃 ♣10 則 <code>+50</code> 分
           <br>・<strong>紅心（♥）</strong>：♥A <code>-50</code>、♥K <code>-40</code>、♥Q <code>-30</code>、♥J <code>-20</code>、♥10～♥5 各 <code>-10</code>、♥4～♥2 為 <code>0</code> 分（合計 -200）。
         </li>
-        <li><strong>全收反轉（滿貫）</strong>：
-          <br>・收齊全部 13 張紅心 → 紅心由 -200 反轉為 <strong>+200 分</strong>！
-          <br>・<strong>豬羊變色（大滿貫）</strong>：收齊全部 13 張紅心＋♠Q＋♦J → 豬也變正分（<strong>+400 分</strong>，再含 ♣10 變壓器則 <strong>+800 分</strong>！）。
+        <li><strong>全收紅心・豬羊變色</strong>：
+          <br>・只要有任一家收齊全部 13 張紅心 → 該家紅心由 -200 反轉為 <strong>+200 分</strong>，同時<strong>全場觸發豬羊變色</strong>！
+          <br>・豬羊變色時，全場吃到 <strong>♠Q（豬）</strong> 者改為 <strong>+100 分</strong>，吃到 <strong>♦J（羊）</strong> 者改為 <strong>-100 分</strong>（♣10 變壓器照常 <code>×2</code>）。
         </li>
         <li><strong>本版設定</strong>：無開局亮牌加倍，節奏明快直接開打。</li>
       </ul>
@@ -466,7 +466,7 @@
       return d;
     }
 
-    function calcPlayerRoundScore(cards) {
+    function calcPlayerRoundScore(cards, pigSheepFlipped = false) {
       let hasPig = false, hasSheep = false, hasTrans = false;
       let heartsCnt = 0, heartsScore = 0;
       for (const c of cards) {
@@ -478,19 +478,22 @@
           heartsScore += heartBaseScore(c.r);
         }
       }
-      let score = 0;
-      let tag = '';
       const allHearts = (heartsCnt === 13);
-      if (allHearts && hasPig && hasSheep) {
-        // 豬羊變色（大滿貫）
-        score = 200 + 100 + 100;
-        tag = '👑 豬羊變色大滿貫！';
-      } else if (allHearts) {
-        score = 200 + (hasPig ? -100 : 0) + (hasSheep ? 100 : 0);
-        tag = '🔥 全收紅心 (+200)！';
-      } else {
-        score = heartsScore + (hasPig ? -100 : 0) + (hasSheep ? 100 : 0);
+      const flipped = pigSheepFlipped || allHearts;
+      const pigVal = flipped ? 100 : -100;
+      const sheepVal = flipped ? -100 : 100;
+
+      let score = (allHearts ? 200 : heartsScore) + (hasPig ? pigVal : 0) + (hasSheep ? sheepVal : 0);
+      let tagParts = [];
+      if (allHearts) {
+        tagParts.push('🔥 全收紅心 (+200) 豬羊變色');
+      } else if (flipped) {
+        if (hasPig && hasSheep) tagParts.push('🔄 豬羊變色（豬+100・羊-100）');
+        else if (hasPig) tagParts.push('🐷 豬羊變色（豬 +100）');
+        else if (hasSheep) tagParts.push('🐑 豬羊變色（羊 -100）');
       }
+
+      let tag = tagParts.join(' ');
       const hasOtherScoreCard = hasPig || hasSheep || heartsScore !== 0 || allHearts;
       if (hasTrans) {
         if (hasOtherScoreCard) {
@@ -501,7 +504,7 @@
           tag = '⚡ 單吃變壓器 +50';
         }
       }
-      return { score, tag, hasPig };
+      return { score, tag, hasPig, allHearts };
     }
 
     function getLegalCards(hand, curTrick, isFirstTrickOfRound1) {
@@ -777,8 +780,9 @@
       gameOver = true;
       lastRoundScores = [0, 0, 0, 0];
       lastRoundTags = ['', '', '', ''];
+      const pigSheepFlipped = eaten.some(list => list.filter(c => c.s === 'H').length === 13);
       for (let s = 0; s < 4; s++) {
-        const res = calcPlayerRoundScore(eaten[s]);
+        const res = calcPlayerRoundScore(eaten[s], pigSheepFlipped);
         lastRoundScores[s] = res.score;
         lastRoundTags[s] = res.tag;
         totalScores[s] += res.score;

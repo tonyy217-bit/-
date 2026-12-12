@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just Make 個人橋牌｜單機 AI・4人好友連線</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;600;700;900&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .jm-felt {
+      background: radial-gradient(ellipse at center, #065f46 0%, #064e3b 62%, #022c22 100%);
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+    }
+    .play-card {
+      width: 56px;
+      height: 82px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 3px 0 #94a3b8, 0 5px 12px rgba(0, 0, 0, 0.38);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    .play-card.playable:hover {
+      transform: translateY(-9px);
+      border-color: #fbbf24;
+      box-shadow: 0 8px 0 #d97706, 0 14px 20px rgba(0, 0, 0, 0.45);
+    }
+    .play-card.disabled-card {
+      opacity: 0.42;
+      filter: grayscale(0.25);
+      cursor: not-allowed;
+    }
+    .play-card.trump-card {
+      border-color: #fbbf24;
+      box-shadow: 0 3px 0 #b45309, 0 0 10px rgba(251, 191, 36, 0.35);
+    }
+    .trick-card {
+      position: relative;
+      width: 54px;
+      height: 78px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      animation: popIn 0.18s ease-out;
+    }
+    .trick-card.winner-glow {
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 2.5px #fbbf24, 0 8px 18px rgba(251, 191, 36, 0.55);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.72); opacity: 0.3; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @media (max-width: 640px) {
+      .play-card { width: 44px; height: 66px; border-radius: 7px; }
+      .trick-card { width: 44px; height: 64px; }
+    }
+    html.is-fs, html.is-fs body {
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+      padding: 3px 6px !important;
+    }
+    html.is-fs header { margin-bottom: 3px !important; gap: 4px !important; }
+    html.is-fs main { flex: 1 !important; min-height: 0 !important; gap: 4px !important; overflow: hidden !important; }
+    html.is-fs #jmTableGrid {
+      display: grid !important;
+      grid-template-columns: 118px 1fr 118px !important;
+      grid-template-rows: auto 1fr !important;
+      gap: 4px !important;
+      flex: 1 !important;
+      min-height: 0 !important;
+    }
+    html.is-fs #opp2Box { grid-column: 2 !important; grid-row: 1 !important; padding: 3px 10px !important; display: flex !important; align-items: center !important; justify-content: space-between !important; }
+    html.is-fs #opp3Box, html.is-fs #opp1Box { grid-row: 1 / span 2 !important; padding: 5px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }
+    html.is-fs #opp3Box { grid-column: 1 !important; }
+    html.is-fs #opp1Box { grid-column: 3 !important; }
+    html.is-fs #jmCenterFelt { grid-column: 2 !important; grid-row: 2 !important; min-height: 0 !important; padding: 6px !important; }
+    html.is-fs #myHandSection { padding: 4px 8px !important; }
+    html.is-fs .play-card { width: 42px !important; height: 60px !important; }
+    html.is-fs .trick-card { width: 42px !important; height: 60px !important; }
+  </style>
+<!-- SITE-THEME-SYSTEM-HEAD-START -->
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('site_theme') || 'dark';
+        document.documentElement.dataset.theme = t;
+        document.documentElement.classList.toggle('theme-light', t === 'light');
+        document.documentElement.classList.toggle('theme-dark', t !== 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <style id="site-theme-css">
+    .site-theme-float {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 9000;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      backdrop-filter: blur(8px);
+      transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .site-theme-float:hover { transform: translateY(-1px); }
+    html.theme-light .site-theme-float {
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      border-color: #cbd5e1;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+    }
+    html.is-fs .site-theme-float { display: none !important; }
+
+    /* Game pages -> Daytime Light Mode (preserves felt tables & cards) */
+    html.theme-light, html.theme-light body {
+      background-color: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+    html.theme-light header {
+      background-color: rgba(255, 255, 255, 0.94) !important;
+      border-color: #cbd5e1 !important;
+      border-radius: 14px;
+      padding: 6px 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    html.theme-light header h1,
+    html.theme-light header .text-white { color: #0f172a !important; }
+    html.theme-light header .text-emerald-200,
+    html.theme-light header .text-slate-300,
+    html.theme-light header .text-slate-400 { color: #334155 !important; }
+    html.theme-light header a,
+    html.theme-light header button[class*="bg-slate-8"],
+    html.theme-light header button[class*="bg-emerald-9"] {
+      background-color: #f1f5f9 !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.theme-light #lobbyPanel,
+    html.theme-light #rulesModal > div {
+      background-color: rgba(255, 255, 255, 0.96) !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.theme-light #lobbyPanel .text-white,
+    html.theme-light #rulesModal .text-white { color: #0f172a !important; }
+    html.theme-light #lobbyPanel input {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+  </style>
+  <!-- SITE-THEME-SYSTEM-HEAD-END -->
+</head>
+<body class="bg-emerald-950 text-slate-100 min-h-screen flex flex-col items-center p-2 sm:p-4">
+
+  <!-- 頂部導覽 -->
+  <header class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-2 mb-2.5">
+    <div class="flex items-center gap-2.5">
+      <a href="index.html" class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-xs font-bold text-slate-200 hover:border-amber-400 transition">← 回首頁</a>
+      <div>
+        <h1 class="text-base sm:text-xl font-black tracking-tight text-white flex items-center gap-1.5">
+          <span>🎯</span><span>Just Make 個人橋牌</span>
+        </h1>
+        <p class="text-[11px] text-emerald-300/90" id="roundBadge">第 1 / 4 回合｜王牌：♠ 黑桃</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+      <select id="squeezeModeSel" onchange="onSqueezeModeChange()" class="px-2 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-amber-200 font-bold text-xs">
+        <option value="strict">嚴格擠壓（避開 12~14）</option>
+        <option value="classic">標準擠壓（避開 13）</option>
+      </select>
+      <button id="btnToggleLobby" onclick="toggleLobby()" class="px-2.5 py-1.5 rounded-lg bg-indigo-600/90 hover:bg-indigo-500 text-white font-bold transition">👥 連線大廳</button>
+      <button id="btnRules" onclick="document.getElementById('rulesModal').classList.remove('hidden')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold transition">📖 規則</button>
+      <button id="btnFs" onclick="toggleFullscreen()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold transition">⛶ 全螢幕</button>
+      <button id="btnNewGame" onclick="startNewMatch()" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black transition">🔄 重開</button>
+    </div>
+  </header>
+
+  <!-- 多人連線大廳 -->
+  <section id="lobbyPanel" class="hidden w-full max-w-5xl mb-3 rounded-2xl bg-slate-950/90 border border-indigo-500/40 p-3.5 text-xs space-y-2.5">
+    <div class="flex items-center justify-between">
+      <div class="font-bold text-indigo-300">🌐 Firebase 4 人即時連線（空位由 AI 自動補齊）</div>
+      <span id="netStatusBadge" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">單機模式</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <input id="inpNick" type="text" maxlength="10" placeholder="你的暱稱（如：阿明）" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white w-36" />
+      <button onclick="createRoom()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">🏠 開新房間</button>
+      <input id="inpRoomCode" type="text" maxlength="6" placeholder="房號（4碼）" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white uppercase w-28 font-mono" />
+      <button onclick="joinRoom()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold">🚪 加入房間</button>
+      <button id="btnLeaveRoom" onclick="leaveRoom()" class="hidden px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-600 text-white font-bold">離開房間</button>
+    </div>
+    <div id="seatsLobby" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+  </section>
+
+  <!-- 主遊戲牌桌 -->
+  <main class="w-full max-w-5xl flex-1 flex flex-col gap-2.5 min-h-0">
+    <div id="jmTableGrid" class="grid grid-cols-3 gap-2 sm:gap-3 flex-1 min-h-0">
+      <!-- 左家 (seat+3) -->
+      <aside id="opp3Box" class="rounded-xl bg-slate-950/70 border border-emerald-700/50 p-2 text-center flex flex-col justify-center gap-1">
+        <div class="flex items-center justify-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <span id="opp3Name" class="text-xs font-bold text-white truncate">老王</span>
+        </div>
+        <div id="opp3Bid" class="text-[11px] font-bold text-sky-300">叫墩：--</div>
+        <div id="opp3Won" class="text-[11px] text-emerald-200">已吃：0 墩</div>
+        <div id="opp3Score" class="text-[11px] font-mono text-amber-300 font-bold">累計：0</div>
+      </aside>
+
+      <!-- 對家 (seat+2) -->
+      <aside id="opp2Box" class="rounded-xl bg-slate-950/70 border border-emerald-700/50 p-2 text-center flex flex-col justify-center gap-1">
+        <div class="flex items-center justify-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+          <span id="opp2Name" class="text-xs font-bold text-white truncate">小華</span>
+        </div>
+        <div id="opp2Bid" class="text-[11px] font-bold text-sky-300">叫墩：--</div>
+        <div id="opp2Won" class="text-[11px] text-emerald-200">已吃：0 墩</div>
+        <div id="opp2Score" class="text-[11px] font-mono text-amber-300 font-bold">累計：0</div>
+      </aside>
+
+      <!-- 右家 (seat+1) -->
+      <aside id="opp1Box" class="rounded-xl bg-slate-950/70 border border-emerald-700/50 p-2 text-center flex flex-col justify-center gap-1">
+        <div class="flex items-center justify-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+          <span id="opp1Name" class="text-xs font-bold text-white truncate">阿明</span>
+        </div>
+        <div id="opp1Bid" class="text-[11px] font-bold text-sky-300">叫墩：--</div>
+        <div id="opp1Won" class="text-[11px] text-emerald-200">已吃：0 墩</div>
+        <div id="opp1Score" class="text-[11px] font-mono text-amber-300 font-bold">累計：0</div>
+      </aside>
+
+      <!-- 中央綠絨出牌與叫墩區 -->
+      <section id="jmCenterFelt" class="col-span-3 jm-felt rounded-2xl p-3 sm:p-4 flex flex-col justify-between min-h-[235px] sm:min-h-[265px] relative">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-200/90">
+          <span id="trumpBanner" class="px-2.5 py-0.5 rounded-full bg-black/35 border border-amber-400/40 font-black text-amber-300">王牌：♠ 黑桃</span>
+          <span id="bidSumBanner" class="font-bold text-sky-200">目前總叫墩：0 / 13</span>
+          <span id="leadSuitHint" class="font-bold text-amber-200">叫墩階段</span>
+        </div>
+
+        <!-- 叫墩面板（僅在輪到自己叫墩時顯示） -->
+        <div id="biddingPanel" class="hidden my-auto rounded-xl bg-slate-950/85 border border-amber-400/50 p-3 space-y-2 shadow-2xl">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-black text-amber-300">🎯 輪到你叫墩！請預估本局能吃幾墩</span>
+            <span id="bidConstraintHint" class="text-[11px] text-rose-300 font-semibold"></span>
+          </div>
+          <div id="bidButtonsGrid" class="grid grid-cols-7 gap-1.5"></div>
+        </div>
+
+        <!-- 四家出牌十字區（固定 3×3 座標） -->
+        <div id="trickCross" class="grid grid-cols-3 grid-rows-3 items-center justify-items-center gap-1 my-auto py-1">
+          <div id="slotOpp2" class="col-start-2 row-start-1 flex flex-col items-center gap-0.5 min-h-[82px] justify-center"></div>
+          <div id="slotOpp3" class="col-start-1 row-start-2 flex flex-col items-center gap-0.5 min-h-[82px] justify-center"></div>
+          <div id="trickCenterMsg" class="col-start-2 row-start-2 text-center text-xs font-black text-amber-200 px-2 py-1 rounded-lg bg-black/30 invisible"></div>
+          <div id="slotOpp1" class="col-start-3 row-start-2 flex flex-col items-center gap-0.5 min-h-[82px] justify-center"></div>
+          <div id="slotSelf" class="col-start-2 row-start-3 flex flex-col items-center gap-0.5 min-h-[82px] justify-center"></div>
+        </div>
+
+        <div class="text-center text-[11px] text-emerald-200/80" id="trickSubNote">Just Make 剛好得分：叫 0 中 +3、叫 N 中 +(2×N)；每多吃或少吃 1 墩扣 −(基礎分 × 差額)</div>
+      </section>
+    </div>
+
+    <!-- 自己手牌區 -->
+    <section id="myHandSection" class="rounded-2xl bg-slate-950/85 border border-amber-500/40 px-2.5 py-2.5 shadow-2xl space-y-2">
+      <div id="myHand" class="flex flex-wrap gap-1 sm:gap-1.5 justify-center items-end pt-1"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-800 text-xs">
+        <div class="flex items-center flex-wrap gap-2">
+          <span id="myNameBadge" class="font-bold text-white">你</span>
+          <span id="myBidBadge" class="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/40 text-sky-300 font-bold">叫墩：--</span>
+          <span id="myWonBadge" class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold">已吃：0 墩</span>
+          <span id="myScoreBadge" class="px-2 py-0.5 rounded bg-slate-900 border border-amber-500/40 font-mono text-amber-300 font-bold">累計：0</span>
+        </div>
+        <span id="myPlayHint" class="text-[11px] text-amber-300 font-semibold"></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- 回合結算彈窗 -->
+  <div id="resultModal" class="hidden fixed inset-0 z-[9998] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-amber-400/50 p-5 space-y-4 shadow-2xl">
+      <div class="text-center">
+        <h2 id="resultTitle" class="text-lg font-black text-amber-300">第 1 回合結算</h2>
+        <p id="resultSub" class="text-xs text-slate-400 mt-0.5"></p>
+      </div>
+      <div id="resultRows" class="space-y-2 text-xs"></div>
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <button id="btnNextRound" onclick="nextRound()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm transition">▶ 下一回合</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 規則說明彈窗 -->
+  <div id="rulesModal" class="hidden fixed inset-0 z-[9999] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-slate-900 border border-emerald-500/50 p-5 space-y-3 text-xs sm:text-sm shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-black text-amber-300">🎯 Just Make 個人橋牌規則</h2>
+        <button onclick="document.getElementById('rulesModal').classList.add('hidden')" class="text-slate-400 hover:text-white px-2 py-0.5">✕</button>
+      </div>
+      <ul class="list-disc pl-5 space-y-1.5 text-slate-200 leading-relaxed">
+        <li><strong>四回合制</strong>：4 人各自為戰、每人發 13 張牌，王牌花色依序輪流為 <strong>♠ 黑桃 → ♥ 紅心 → ♦ 方塊 → ♣ 梅花</strong>，每回合由不同玩家當「最後叫牌者」，確保公平。</li>
+        <li><strong>叫墩擠壓（核心樂趣）</strong>：4 人順時針預估自己可吃幾墩；<strong>嚴格版</strong>規定四人總叫墩必須 <code>≤ 11</code> 或 <code>≥ 15</code>（避開 12～14）；<strong>標準版</strong>則規定總和不可等於 <code>13</code>。最後一家叫牌後由其先領出第一張牌。</li>
+        <li><strong>出牌規則</strong>：須跟出首家花色，缺門時可墊牌或出王牌王吃；同花色以 A 最大、2 最小，王牌大於一切非王牌。</li>
+        <li><strong>計分公式</strong>：叫 <code>0</code> 墩基礎分為 <code>3</code> 分，叫 <code>N</code> 墩基礎分為 <code>2 × N</code> 分。
+          <br>・<strong>Just Make（剛好命中）</strong>：得 <code>+基礎分</code>（例：叫 2 吃 2 得 <code>+4</code>、叫 5 吃 5 得 <code>+10</code>）。
+          <br>・<strong>多吃或少吃（爆掉）</strong>：每差 1 墩扣 <code>−基礎分</code>，即 <code>−基礎分 × |實際 − 叫墩|</code>（例：叫 2 吃 6 差 4 墩，扣 <code>−4 × 4 = −16</code>）。
+        </li>
+      </ul>
+      <div class="text-right">
+        <button onclick="document.getElementById('rulesModal').classList.add('hidden')" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FB_BASE = 'https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const SUITS = ['S', 'H', 'D', 'C'];
+    const SUIT_SYM = { S: '♠', H: '♥', D: '♦', C: '♣' };
+    const SUIT_NAME = { S: '黑桃', H: '紅心', D: '方塊', C: '梅花' };
+    const RANKS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+    const RANK_LABEL = { 2:'2', 3:'3', 4:'4', 5:'5', 6:'6', 7:'7', 8:'8', 9:'9', 10:'10', 11:'J', 12:'Q', 13:'K', 14:'A' };
+    const TRUMP_CYCLE = ['S', 'H', 'D', 'C'];
+
+    let seats = [
+      { isAI: false, name: '你', token: 'local' },
+      { isAI: true, name: '阿明', token: 'ai1' },
+      { isAI: true, name: '小華', token: 'ai2' },
+      { isAI: true, name: '老王', token: 'ai3' }
+    ];
+    let mySeat = 0;
+    let myToken = 'jm_' + Math.random().toString(36).slice(2, 10);
+    let netMode = 'solo'; // solo | host | guest
+    let roomId = '';
+    let pollTimer = null;
+    let guestState = null;
+
+    let squeezeMode = 'strict'; // strict (forbid 12,13,14) | classic (forbid 13)
+    let roundNum = 1; // 1..4
+    let phase = 'bidding'; // bidding | playing | roundEnd
+    let trump = 'S';
+    let firstBidder = 0;
+    let turn = 0;
+    let hands = [[], [], [], []];
+    let bids = [null, null, null, null];
+    let won = [0, 0, 0, 0];
+    let trick = []; // [{seat, card}]
+    let trickNum = 1;
+    let trickWinnerSeat = -1;
+    let trickMsg = '';
+    let waitingTrickClear = false;
+    let totalScores = [0, 0, 0, 0];
+    let lastRoundScores = [0, 0, 0, 0];
+    let roundToken = 0;
+
+    function isRed(s) { return s === 'H' || s === 'D'; }
+
+    function calcJustMakeScore(bid, actual) {
+      const base = bid === 0 ? 3 : bid * 2;
+      const diff = Math.abs(actual - bid);
+      return diff === 0 ? base : -base * diff;
+    }
+
+    function isBidForbidden(candidateBid, currentBids, mode) {
+      const filled = currentBids.filter(b => b !== null);
+      if (filled.length < 3) return false;
+      const total = filled.reduce((a, b) => a + b, 0) + candidateBid;
+      if (mode === 'strict') return total >= 12 && total <= 14;
+      return total === 13;
+    }
+
+    function getLegalCards(hand, curTrick) {
+      if (!curTrick || curTrick.length === 0) return hand.slice();
+      const led = curTrick[0].card.s;
+      const same = hand.filter(c => c.s === led);
+      return same.length > 0 ? same : hand.slice();
+    }
+
+    function getTrickWinner(curTrick, trumpSuit) {
+      const led = curTrick[0].card.s;
+      let best = curTrick[0];
+      for (let i = 1; i < curTrick.length; i++) {
+        const cur = curTrick[i];
+        const bT = best.card.s === trumpSuit;
+        const cT = cur.card.s === trumpSuit;
+        if (cT && !bT) best = cur;
+        else if (cT && bT && cur.card.r > best.card.r) best = cur;
+        else if (!cT && !bT && cur.card.s === led && cur.card.r > best.card.r) best = cur;
+      }
+      return best;
+    }
+
+    function estimateAiBid(hand, trumpSuit, currentBids, mode) {
+      let est = 0;
+      const trumps = hand.filter(c => c.s === trumpSuit);
+      trumps.forEach(c => {
+        if (c.r === 14) est += 1.0;
+        else if (c.r === 13) est += 0.85;
+        else if (c.r === 12) est += 0.6;
+        else if (c.r >= 10) est += 0.35;
+      });
+      if (trumps.length >= 4) est += (trumps.length - 3) * 0.7;
+
+      for (const s of SUITS) {
+        if (s === trumpSuit) continue;
+        const sc = hand.filter(c => c.s === s);
+        if (sc.some(c => c.r === 14)) est += 0.9;
+        if (sc.some(c => c.r === 13) && sc.length >= 2) est += 0.55;
+        if (sc.some(c => c.r === 12) && sc.length >= 3) est += 0.25;
+        if (sc.length === 0 && trumps.length >= 2) est += 0.45;
+      }
+      let ideal = Math.max(0, Math.min(13, Math.round(est)));
+      if (!isBidForbidden(ideal, currentBids, mode)) return ideal;
+      for (let delta = 1; delta <= 13; delta++) {
+        if (ideal - delta >= 0 && !isBidForbidden(ideal - delta, currentBids, mode)) return ideal - delta;
+        if (ideal + delta <= 13 && !isBidForbidden(ideal + delta, currentBids, mode)) return ideal + delta;
+      }
+      return 0;
+    }
+
+    function chooseAiCard(seat) {
+      const hand = hands[seat];
+      const legal = getLegalCards(hand, trick);
+      if (legal.length === 1) return legal[0];
+      const needMore = won[seat] < bids[seat];
+      const sortAsc = arr => arr.slice().sort((a, b) => (a.s === trump ? 20 : 0) + a.r - ((b.s === trump ? 20 : 0) + b.r));
+
+      if (trick.length === 0) {
+        const asc = sortAsc(legal);
+        return needMore ? asc[asc.length - 1] : asc[0];
+      }
+      const curWin = getTrickWinner(trick, trump);
+      const canWin = legal.filter(c => getTrickWinner(trick.concat([{ seat, card: c }]), trump).seat === seat);
+      const canLose = legal.filter(c => getTrickWinner(trick.concat([{ seat, card: c }]), trump).seat !== seat);
+
+      if (needMore) {
+        if (canWin.length > 0) return sortAsc(canWin)[0];
+        return sortAsc(legal)[0];
+      } else {
+        if (canLose.length > 0) {
+          const ascLose = sortAsc(canLose);
+          return ascLose[ascLose.length - 1]; // dump highest safe losing card
+        }
+        return sortAsc(legal)[0];
+      }
+    }
+
+    function buildDeck() {
+      const d = [];
+      for (const s of SUITS) for (const r of RANKS) d.push({ s, r });
+      for (let i = d.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [d[i], d[j]] = [d[j], d[i]];
+      }
+      return d;
+    }
+
+    function sortHand(arr) {
+      const order = { [trump]: 0 };
+      let idx = 1;
+      SUITS.forEach(s => { if (s !== trump) order[s] = idx++; });
+      arr.sort((a, b) => order[a.s] * 20 + a.r - (order[b.s] * 20 + b.r));
+    }
+
+    function startNewMatch() {
+      if (netMode === 'guest') return;
+      roundNum = 1;
+      totalScores = [0, 0, 0, 0];
+      startRound();
+    }
+
+    function startRound() {
+      roundToken++;
+      const myTok = roundToken;
+      trump = TRUMP_CYCLE[(roundNum - 1) % 4];
+      firstBidder = (roundNum - 1) % 4;
+      turn = firstBidder;
+      phase = 'bidding';
+      bids = [null, null, null, null];
+      won = [0, 0, 0, 0];
+      trick = [];
+      trickNum = 1;
+      trickWinnerSeat = -1;
+      trickMsg = `第 ${roundNum} 回合（王牌 ${SUIT_SYM[trump]}），由 ${seats[firstBidder].name} 開始叫墩`;
+      waitingTrickClear = false;
+      const deck = buildDeck();
+      hands = [deck.slice(0, 13), deck.slice(13, 26), deck.slice(26, 39), deck.slice(39, 52)];
+      hands.forEach(sortHand);
+      document.getElementById('resultModal').classList.add('hidden');
+      syncToCloud();
+      render();
+      maybeScheduleAi(myTok);
+    }
+
+    function submitBid(seat, val) {
+      if (phase !== 'bidding' || turn !== seat) return;
+      if (isBidForbidden(val, bids, squeezeMode)) return;
+      bids[seat] = val;
+      const doneCount = bids.filter(b => b !== null).length;
+      if (doneCount < 4) {
+        turn = (seat + 1) % 4;
+        trickMsg = `${seats[seat].name} 叫了 ${val} 墩，輪到 ${seats[turn].name}`;
+      } else {
+        phase = 'playing';
+        turn = seat; // last bidder leads trick 1
+        const sum = bids.reduce((a, b) => a + b, 0);
+        trickMsg = `叫墩完成（總計 ${sum} 墩）！由最後叫牌者 ${seats[turn].name} 先出`;
+      }
+      syncToCloud();
+      render();
+      maybeScheduleAi(roundToken);
+    }
+
+    function playCard(seat, card) {
+      if (phase !== 'playing' || waitingTrickClear || turn !== seat) return;
+      const legal = getLegalCards(hands[seat], trick);
+      if (!legal.some(c => c.s === card.s && c.r === card.r)) return;
+      const idx = hands[seat].findIndex(c => c.s === card.s && c.r === card.r);
+      hands[seat].splice(idx, 1);
+      trick.push({ seat, card });
+      trickWinnerSeat = -1;
+
+      if (trick.length < 4) {
+        turn = (seat + 1) % 4;
+        trickMsg = '';
+        syncToCloud();
+        render();
+        maybeScheduleAi(roundToken);
+        return;
+      }
+
+      const winEntry = getTrickWinner(trick, trump);
+      const winner = winEntry.seat;
+      trickWinnerSeat = winner;
+      won[winner] += 1;
+      trickMsg = `${seats[winner].name} 贏得第 ${trickNum} 墩（已吃 ${won[winner]} / 叫 ${bids[winner]}）`;
+      waitingTrickClear = true;
+      syncToCloud();
+      render();
+
+      const myTok = roundToken;
+      setTimeout(() => {
+        if (myTok !== roundToken) return;
+        waitingTrickClear = false;
+        trick = [];
+        trickWinnerSeat = -1;
+        if (trickNum >= 13) {
+          finishRound();
+        } else {
+          trickNum += 1;
+          turn = winner;
+          trickMsg = '';
+          syncToCloud();
+          render();
+          maybeScheduleAi(myTok);
+        }
+      }, 1100);
+    }
+
+    function finishRound() {
+      phase = 'roundEnd';
+      lastRoundScores = [0, 0, 0, 0];
+      for (let s = 0; s < 4; s++) {
+        lastRoundScores[s] = calcJustMakeScore(bids[s], won[s]);
+        totalScores[s] += lastRoundScores[s];
+      }
+      syncToCloud();
+      render();
+    }
+
+    function nextRound() {
+      if (netMode === 'guest') return;
+      if (roundNum >= 4) {
+        startNewMatch();
+      } else {
+        roundNum += 1;
+        startRound();
+      }
+    }
+
+    function maybeScheduleAi(tok) {
+      if (netMode === 'guest' || phase === 'roundEnd' || waitingTrickClear) return;
+      if (!seats[turn].isAI) return;
+      setTimeout(() => {
+        if (tok !== roundToken || waitingTrickClear) return;
+        if (phase === 'bidding') {
+          const b = estimateAiBid(hands[turn], trump, bids, squeezeMode);
+          submitBid(turn, b);
+        } else if (phase === 'playing') {
+          const c = chooseAiCard(turn);
+          playCard(turn, c);
+        }
+      }, 520);
+    }
+
+    function onSqueezeModeChange() {
+      squeezeMode = document.getElementById('squeezeModeSel').value;
+      if (phase === 'bidding') render();
+    }
+
+    function renderCardHTML(c, cls) {
+      const col = isRed(c.s) ? 'text-rose-600' : 'text-slate-900';
+      const tBadge = c.s === trump ? '<span class="absolute top-0.5 right-0.5 text-[9px] leading-none text-amber-500">★</span>' : '';
+      return `<div class="${cls} flex flex-col justify-between p-1 sm:p-1.5 select-none">
+        ${tBadge}
+        <div class="text-left leading-none ${col}">
+          <div class="text-xs sm:text-sm font-black">${RANK_LABEL[c.r]}</div>
+          <div class="text-[11px] sm:text-xs">${SUIT_SYM[c.s]}</div>
+        </div>
+        <div class="text-center text-lg sm:text-2xl leading-none ${col}">${SUIT_SYM[c.s]}</div>
+      </div>`;
+    }
+
+    function render() {
+      renderSeatsLobby();
+      const st = (netMode === 'guest' && guestState) ? guestState : {
+        hands, bids, won, trick, trickNum, roundNum, phase, trump, turn,
+        trickWinnerSeat, trickMsg, waitingTrickClear, totalScores, lastRoundScores, seats, squeezeMode
+      };
+
+      const myHand = (st.hands && st.hands[mySeat]) ? st.hands[mySeat].slice() : [];
+      const order = { [st.trump]: 0 };
+      let oi = 1; SUITS.forEach(s => { if (s !== st.trump) order[s] = oi++; });
+      myHand.sort((a, b) => order[a.s] * 20 + a.r - (order[b.s] * 20 + b.r));
+
+      document.getElementById('roundBadge').textContent = `第 ${st.roundNum} / 4 回合｜第 ${Math.min(13, st.trickNum)} / 13 墩｜王牌：${SUIT_SYM[st.trump]} ${SUIT_NAME[st.trump]}`;
+      document.getElementById('trumpBanner').textContent = `王牌：${SUIT_SYM[st.trump]} ${SUIT_NAME[st.trump]}`;
+      const bidSum = (st.bids || []).reduce((a, b) => a + (b === null ? 0 : b), 0);
+      document.getElementById('bidSumBanner').textContent = `總叫墩：${bidSum} / 13`;
+
+      for (let off = 1; off <= 3; off++) {
+        const sIdx = (mySeat + off) % 4;
+        const box = document.getElementById(`opp${off}Box`);
+        document.getElementById(`opp${off}Name`).textContent = st.seats[sIdx].name;
+        const bVal = st.bids[sIdx];
+        const wVal = st.won[sIdx] || 0;
+        document.getElementById(`opp${off}Bid`).textContent = `叫墩：${bVal === null ? '尚未' : bVal + ' 墩'}`;
+        const wEl = document.getElementById(`opp${off}Won`);
+        wEl.textContent = `已吃：${wVal} 墩`;
+        wEl.className = 'text-[11px] font-semibold ' + (bVal !== null && wVal === bVal ? 'text-emerald-400' : (bVal !== null && wVal > bVal ? 'text-rose-400' : 'text-emerald-200'));
+        const sc = st.totalScores[sIdx] || 0;
+        document.getElementById(`opp${off}Score`).textContent = `累計：${sc >= 0 ? '+' + sc : sc}`;
+        const active = st.turn === sIdx && st.phase !== 'roundEnd' && !st.waitingTrickClear;
+        box.classList.toggle('ring-2', active);
+        box.classList.toggle('ring-amber-400', active);
+      }
+
+      const led = (st.trick && st.trick.length > 0) ? st.trick[0].card.s : null;
+      document.getElementById('leadSuitHint').textContent = st.phase === 'bidding'
+        ? `輪到 ${st.seats[st.turn].name} 叫墩`
+        : (led ? `本墩花色：${SUIT_SYM[led]} ${SUIT_NAME[led]}` : `輪到 ${st.seats[st.turn].name} 領出`);
+
+      // Bidding panel vs Trick Cross
+      const isMyBid = st.phase === 'bidding' && st.turn === mySeat;
+      document.getElementById('biddingPanel').classList.toggle('hidden', !isMyBid);
+      document.getElementById('trickCross').classList.toggle('hidden', isMyBid);
+
+      if (isMyBid) {
+        const filled = st.bids.filter(b => b !== null).length;
+        const hintEl = document.getElementById('bidConstraintHint');
+        if (filled === 3) {
+          hintEl.textContent = st.squeezeMode === 'strict' ? '你是最後一家：總和不可為 12、13、14！' : '你是最後一家：總和不可剛好為 13！';
+        } else {
+          hintEl.textContent = `目前已叫總和：${bidSum} 墩`;
+        }
+        const grid = document.getElementById('bidButtonsGrid');
+        grid.innerHTML = Array.from({ length: 14 }, (_, b) => {
+          const forb = isBidForbidden(b, st.bids, st.squeezeMode);
+          return `<button ${forb ? 'disabled' : ''} onclick="onUserBid(${b})" class="py-2 rounded-lg font-black text-xs sm:text-sm border transition ${forb ? 'bg-slate-900 border-slate-800 text-slate-600 line-through cursor-not-allowed' : 'bg-slate-800 hover:bg-amber-500 hover:text-slate-950 border-slate-600 text-white cursor-pointer'}">${b}</button>`;
+        }).join('');
+      } else {
+        const slotMap = {
+          [mySeat]: document.getElementById('slotSelf'),
+          [(mySeat + 1) % 4]: document.getElementById('slotOpp1'),
+          [(mySeat + 2) % 4]: document.getElementById('slotOpp2'),
+          [(mySeat + 3) % 4]: document.getElementById('slotOpp3')
+        };
+        Object.values(slotMap).forEach(el => { if (el) el.innerHTML = ''; });
+        (st.trick || []).forEach(tc => {
+          const el = slotMap[tc.seat];
+          if (!el) return;
+          const winCls = st.trickWinnerSeat === tc.seat ? 'winner-glow' : '';
+          el.innerHTML = `<div class="text-[10px] text-amber-200/90 font-bold">${st.seats[tc.seat].name}</div>${renderCardHTML(tc.card, 'trick-card ' + winCls)}`;
+        });
+        const msgEl = document.getElementById('trickCenterMsg');
+        if (st.trickMsg) {
+          msgEl.textContent = st.trickMsg;
+          msgEl.classList.remove('invisible');
+        } else {
+          msgEl.textContent = '';
+          msgEl.classList.add('invisible');
+        }
+      }
+
+      // Self area
+      document.getElementById('myNameBadge').textContent = st.seats[mySeat].name;
+      const myB = st.bids[mySeat];
+      const myW = st.won[mySeat] || 0;
+      document.getElementById('myBidBadge').textContent = `叫墩：${myB === null ? '尚未' : myB + ' 墩'}`;
+      const myWEl = document.getElementById('myWonBadge');
+      myWEl.textContent = `已吃：${myW} 墩`;
+      const mySc = st.totalScores[mySeat] || 0;
+      document.getElementById('myScoreBadge').textContent = `累計：${mySc >= 0 ? '+' + mySc : mySc}`;
+
+      const isMyPlay = st.phase === 'playing' && !st.waitingTrickClear && st.turn === mySeat;
+      const legal = isMyPlay ? getLegalCards(myHand, st.trick || []) : [];
+      const legalSet = new Set(legal.map(c => c.s + c.r));
+
+      document.getElementById('myPlayHint').textContent =
+        st.phase === 'roundEnd' ? '本回合結束' :
+        isMyBid ? '請點選上方數字叫墩' :
+        isMyPlay ? (led && myHand.some(c => c.s === led) ? `輪到你出牌（須跟 ${SUIT_SYM[led]}）` : '輪到你出牌（可王吃或墊牌）') :
+        `等待 ${st.seats[st.turn].name} 行動…`;
+
+      const handEl = document.getElementById('myHand');
+      handEl.innerHTML = myHand.map((c, i) => {
+        const can = isMyPlay && legalSet.has(c.s + c.r);
+        const tCls = c.s === st.trump ? 'trump-card' : '';
+        const cls = `play-card ${tCls} ${can ? 'playable' : (isMyPlay ? 'disabled-card' : '')}`;
+        return `<div data-idx="${i}" class="inline-block" ${can ? `onclick="onUserPlay('${c.s}',${c.r})"` : ''}>${renderCardHTML(c, cls)}</div>`;
+      }).join('');
+
+      // Result Modal
+      const modal = document.getElementById('resultModal');
+      if (st.phase === 'roundEnd') {
+        modal.classList.remove('hidden');
+        document.getElementById('resultTitle').textContent = st.roundNum >= 4 ? '🏆 四回合總決賽結算' : `第 ${st.roundNum} / 4 回合結算`;
+        document.getElementById('resultSub').textContent = `本回合王牌：${SUIT_SYM[st.trump]} ${SUIT_NAME[st.trump]}`;
+        document.getElementById('btnNextRound').textContent = st.roundNum >= 4 ? '🔄 開啟新四回合' : '▶ 進入下一回合';
+        document.getElementById('btnNextRound').classList.toggle('hidden', netMode === 'guest');
+        document.getElementById('resultRows').innerHTML = st.seats.map((s, idx) => {
+          const rs = st.lastRoundScores[idx] || 0;
+          const ts = st.totalScores[idx] || 0;
+          const ok = st.won[idx] === st.bids[idx];
+          return `<div class="rounded-xl border ${ok ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-slate-800 bg-slate-950/70'} px-3 py-2 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-white">${s.name} ${ok ? '<span class="text-emerald-400">🎯 Just Make!</span>' : '<span class="text-rose-400">💥 差 ' + Math.abs(st.won[idx] - st.bids[idx]) + ' 墩</span>'}</div>
+              <div class="text-[11px] text-slate-400">叫 ${st.bids[idx]} 墩｜實吃 ${st.won[idx]} 墩</div>
+            </div>
+            <div class="text-right font-mono">
+              <div class="font-black ${rs >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${rs >= 0 ? '+' + rs : rs}</div>
+              <div class="text-[11px] text-amber-300">累計 ${ts >= 0 ? '+' + ts : ts}</div>
+            </div>
+          </div>`;
+        }).join('');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function onUserBid(val) {
+      if (netMode === 'guest') {
+        sendGuestAction({ type: 'BID', val });
+      } else {
+        submitBid(mySeat, val);
+      }
+    }
+
+    function onUserPlay(s, r) {
+      if (netMode === 'guest') {
+        sendGuestAction({ type: 'PLAY', card: { s, r } });
+      } else {
+        playCard(mySeat, { s, r });
+      }
+    }
+
+    // === Firebase Multiplayer ===
+    function roomUrl(sub = '') { return `${FB_BASE}/rooms/justmake_${roomId}${sub}.json`; }
+
+    async function syncToCloud() {
+      if (netMode !== 'host' || !roomId) return;
+      try {
+        await fetch(roomUrl('/state'), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            hands, bids, won, trick, trickNum, roundNum, phase, trump, turn,
+            trickWinnerSeat, trickMsg, waitingTrickClear, totalScores, lastRoundScores, seats, squeezeMode, updatedAt: Date.now()
+          })
+        });
+      } catch (e) {}
+    }
+
+    async function sendGuestAction(msg) {
+      if (netMode !== 'guest' || !roomId) return;
+      try {
+        await fetch(roomUrl('/actions/' + Date.now() + '_' + mySeat), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ seat: mySeat, token: myToken, ...msg })
+        });
+      } catch (e) {}
+    }
+
+    async function pollRoom() {
+      if (!roomId || netMode === 'solo') return;
+      try {
+        const r = await fetch(roomUrl() + '?t=' + Date.now());
+        const room = await r.json();
+        if (!room) return;
+        if (room.seats) seats = room.seats;
+        if (netMode === 'host' && room.actions) {
+          for (const [aid, act] of Object.entries(room.actions)) {
+            await fetch(roomUrl('/actions/' + aid), { method: 'DELETE' }).catch(() => {});
+            if (act && act.seat === turn) {
+              if (act.type === 'BID' && typeof act.val === 'number') submitBid(act.seat, act.val);
+              if (act.type === 'PLAY' && act.card) playCard(act.seat, act.card);
+            }
+          }
+        } else if (netMode === 'guest' && room.state) {
+          guestState = room.state;
+          render();
+        }
+        renderSeatsLobby();
+      } catch (e) {}
+    }
+
+    async function createRoom() {
+      const nick = (document.getElementById('inpNick').value || '').trim() || '房主';
+      roomId = Math.random().toString(36).slice(2, 6).toUpperCase();
+      netMode = 'host';
+      mySeat = 0;
+      seats = [
+        { isAI: false, name: nick, token: myToken },
+        { isAI: true, name: 'AI 阿明', token: 'ai1' },
+        { isAI: true, name: 'AI 小華', token: 'ai2' },
+        { isAI: true, name: 'AI 老王', token: 'ai3' }
+      ];
+      await fetch(roomUrl(), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ host: myToken, seats, createdAt: Date.now() })
+      });
+      document.getElementById('inpRoomCode').value = roomId;
+      document.getElementById('netStatusBadge').textContent = `房主｜房號 ${roomId}`;
+      document.getElementById('btnLeaveRoom').classList.remove('hidden');
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(pollRoom, 1200);
+      startNewMatch();
+    }
+
+    async function joinRoom() {
+      const code = (document.getElementById('inpRoomCode').value || '').trim().toUpperCase();
+      if (!code) return alert('請輸入 4 碼房號');
+      const nick = (document.getElementById('inpNick').value || '').trim() || '訪客';
+      roomId = code;
+      const r = await fetch(roomUrl());
+      const room = await r.json();
+      if (!room || !room.seats) return alert('找不到此房間');
+      let idx = room.seats.findIndex(s => s.token === myToken);
+      if (idx === -1) idx = room.seats.findIndex(s => s.isAI);
+      if (idx === -1) return alert('房間已滿');
+      room.seats[idx] = { isAI: false, name: nick, token: myToken };
+      await fetch(roomUrl('/seats'), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(room.seats)
+      });
+      seats = room.seats;
+      mySeat = idx;
+      netMode = 'guest';
+      document.getElementById('netStatusBadge').textContent = `已加入｜房號 ${roomId}（座位 ${idx + 1}）`;
+      document.getElementById('btnLeaveRoom').classList.remove('hidden');
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(pollRoom, 1200);
+      pollRoom();
+    }
+
+    function leaveRoom() {
+      if (pollTimer) clearInterval(pollTimer);
+      netMode = 'solo'; roomId = ''; guestState = null; mySeat = 0;
+      seats = [
+        { isAI: false, name: '你', token: 'local' },
+        { isAI: true, name: '阿明', token: 'ai1' },
+        { isAI: true, name: '小華', token: 'ai2' },
+        { isAI: true, name: '老王', token: 'ai3' }
+      ];
+      document.getElementById('netStatusBadge').textContent = '單機模式';
+      document.getElementById('btnLeaveRoom').classList.add('hidden');
+      startNewMatch();
+    }
+
+    function renderSeatsLobby() {
+      const box = document.getElementById('seatsLobby');
+      if (!box) return;
+      box.innerHTML = seats.map((s, i) => `
+        <div class="rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 flex items-center justify-between">
+          <span class="font-bold text-white">${i + 1}. ${s.name}</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded ${s.isAI ? 'bg-slate-800 text-slate-400' : 'bg-emerald-500/20 text-emerald-300'}">${s.isAI ? 'AI' : '真人'}</span>
+        </div>
+      `).join('');
+    }
+
+    function toggleLobby() { document.getElementById('lobbyPanel').classList.toggle('hidden'); }
+    function toggleFullscreen() {
+      document.documentElement.classList.toggle('is-fs');
+      if (document.documentElement.classList.contains('is-fs') && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    startNewMatch();
+  </script>
+<!-- SITE-THEME-SYSTEM-BODY-START -->
+  <script>
+    (function(){
+      function applyTheme(t) {
+        var mode = (t === 'light') ? 'light' : 'dark';
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.classList.toggle('theme-light', mode === 'light');
+        document.documentElement.classList.toggle('theme-dark', mode !== 'light');
+        try { localStorage.setItem('site_theme', mode); } catch (e) {}
+        document.querySelectorAll('[data-site-theme-btn]').forEach(function(btn){
+          btn.innerHTML = mode === 'light' ? '🌙 切換深色' : '☀️ 切換淺色';
+          btn.setAttribute('aria-label', mode === 'light' ? '切換為深色模式' : '切換為淺色模式');
+        });
+      }
+      window.toggleSiteTheme = function() {
+        var cur = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        applyTheme(cur === 'light' ? 'dark' : 'light');
+      };
+      window.addEventListener('storage', function(e) {
+        if (e.key === 'site_theme' && e.newValue) applyTheme(e.newValue);
+      });
+      var initMode = 'dark';
+      try { initMode = localStorage.getItem('site_theme') || 'dark'; } catch (e) {}
+      if (!document.querySelector('[data-site-theme-btn]')) {
+        var fab = document.createElement('button');
+        fab.type = 'button';
+        fab.id = 'siteThemeToggle';
+        fab.className = 'site-theme-float';
+        fab.setAttribute('data-site-theme-btn', '1');
+        fab.addEventListener('click', window.toggleSiteTheme);
+        document.body.appendChild(fab);
+      } else {
+        document.querySelectorAll('[data-site-theme-btn]').forEach(function(btn){
+          btn.addEventListener('click', window.toggleSiteTheme);
+        });
+      }
+      applyTheme(initMode);
+    })();
+  </script>
+  <!-- SITE-THEME-SYSTEM-BODY-END -->
+<!-- SITE-BACK-BTN-START -->
+<style id="site-back-css">
+  /* FIX 2026-12-11: floating buttons must not cover page content */
+  html { scroll-padding-bottom: 96px; }
+  body { padding-bottom: 78px !important; }
+  main, .workspace { padding-bottom: 24px; }
+  .report-panel, article[id] { scroll-margin-bottom: 96px; }
+  @media (max-width: 640px) {
+    .site-back-float { left: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
+    .site-theme-float { right: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
+  }
+
+  .site-back-float {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 9000;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: rgba(15, 23, 42, 0.92);
+    color: #f8fafc;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .site-back-float:hover {
+    transform: translateY(-1px);
+    border-color: rgba(56, 189, 248, 0.75);
+  }
+  html.theme-light .site-back-float {
+    background: rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+    border-color: rgba(100, 116, 139, 0.42);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+  }
+  html.theme-light .site-back-float:hover {
+    border-color: #0284c7;
+    color: #0284c7;
+  }
+  html.is-fs .site-back-float {
+    display: none !important;
+  }
+</style>
+<script>
+  (function() {
+    if (document.getElementById('siteBackBtn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'siteBackBtn';
+    btn.className = 'site-back-float';
+    btn.setAttribute('aria-label', '回上一頁');
+    btn.textContent = '← 回上頁';
+    btn.addEventListener('click', function() {
+      var isIndex = /(^|\/)(index\.html)?$/i.test(window.location.pathname || '');
+      if (isIndex && typeof window.navigateTo === 'function') {
+        var curHash = (window.location.hash || '').replace(/^#/, '');
+        if (curHash && curHash !== 'home') {
+          if (window.history.length > 1) window.history.back();
+          else window.navigateTo('home');
+          return;
+        }
+      }
+      if (window.history.length > 1 && document.referrer) {
+        window.history.back();
+      } else if (!isIndex) {
+        window.location.href = 'index.html';
+      } else if (window.history.length > 1) {
+        window.history.back();
+      }
+    });
+    document.body.appendChild(btn);
+  })();
+</script>
+<!-- SITE-BACK-BTN-END -->
+</body>
+</html>

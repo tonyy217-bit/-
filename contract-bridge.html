@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>合約橋牌 Contract Bridge｜單機 SAYC AI・4人好友連線</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;600;700;900&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .br-felt {
+      background: radial-gradient(ellipse at center, #065f46 0%, #064e3b 62%, #022c22 100%);
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+    }
+    .play-card {
+      width: 54px;
+      height: 78px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 3px 0 #94a3b8, 0 5px 12px rgba(0, 0, 0, 0.38);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    .play-card.dummy-sm {
+      width: 44px;
+      height: 62px;
+      border-radius: 7px;
+    }
+    .play-card.playable:hover {
+      transform: translateY(-8px);
+      border-color: #fbbf24;
+      box-shadow: 0 7px 0 #d97706, 0 12px 18px rgba(0, 0, 0, 0.45);
+    }
+    .play-card.disabled-card {
+      opacity: 0.42;
+      filter: grayscale(0.25);
+      cursor: not-allowed;
+    }
+    .play-card.trump-card {
+      border-color: #fbbf24;
+      box-shadow: 0 3px 0 #b45309, 0 0 9px rgba(251, 191, 36, 0.32);
+    }
+    .trick-card {
+      position: relative;
+      width: 52px;
+      height: 74px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      animation: popIn 0.18s ease-out;
+    }
+    .trick-card.winner-glow {
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 2.5px #fbbf24, 0 8px 18px rgba(251, 191, 36, 0.55);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.72); opacity: 0.3; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @media (max-width: 640px) {
+      .play-card { width: 42px; height: 62px; border-radius: 6px; }
+      .play-card.dummy-sm { width: 34px; height: 50px; }
+      .trick-card { width: 42px; height: 60px; }
+    }
+  </style>
+<!-- SITE-THEME-SYSTEM-HEAD-START -->
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('site_theme') || 'dark';
+        document.documentElement.dataset.theme = t;
+        document.documentElement.classList.toggle('theme-light', t === 'light');
+        document.documentElement.classList.toggle('theme-dark', t !== 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <style id="site-theme-css">
+    .site-theme-float {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 9000;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      backdrop-filter: blur(8px);
+      transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .site-theme-float:hover { transform: translateY(-1px); }
+    html.theme-light .site-theme-float {
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      border-color: #cbd5e1;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+    }
+    html.is-fs .site-theme-float { display: none !important; }
+
+    /* Game pages -> Daytime Light Mode (preserves felt tables & cards) */
+    html.theme-light, html.theme-light body {
+      background-color: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+    html.theme-light header {
+      background-color: rgba(255, 255, 255, 0.94) !important;
+      border-color: #cbd5e1 !important;
+      border-radius: 14px;
+      padding: 6px 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    html.theme-light header h1,
+    html.theme-light header .text-white { color: #0f172a !important; }
+    html.theme-light header .text-emerald-200,
+    html.theme-light header .text-slate-300,
+    html.theme-light header .text-slate-400 { color: #334155 !important; }
+    html.theme-light header a,
+    html.theme-light header button[class*="bg-slate-8"],
+    html.theme-light header button[class*="bg-emerald-9"] {
+      background-color: #f1f5f9 !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.theme-light #lobbyPanel,
+    html.theme-light #rulesModal > div {
+      background-color: rgba(255, 255, 255, 0.96) !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.theme-light #lobbyPanel .text-white,
+    html.theme-light #rulesModal .text-white { color: #0f172a !important; }
+    html.theme-light #lobbyPanel input {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+  </style>
+  <!-- SITE-THEME-SYSTEM-HEAD-END -->
+</head>
+<body class="bg-emerald-950 text-slate-100 min-h-screen flex flex-col items-center p-2 sm:p-4">
+
+  <!-- 頂部導覽 -->
+  <header class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-2 mb-2.5">
+    <div class="flex items-center gap-2.5">
+      <a href="index.html" class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-700 text-xs font-bold text-slate-200 hover:border-amber-400 transition">← 回首頁</a>
+      <div>
+        <h1 class="text-base sm:text-xl font-black tracking-tight text-white flex items-center gap-1.5">
+          <span>🃏</span><span>標準合約橋牌 Contract Bridge</span>
+        </h1>
+        <p class="text-[11px] text-emerald-300/90" id="boardBanner">第 1 副｜身價：雙方無身價｜發牌：南</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+      <div class="px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 font-mono font-bold text-amber-300" id="teamScoreBadge">南北 0 ｜ 東西 0</div>
+      <button onclick="toggleLobby()" class="px-2.5 py-1.5 rounded-lg bg-indigo-600/90 hover:bg-indigo-500 text-white font-bold transition">👥 連線大廳</button>
+      <button onclick="document.getElementById('rulesModal').classList.remove('hidden')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold transition">📖 規則</button>
+      <button onclick="startNewBoard(true)" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black transition">🔄 下一副</button>
+    </div>
+  </header>
+
+  <!-- 多人連線大廳 -->
+  <section id="lobbyPanel" class="hidden w-full max-w-6xl mb-3 rounded-2xl bg-slate-950/90 border border-indigo-500/40 p-3.5 text-xs space-y-2.5">
+    <div class="flex items-center justify-between">
+      <div class="font-bold text-indigo-300">🌐 Firebase 4 人即時橋牌連線（南/北一隊、西/東一隊；空位由 SAYC AI 自動補齊）</div>
+      <span id="netStatusBadge" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">單機模式</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <input id="inpNick" type="text" maxlength="10" placeholder="你的暱稱" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white w-36" />
+      <button onclick="createRoom()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">🏠 開新房間</button>
+      <input id="inpRoomCode" type="text" maxlength="6" placeholder="房號（4碼）" class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white uppercase w-28 font-mono" />
+      <button onclick="joinRoom()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold">🚪 加入房間</button>
+      <button id="btnLeaveRoom" onclick="leaveRoom()" class="hidden px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-600 text-white font-bold">離開房間</button>
+    </div>
+    <div id="seatsLobby" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+  </section>
+
+  <!-- 主牌桌 -->
+  <main class="w-full max-w-6xl flex-1 flex flex-col gap-2.5 min-h-0">
+
+    <!-- 對家（上方，首攻後若為夢家則攤牌） -->
+    <section id="opp2Box" class="rounded-2xl bg-slate-950/75 border border-emerald-700/50 p-2.5 space-y-1.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-black" id="opp2Dir">北 N</span>
+          <span id="opp2Name" class="font-bold text-white">對家 AI</span>
+          <span id="opp2Role" class="text-[11px] font-bold text-amber-300"></span>
+        </div>
+        <div id="opp2Info" class="text-[11px] text-emerald-200">剩 13 張</div>
+      </div>
+      <div id="opp2DummyHand" class="hidden flex flex-wrap gap-1 justify-center pt-1"></div>
+    </section>
+
+    <!-- 中間列：左家 + 綠絨主區 + 右家 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 flex-1">
+      <!-- 左家 (seat+1: 西) -->
+      <aside id="opp1Box" class="lg:col-span-2 rounded-2xl bg-slate-950/75 border border-emerald-700/50 p-2.5 flex flex-col justify-center items-center text-center gap-1.5">
+        <div class="flex items-center gap-1.5">
+          <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-xs font-black" id="opp1Dir">西 W</span>
+          <span id="opp1Name" class="text-xs font-bold text-white">西家 AI</span>
+        </div>
+        <div id="opp1Role" class="text-[11px] font-bold text-amber-300"></div>
+        <div id="opp1Info" class="text-[11px] text-emerald-200">剩 13 張</div>
+        <div id="opp1DummyHand" class="hidden flex flex-wrap gap-1 justify-center pt-1"></div>
+      </aside>
+
+      <!-- 中央綠絨區：叫牌箱 / 出牌十字區 -->
+      <section class="lg:col-span-8 br-felt rounded-2xl p-3 sm:p-4 flex flex-col justify-between min-h-[260px] relative">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <span id="contractBadge" class="px-2.5 py-0.5 rounded-full bg-black/40 border border-amber-400/40 font-black text-amber-300">合約：叫牌中</span>
+          <span id="tricksBadge" class="font-bold text-emerald-200">南北 0 墩 ｜ 東西 0 墩</span>
+          <span id="turnHintBadge" class="font-bold text-sky-200">--</span>
+        </div>
+
+        <!-- 叫牌階段 UI -->
+        <div id="biddingArea" class="my-auto py-2 grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+          <!-- 叫牌紀錄表 -->
+          <div class="md:col-span-5 rounded-xl bg-slate-950/85 border border-slate-700/80 p-2.5 text-xs">
+            <div class="font-bold text-slate-300 mb-1.5 text-center">叫牌紀錄（北 / 東 / 南 / 西）</div>
+            <div class="grid grid-cols-4 text-center text-[11px] font-bold text-slate-400 border-b border-slate-800 pb-1">
+              <span>北 N</span><span>東 E</span><span>南 S</span><span>西 W</span>
+            </div>
+            <div id="bidHistoryGrid" class="grid grid-cols-4 text-center gap-y-1 pt-1.5 max-h-40 overflow-y-auto font-bold"></div>
+          </div>
+
+          <!-- 叫牌箱 -->
+          <div class="md:col-span-7 rounded-xl bg-slate-950/85 border border-amber-400/40 p-2.5 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span id="bidBoxTitle" class="font-black text-amber-300">叫牌箱</span>
+              <span id="hcpQuickHint" class="text-[11px] text-emerald-300 font-mono"></span>
+            </div>
+            <div id="bidBoxGrid" class="grid grid-cols-5 gap-1"></div>
+            <div class="grid grid-cols-3 gap-1.5 pt-1">
+              <button id="btnPass" onclick="onUserBid('PASS')" class="py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-black text-xs transition">PASS</button>
+              <button id="btnDbl" onclick="onUserBid('X')" class="py-1.5 rounded-lg bg-rose-700 hover:bg-rose-600 text-white font-black text-xs transition">X 加倍</button>
+              <button id="btnRdbl" onclick="onUserBid('XX')" class="py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 text-white font-black text-xs transition">XX 再加倍</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 打牌階段十字區（固定 3×3 座標） -->
+        <div id="trickCross" class="hidden grid grid-cols-3 grid-rows-3 items-center justify-items-center gap-1 my-auto py-1">
+          <div id="slotOpp2" class="col-start-2 row-start-1 flex flex-col items-center gap-0.5 min-h-[80px] justify-center"></div>
+          <div id="slotOpp1" class="col-start-1 row-start-2 flex flex-col items-center gap-0.5 min-h-[80px] justify-center"></div>
+          <div id="trickCenterMsg" class="col-start-2 row-start-2 text-center text-xs font-black text-amber-200 px-2 py-1 rounded-lg bg-black/30 invisible"></div>
+          <div id="slotOpp3" class="col-start-3 row-start-2 flex flex-col items-center gap-0.5 min-h-[80px] justify-center"></div>
+          <div id="slotSelf" class="col-start-2 row-start-3 flex flex-col items-center gap-0.5 min-h-[80px] justify-center"></div>
+        </div>
+
+        <div class="text-center text-[11px] text-emerald-200/80" id="feltFooter">標準自然制（SAYC 簡化）AI｜複式橋牌計分（Duplicate）</div>
+      </section>
+
+      <!-- 右家 (seat+3: 東) -->
+      <aside id="opp3Box" class="lg:col-span-2 rounded-2xl bg-slate-950/75 border border-emerald-700/50 p-2.5 flex flex-col justify-center items-center text-center gap-1.5">
+        <div class="flex items-center gap-1.5">
+          <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-black" id="opp3Dir">東 E</span>
+          <span id="opp3Name" class="text-xs font-bold text-white">東家 AI</span>
+        </div>
+        <div id="opp3Role" class="text-[11px] font-bold text-amber-300"></div>
+        <div id="opp3Info" class="text-[11px] text-emerald-200">剩 13 張</div>
+        <div id="opp3DummyHand" class="hidden flex flex-wrap gap-1 justify-center pt-1"></div>
+      </aside>
+    </div>
+
+    <!-- 自己手牌（南家） -->
+    <section id="myHandSection" class="rounded-2xl bg-slate-950/85 border border-amber-500/40 px-3 py-2.5 shadow-2xl space-y-2">
+      <div id="myHand" class="flex flex-wrap gap-1 sm:gap-1.5 justify-center items-end pt-1"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-800 text-xs">
+        <div class="flex items-center flex-wrap gap-2">
+          <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-black" id="myDirBadge">南 S</span>
+          <span id="myNameBadge" class="font-bold text-white">你</span>
+          <span id="myRoleBadge" class="text-[11px] font-bold text-amber-300"></span>
+          <span id="myHcpBadge" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 font-mono text-sky-300 font-bold">HCP: --</span>
+        </div>
+        <span id="myPlayHint" class="text-[11px] text-amber-300 font-semibold"></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- 單副結算彈窗 -->
+  <div id="resultModal" class="hidden fixed inset-0 z-[9998] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-amber-400/50 p-5 space-y-4 shadow-2xl">
+      <div class="text-center">
+        <h2 id="resultTitle" class="text-lg font-black text-amber-300">本副結算</h2>
+        <p id="resultSub" class="text-xs text-slate-400 mt-1"></p>
+      </div>
+      <div id="resultBody" class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 text-xs space-y-2"></div>
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <button id="btnNextBoard" onclick="startNewBoard(true)" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm transition">▶ 發下一副牌</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 規則說明彈窗 -->
+  <div id="rulesModal" class="hidden fixed inset-0 z-[9999] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-slate-900 border border-emerald-500/50 p-5 space-y-3 text-xs sm:text-sm shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-black text-amber-300">🃏 標準合約橋牌規則速查</h2>
+        <button onclick="document.getElementById('rulesModal').classList.add('hidden')" class="text-slate-400 hover:text-white px-2 py-0.5">✕</button>
+      </div>
+      <ul class="list-disc pl-5 space-y-1.5 text-slate-200 leading-relaxed">
+        <li><strong>兩隊對抗</strong>：南（S）與北（N）同隊、西（W）與東（E）同隊。單機模式下由你坐南家；若南北方成為莊家，你將同時操控南家與北家（夢家）打牌！</li>
+        <li><strong>叫牌（Bidding）</strong>：花色階級由低至高為 <code>♣ &lt; ♦ &lt; ♥ &lt; ♠ &lt; NT（無王）</code>，叫 <code>N</code> 階代表承諾贏得 <code>6 + N</code> 墩（例：3NT 須贏 9 墩）。三家連續 Pass 後定約。</li>
+        <li><strong>夢家攤牌</strong>：由莊家左手邊（首攻者）打出第一張牌後，夢家手牌全面攤開，由莊家指揮夢家出牌。</li>
+        <li><strong>複式計分（Duplicate）</strong>：
+          <br>・基本墩分：低花（♣/♦）每墩 20、高花（♥/♠）每墩 30、無王（NT）首墩 40 其餘每墩 30。
+          <br>・成局獎分（合約墩分 ≥ 100）：無身價 +300、有身價 +500；未成局部分分 +50。小滿貫（6 階）+500/+750；大滿貫（7 階）+1000/+1500。
+          <br>・宕墩罰分歸防家所有（依身價與是否加倍 X / 再加倍 XX 計算）。
+        </li>
+      </ul>
+      <div class="text-right">
+        <button onclick="document.getElementById('rulesModal').classList.add('hidden')" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FB_BASE = 'https://tony-test-44a50-default-rtdb.asia-southeast1.firebasedatabase.app';
+    // Seats: 0=South(NS), 1=West(EW), 2=North(NS), 3=East(EW) -> clockwise: S -> W -> N -> E
+    const DIR_NAME = ['南 S', '西 W', '北 N', '東 E'];
+    const DIR_SHORT = ['南', '西', '北', '東'];
+    const STRAINS = ['C', 'D', 'H', 'S', 'NT'];
+    const STRAIN_SYM = { C: '♣', D: '♦', H: '♥', S: '♠', NT: 'NT' };
+    const SUITS = ['S', 'H', 'D', 'C'];
+    const RANKS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+    const RANK_LABEL = { 2:'2', 3:'3', 4:'4', 5:'5', 6:'6', 7:'7', 8:'8', 9:'9', 10:'10', 11:'J', 12:'Q', 13:'K', 14:'A' };
+    const VUL_CYCLE = ['NONE', 'NS', 'EW', 'BOTH'];
+    const VUL_LABEL = { NONE: '雙方無身價', NS: '南北有身價', EW: '東西有身價', BOTH: '雙方有身價' };
+
+    let seats = [
+      { isAI: false, name: '你', token: 'local' },
+      { isAI: true, name: '西家 AI', token: 'ai1' },
+      { isAI: true, name: '北家 AI', token: 'ai2' },
+      { isAI: true, name: '東家 AI', token: 'ai3' }
+    ];
+    let mySeat = 0;
+    let myToken = 'br_' + Math.random().toString(36).slice(2, 10);
+    let netMode = 'solo';
+    let roomId = '';
+    let pollTimer = null;
+    let guestState = null;
+
+    let boardNum = 1;
+    let dealer = 0;
+    let vul = 'NONE';
+    let phase = 'bidding'; // bidding | playing | boardEnd
+    let turn = 0;
+    let hands = [[], [], [], []];
+    let auction = []; // [{ seat, call }] e.g. 'PASS', 'X', 'XX', '1C'..'7NT'
+    let contract = null; // { level, strain, declarer, dummy, dbl: 0|1|2 }
+    let dummyExposed = false;
+    let trick = [];
+    let trickNum = 1;
+    let nsTricks = 0, ewTricks = 0;
+    let trickWinnerSeat = -1;
+    let trickMsg = '';
+    let waitingTrickClear = false;
+    let teamScores = { NS: 0, EW: 0 };
+    let lastResult = null;
+    let roundToken = 0;
+
+    function isRed(s) { return s === 'H' || s === 'D'; }
+    function seatTeam(s) { return (s % 2 === 0) ? 'NS' : 'EW'; }
+    function isVul(team, vulCode) {
+      return vulCode === 'BOTH' || vulCode === team;
+    }
+
+    function calcHCP(hand) {
+      let hcp = 0;
+      const dist = { S: 0, H: 0, D: 0, C: 0 };
+      for (const c of hand) {
+        dist[c.s]++;
+        if (c.r === 14) hcp += 4;
+        else if (c.r === 13) hcp += 3;
+        else if (c.r === 12) hcp += 2;
+        else if (c.r === 11) hcp += 1;
+      }
+      return { hcp, dist };
+    }
+
+    function parseBid(call) {
+      if (!call || call === 'PASS' || call === 'X' || call === 'XX') return null;
+      const level = parseInt(call[0], 10);
+      const strain = call.slice(1);
+      const rank = (level - 1) * 5 + STRAINS.indexOf(strain);
+      return { level, strain, rank };
+    }
+
+    function getCurrentAuctionState(auc) {
+      let lastBid = null; // { seat, level, strain, rank }
+      let dbl = 0; // 0 none, 1 X, 2 XX
+      let dblSeat = -1;
+      let trailingPasses = 0;
+      for (const entry of auc) {
+        if (entry.call === 'PASS') {
+          trailingPasses++;
+        } else if (entry.call === 'X') {
+          dbl = 1; dblSeat = entry.seat; trailingPasses = 0;
+        } else if (entry.call === 'XX') {
+          dbl = 2; dblSeat = entry.seat; trailingPasses = 0;
+        } else {
+          const pb = parseBid(entry.call);
+          lastBid = { seat: entry.seat, ...pb };
+          dbl = 0; dblSeat = -1; trailingPasses = 0;
+        }
+      }
+      return { lastBid, dbl, dblSeat, trailingPasses };
+    }
+
+    function isCallLegal(seat, call, auc) {
+      const st = getCurrentAuctionState(auc);
+      if (call === 'PASS') return true;
+      if (call === 'X') {
+        return !!(st.lastBid && st.dbl === 0 && seatTeam(seat) !== seatTeam(st.lastBid.seat));
+      }
+      if (call === 'XX') {
+        return !!(st.lastBid && st.dbl === 1 && seatTeam(seat) === seatTeam(st.lastBid.seat));
+      }
+      const pb = parseBid(call);
+      if (!pb) return false;
+      return !st.lastBid || pb.rank > st.lastBid.rank;
+    }
+
+    function calcDuplicateBridgeScore(level, strain, dbl, tricksWon, vulFlag) {
+      const target = 6 + level;
+      const diff = tricksWon - target;
+      if (diff >= 0) {
+        // Made contract
+        const perTrick = (strain === 'C' || strain === 'D') ? 20 : 30;
+        let baseTrickPts = (strain === 'NT') ? (40 + (level - 1) * 30) : (level * perTrick);
+        const mult = dbl === 2 ? 4 : (dbl === 1 ? 2 : 1);
+        const contractedPts = baseTrickPts * mult;
+
+        let bonus = contractedPts >= 100 ? (vulFlag ? 500 : 300) : 50;
+        if (level === 6) bonus += (vulFlag ? 750 : 500);
+        if (level === 7) bonus += (vulFlag ? 1500 : 1000);
+        if (dbl === 1) bonus += 50;
+        if (dbl === 2) bonus += 100;
+
+        let overPts = 0;
+        if (diff > 0) {
+          if (dbl === 0) overPts = diff * perTrick;
+          else if (dbl === 1) overPts = diff * (vulFlag ? 200 : 100);
+          else overPts = diff * (vulFlag ? 400 : 200);
+        }
+        return { declarerPts: contractedPts + bonus + overPts, made: true, diff };
+      } else {
+        // Down
+        const down = -diff;
+        let pen = 0;
+        if (dbl === 0) {
+          pen = down * (vulFlag ? 100 : 50);
+        } else {
+          if (!vulFlag) {
+            if (down === 1) pen = 100;
+            else if (down === 2) pen = 300;
+            else if (down === 3) pen = 500;
+            else pen = 500 + (down - 3) * 300;
+          } else {
+            if (down === 1) pen = 200;
+            else pen = 200 + (down - 1) * 300;
+          }
+          if (dbl === 2) pen *= 2;
+        }
+        return { declarerPts: -pen, made: false, diff };
+      }
+    }
+
+    // === Practical SAYC-lite AI Bidding ===
+    function chooseAiBid(seat) {
+      const hand = hands[seat];
+      const { hcp, dist } = calcHCP(hand);
+      const st = getCurrentAuctionState(auction);
+      const partner = (seat + 2) % 4;
+      const myPrevBids = auction.filter(a => a.seat === seat && parseBid(a.call));
+      const partnerBids = auction.filter(a => a.seat === partner && parseBid(a.call));
+
+      const isBalanced = Object.values(dist).every(n => n >= 2) && Object.values(dist).filter(n => n === 2).length <= 1;
+      const tryBid = call => isCallLegal(seat, call, auction) ? call : null;
+
+      // 1. Opening bid
+      if (!st.lastBid) {
+        if (hcp >= 15 && hcp <= 17 && isBalanced) return tryBid('1NT') || 'PASS';
+        if (hcp >= 20 && hcp <= 21 && isBalanced) return tryBid('2NT') || 'PASS';
+        if (hcp >= 12) {
+          if (dist.S >= 5 && dist.S >= dist.H) return '1S';
+          if (dist.H >= 5) return '1H';
+          return dist.D >= dist.C && dist.D >= 4 ? '1D' : '1C';
+        }
+        return 'PASS';
+      }
+
+      // Avoid runaway bidding after 2 own bids
+      if (myPrevBids.length >= 2) return 'PASS';
+
+      // 2. Responding to partner's bid
+      if (partnerBids.length > 0 && st.lastBid.seat === partner) {
+        const pb = parseBid(partnerBids[partnerBids.length - 1].call);
+        if (pb.strain === 'NT') {
+          if (hcp >= 10) return tryBid('3NT') || 'PASS';
+          if (hcp >= 8 && pb.level === 1) return tryBid('2NT') || 'PASS';
+          return 'PASS';
+        }
+        const fit = dist[pb.strain] || 0;
+        if (pb.strain === 'S' || pb.strain === 'H') {
+          if (fit >= 3) {
+            if (hcp >= 13) return tryBid('4' + pb.strain) || 'PASS';
+            if (hcp >= 10) return tryBid('3' + pb.strain) || 'PASS';
+            if (hcp >= 6) return tryBid('2' + pb.strain) || 'PASS';
+          }
+        }
+        if (hcp >= 13 && isBalanced) return tryBid('3NT') || 'PASS';
+        if (hcp >= 6 && pb.level === 1) {
+          if (dist.S >= 4 && pb.strain !== 'S' && tryBid('1S')) return '1S';
+          if (dist.H >= 4 && pb.strain !== 'H' && tryBid('1H')) return '1H';
+          if (tryBid('1NT')) return '1NT';
+        }
+        return 'PASS';
+      }
+
+      // 3. Overcall opponent
+      if (seatTeam(st.lastBid.seat) !== seatTeam(seat) && myPrevBids.length === 0) {
+        if (hcp >= 15 && hcp <= 18 && isBalanced && st.lastBid.level === 1) return tryBid('1NT') || 'PASS';
+        if (hcp >= 10 && st.lastBid.level === 1) {
+          for (const s of ['S', 'H', 'D', 'C']) {
+            if (dist[s] >= 5 && tryBid('1' + s)) return '1' + s;
+          }
+        }
+        if (hcp >= 13 && st.lastBid.level <= 2) {
+          for (const s of ['S', 'H']) {
+            if (dist[s] >= 5 && tryBid('2' + s)) return '2' + s;
+          }
+        }
+      }
+      return 'PASS';
+    }
+
+    function getLegalCards(hand, curTrick) {
+      if (!curTrick || curTrick.length === 0) return hand.slice();
+      const led = curTrick[0].card.s;
+      const same = hand.filter(c => c.s === led);
+      return same.length > 0 ? same : hand.slice();
+    }
+
+    function getTrickWinner(curTrick, strain) {
+      const trumpSuit = strain === 'NT' ? null : strain;
+      const led = curTrick[0].card.s;
+      let best = curTrick[0];
+      for (let i = 1; i < curTrick.length; i++) {
+        const cur = curTrick[i];
+        const bT = trumpSuit && best.card.s === trumpSuit;
+        const cT = trumpSuit && cur.card.s === trumpSuit;
+        if (cT && !bT) best = cur;
+        else if (cT && bT && cur.card.r > best.card.r) best = cur;
+        else if (!cT && !bT && cur.card.s === led && cur.card.r > best.card.r) best = cur;
+      }
+      return best;
+    }
+
+    function chooseAiCard(seat) {
+      const hand = hands[seat];
+      const legal = getLegalCards(hand, trick);
+      if (legal.length === 1) return legal[0];
+      const strain = contract.strain;
+      const trumpSuit = strain === 'NT' ? null : strain;
+      const sortAsc = arr => arr.slice().sort((a, b) => a.r - b.r);
+
+      if (trick.length === 0) {
+        // Lead from longest non-trump suit (top honor if AK/KQ, else 4th best/low)
+        const bySuit = {};
+        legal.forEach(c => { (bySuit[c.s] = bySuit[c.s] || []).push(c); });
+        let bestSuit = legal[0].s, bestLen = -1;
+        for (const [s, arr] of Object.entries(bySuit)) {
+          const score = arr.length + (s === trumpSuit ? -1.5 : 0);
+          if (score > bestLen) { bestLen = score; bestSuit = s; }
+        }
+        const arr = sortAsc(bySuit[bestSuit]);
+        if (arr.length >= 2 && arr[arr.length - 1].r >= 13 && arr[arr.length - 2].r === arr[arr.length - 1].r - 1) {
+          return arr[arr.length - 1];
+        }
+        return arr[Math.max(0, arr.length - 4)];
+      }
+
+      const curWin = getTrickWinner(trick, strain);
+      const partnerWinning = seatTeam(curWin.seat) === seatTeam(seat);
+      const canWin = legal.filter(c => getTrickWinner(trick.concat([{ seat, card: c }]), strain).seat === seat);
+
+      if (partnerWinning && (trick.length === 3 || curWin.card.r >= 13 || (trumpSuit && curWin.card.s === trumpSuit))) {
+        // Partner already winning strongly -> play lowest non-trump
+        const nonT = legal.filter(c => c.s !== trumpSuit);
+        return sortAsc(nonT.length ? nonT : legal)[0];
+      }
+      if (canWin.length > 0) {
+        // Win as cheaply as possible (prefer non-trump win over ruff if both exist)
+        const nonTWin = canWin.filter(c => c.s !== trumpSuit);
+        const pool = nonTWin.length ? nonTWin : canWin;
+        return sortAsc(pool)[0];
+      }
+      // Cannot win -> discard lowest non-trump
+      const nonT = legal.filter(c => c.s !== trumpSuit);
+      return sortAsc(nonT.length ? nonT : legal)[0];
+    }
+
+    function buildDeck() {
+      const d = [];
+      for (const s of SUITS) for (const r of RANKS) d.push({ s, r });
+      for (let i = d.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [d[i], d[j]] = [d[j], d[i]];
+      }
+      return d;
+    }
+
+    function sortHand(arr, trumpStrain = null) {
+      const order = { S: 0, H: 1, C: 2, D: 3 };
+      if (trumpStrain && trumpStrain !== 'NT') {
+        order[trumpStrain] = -1;
+      }
+      arr.sort((a, b) => order[a.s] * 20 - a.r - (order[b.s] * 20 - b.r)); // high to low within suit
+    }
+
+    function startNewBoard(advance = false) {
+      if (netMode === 'guest') return;
+      roundToken++;
+      if (advance) boardNum++;
+      dealer = (boardNum - 1) % 4;
+      vul = VUL_CYCLE[(boardNum - 1) % 4];
+      phase = 'bidding';
+      turn = dealer;
+      auction = [];
+      contract = null;
+      dummyExposed = false;
+      trick = [];
+      trickNum = 1;
+      nsTricks = 0;
+      ewTricks = 0;
+      trickWinnerSeat = -1;
+      trickMsg = '';
+      waitingTrickClear = false;
+      lastResult = null;
+
+      const deck = buildDeck();
+      hands = [deck.slice(0, 13), deck.slice(13, 26), deck.slice(26, 39), deck.slice(39, 52)];
+      hands.forEach(h => sortHand(h));
+      document.getElementById('resultModal').classList.add('hidden');
+      syncToCloud();
+      render();
+      maybeScheduleAi(roundToken);
+    }
+
+    function submitCall(seat, call) {
+      if (phase !== 'bidding' || turn !== seat) return;
+      if (!isCallLegal(seat, call, auction)) return;
+      auction.push({ seat, call });
+
+      const st = getCurrentAuctionState(auction);
+      // 4 initial passes -> Passed out
+      if (!st.lastBid && st.trailingPasses >= 4) {
+        phase = 'boardEnd';
+        lastResult = { passedOut: true, msg: '四家皆 PASS（流局），直接發下一副牌。' };
+        syncToCloud();
+        render();
+        return;
+      }
+      // 3 consecutive passes after a bid -> Lock contract
+      if (st.lastBid && st.trailingPasses >= 3) {
+        const winTeam = seatTeam(st.lastBid.seat);
+        const firstSameStrain = auction.find(a => {
+          const pb = parseBid(a.call);
+          return pb && pb.strain === st.lastBid.strain && seatTeam(a.seat) === winTeam;
+        });
+        const declarer = firstSameStrain ? firstSameStrain.seat : st.lastBid.seat;
+        const dummy = (declarer + 2) % 4;
+        contract = {
+          level: st.lastBid.level,
+          strain: st.lastBid.strain,
+          dbl: st.dbl,
+          declarer,
+          dummy
+        };
+        hands.forEach(h => sortHand(h, contract.strain));
+        phase = 'playing';
+        turn = (declarer + 1) % 4; // Opening leader is declarer's LHO
+        trickMsg = `定約 ${contract.level}${STRAIN_SYM[contract.strain]}${contract.dbl===1?'X':(contract.dbl===2?'XX':'')}（莊家 ${DIR_SHORT[declarer]}），由 ${DIR_SHORT[turn]} 首攻`;
+        syncToCloud();
+        render();
+        maybeScheduleAi(roundToken);
+        return;
+      }
+
+      turn = (seat + 1) % 4;
+      syncToCloud();
+      render();
+      maybeScheduleAi(roundToken);
+    }
+
+    function playCard(seat, card) {
+      if (phase !== 'playing' || waitingTrickClear || turn !== seat) return;
+      const legal = getLegalCards(hands[seat], trick);
+      if (!legal.some(c => c.s === card.s && c.r === card.r)) return;
+      const idx = hands[seat].findIndex(c => c.s === card.s && c.r === card.r);
+      hands[seat].splice(idx, 1);
+      trick.push({ seat, card });
+      if (!dummyExposed) dummyExposed = true; // Expose dummy right after opening lead!
+      trickWinnerSeat = -1;
+
+      if (trick.length < 4) {
+        turn = (seat + 1) % 4;
+        trickMsg = '';
+        syncToCloud();
+        render();
+        maybeScheduleAi(roundToken);
+        return;
+      }
+
+      const winEntry = getTrickWinner(trick, contract.strain);
+      const winner = winEntry.seat;
+      trickWinnerSeat = winner;
+      if (seatTeam(winner) === 'NS') nsTricks++; else ewTricks++;
+      trickMsg = `${DIR_SHORT[winner]}家贏得第 ${trickNum} 墩`;
+      waitingTrickClear = true;
+      syncToCloud();
+      render();
+
+      const myTok = roundToken;
+      setTimeout(() => {
+        if (myTok !== roundToken) return;
+        waitingTrickClear = false;
+        trick = [];
+        trickWinnerSeat = -1;
+        if (trickNum >= 13) {
+          finishBoard();
+        } else {
+          trickNum++;
+          turn = winner;
+          trickMsg = '';
+          syncToCloud();
+          render();
+          maybeScheduleAi(myTok);
+        }
+      }, 1100);
+    }
+
+    function finishBoard() {
+      phase = 'boardEnd';
+      const decTeam = seatTeam(contract.declarer);
+      const defTeam = decTeam === 'NS' ? 'EW' : 'NS';
+      const decTricks = decTeam === 'NS' ? nsTricks : ewTricks;
+      const vulFlag = isVul(decTeam, vul);
+      const res = calcDuplicateBridgeScore(contract.level, contract.strain, contract.dbl, decTricks, vulFlag);
+      if (res.declarerPts >= 0) teamScores[decTeam] += res.declarerPts;
+      else teamScores[defTeam] += (-res.declarerPts);
+
+      const cLabel = `${contract.level}${STRAIN_SYM[contract.strain]}${contract.dbl===1?'X':(contract.dbl===2?'XX':'')}`;
+      lastResult = {
+        passedOut: false,
+        cLabel,
+        decTeam,
+        defTeam,
+        decTricks,
+        target: 6 + contract.level,
+        vulFlag,
+        ...res
+      };
+      syncToCloud();
+      render();
+    }
+
+    // Who controls seat `s` during play?
+    function isControlledByHuman(s, st) {
+      if (st.phase === 'bidding') return !st.seats[s].isAI;
+      if (st.phase === 'playing' && st.contract) {
+        // In solo mode, if NS is declarer (either South or North), South human plays BOTH South and North!
+        if (netMode === 'solo' && seatTeam(st.contract.declarer) === 'NS' && seatTeam(s) === 'NS') return true;
+        if (s === st.contract.dummy) return !st.seats[st.contract.declarer].isAI;
+        return !st.seats[s].isAI;
+      }
+      return false;
+    }
+
+    function canIControlSeat(s, st) {
+      if (st.phase === 'bidding') return s === mySeat;
+      if (st.phase === 'playing' && st.contract) {
+        if (netMode === 'solo' && seatTeam(st.contract.declarer) === 'NS' && seatTeam(s) === 'NS') return true;
+        if (s === st.contract.dummy) return st.contract.declarer === mySeat;
+        if (s === mySeat) return s !== st.contract.dummy;
+      }
+      return false;
+    }
+
+    function maybeScheduleAi(tok) {
+      if (netMode === 'guest' || phase === 'boardEnd' || waitingTrickClear) return;
+      const st = { phase, seats, contract };
+      if (isControlledByHuman(turn, st)) return;
+      setTimeout(() => {
+        if (tok !== roundToken || waitingTrickClear) return;
+        if (phase === 'bidding') {
+          submitCall(turn, chooseAiBid(turn));
+        } else if (phase === 'playing') {
+          playCard(turn, chooseAiCard(turn));
+        }
+      }, 560);
+    }
+
+    function renderCardHTML(c, cls, trumpStrain = null) {
+      const col = isRed(c.s) ? 'text-rose-600' : 'text-slate-900';
+      const isT = trumpStrain && trumpStrain !== 'NT' && c.s === trumpStrain;
+      const tBadge = isT ? '<span class="absolute top-0.5 right-0.5 text-[9px] leading-none text-amber-500">★</span>' : '';
+      return `<div class="${cls} ${isT ? 'trump-card' : ''} flex flex-col justify-between p-1 select-none">
+        ${tBadge}
+        <div class="text-left leading-none ${col}">
+          <div class="text-xs font-black">${RANK_LABEL[c.r]}</div>
+          <div class="text-[10px]">${STRAIN_SYM[c.s]}</div>
+        </div>
+        <div class="text-center text-base sm:text-xl leading-none ${col}">${STRAIN_SYM[c.s]}</div>
+      </div>`;
+    }
+
+    function formatCallBadge(call) {
+      if (call === 'PASS') return '<span class="text-emerald-400">Pass</span>';
+      if (call === 'X') return '<span class="text-rose-400">X</span>';
+      if (call === 'XX') return '<span class="text-sky-400">XX</span>';
+      const lv = call[0], st = call.slice(1);
+      const col = (st === 'H' || st === 'D') ? 'text-rose-400' : (st === 'NT' ? 'text-amber-300' : 'text-white');
+      return `<span class="${col}">${lv}${STRAIN_SYM[st]}</span>`;
+    }
+
+    function render() {
+      renderSeatsLobby();
+      const st = (netMode === 'guest' && guestState) ? guestState : {
+        boardNum, dealer, vul, phase, turn, hands, auction, contract,
+        dummyExposed, trick, trickNum, nsTricks, ewTricks,
+        trickWinnerSeat, trickMsg, waitingTrickClear, teamScores, lastResult, seats
+      };
+
+      document.getElementById('boardBanner').textContent = `第 ${st.boardNum} 副｜身價：${VUL_LABEL[st.vul]}｜發牌：${DIR_SHORT[st.dealer]}`;
+      document.getElementById('teamScoreBadge').textContent = `南北 ${st.teamScores.NS} ｜ 東西 ${st.teamScores.EW}`;
+
+      const strain = st.contract ? st.contract.strain : null;
+      const cText = st.contract
+        ? `${st.contract.level}${STRAIN_SYM[st.contract.strain]}${st.contract.dbl===1?'X':(st.contract.dbl===2?'XX':'')}（莊家：${DIR_SHORT[st.contract.declarer]}｜目標 ${6 + st.contract.level} 墩）`
+        : '合約：叫牌中';
+      document.getElementById('contractBadge').textContent = cText;
+      document.getElementById('tricksBadge').textContent = `南北 ${st.nsTricks} 墩 ｜ 東西 ${st.ewTricks} 墩`;
+      document.getElementById('turnHintBadge').textContent =
+        st.phase === 'bidding' ? `輪到 ${DIR_SHORT[st.turn]} 叫牌` :
+        st.phase === 'playing' ? `第 ${st.trickNum} / 13 墩｜輪到 ${DIR_SHORT[st.turn]} 出牌` : '本副結束';
+
+      // Relative seat mapping: self = mySeat, left = +1, top = +2, right = +3
+      const rel = [mySeat, (mySeat + 1) % 4, (mySeat + 2) % 4, (mySeat + 3) % 4];
+      const boxIds = ['myHandSection', 'opp1Box', 'opp2Box', 'opp3Box'];
+
+      for (let off = 1; off <= 3; off++) {
+        const sIdx = rel[off];
+        document.getElementById(`opp${off}Dir`).textContent = DIR_NAME[sIdx];
+        document.getElementById(`opp${off}Name`).textContent = st.seats[sIdx].name;
+        let roleTxt = '';
+        if (st.contract) {
+          if (sIdx === st.contract.declarer) roleTxt = '👑 莊家';
+          else if (sIdx === st.contract.dummy) roleTxt = '🃏 夢家';
+        }
+        document.getElementById(`opp${off}Role`).textContent = roleTxt;
+        const h = (st.hands && st.hands[sIdx]) ? st.hands[sIdx] : [];
+        document.getElementById(`opp${off}Info`).textContent = `剩 ${h.length} 張`;
+
+        const box = document.getElementById(boxIds[off]);
+        const isAct = st.turn === sIdx && st.phase !== 'boardEnd' && !st.waitingTrickClear;
+        box.classList.toggle('ring-2', isAct);
+        box.classList.toggle('ring-amber-400', isAct);
+
+        // Show face-up Dummy hand (or North's hand when solo human controls both NS!)
+        const dummyBox = document.getElementById(`opp${off}DummyHand`);
+        const showFaceUp = st.phase === 'playing' && st.contract && (
+          (st.dummyExposed && sIdx === st.contract.dummy) ||
+          (netMode === 'solo' && sIdx === st.contract.declarer && seatTeam(sIdx) === 'NS')
+        );
+        if (showFaceUp) {
+          dummyBox.classList.remove('hidden');
+          const canPlayHere = st.turn === sIdx && !st.waitingTrickClear && canIControlSeat(sIdx, st);
+          const legal = canPlayHere ? getLegalCards(h, st.trick || []) : [];
+          const legalSet = new Set(legal.map(c => c.s + c.r));
+          dummyBox.innerHTML = h.map(c => {
+            const ok = canPlayHere && legalSet.has(c.s + c.r);
+            const cls = `play-card dummy-sm ${ok ? 'playable' : (canPlayHere ? 'disabled-card' : '')}`;
+            return `<div class="inline-block" ${ok ? `onclick="onUserPlay(${sIdx},'${c.s}',${c.r})"` : ''}>${renderCardHTML(c, cls, strain)}</div>`;
+          }).join('');
+        } else {
+          dummyBox.classList.add('hidden');
+          dummyBox.innerHTML = '';
+        }
+      }
+
+      // Bidding vs Playing Center
+      const isBidPhase = st.phase === 'bidding';
+      document.getElementById('biddingArea').classList.toggle('hidden', !isBidPhase);
+      document.getElementById('trickCross').classList.toggle('hidden', isBidPhase);
+
+      const myHand = (st.hands && st.hands[mySeat]) ? st.hands[mySeat] : [];
+      const { hcp, dist } = calcHCP(myHand);
+      document.getElementById('myHcpBadge').textContent = `HCP: ${hcp} (♠${dist.S} ♥${dist.H} ♦${dist.D} ♣${dist.C})`;
+      document.getElementById('hcpQuickHint').textContent = `你的牌力 ${hcp} 點`;
+
+      if (isBidPhase) {
+        // Render 4-col bid history starting from North (seat 2): N(2), E(3), S(0), W(1)
+        const colOrder = [2, 3, 0, 1];
+        const firstCol = colOrder.indexOf(st.dealer);
+        let cells = Array(firstCol).fill('<span class="text-slate-700">-</span>');
+        (st.auction || []).forEach(a => cells.push(formatCallBadge(a.call)));
+        document.getElementById('bidHistoryGrid').innerHTML = cells.join('');
+
+        const isMyTurnBid = st.turn === mySeat;
+        document.getElementById('bidBoxTitle').textContent = isMyTurnBid ? '🎯 輪到你叫牌！' : `等待 ${DIR_SHORT[st.turn]} 叫牌…`;
+
+        const grid = document.getElementById('bidBoxGrid');
+        let btns = '';
+        for (let lv = 1; lv <= 7; lv++) {
+          for (const str of STRAINS) {
+            const call = lv + str;
+            const ok = isMyTurnBid && isCallLegal(mySeat, call, st.auction);
+            const col = (str === 'H' || str === 'D') ? 'text-rose-400' : (str === 'NT' ? 'text-amber-300' : 'text-white');
+            btns += `<button ${ok ? '' : 'disabled'} onclick="onUserBid('${call}')" class="py-1 rounded text-[11px] font-black border transition ${ok ? 'bg-slate-800 hover:bg-amber-500 hover:text-slate-950 border-slate-600 cursor-pointer ' + col : 'bg-slate-900/60 border-slate-800 text-slate-700 cursor-not-allowed'}">${lv}${STRAIN_SYM[str]}</button>`;
+          }
+        }
+        grid.innerHTML = btns;
+
+        const setSpecBtn = (id, call) => {
+          const b = document.getElementById(id);
+          const ok = isMyTurnBid && isCallLegal(mySeat, call, st.auction);
+          b.disabled = !ok;
+          b.classList.toggle('opacity-35', !ok);
+          b.classList.toggle('cursor-not-allowed', !ok);
+        };
+        setSpecBtn('btnPass', 'PASS');
+        setSpecBtn('btnDbl', 'X');
+        setSpecBtn('btnRdbl', 'XX');
+      } else {
+        const slotMap = {
+          [rel[0]]: document.getElementById('slotSelf'),
+          [rel[1]]: document.getElementById('slotOpp1'),
+          [rel[2]]: document.getElementById('slotOpp2'),
+          [rel[3]]: document.getElementById('slotOpp3')
+        };
+        Object.values(slotMap).forEach(el => { if (el) el.innerHTML = ''; });
+        (st.trick || []).forEach(tc => {
+          const el = slotMap[tc.seat];
+          if (!el) return;
+          const winCls = st.trickWinnerSeat === tc.seat ? 'winner-glow' : '';
+          el.innerHTML = `<div class="text-[10px] text-amber-200/90 font-bold">${DIR_SHORT[tc.seat]}</div>${renderCardHTML(tc.card, 'trick-card ' + winCls, strain)}`;
+        });
+        const msgEl = document.getElementById('trickCenterMsg');
+        if (st.trickMsg) {
+          msgEl.textContent = st.trickMsg;
+          msgEl.classList.remove('invisible');
+        } else {
+          msgEl.textContent = '';
+          msgEl.classList.add('invisible');
+        }
+      }
+
+      // Self hand
+      document.getElementById('myDirBadge').textContent = DIR_NAME[mySeat];
+      document.getElementById('myNameBadge').textContent = st.seats[mySeat].name;
+      let myRole = '';
+      if (st.contract) {
+        if (mySeat === st.contract.declarer) myRole = '👑 莊家';
+        else if (mySeat === st.contract.dummy) myRole = '🃏 夢家';
+      }
+      document.getElementById('myRoleBadge').textContent = myRole;
+
+      const canPlaySelf = st.phase === 'playing' && !st.waitingTrickClear && st.turn === mySeat && canIControlSeat(mySeat, st);
+      const legalSelf = canPlaySelf ? getLegalCards(myHand, st.trick || []) : [];
+      const legalSelfSet = new Set(legalSelf.map(c => c.s + c.r));
+
+      document.getElementById('myHand').innerHTML = myHand.map(c => {
+        const ok = canPlaySelf && legalSelfSet.has(c.s + c.r);
+        const cls = `play-card ${ok ? 'playable' : (canPlaySelf ? 'disabled-card' : '')}`;
+        return `<div class="inline-block" ${ok ? `onclick="onUserPlay(${mySeat},'${c.s}',${c.r})"` : ''}>${renderCardHTML(c, cls, strain)}</div>`;
+      }).join('');
+
+      let hint = '';
+      if (st.phase === 'boardEnd') hint = '本副結束';
+      else if (st.phase === 'bidding') hint = st.turn === mySeat ? '請在上方叫牌箱選擇叫品或 PASS' : `等待 ${DIR_SHORT[st.turn]} 叫牌…`;
+      else if (canIControlSeat(st.turn, st) && !st.waitingTrickClear) {
+        hint = st.turn === mySeat ? '輪到你出牌！' : `輪到你操控【${DIR_SHORT[st.turn]}家】出牌（請點擊上方攤開的牌）`;
+      } else {
+        hint = `等待 ${DIR_SHORT[st.turn]} 出牌…`;
+      }
+      document.getElementById('myPlayHint').textContent = hint;
+
+      // Result Modal
+      const modal = document.getElementById('resultModal');
+      if (st.phase === 'boardEnd' && st.lastResult) {
+        modal.classList.remove('hidden');
+        document.getElementById('btnNextBoard').classList.toggle('hidden', netMode === 'guest');
+        const r = st.lastResult;
+        document.getElementById('resultTitle').textContent = `第 ${st.boardNum} 副結算`;
+        if (r.passedOut) {
+          document.getElementById('resultSub').textContent = '四家 PASS 流局';
+          document.getElementById('resultBody').innerHTML = `<div class="text-center text-slate-300 py-2">${r.msg}</div>`;
+        } else {
+          const decLabel = r.decTeam === 'NS' ? '南北隊' : '東西隊';
+          const defLabel = r.defTeam === 'NS' ? '南北隊' : '東西隊';
+          const outcomeTxt = r.made
+            ? (r.diff === 0 ? '✅ 剛好成約 (Just Made)' : `🔥 超額成約 (+${r.diff} 墩)`)
+            : `💥 宕 ${Math.abs(r.diff)} 墩`;
+          document.getElementById('resultSub').textContent = `合約 ${r.cLabel}（${decLabel}主打｜${r.vulFlag ? '有身價' : '無身價'}）`;
+          document.getElementById('resultBody').innerHTML = `
+            <div class="flex justify-between"><span>目標 / 實贏墩數</span><strong class="text-white">${r.target} 墩 / ${r.decTricks} 墩</strong></div>
+            <div class="flex justify-between"><span>合約結果</span><strong class="${r.made ? 'text-emerald-400' : 'text-rose-400'}">${outcomeTxt}</strong></div>
+            <div class="flex justify-between"><span>本副得分</span><strong class="text-amber-300">${r.declarerPts >= 0 ? `${decLabel} +${r.declarerPts}` : `${defLabel} +${-r.declarerPts}`}</strong></div>
+            <div class="flex justify-between pt-2 border-t border-slate-800"><span>累計總分</span><strong class="font-mono text-sky-300">南北 ${st.teamScores.NS} ｜ 東西 ${st.teamScores.EW}</strong></div>
+          `;
+        }
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function onUserBid(call) {
+      if (netMode === 'guest') sendGuestAction({ type: 'BID', call });
+      else submitCall(mySeat, call);
+    }
+
+    function onUserPlay(seat, s, r) {
+      if (netMode === 'guest') sendGuestAction({ type: 'PLAY', playSeat: seat, card: { s, r } });
+      else playCard(seat, { s, r });
+    }
+
+    // === Firebase Multiplayer ===
+    function roomUrl(sub = '') { return `${FB_BASE}/rooms/bridge_${roomId}${sub}.json`; }
+
+    async function syncToCloud() {
+      if (netMode !== 'host' || !roomId) return;
+      try {
+        await fetch(roomUrl('/state'), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            boardNum, dealer, vul, phase, turn, hands, auction, contract,
+            dummyExposed, trick, trickNum, nsTricks, ewTricks,
+            trickWinnerSeat, trickMsg, waitingTrickClear, teamScores, lastResult, seats, updatedAt: Date.now()
+          })
+        });
+      } catch (e) {}
+    }
+
+    async function sendGuestAction(msg) {
+      if (netMode !== 'guest' || !roomId) return;
+      try {
+        await fetch(roomUrl('/actions/' + Date.now() + '_' + mySeat), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ seat: mySeat, token: myToken, ...msg })
+        });
+      } catch (e) {}
+    }
+
+    async function pollRoom() {
+      if (!roomId || netMode === 'solo') return;
+      try {
+        const r = await fetch(roomUrl() + '?t=' + Date.now());
+        const room = await r.json();
+        if (!room) return;
+        if (room.seats) seats = room.seats;
+        if (netMode === 'host' && room.actions) {
+          for (const [aid, act] of Object.entries(room.actions)) {
+            await fetch(roomUrl('/actions/' + aid), { method: 'DELETE' }).catch(() => {});
+            if (!act) continue;
+            if (act.type === 'BID' && act.seat === turn) submitCall(act.seat, act.call);
+            if (act.type === 'PLAY' && act.playSeat === turn && act.card) playCard(act.playSeat, act.card);
+          }
+        } else if (netMode === 'guest' && room.state) {
+          guestState = room.state;
+          render();
+        }
+        renderSeatsLobby();
+      } catch (e) {}
+    }
+
+    async function createRoom() {
+      const nick = (document.getElementById('inpNick').value || '').trim() || '房主';
+      roomId = Math.random().toString(36).slice(2, 6).toUpperCase();
+      netMode = 'host';
+      mySeat = 0;
+      seats = [
+        { isAI: false, name: nick, token: myToken },
+        { isAI: true, name: '西家 AI', token: 'ai1' },
+        { isAI: true, name: '北家 AI', token: 'ai2' },
+        { isAI: true, name: '東家 AI', token: 'ai3' }
+      ];
+      await fetch(roomUrl(), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ host: myToken, seats, createdAt: Date.now() })
+      });
+      document.getElementById('inpRoomCode').value = roomId;
+      document.getElementById('netStatusBadge').textContent = `房主｜房號 ${roomId}`;
+      document.getElementById('btnLeaveRoom').classList.remove('hidden');
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(pollRoom, 1200);
+      boardNum = 1; teamScores = { NS: 0, EW: 0 };
+      startNewBoard(false);
+    }
+
+    async function joinRoom() {
+      const code = (document.getElementById('inpRoomCode').value || '').trim().toUpperCase();
+      if (!code) return alert('請輸入 4 碼房號');
+      const nick = (document.getElementById('inpNick').value || '').trim() || '訪客';
+      roomId = code;
+      const r = await fetch(roomUrl());
+      const room = await r.json();
+      if (!room || !room.seats) return alert('找不到此房間');
+      let idx = room.seats.findIndex(s => s.token === myToken);
+      if (idx === -1) idx = room.seats.findIndex(s => s.isAI);
+      if (idx === -1) return alert('房間已滿');
+      room.seats[idx] = { isAI: false, name: nick, token: myToken };
+      await fetch(roomUrl('/seats'), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(room.seats)
+      });
+      seats = room.seats;
+      mySeat = idx;
+      netMode = 'guest';
+      document.getElementById('netStatusBadge').textContent = `已加入｜房號 ${roomId}（${DIR_NAME[idx]}）`;
+      document.getElementById('btnLeaveRoom').classList.remove('hidden');
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(pollRoom, 1200);
+      pollRoom();
+    }
+
+    function leaveRoom() {
+      if (pollTimer) clearInterval(pollTimer);
+      netMode = 'solo'; roomId = ''; guestState = null; mySeat = 0;
+      seats = [
+        { isAI: false, name: '你', token: 'local' },
+        { isAI: true, name: '西家 AI', token: 'ai1' },
+        { isAI: true, name: '北家 AI', token: 'ai2' },
+        { isAI: true, name: '東家 AI', token: 'ai3' }
+      ];
+      document.getElementById('netStatusBadge').textContent = '單機模式';
+      document.getElementById('btnLeaveRoom').classList.add('hidden');
+      boardNum = 1; teamScores = { NS: 0, EW: 0 };
+      startNewBoard(false);
+    }
+
+    function renderSeatsLobby() {
+      const box = document.getElementById('seatsLobby');
+      if (!box) return;
+      box.innerHTML = seats.map((s, i) => `
+        <div class="rounded-lg border border-slate-800 bg-slate-900/80 px-2.5 py-1.5 flex items-center justify-between">
+          <span class="font-bold text-white">${DIR_NAME[i]}・${s.name}</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded ${s.isAI ? 'bg-slate-800 text-slate-400' : 'bg-emerald-500/20 text-emerald-300'}">${s.isAI ? 'AI' : '真人'}</span>
+        </div>
+      `).join('');
+    }
+
+    function toggleLobby() { document.getElementById('lobbyPanel').classList.toggle('hidden'); }
+
+    startNewBoard(false);
+  </script>
+<!-- SITE-THEME-SYSTEM-BODY-START -->
+  <script>
+    (function(){
+      function applyTheme(t) {
+        var mode = (t === 'light') ? 'light' : 'dark';
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.classList.toggle('theme-light', mode === 'light');
+        document.documentElement.classList.toggle('theme-dark', mode !== 'light');
+        try { localStorage.setItem('site_theme', mode); } catch (e) {}
+        document.querySelectorAll('[data-site-theme-btn]').forEach(function(btn){
+          btn.innerHTML = mode === 'light' ? '🌙 切換深色' : '☀️ 切換淺色';
+          btn.setAttribute('aria-label', mode === 'light' ? '切換為深色模式' : '切換為淺色模式');
+        });
+      }
+      window.toggleSiteTheme = function() {
+        var cur = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+        applyTheme(cur === 'light' ? 'dark' : 'light');
+      };
+      window.addEventListener('storage', function(e) {
+        if (e.key === 'site_theme' && e.newValue) applyTheme(e.newValue);
+      });
+      var initMode = 'dark';
+      try { initMode = localStorage.getItem('site_theme') || 'dark'; } catch (e) {}
+      if (!document.querySelector('[data-site-theme-btn]')) {
+        var fab = document.createElement('button');
+        fab.type = 'button';
+        fab.id = 'siteThemeToggle';
+        fab.className = 'site-theme-float';
+        fab.setAttribute('data-site-theme-btn', '1');
+        fab.addEventListener('click', window.toggleSiteTheme);
+        document.body.appendChild(fab);
+      } else {
+        document.querySelectorAll('[data-site-theme-btn]').forEach(function(btn){
+          btn.addEventListener('click', window.toggleSiteTheme);
+        });
+      }
+      applyTheme(initMode);
+    })();
+  </script>
+  <!-- SITE-THEME-SYSTEM-BODY-END -->
+<!-- SITE-BACK-BTN-START -->
+<style id="site-back-css">
+  /* FIX 2026-12-11: floating buttons must not cover page content */
+  html { scroll-padding-bottom: 96px; }
+  body { padding-bottom: 78px !important; }
+  main, .workspace { padding-bottom: 24px; }
+  .report-panel, article[id] { scroll-margin-bottom: 96px; }
+  @media (max-width: 640px) {
+    .site-back-float { left: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
+    .site-theme-float { right: 10px; bottom: 10px; padding: 6px 10px; font-size: 11px; }
+  }
+
+  .site-back-float {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 9000;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: rgba(15, 23, 42, 0.92);
+    color: #f8fafc;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .site-back-float:hover {
+    transform: translateY(-1px);
+    border-color: rgba(56, 189, 248, 0.75);
+  }
+  html.theme-light .site-back-float {
+    background: rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+    border-color: rgba(100, 116, 139, 0.42);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+  }
+  html.theme-light .site-back-float:hover {
+    border-color: #0284c7;
+    color: #0284c7;
+  }
+  html.is-fs .site-back-float {
+    display: none !important;
+  }
+</style>
+<script>
+  (function() {
+    if (document.getElementById('siteBackBtn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'siteBackBtn';
+    btn.className = 'site-back-float';
+    btn.setAttribute('aria-label', '回上一頁');
+    btn.textContent = '← 回上頁';
+    btn.addEventListener('click', function() {
+      var isIndex = /(^|\/)(index\.html)?$/i.test(window.location.pathname || '');
+      if (isIndex && typeof window.navigateTo === 'function') {
+        var curHash = (window.location.hash || '').replace(/^#/, '');
+        if (curHash && curHash !== 'home') {
+          if (window.history.length > 1) window.history.back();
+          else window.navigateTo('home');
+          return;
+        }
+      }
+      if (window.history.length > 1 && document.referrer) {
+        window.history.back();
+      } else if (!isIndex) {
+        window.location.href = 'index.html';
+      } else if (window.history.length > 1) {
+        window.history.back();
+      }
+    });
+    document.body.appendChild(btn);
+  })();
+</script>
+<!-- SITE-BACK-BTN-END -->
+</body>
+</html>
