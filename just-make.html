@@ -83,7 +83,8 @@
     html.is-fs #opp3Box, html.is-fs #opp1Box { grid-row: 1 / span 2 !important; padding: 5px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }
     html.is-fs #opp3Box { grid-column: 1 !important; }
     html.is-fs #opp1Box { grid-column: 3 !important; }
-    html.is-fs #jmCenterFelt { grid-column: 2 !important; grid-row: 2 !important; min-height: 0 !important; padding: 6px !important; }
+    html.is-fs #jmCenterFelt { grid-column: 2 !important; grid-row: 2 !important; min-height: 0 !important; padding: 6px !important; overflow-y: auto !important; }
+    html.is-fs #biddingPanel { padding: 8px !important; }
     html.is-fs #myHandSection { padding: 4px 8px !important; }
     html.is-fs .play-card { width: 42px !important; height: 60px !important; }
     html.is-fs .trick-card { width: 42px !important; height: 60px !important; }
@@ -211,10 +212,10 @@
   </section>
 
   <!-- 主遊戲牌桌 -->
-  <main class="w-full max-w-5xl flex-1 flex flex-col gap-2.5 min-h-0">
-    <div id="jmTableGrid" class="grid grid-cols-3 gap-2 sm:gap-3 flex-1 min-h-0">
+  <main class="w-full max-w-5xl flex-1 flex flex-col gap-2.5">
+    <div id="jmTableGrid" class="grid grid-cols-3 grid-rows-[auto_1fr] gap-2 sm:gap-2.5 flex-1">
       <!-- 左家 (seat+3) -->
-      <aside id="opp3Box" class="rounded-xl bg-slate-950/70 border border-emerald-700/50 p-2 text-center flex flex-col justify-center gap-1">
+      <aside id="opp3Box" class="rounded-xl bg-slate-950/70 border border-emerald-700/50 px-2 py-1.5 text-center flex flex-col justify-center gap-0.5 self-start w-full">
         <div class="flex items-center justify-center gap-1.5">
           <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
           <span id="opp3Name" class="text-xs font-bold text-white truncate">老王</span>
@@ -225,7 +226,7 @@
       </aside>
 
       <!-- 對家 (seat+2) -->
-      <aside id="opp2Box" class="rounded-xl bg-slate-950/70 border border-emerald-700/50 p-2 text-center flex flex-col justify-center gap-1">
+      <aside id="opp2Box" class="rounded-xl bg-slate-950/70 border border-emerald-700/50 px-2 py-1.5 text-center flex flex-col justify-center gap-0.5 self-start w-full">
         <div class="flex items-center justify-center gap-1.5">
           <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
           <span id="opp2Name" class="text-xs font-bold text-white truncate">小華</span>
@@ -236,7 +237,7 @@
       </aside>
 
       <!-- 右家 (seat+1) -->
-      <aside id="opp1Box" class="rounded-xl bg-slate-950/70 border border-emerald-700/50 p-2 text-center flex flex-col justify-center gap-1">
+      <aside id="opp1Box" class="rounded-xl bg-slate-950/70 border border-emerald-700/50 px-2 py-1.5 text-center flex flex-col justify-center gap-0.5 self-start w-full">
         <div class="flex items-center justify-center gap-1.5">
           <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
           <span id="opp1Name" class="text-xs font-bold text-white truncate">阿明</span>
@@ -247,7 +248,7 @@
       </aside>
 
       <!-- 中央綠絨出牌與叫墩區 -->
-      <section id="jmCenterFelt" class="col-span-3 jm-felt rounded-2xl p-3 sm:p-4 flex flex-col justify-between min-h-[235px] sm:min-h-[265px] relative">
+      <section id="jmCenterFelt" class="col-span-3 jm-felt rounded-2xl p-3 sm:p-4 flex flex-col justify-between gap-2 min-h-[215px] sm:min-h-[240px] relative">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-200/90">
           <span id="trumpBanner" class="px-2.5 py-0.5 rounded-full bg-black/35 border border-amber-400/40 font-black text-amber-300">王牌：♠ 黑桃</span>
           <span id="bidSumBanner" class="font-bold text-sky-200">目前總叫墩：0 / 13</span>
@@ -277,7 +278,7 @@
     </div>
 
     <!-- 自己手牌區 -->
-    <section id="myHandSection" class="rounded-2xl bg-slate-950/85 border border-amber-500/40 px-2.5 py-2.5 shadow-2xl space-y-2">
+    <section id="myHandSection" class="shrink-0 relative z-10 rounded-2xl bg-slate-950/85 border border-amber-500/40 px-2.5 py-2.5 shadow-2xl space-y-2">
       <div id="myHand" class="flex flex-wrap gap-1 sm:gap-1.5 justify-center items-end pt-1"></div>
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-800 text-xs">
         <div class="flex items-center flex-wrap gap-2">
