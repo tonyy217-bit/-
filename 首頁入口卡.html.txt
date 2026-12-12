@@ -1,0 +1,15 @@
+首頁入口卡（貼進 index.html）
+============================
+
+貼放位置：
+在 index.html 裡找一個你想放課程入口的區塊（例如「衍商評價」工具區的卡片列表後面，或研究報告區下方），把下面整段 HTML 貼在該區塊的卡片之間即可。
+這張卡用內嵌樣式（inline style），不依賴首頁既有 class，貼在哪裡風格都一致（深藍底、黃標題、金邊）。
+貼完存檔、commit、push，約 1 分鐘後首頁就會出現入口卡。
+
+----- 從下一行開始複製 -----
+<a href="derivatives-course.html" style="display:block;background:#10294d;border:1px solid #c9a227;border-radius:14px;padding:18px 20px;margin:14px 0;text-decoration:none;color:#e8eef7;font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;">
+  <div style="color:#f5c542;font-size:20px;font-weight:700;margin-bottom:6px;">🎓 衍生性金融商品課程</div>
+  <div style="color:#b9c7dd;font-size:15px;line-height:1.6;">從最基本到最困難，36 集教學影片、每集約 20 分鐘，附講義。期貨、選擇權、Swap、FCN、TRF 一次講清楚。先上架第 1–4 集，其餘陸續上架。</div>
+  <div style="color:#f5c542;font-size:15px;font-weight:700;margin-top:10px;">進入課程專區 →</div>
+</a>
+----- 複製到上一行為止 -----
