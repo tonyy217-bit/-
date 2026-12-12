@@ -207,11 +207,11 @@
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-2xl">🎮</span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">8 款經典遊戲</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">10 款經典遊戲</span>
             </div>
             <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition">網頁遊戲</h3>
             <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-              純前端開發，支援單機 AI 對戰與線上多人開房，收錄德州撲克、台灣拱豬、中國象棋、大老二、台灣十三支、16 張麻將、環島大富翁與小瑪莉水果台。
+              純前端開發，支援單機 AI 對戰與線上多人開房，收錄德州撲克、台灣拱豬、Just Make 個人橋牌、標準合約橋牌、中國象棋、大老二、台灣十三支、16 張麻將、環島大富翁與小瑪莉水果台。
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
@@ -225,11 +225,11 @@
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl">📈</span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">6 套量化工具</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">7 套量化工具</span>
             </div>
             <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition">衍商評價</h3>
             <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-              去識別化量化模型系統，涵蓋股權 ELI/FCN、利率 Bermudan、結構型債券／TRS 及台指交易模型（每日盤後自動同步）。
+              去識別化量化模型系統，涵蓋台指與日美期貨交易模型（每日盤後自動同步）、股權 ELI/FCN、利率 Bermudan 與結構型債券／TRS。
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
@@ -435,7 +435,7 @@
         </a>
 
           <!-- 台灣拱豬 -->
-          <a href="gong-zhu.html" class="group rounded-2xl border border-slate-800 bg-slate-900/80 p-5 hover:border-amber-400/70 hover:bg-slate-900 transition flex flex-col justify-between">
+          <a href="gong-zhu.html" data-category="card" class="game-card group rounded-2xl border border-slate-800 bg-slate-900/80 p-5 hover:border-amber-400/70 hover:bg-slate-900 transition flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="text-2xl">🐷</span>
@@ -452,7 +452,7 @@
             </div>
           </a>
           <!-- Just Make 個人橋牌 -->
-          <a href="just-make.html" class="group rounded-2xl border border-slate-800 bg-slate-900/80 p-5 hover:border-amber-400/70 hover:bg-slate-900 transition flex flex-col justify-between">
+          <a href="just-make.html" data-category="card" class="game-card group rounded-2xl border border-slate-800 bg-slate-900/80 p-5 hover:border-amber-400/70 hover:bg-slate-900 transition flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="text-2xl">🎯</span>
@@ -470,7 +470,7 @@
           </a>
 
           <!-- 標準合約橋牌 -->
-          <a href="contract-bridge.html" class="group rounded-2xl border border-slate-800 bg-slate-900/80 p-5 hover:border-amber-400/70 hover:bg-slate-900 transition flex flex-col justify-between">
+          <a href="contract-bridge.html" data-category="card" class="game-card group rounded-2xl border border-slate-800 bg-slate-900/80 p-5 hover:border-amber-400/70 hover:bg-slate-900 transition flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-3">
                 <span class="text-2xl">🃏</span>
@@ -560,7 +560,6 @@
           <button onclick="filterDerivs('ir')" data-filter="ir" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-sky-500/40 transition">利率模型</button>
           <button onclick="filterDerivs('trs')" data-filter="trs" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-amber-500/40 transition">債券／TRS</button>
           <button onclick="filterDerivs('futures')" data-filter="futures" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-teal-500/40 transition">期貨模型</button>
-          <button onclick="filterDerivs('tools')" data-filter="tools" class="px-3 py-1.5 rounded-full border border-slate-800 bg-slate-900 text-slate-300 hover:border-cyan-500/40 transition">條件比對</button>
         </div>
       </div>
 
@@ -638,17 +637,6 @@
           <h3 class="mt-2 text-lg font-bold text-white">結構型債券 &amp; TRS 雙邊 MTM 評價系統</h3>
           <p class="mt-2 text-sm text-slate-400 leading-relaxed">
             整合客戶端季度 TAIBOR 重設與上手 TRS 交割期程（Front Stub 畸零期對齊），提供雙邊評價差異檢核與中台管理。
-          </p>
-        </a>
-
-        <a href="termsheet-compare.html" data-category="tools" class="deriv-card group block rounded-xl border border-slate-800 bg-slate-900/80 p-6 hover:border-cyan-500/60 hover:bg-slate-900 transition">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Document Compare / Termsheet</span>
-            <span class="text-slate-500 group-hover:text-cyan-400 transition">開啟 →</span>
-          </div>
-          <h3 class="mt-2 text-lg font-bold text-white">說明書 vs Termsheet 條件比對工具</h3>
-          <p class="mt-2 text-sm text-slate-400 leading-relaxed">
-            比對客戶產品說明書（中文）與上手避險 termsheet（英文）的日期、配息條件、連結標的等 24 項條件是否一致，檔案只在本機瀏覽器處理、不上傳。
           </p>
         </a>
       </div>
