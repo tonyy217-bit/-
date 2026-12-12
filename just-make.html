@@ -212,8 +212,8 @@
   </section>
 
   <!-- 主遊戲牌桌 -->
-  <main class="w-full max-w-5xl flex-1 flex flex-col gap-2.5">
-    <div id="jmTableGrid" class="grid grid-cols-3 grid-rows-[auto_1fr] gap-2 sm:gap-2.5 flex-1">
+  <main class="w-full max-w-5xl flex flex-col gap-2">
+    <div id="jmTableGrid" class="grid grid-cols-3 grid-rows-[auto_auto] gap-2">
       <!-- 左家 (seat+3) -->
       <aside id="opp3Box" class="rounded-xl bg-slate-950/70 border border-emerald-700/50 px-2 py-1.5 text-center flex flex-col justify-center gap-0.5 self-start w-full">
         <div class="flex items-center justify-center gap-1.5">
@@ -248,7 +248,7 @@
       </aside>
 
       <!-- 中央綠絨出牌與叫墩區 -->
-      <section id="jmCenterFelt" class="col-span-3 jm-felt rounded-2xl p-3 sm:p-4 flex flex-col justify-between gap-2 min-h-[215px] sm:min-h-[240px] relative">
+      <section id="jmCenterFelt" class="col-span-3 jm-felt rounded-2xl p-2.5 sm:p-3.5 flex flex-col justify-between gap-2 relative">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-emerald-200/90">
           <span id="trumpBanner" class="px-2.5 py-0.5 rounded-full bg-black/35 border border-amber-400/40 font-black text-amber-300">王牌：♠ 黑桃</span>
           <span id="bidSumBanner" class="font-bold text-sky-200">目前總叫墩：0 / 13</span>
@@ -256,7 +256,7 @@
         </div>
 
         <!-- 叫墩面板（僅在輪到自己叫墩時顯示） -->
-        <div id="biddingPanel" class="hidden my-auto rounded-xl bg-slate-950/85 border border-amber-400/50 p-3 space-y-2 shadow-2xl">
+        <div id="biddingPanel" class="hidden rounded-xl bg-slate-950/85 border border-amber-400/50 p-2.5 space-y-2 shadow-2xl">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs sm:text-sm font-black text-amber-300">🎯 輪到你叫墩！請預估本局能吃幾墩</span>
             <span id="bidConstraintHint" class="text-[11px] text-rose-300 font-semibold"></span>

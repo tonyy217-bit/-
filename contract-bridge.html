@@ -189,10 +189,10 @@
   </section>
 
   <!-- 主牌桌 -->
-  <main class="w-full max-w-6xl flex-1 flex flex-col gap-2.5">
+  <main class="w-full max-w-6xl flex flex-col gap-2">
 
     <!-- 對家（上方，首攻後若為夢家則攤牌） -->
-    <section id="opp2Box" class="rounded-2xl bg-slate-950/75 border border-emerald-700/50 p-2.5 space-y-1.5">
+    <section id="opp2Box" class="rounded-2xl bg-slate-950/75 border border-emerald-700/50 px-3 py-1.5 space-y-1">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2">
           <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-black" id="opp2Dir">北 N</span>
@@ -205,7 +205,7 @@
     </section>
 
     <!-- 中間列：左家 + 綠絨主區 + 右家 -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-2 items-stretch">
       <!-- 左家 (seat+1: 西) -->
       <aside id="opp1Box" class="lg:col-span-2 rounded-2xl bg-slate-950/75 border border-emerald-700/50 p-2.5 flex flex-col justify-center items-center text-center gap-1.5">
         <div class="flex items-center gap-1.5">
@@ -218,7 +218,7 @@
       </aside>
 
       <!-- 中央綠絨區：叫牌箱 / 出牌十字區 -->
-      <section class="lg:col-span-8 br-felt rounded-2xl p-3 sm:p-4 flex flex-col justify-between min-h-[260px] relative">
+      <section class="lg:col-span-8 br-felt rounded-2xl p-2.5 sm:p-3 flex flex-col justify-between gap-2 relative">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <span id="contractBadge" class="px-2.5 py-0.5 rounded-full bg-black/40 border border-amber-400/40 font-black text-amber-300">合約：叫牌中</span>
           <span id="tricksBadge" class="font-bold text-emerald-200">南北 0 墩 ｜ 東西 0 墩</span>
@@ -226,7 +226,7 @@
         </div>
 
         <!-- 叫牌階段 UI -->
-        <div id="biddingArea" class="my-auto py-2 grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+        <div id="biddingArea" class="py-1 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-start">
           <!-- 叫牌紀錄表 -->
           <div class="md:col-span-5 rounded-xl bg-slate-950/85 border border-slate-700/80 p-2.5 text-xs">
             <div class="font-bold text-slate-300 mb-1.5 text-center">叫牌紀錄（北 / 東 / 南 / 西）</div>
@@ -237,7 +237,7 @@
           </div>
 
           <!-- 叫牌箱 -->
-          <div class="md:col-span-7 rounded-xl bg-slate-950/85 border border-amber-400/40 p-2.5 space-y-2">
+          <div class="md:col-span-7 rounded-xl bg-slate-950/85 border border-amber-400/40 p-2 space-y-1.5">
             <div class="flex items-center justify-between text-xs">
               <span id="bidBoxTitle" class="font-black text-amber-300">叫牌箱</span>
               <span id="hcpQuickHint" class="text-[11px] text-emerald-300 font-mono"></span>
@@ -276,7 +276,7 @@
     </div>
 
     <!-- 自己手牌（南家） -->
-    <section id="myHandSection" class="shrink-0 relative z-10 rounded-2xl bg-slate-950/85 border border-amber-500/40 px-3 py-2.5 shadow-2xl space-y-2">
+    <section id="myHandSection" class="shrink-0 relative z-10 rounded-2xl bg-slate-950/85 border border-amber-500/40 px-3 py-2 shadow-2xl space-y-1.5">
       <div id="myHand" class="flex flex-wrap gap-1 sm:gap-1.5 justify-center items-end pt-1"></div>
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-800 text-xs">
         <div class="flex items-center flex-wrap gap-2">
