@@ -167,6 +167,7 @@
         <span id="syncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs text-slate-300 tabular-nums">
           <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> 同步最新盤後數據中…
         </span>
+        <button id="btnToggleManualUpload" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-xs font-semibold text-emerald-300 transition">✍️ 手動補登收盤</button>
         <button id="btnSyncNow" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition">🔄 重新同步</button>
       </div>
     </div>
@@ -180,6 +181,46 @@
   </header>
 
   <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+    <!-- Manual Cloud Close Data Upload Panel -->
+    <section id="manualUploadPanel" class="hidden rounded-2xl border border-emerald-500/40 bg-slate-900/95 p-4 sm:p-5 space-y-3 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-emerald-300">✍️ 手動補登每日收盤數據並同步至雲端</h2>
+          <p class="text-xs text-slate-400 mt-0.5">輸入今日收盤行情後會直接寫入 Firebase 資料庫，所有裝置重新同步皆會立即生效。</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnFillManualSample" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-300 transition">📋 帶入最新一筆</button>
+          <button id="btnCloseManualUpload" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-400 hover:text-white transition">✕ 收合</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <div>
+          <label class="block text-[11px] font-medium text-slate-300 mb-1">交易日期</label>
+          <input type="date" id="inpManualDate" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-sm text-white font-semibold tabular-nums focus:border-emerald-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-slate-300 mb-1">加權指數收盤</label>
+          <input type="number" id="inpManualSpot" step="0.01" placeholder="如 37028.17" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-sm text-white font-semibold tabular-nums focus:border-emerald-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-slate-300 mb-1">成交金額（百萬）</label>
+          <input type="number" id="inpManualVol" step="1" placeholder="如 631460" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-sm text-white font-semibold tabular-nums focus:border-emerald-500 focus:outline-none" />
+          <div id="manualVolHint" class="text-[10px] text-slate-400 mt-0.5 tabular-nums">631460 百萬 = 6,314.60 億元</div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-slate-300 mb-1">台指期近月收盤</label>
+          <input type="number" id="inpManualFut" step="1" placeholder="如 37066" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-sm text-amber-300 font-semibold tabular-nums focus:border-emerald-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-slate-300 mb-1">台指期次月收盤</label>
+          <input type="number" id="inpManualNextFut" step="1" placeholder="留空則同近月" class="w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-sm text-sky-300 font-semibold tabular-nums focus:border-emerald-500 focus:outline-none" />
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <span id="manualUploadStatus" class="text-xs text-slate-400"></span>
+        <button id="btnSaveManualCloud" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition shadow">☁️ 寫入雲端並更新模型</button>
+      </div>
+    </section>
 
     <!-- ==================== TAB 1: DAILY TRADING PANEL & LIVE P&L ==================== -->
     <section id="tab-panel" class="space-y-6">
@@ -1453,6 +1494,114 @@
     }
     document.getElementById('btnLoadLatest').addEventListener('click', loadLatestIntoPanel);
     document.getElementById('btnSyncNow').addEventListener('click', syncFromFirebase);
+
+    // Manual close-data cloud upload
+    (function setupManualCloudUpload() {
+      const panel = document.getElementById('manualUploadPanel');
+      const btnToggle = document.getElementById('btnToggleManualUpload');
+      const btnClose = document.getElementById('btnCloseManualUpload');
+      const btnFill = document.getElementById('btnFillManualSample');
+      const btnSave = document.getElementById('btnSaveManualCloud');
+      const inpDate = document.getElementById('inpManualDate');
+      const inpSpot = document.getElementById('inpManualSpot');
+      const inpVol = document.getElementById('inpManualVol');
+      const inpFut = document.getElementById('inpManualFut');
+      const inpNextFut = document.getElementById('inpManualNextFut');
+      const volHint = document.getElementById('manualVolHint');
+      const statusEl = document.getElementById('manualUploadStatus');
+      if (!panel || !btnToggle || !btnSave) return;
+
+      function getTaipeiToday() {
+        const now = new Date();
+        const tpe = new Date(now.getTime() + (8 * 60 + now.getTimezoneOffset()) * 60000);
+        return tpe.toISOString().slice(0, 10);
+      }
+
+      function updateVolHint() {
+        const v = parseFloat(inpVol.value);
+        if (Number.isFinite(v) && v > 0) {
+          volHint.textContent = `= ${(v / 100).toLocaleString('zh-TW', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} 億元`;
+        } else {
+          volHint.textContent = '單位：百萬元（例 631460 = 6,314.60 億元）';
+        }
+      }
+      inpVol.addEventListener('input', updateVolHint);
+
+      btnToggle.addEventListener('click', () => {
+        const willShow = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden');
+        if (willShow && !inpDate.value) {
+          inpDate.value = getTaipeiToday();
+        }
+      });
+      if (btnClose) btnClose.addEventListener('click', () => panel.classList.add('hidden'));
+
+      if (btnFill) {
+        btnFill.addEventListener('click', () => {
+          if (!rawData || !rawData.length) return;
+          const last = rawData[rawData.length - 1];
+          inpDate.value = getTaipeiToday();
+          inpSpot.value = last[1];
+          inpVol.value = last[2];
+          inpFut.value = last[3];
+          inpNextFut.value = last[4];
+          updateVolHint();
+          statusEl.textContent = `已帶入 ${last[0]} 數值作參考，請修改為今日收盤價後按寫入。`;
+          statusEl.className = 'text-xs text-slate-400';
+        });
+      }
+
+      btnSave.addEventListener('click', async () => {
+        const date = (inpDate.value || '').trim();
+        const spot = parseFloat(inpSpot.value);
+        const vol = Math.round(parseFloat(inpVol.value));
+        const fut = parseFloat(inpFut.value);
+        const nextFutRaw = parseFloat(inpNextFut.value);
+        const nextFut = Number.isFinite(nextFutRaw) && nextFutRaw > 0 ? nextFutRaw : fut;
+
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+          statusEl.textContent = '⚠️ 請選擇正確的交易日期（YYYY-MM-DD）';
+          statusEl.className = 'text-xs text-rose-400 font-semibold';
+          return;
+        }
+        if (!(spot > 0 && vol > 0 && fut > 0 && nextFut > 0)) {
+          statusEl.textContent = '⚠️ 請填寫大於 0 的加權指數、成交金額（百萬）與台指期近月收盤價';
+          statusEl.className = 'text-xs text-rose-400 font-semibold';
+          return;
+        }
+
+        const payload = {
+          date,
+          spot: Math.round(spot * 100) / 100,
+          vol,
+          fut: Math.round(fut * 100) / 100,
+          nextFut: Math.round(nextFut * 100) / 100,
+          updatedAt: new Date().toISOString()
+        };
+
+        btnSave.disabled = true;
+        statusEl.textContent = `正在將 ${date} 收盤數據寫入雲端…`;
+        statusEl.className = 'text-xs text-amber-300';
+
+        try {
+          const putUrl = FIREBASE_UPDATES_URL.replace(/\.json$/, '/' + encodeURIComponent(date) + '.json');
+          const res = await fetch(putUrl, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          await syncFromFirebase();
+          statusEl.textContent = `✅ 已將 ${date}（現貨 ${payload.spot} / 期貨 ${payload.fut}）寫入雲端並完成同步！`;
+          statusEl.className = 'text-xs text-emerald-400 font-semibold';
+        } catch (err) {
+          statusEl.textContent = `❌ 雲端寫入失敗（${err.message || err}），請檢查網路或 Firebase 規則。`;
+          statusEl.className = 'text-xs text-rose-400 font-semibold';
+        } finally {
+          btnSave.disabled = false;
+        }
+      });
+    })();
     document.getElementById('selHistYear').addEventListener('change', renderHistoryTable);
     document.getElementById('btnToggleLog').addEventListener('click', () => {
       useLogScale = !useLogScale;
