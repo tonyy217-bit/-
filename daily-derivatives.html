@@ -588,8 +588,8 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         currentReports = normalizeReports(data);
-        const wasAuto = !userPickedReport && !window.location.hash && (activeId === null || activeId === FALLBACK_REPORTS[0].id);
-        renderAll(wasAuto ? null : activeId);
+        const hashId = (window.location.hash || "").replace(/^#/, "");
+        renderAll(userPickedReport ? activeId : (hashId || null));
         seedCalcFromLatest();
         badge.textContent = `雲端已同步（共 ${currentReports.length} 期）`;
         badge.className = "text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0";

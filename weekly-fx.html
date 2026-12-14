@@ -331,6 +331,7 @@
 
     let currentReports = [...FALLBACK_REPORTS];
     let activeId = null;
+    let userPickedReport = false;
 
     function normalizeReports(raw) {
       const map = new Map();
@@ -377,7 +378,7 @@
         btn.className = "tab-btn" + (r.id === activeId ? " active" : "");
         btn.dataset.target = r.id;
         btn.innerHTML = `<span class="block text-sm font-bold">${escapeHtml(r.date_label || r.id)}</span><span class="block text-[11px] opacity-80 mt-0.5 truncate max-w-[150px]">${escapeHtml(r.badge || "每週週報")}</span>`;
-        btn.addEventListener("click", () => selectReport(r.id));
+        btn.addEventListener("click", () => { userPickedReport = true; selectReport(r.id); });
         tabsBar.appendChild(btn);
 
         const art = document.createElement("article");
@@ -450,7 +451,8 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         currentReports = normalizeReports(data);
-        renderAll(activeId);
+        const hashId = (window.location.hash || "").replace(/^#/, "");
+        renderAll(userPickedReport ? activeId : (hashId || null));
         badge.textContent = `雲端已同步（共 ${currentReports.length} 期）`;
         badge.className = "text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
       } catch (e) {
