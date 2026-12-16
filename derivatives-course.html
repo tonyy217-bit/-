@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>衍生性金融商品課程｜36 集教學影片</title>
+<title>衍生性商品全圖解｜36 堂課試看</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0b1e3a;color:#e8eef7;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6;padding-bottom:78px}
@@ -39,21 +39,21 @@ footer{color:#7e93b5;font-size:13px;margin-top:32px;text-align:center}
 <body>
 <div class="wrap">
 <a class="back" href="index.html">← 回首頁</a>
-<h1>🎓 衍生性金融商品課程</h1>
-<p class="sub">從最基本到最困難，共 36 集、每集約 20 分鐘，附講義。先上架第 1–4 集，其餘陸續上架。</p>
-<div class="warn">⚠️ 本課程為教育用途，內容由 AI 協助製作，可能有誤，僅供學習參考，不構成投資建議，也不保證獲利。</div>
+<h1>🎓 衍生性商品全圖解</h1>
+<p class="sub">把設計者的視角打開給你看的 36 堂課，從最基本到最困難，每集約 20 分鐘。完整課程即將上架，先看 3 分鐘試看片。</p>
+<div class="warn">⚠️ 本課程為教育用途，旁白採用 AI 合成語音，內容由講師規劃與審訂，可能有誤，僅供學習參考，不構成投資建議，也不保證獲利。</div>
 <div class="player-card">
-<div class="now-title" id="nowTitle">第 1 集｜衍生性商品是什麼、為什麼存在、四大類總覽</div>
-<video id="player" controls preload="metadata" src="course-videos/ep01.mp4"></video>
+<div class="now-title" id="nowTitle">試看片｜3 分鐘看懂這門課</div>
+<video id="player" controls preload="metadata" src="course-videos/preview.mp4"></video>
 <div class="player-actions">
 <button class="btn" id="doneBtn" type="button">標記看完</button>
-<a class="btn ghost" id="handoutBtn" href="course-handouts/ep01_handout.pdf" target="_blank" rel="noopener">下載本集講義 PDF</a>
+
 </div>
 </div>
 <div class="progress-text" id="progressText">已看完 0 / 4 集（已上架）</div>
 <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 <div id="list"></div>
-<footer>衍生性金融商品課程・教育用途・不構成投資建議</footer>
+<footer>衍生性商品全圖解・教育用途・不構成投資建議</footer>
 </div>
 <script>
 var EPISODES = [
@@ -274,7 +274,7 @@ var EPISODES = [
     "unit": "避險、風控與監管"
   }
 ];
-var PUBLISHED = 4;
+var PUBLISHED = 0;
 var current = 1;
 var KEY = "derivatives-course-done";
 function pad(n){return (n<10?"0":"")+n;}
@@ -283,7 +283,7 @@ function saveDone(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}
 function renderProgress(){
   var d=loadDone(),c=0,i;
   for(i=1;i<=PUBLISHED;i++){if(d[i]){c++;}}
-  document.getElementById("progressText").textContent="已看完 "+c+" / "+PUBLISHED+" 集（已上架）";
+  document.getElementById("progressText").textContent="完整課程即將上架";
   document.getElementById("progressFill").style.width=(PUBLISHED?(c/PUBLISHED*100):0)+"%";
 }
 function renderList(){
@@ -295,7 +295,7 @@ function renderList(){
     html+='<div class="ep'+(pub?" playable":" soon")+(ep.n===current&&pub?" active":"")+'"'+(pub?' data-n="'+ep.n+'"':"")+">"+
       '<div class="num">'+ep.n+"</div>"+
       '<div class="info"><div class="t">'+ep.title+"</div>"+
-      '<div class="meta">'+(pub?(ep.dur+'　<a href="course-handouts/ep'+pad(ep.n)+'_handout.pdf" target="_blank" rel="noopener" onclick="event.stopPropagation()">講義 PDF</a>'):"即將上架")+"</div></div>"+
+      '<div class="meta">'+(pub?(ep.dur+'　<a href="course-handouts/ep'+pad(ep.n)+'_handout.pdf" target="_blank" rel="noopener" onclick="event.stopPropagation()">講義 PDF</a>'):"完整課程上架後開放")+"</div></div>"+
       '<div class="state">'+(pub?(d[ep.n]?'<span class="ok">✓ 已看完</span>':"▶ 播放"):'<span class="soon-tag">即將上架</span>')+"</div></div>";
   }
   document.getElementById("list").innerHTML=html;
