@@ -187,7 +187,7 @@ section[hidden]{display:none}
 document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
   b.classList.add('on');
-  ['ov','idx','chip','rev','est','daily','plan'].forEach(function(id){document.getElementById(id).hidden=id!==b.dataset.t});
+  ['ov','idx','chip','rev','daily','plan'].forEach(function(id){document.getElementById(id).hidden=id!==b.dataset.t});
   window.scrollTo(0,0);
 })});
 </script>
@@ -229,7 +229,7 @@ document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click'
     }
     const idx=Object.fromEntries((data.indices||[]).map(x=>[x.code,x]));
     const stocks=Object.fromEntries((data.stocks||[]).map(x=>[x.code,x]));
-    $('dailySummary').textContent='SCFI '+fmt(idx.SCFI?.value)+'（'+signed(idx.SCFI?.change_pct,2,'%')+'，'+(idx.SCFI?.date||'')+'）、CCFI '+fmt(idx.CCFI?.value)+'（'+signed(idx.CCFI?.change_pct,2,'%')+'）；BDI '+fmt(idx.BDI?.value,0)+'（'+signed(idx.BDI?.change_pct,2,'%')+'，'+(idx.BDI?.date||'')+'）。EC 主連 '+fmt(ec?.price,1)+'（'+signed(ec?.change_pct,2,'%')+'）。長榮 '+fmt(stocks['2603']?.price)+' 元（'+signed(stocks['2603']?.change_pct,2,'%')+'）、萬海 '+fmt(stocks['2615']?.price)+' 元（'+signed(stocks['2615']?.change_pct,2,'%')+'）。ISM 新訂單與客戶存貨差距 '+fmt(data.ism?.spread,1)+' 點（'+(data.ism?.month||'')+'）。';
+    $('dailySummary').textContent='SCFI '+fmt(idx.SCFI?.value)+'（'+signed(idx.SCFI?.change_pct,2,'%')+'，'+(idx.SCFI?.date||'')+'）、CCFI '+fmt(idx.CCFI?.value)+'（'+signed(idx.CCFI?.change_pct,2,'%')+'）；BDI '+fmt(idx.BDI?.value,0)+'（'+signed(idx.BDI?.change_pct,2,'%')+'，'+(idx.BDI?.date||'')+'）。EC 主連 '+fmt(ec?.price,1)+'（'+signed(ec?.change_pct,2,'%')+'）。長榮 '+fmt(stocks['2603']?.price)+' 元（'+signed(stocks['2603']?.change_pct,2,'%')+'）、萬海 '+fmt(stocks['2615']?.price)+' 元（'+signed(stocks['2615']?.change_pct,2,'%')+'）。ISM 新訂單與客戶存貨差距 '+fmt(data.ism?.spread,1)+' 點（'+(data.ism?.month||'')+'）。'+(inst&&inst.rows?('三大法人（'+inst.date+'）：'+inst.rows.slice(0,3).map(x=>x.name+' '+signed(x.total_lots,1,' 張')).join('、')+'。'):'');
   }
   async function load(manual){
     const btn=$('refreshBtn'); btn.disabled=true; btn.textContent='更新中…';
