@@ -43,16 +43,20 @@ td b{font-size:16px}.sub{color:var(--mut);font-size:12.5px}
 section[hidden]{display:none}
 .refresh{margin-left:auto;border:1px solid #d9b36a;background:#fff8e8;color:#8a5d12;border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;min-height:42px}.refresh:disabled{opacity:.55;cursor:wait}
 .scroll{overflow-x:auto}
+.home{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;margin:2px 0 10px;background:var(--gold);color:#fff;border-radius:999px;font-size:18px;font-weight:800;text-decoration:none}
+.chip td{font-size:16.5px;font-weight:700;padding:12px 6px}
+.chip td.tot{font-size:19px;font-weight:800}
+.chip th{font-size:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <a class="home" href="index.html">← 回首頁</a>
   <nav class="tabs" role="tablist">
     <button class="tab on" data-t="ov">總覽</button>
     <button class="tab" data-t="idx">指數</button>
     <button class="tab" data-t="chip">法人籌碼</button>
     <button class="tab" data-t="rev">營收</button>
-    <button class="tab" data-t="est">中航推估</button>
     <button class="tab" data-t="daily">每日摘要</button>
     <button class="tab" data-t="plan">更新方式</button><button class="refresh" id="refreshBtn" type="button">立即更新</button>
   </nav>
@@ -146,15 +150,32 @@ section[hidden]{display:none}
     </div>
   </section>
 
-  <section id="chip" hidden><div class="card"><h2>法人籌碼</h2><p class="note" style="font-size:15px">你截圖裡有這個分頁，但沒有拍到內容，這一版先不填數字。接上證交所法人買賣超與融資資料後，這裡放航運股的外資／投信買賣超與融資增減，更新節奏是每日盤後。</p></div></section>
-  <section id="est" hidden><div class="card"><h2>中航推估</h2><p class="note" style="font-size:15px">你截圖裡有這個分頁，但沒有拍到內容，這一版先不填數字。這類推估需要先定模型（用 BCI/FFA 租金推中航 2612 營收或獲利），你想用哪種口徑，奶茶再照著做。</p></div></section>
+  <section id="chip" hidden>
+    <div class="card">
+      <h2>三大法人買賣超（張）<span class="r" id="chipDate">2026-12-17</span></h2>
+      <div class="scroll"><table class="chip">
+        <tr><th>公司</th><th>外資</th><th>投信</th><th>自營商</th><th>三大法人合計</th></tr>
+        <tbody id="chipBody">
+        <tr><td><b>長榮</b> <span class="sub">2603</span></td><td class="up">+151</td><td class="up">+1,379.2</td><td class="up">+276.8</td><td class="tot up">+1,807</td></tr>
+        <tr><td><b>陽明</b> <span class="sub">2609</span></td><td class="up">+6,115.2</td><td class="up">+2,721</td><td class="up">+169.5</td><td class="tot up">+9,005.6</td></tr>
+        <tr><td><b>萬海</b> <span class="sub">2615</span></td><td class="up">+5,144</td><td class="dn">−239.4</td><td class="up">+191</td><td class="tot up">+5,095.7</td></tr>
+        <tr><td><b>慧洋</b> <span class="sub">2637</span></td><td class="up">+425.5</td><td class="up">+60</td><td class="dn">−1</td><td class="tot up">+484.5</td></tr>
+        <tr><td><b>裕民</b> <span class="sub">2606</span></td><td class="dn">−491</td><td class="up">+801</td><td class="up">+9</td><td class="tot up">+319</td></tr>
+        <tr><td><b>台航</b> <span class="sub">2617</span></td><td class="dn">−99.2</td><td class="up">+1</td><td class="dn">−26</td><td class="tot dn">−124.2</td></tr>
+        <tr><td><b>中航</b> <span class="sub">2612</span></td><td class="up">+0.5</td><td class="flat">0</td><td class="up">+8</td><td class="tot up">+8.5</td></tr>
+        <tr><td><b>新興</b> <span class="sub">2605</span></td><td class="up">+198</td><td class="flat">0</td><td class="up">+91.7</td><td class="tot up">+289.7</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note" id="chipNote" style="font-size:14.5px">紅色為買超、綠色為賣超，單位：張（股數÷1,000）。外資含外資自營商。來源：證交所三大法人買賣超日報（T86），每日盤後公布，GitHub Actions 自動更新；假日或當日未公布時顯示最近一個交易日。</p>
+    </div>
+  </section>
   <section id="daily" hidden><div class="card"><h2>每日摘要</h2><p class="note" id="dailySummary" style="font-size:16px;color:#3c4763">讀取資料後自動彙整。</p></div></section>
 
   <section id="plan" hidden>
     <div class="card">
       <h2>更新方式與資料頻率</h2>
       <p class="note" style="font-size:15px;color:#3c4763">這一頁讀取同目錄的 shipping-data.json。GitHub Actions 平日約每 15 分鐘抓 EC 期貨、台灣航運股與證交所月營收並更新資料檔；頁面每 60 秒重讀，「立即更新」可手動重讀。</p>
-      <div class="step"><div class="num">1</div><div><b>分頻率抓，不要全部「即時」</b><p><span class="pill">歐線 EC 期貨：盤中每分鐘</span><span class="pill">BDI/BCI/BPI/BSI、FBX：每日</span><span class="pill">SCFI/CCFI/WCI：每週</span><span class="pill">ISM、月營收：每月</span><br>截圖裡的原版也是這樣分：只有 EC 是分時，其餘各照發布節奏更新。</p></div></div>
+      <div class="step"><div class="num">1</div><div><b>分頻率抓，不要全部「即時」</b><p><span class="pill">歐線 EC 期貨：盤中每分鐘</span><span class="pill">三大法人買賣超：每日盤後</span><span class="pill">BDI/BCI/BPI/BSI、FBX：每日</span><span class="pill">SCFI/CCFI/WCI：每週</span><span class="pill">ISM、月營收：每月</span><br>截圖裡的原版也是這樣分：只有 EC 是分時，其餘各照發布節奏更新。</p></div></div>
       <div class="step"><div class="num">2</div><div><b>排程寫入，網頁只讀</b><p>GitHub Actions 執行 scripts/update_shipping.py，更新 repo 裡的 shipping-data.json；網頁只讀 JSON，不放任何金鑰。</p></div></div>
       <div class="step"><div class="num">3</div><div><b>資料源要逐項確認授權</b><p>月營收可走公開資訊觀測站/證交所公開資料；EC 期貨截圖用的是新浪財經分時；BDI 等波羅的海指數與 Braemar FFA 是授權資料——原版 FFA 甚至是截圖快照。公開網站上轉載前要確認每個來源的使用條款，拿不到授權的就標示來源與延遲，或改放連結。</p></div></div>
       <div class="step"><div class="num">4</div><div><b>歷史序列另外存</b><p>近一年/近三年圖需要歷史資料庫：每次抓取順手 append 一筆，累積久了圖就完整；ISM 這種月資料可先回補歷史月值（原版註記是回補自 YCharts 並與 ISM 官方核對）。</p></div></div>
@@ -198,6 +219,13 @@ document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click'
       data.revenues.forEach(x=>{if(x.group!==last){last=x.group;html+='<tr class="grp"><td colspan="5">'+last+'</td></tr>';}
         html+='<tr><td><b>'+x.name+'</b> <span class="sub">'+x.code+'</span></td><td><b>'+fmt(x.revenue_100m)+'</b></td><td class="'+cls(x.mom_pct)+'">'+signed(x.mom_pct,2,'%')+'</td><td class="'+cls(x.yoy_pct)+'">'+signed(x.yoy_pct,2,'%')+'</td><td class="'+cls(x.ytd_yoy_pct)+'">'+signed(x.ytd_yoy_pct,2,'%')+'</td></tr>';});
       rev.innerHTML=html;
+    }
+    const inst=data.institutional;
+    if(inst&&(inst.rows||[]).length){
+      $('chipDate').textContent=inst.date||'';
+      const lot=v=>{const n=Number(v);return (n>0?'+':n<0?'−':'')+Math.abs(n).toLocaleString('zh-TW',{maximumFractionDigits:1});};
+      $('chipBody').innerHTML=inst.rows.map(x=>'<tr><td><b>'+x.name+'</b> <span class="sub">'+x.code+'</span></td><td class="'+cls(x.foreign_lots)+'">'+lot(x.foreign_lots)+'</td><td class="'+cls(x.trust_lots)+'">'+lot(x.trust_lots)+'</td><td class="'+cls(x.dealer_lots)+'">'+lot(x.dealer_lots)+'</td><td class="tot '+cls(x.total_lots)+'">'+lot(x.total_lots)+'</td></tr>').join('');
+      $('chipNote').textContent='紅色為買超、綠色為賣超，單位：張（股數÷1,000）。外資含外資自營商。來源：'+(inst.source||'證交所三大法人買賣超日報（T86）')+'，資料日期 '+(inst.date||'')+'，每日盤後公布，GitHub Actions 自動更新；假日或當日未公布時顯示最近一個交易日。';
     }
     const idx=Object.fromEntries((data.indices||[]).map(x=>[x.code,x]));
     const stocks=Object.fromEntries((data.stocks||[]).map(x=>[x.code,x]));

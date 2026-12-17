@@ -308,5 +308,108 @@
       "source": "Yahoo Finance（可能延遲）"
     }
   ],
-  "updated_at": "2026-12-17T19:59:20+08:00"
+  "updated_at": "2026-12-17T20:21:28+08:00",
+  "institutional": {
+    "date": "2026-12-17",
+    "unit": "張",
+    "source": "證交所三大法人買賣超日報（T86）",
+    "rows": [
+      {
+        "code": "2603",
+        "name": "長榮",
+        "foreign_lots": 151.0,
+        "trust_lots": 1379.2,
+        "dealer_lots": 276.8,
+        "total_lots": 1807.0,
+        "foreign_shares": 150991,
+        "trust_shares": 1379154,
+        "dealer_shares": 276842,
+        "total_shares": 1806987
+      },
+      {
+        "code": "2609",
+        "name": "陽明",
+        "foreign_lots": 6115.2,
+        "trust_lots": 2721.0,
+        "dealer_lots": 169.5,
+        "total_lots": 9005.6,
+        "foreign_shares": 6115163,
+        "trust_shares": 2721000,
+        "dealer_shares": 169486,
+        "total_shares": 9005649
+      },
+      {
+        "code": "2615",
+        "name": "萬海",
+        "foreign_lots": 5144.0,
+        "trust_lots": -239.4,
+        "dealer_lots": 191.0,
+        "total_lots": 5095.7,
+        "foreign_shares": 5144014,
+        "trust_shares": -239370,
+        "dealer_shares": 191049,
+        "total_shares": 5095693
+      },
+      {
+        "code": "2637",
+        "name": "慧洋",
+        "foreign_lots": 425.5,
+        "trust_lots": 60.0,
+        "dealer_lots": -1.0,
+        "total_lots": 484.5,
+        "foreign_shares": 425532,
+        "trust_shares": 60000,
+        "dealer_shares": -1020,
+        "total_shares": 484512
+      },
+      {
+        "code": "2606",
+        "name": "裕民",
+        "foreign_lots": -491.0,
+        "trust_lots": 801.0,
+        "dealer_lots": 9.0,
+        "total_lots": 319.0,
+        "foreign_shares": -491022,
+        "trust_shares": 801000,
+        "dealer_shares": 8998,
+        "total_shares": 318976
+      },
+      {
+        "code": "2617",
+        "name": "台航",
+        "foreign_lots": -99.2,
+        "trust_lots": 1.0,
+        "dealer_lots": -26.0,
+        "total_lots": -124.2,
+        "foreign_shares": -99235,
+        "trust_shares": 1000,
+        "dealer_shares": -26000,
+        "total_shares": -124235
+      },
+      {
+        "code": "2612",
+        "name": "中航",
+        "foreign_lots": 0.5,
+        "trust_lots": 0.0,
+        "dealer_lots": 8.0,
+        "total_lots": 8.5,
+        "foreign_shares": 487,
+        "trust_shares": 0,
+        "dealer_shares": 8008,
+        "total_shares": 8495
+      },
+      {
+        "code": "2605",
+        "name": "新興",
+        "foreign_lots": 198.0,
+        "trust_lots": 0.0,
+        "dealer_lots": 91.7,
+        "total_lots": 289.7,
+        "foreign_shares": 197994,
+        "trust_shares": 0,
+        "dealer_shares": 91658,
+        "total_shares": 289652
+      }
+    ]
+  }
 }
