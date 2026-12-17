@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>大航運儀表板｜運價、EC 期貨、營收</title>
+<style>
+:root{--bg:#eef0f7;--card:#fff;--ink:#17233b;--mut:#68738c;--gold:#b9822e;--gold-d:#9a6c22;--red:#c0392b;--grn:#1e8449;--line:#e3e6f0;--soft:#e8ecf6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 40px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}
+.tab{border:0;background:transparent;color:#5b6782;font:inherit;font-weight:700;font-size:16px;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:42px}
+.tab.on{background:var(--gold);color:#fff}
+.meta{color:var(--mut);font-size:13.5px;margin:2px 2px 14px;line-height:1.6}
+.meta b{color:var(--gold-d)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;align-items:start}}
+.card{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:0 1px 4px rgba(30,40,80,.06);margin-bottom:12px}
+.grid .card{margin:0}
+.k{font-weight:800;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.k small{color:var(--mut);font-weight:500;font-size:12.5px;text-align:right}
+.v{font-size:32px;font-weight:800;letter-spacing:.5px;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.d{font-size:14.5px;font-weight:700}.up{color:var(--red)}.dn{color:var(--grn)}.flat{color:var(--mut)}
+.dt{color:var(--mut);font-size:12.5px;margin-top:8px}
+h2{font-size:20px;margin:2px 0 4px}h2 .r{float:right;color:var(--mut);font-size:13px;font-weight:500}
+.note{color:var(--mut);font-size:13px;line-height:1.65;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;font-size:15px}
+th{color:var(--mut);font-size:13px;font-weight:600}th:first-child,td:first-child{text-align:left}
+td b{font-size:16px}.sub{color:var(--mut);font-size:12.5px}
+.grp td{background:var(--soft);color:var(--gold-d);font-weight:800;text-align:left;border-radius:8px}
+.bar{height:14px;background:var(--soft);border-radius:7px;position:relative;margin:6px 0 14px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px}
+.bar .fifty{position:absolute;left:71.4%;top:-4px;bottom:-4px;width:2px;background:#9aa5bd}
+.lbl{display:flex;justify-content:space-between;font-size:14.5px}.lbl b{font-size:17px}
+.big{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;background:var(--soft);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;color:#46536e;margin:2px 4px 2px 0}
+.step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border:0}.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold);color:#fff;font-weight:800;display:grid;place-items:center}
+.step p{margin:3px 0;color:#3c4763;line-height:1.65;font-size:14.5px}.step b{font-size:16px}
+.warn{background:#fdf6e7;border:1px solid #ecd9ac;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;color:#6b5416}
+section[hidden]{display:none}
+.refresh{margin-left:auto;border:1px solid #d9b36a;background:#fff8e8;color:#8a5d12;border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;min-height:42px}.refresh:disabled{opacity:.55;cursor:wait}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-t="ov">總覽</button>
+    <button class="tab" data-t="idx">指數</button>
+    <button class="tab" data-t="chip">法人籌碼</button>
+    <button class="tab" data-t="rev">營收</button>
+    <button class="tab" data-t="est">中航推估</button>
+    <button class="tab" data-t="daily">每日摘要</button>
+    <button class="tab" data-t="plan">更新方式</button><button class="refresh" id="refreshBtn" type="button">立即更新</button>
+  </nav>
+  <p class="meta" id="dataStatus">正在讀取 shipping-data.json…</p>
+
+  <section id="ov">
+    <div class="grid">
+      <div class="card" data-index="BDI"><div class="k">BDI <small>波羅的海乾散貨</small></div><div class="v">3,193</div><div class="d dn">−30（−0.93%）</div><div class="dt">2026-12-16・前值 3,223</div></div>
+      <div class="card" data-index="BCI"><div class="k">BCI <small>海岬型</small></div><div class="v">5,033</div><div class="d dn">−45（−0.89%）</div><div class="dt">2026-12-16・前值 5,078</div></div>
+      <div class="card" data-index="BPI"><div class="k">BPI <small>巴拿馬型</small></div><div class="v">2,333</div><div class="d dn">−41（−1.73%）</div><div class="dt">2026-12-16・前值 2,374</div></div>
+      <div class="card" data-index="BSI"><div class="k">BSI <small>超輕便型</small></div><div class="v">1,946</div><div class="d dn">−4（−0.21%）</div><div class="dt">2026-12-16・前值 1,950</div></div>
+      <div class="card" data-index="FBX"><div class="k">FBX <small>貨櫃運價</small></div><div class="v">3,520</div><div class="d flat">0（持平）</div><div class="dt">每日・前值 3,520</div></div>
+      <div class="card" data-index="SCFI"><div class="k">SCFI <small>上海出口貨櫃</small></div><div class="v">3,715.63</div><div class="d up">+109.19</div><div class="dt">每週・前值 3,606.44</div></div>
+      <div class="card" data-index="CCFI"><div class="k">CCFI <small>中國出口貨櫃</small></div><div class="v">1,917.29</div><div class="d up">+31.49（+1.67%）</div><div class="dt">2026-12-11・每週</div></div>
+      <div class="card" data-index="ISM"><div class="k">ISM 差距 <small>新訂單−客戶存貨</small></div><div class="v" style="color:var(--gold-d);white-space:nowrap">14.3 <span style="font-size:16px">點</span></div><div class="d flat">新訂單 56.9／存貨 42.6</div><div class="dt">2026-11・每月</div></div>
+    </div>
+
+    <div class="cols" style="margin-top:12px">
+      <div class="card">
+        <h2>Braemar FFA <span class="r">散裝遠期・美元/天</span></h2>
+        <div class="scroll"><table>
+          <tr><th>月季</th><th>Cape 海岬型</th><th>漲跌</th><th>Pmax 巴拿馬型</th><th>漲跌</th></tr>
+          <tr><td>Dec</td><td><b>42,075</b></td><td class="up">+36</td><td><b>21,700</b></td><td class="up">+21</td></tr>
+          <tr><td>Jan</td><td><b>31,425</b></td><td class="up">+93</td><td><b>18,875</b></td><td class="up">+36</td></tr>
+          <tr><td>Q1</td><td><b>29,250</b></td><td class="up">+89</td><td><b>18,816</b></td><td class="up">+71</td></tr>
+          <tr><td>Q2</td><td><b>33,425</b></td><td class="up">+13</td><td><b>20,450</b></td><td class="up">+55</td></tr>
+          <tr><td>Cal27</td><td><b>31,400</b></td><td class="up">+33</td><td><b>18,610</b></td><td class="up">+24</td></tr>
+        </table></div>
+        <p class="note">Smax 超輕便型：Dec 21,900（其餘月季未取得）。單位：美元/天；Dec/Jan 近月、Q1/Q2 季、Cal27 全年 FFA 遠期報價，非現貨日租金，與 BCI/BPI 指數口徑不同。2026-12-17 13:53 快照・Braemar Screen（截圖）。</p>
+      </div>
+      <div class="card">
+        <h2>歐線集運 EC 期貨（貨櫃）<span class="r" id="ecDate">2026-12-17</span></h2>
+        <div class="sub">主連 ecm</div>
+        <div class="big" id="ecPrice">3,753.5</div>
+        <div class="d up" id="ecChange">+53.0（+1.43%）</div>
+        <p class="note" id="ecNote">GitHub Actions 平日約每 15 分鐘更新 EC 期貨；本頁每 60 秒重新讀取資料檔，「立即更新」會馬上重讀。公開行情可能延遲，請勿作下單依據。</p>
+        <table><tbody id="ecContracts">
+          <tr><td>歐線集運 2703</td><td><b>2,351</b></td><td class="up">+8.14%</td></tr>
+          <tr><td>歐線集運 2704</td><td><b>2,088</b></td><td class="up">+14.66%</td></tr>
+          <tr><td>歐線集運 2705</td><td><b>2,236</b></td><td class="up">+13.59%</td></tr>
+          <tr><td>歐線集運 2706</td><td><b>2,599</b></td><td class="sub">截圖未完整顯示</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="idx" hidden>
+    <div class="card">
+      <h2>ISM 客戶存貨 vs 新訂單（每月）<span class="r">最新差距 <b style="color:var(--gold-d)">14.3 點</b></span></h2>
+      <div class="lbl"><span class="up"><b>新訂單</b></span><b>56.9</b></div>
+      <div class="bar"><i style="width:81.3%;background:#c0392b"></i><span class="fifty"></span></div>
+      <div class="lbl"><span style="color:var(--gold-d)"><b>客戶存貨</b></span><b>42.6</b></div>
+      <div class="bar"><i style="width:60.9%;background:#d9a441"></i><span class="fifty"></span></div>
+      <p class="note">直線為 50 榮枯分界。最新 2026-11：客戶存貨 42.6、新訂單 56.9；客戶存貨低於 50 為「過低」。近三年區間（2023-12 至 2026-11）：新訂單最高 57.1（2026-01）、最低 44.6（2024-08）；客戶存貨最高 50.0（2024-09）、最低 38.7（2026-01）。來源：ISM 製造業 PMI 報告（截圖註記）。</p>
+    </div>
+    <div class="card">
+      <h2>最新值總表</h2>
+      <div class="scroll"><table>
+        <tr><th>指數</th><th>口徑</th><th>最新值</th><th>前值</th><th>漲跌</th></tr>
+        <tr><td><b>BDI</b> 波羅的海乾散貨</td><td>每日</td><td><b>3,193</b></td><td>3,223</td><td class="dn">−30</td></tr>
+        <tr><td><b>BCI</b> 海岬型</td><td>每日</td><td><b>5,033</b></td><td>5,078</td><td class="dn">−45</td></tr>
+        <tr><td><b>BPI</b> 巴拿馬型</td><td>每日</td><td><b>2,333</b></td><td>2,374</td><td class="dn">−41</td></tr>
+        <tr><td><b>BSI</b> 超輕便型</td><td>每日</td><td><b>1,946</b></td><td>1,950</td><td class="dn">−4</td></tr>
+        <tr><td><b>FBX</b> 貨櫃運價</td><td>每日</td><td><b>3,520</b></td><td>3,520</td><td class="flat">0</td></tr>
+        <tr><td><b>WCI</b> Drewry 世界貨櫃</td><td>每週</td><td><b>4,358</b></td><td>—</td><td class="flat">—</td></tr>
+        <tr><td><b>SCFI</b> 上海出口貨櫃</td><td>每週</td><td><b>3,715.63</b></td><td>3,606.44</td><td class="up">+109.19</td></tr>
+        <tr><td><b>SCFI</b> 上海出口貨櫃</td><td>月平均</td><td><b>3,569.77</b></td><td>3,678.10</td><td class="dn">−108.33</td></tr>
+        <tr><td><b>CCFI</b> 中國出口貨櫃</td><td>每週</td><td><b>1,917.29</b></td><td>1,885.80</td><td class="up">+31.49</td></tr>
+      </table></div>
+      <p class="note">散裝指數與 FBX 為 2026-12-16；SCFI 月平均為 2026-11。數字取自 2026-12-17 截圖，未取得的欄位以「—」表示，不補猜。</p>
+    </div>
+  </section>
+
+  <section id="rev" hidden>
+    <div class="card">
+      <h2>大航運月營收（億元）<span class="r">2026-11</span></h2>
+      <div class="scroll"><table>
+        <tr><th>公司</th><th>當月營收</th><th>月增減</th><th>年增</th><th>累計年增</th></tr><tbody id="revenueBody">
+        <tr class="grp"><td colspan="5">貨櫃</td></tr>
+        <tr><td><b>長榮</b> <span class="sub">2603</span></td><td><b>507.25</b></td><td class="dn">−5.37%</td><td class="up">+83.57%</td><td class="up">+27.11%</td></tr>
+        <tr><td><b>陽明</b> <span class="sub">2609</span></td><td><b>211.70</b></td><td class="up">+0.6%</td><td class="up">+66.51%</td><td class="up">+26.86%</td></tr>
+        <tr><td><b>萬海</b> <span class="sub">2615</span></td><td><b>231.31</b></td><td class="dn">−1.32%</td><td class="up">+113.09%</td><td class="up">+42.45%</td></tr>
+        <tr class="grp"><td colspan="5">散裝</td></tr>
+        <tr><td><b>慧洋</b> <span class="sub">2637</span></td><td><b>21.70</b></td><td class="dn">−3.75%</td><td class="up">+30.16%</td><td class="up">+32.93%</td></tr>
+        <tr><td><b>裕民</b> <span class="sub">2606</span></td><td><b>19.40</b></td><td class="dn">−10.86%</td><td class="up">+35.09%</td><td class="up">+29.16%</td></tr>
+        <tr><td><b>台航</b> <span class="sub">2617</span></td><td><b>4.90</b></td><td class="up">+1.3%</td><td class="up">+31.6%</td><td class="up">+20.6%</td></tr>
+        <tr><td><b>中航</b> <span class="sub">2612</span></td><td><b>5.23</b></td><td class="dn">約 −2%</td><td class="up">+29.17%</td><td class="up">+15.71%</td></tr>
+        <tr><td><b>新興</b> <span class="sub">2605</span></td><td><b>8.58</b></td><td class="up">+8.92%</td><td class="up">+78.01%</td><td class="up">+52.27%</td></tr>
+      </tbody></table></div>
+      <p class="note">月營收由證交所 OpenAPI 自動更新；目前列 8 家主要貨櫃與散裝公司。</p>
+    </div>
+  </section>
+
+  <section id="chip" hidden><div class="card"><h2>法人籌碼</h2><p class="note" style="font-size:15px">你截圖裡有這個分頁，但沒有拍到內容，這一版先不填數字。接上證交所法人買賣超與融資資料後，這裡放航運股的外資／投信買賣超與融資增減，更新節奏是每日盤後。</p></div></section>
+  <section id="est" hidden><div class="card"><h2>中航推估</h2><p class="note" style="font-size:15px">你截圖裡有這個分頁，但沒有拍到內容，這一版先不填數字。這類推估需要先定模型（用 BCI/FFA 租金推中航 2612 營收或獲利），你想用哪種口徑，奶茶再照著做。</p></div></section>
+  <section id="daily" hidden><div class="card"><h2>每日摘要</h2><p class="note" id="dailySummary" style="font-size:16px;color:#3c4763">讀取資料後自動彙整。</p></div></section>
+
+  <section id="plan" hidden>
+    <div class="card">
+      <h2>更新方式與資料頻率</h2>
+      <p class="note" style="font-size:15px;color:#3c4763">這一頁讀取同目錄的 shipping-data.json。GitHub Actions 平日約每 15 分鐘抓 EC 期貨、台灣航運股與證交所月營收並更新資料檔；頁面每 60 秒重讀，「立即更新」可手動重讀。</p>
+      <div class="step"><div class="num">1</div><div><b>分頻率抓，不要全部「即時」</b><p><span class="pill">歐線 EC 期貨：盤中每分鐘</span><span class="pill">BDI/BCI/BPI/BSI、FBX：每日</span><span class="pill">SCFI/CCFI/WCI：每週</span><span class="pill">ISM、月營收：每月</span><br>截圖裡的原版也是這樣分：只有 EC 是分時，其餘各照發布節奏更新。</p></div></div>
+      <div class="step"><div class="num">2</div><div><b>排程寫入，網頁只讀</b><p>GitHub Actions 執行 scripts/update_shipping.py，更新 repo 裡的 shipping-data.json；網頁只讀 JSON，不放任何金鑰。</p></div></div>
+      <div class="step"><div class="num">3</div><div><b>資料源要逐項確認授權</b><p>月營收可走公開資訊觀測站/證交所公開資料；EC 期貨截圖用的是新浪財經分時；BDI 等波羅的海指數與 Braemar FFA 是授權資料——原版 FFA 甚至是截圖快照。公開網站上轉載前要確認每個來源的使用條款，拿不到授權的就標示來源與延遲，或改放連結。</p></div></div>
+      <div class="step"><div class="num">4</div><div><b>歷史序列另外存</b><p>近一年/近三年圖需要歷史資料庫：每次抓取順手 append 一筆，累積久了圖就完整；ISM 這種月資料可先回補歷史月值（原版註記是回補自 YCharts 並與 ISM 官方核對）。</p></div></div>
+      <div class="warn">限制講清楚：BDI/BCI/BPI/BSI、FBX、WCI 與 Braemar FFA 目前仍是截圖種子資料並標明日期；穩定免費來源或授權來源接通前，不會假裝即時。SCFI/CCFI 為每週公開報導值，ISM 與營收為月資料。</div>
+    </div>
+  </section>
+</div>
+<script>
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');
+  ['ov','idx','chip','rev','est','daily','plan'].forEach(function(id){document.getElementById(id).hidden=id!==b.dataset.t});
+  window.scrollTo(0,0);
+})});
+</script>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const fmt=(v,d=2)=>v===null||v===undefined||isNaN(Number(v))?'—':Number(v).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const signed=(v,d=2,s='')=>v===null||v===undefined?'—':(Number(v)>0?'+':'')+fmt(v,d)+s;
+  const cls=v=>Number(v)>0?'up':Number(v)<0?'dn':'flat';
+  function setCard(code,value,change,pct,meta,digits){
+    const card=document.querySelector('[data-index="'+code+'"]'); if(!card)return;
+    const v=card.querySelector('.v'), d=card.querySelector('.d'), dt=card.querySelector('.dt');
+    if(v)v.innerHTML=fmt(value,digits)+(code==='ISM'?' <span style="font-size:16px">點</span>':'');
+    if(d){d.className='d '+cls(change);d.textContent=change===null||change===undefined?meta.split('・')[0]:signed(change,digits)+'（'+signed(pct,2,'%')+'）';}
+    if(dt)dt.textContent=meta;
+  }
+  function render(data){
+    $('dataStatus').innerHTML='資料檔更新 <b>'+new Date(data.updated_at).toLocaleString('zh-TW',{hour12:false})+'</b>・頁面每 60 秒自動重讀・每個指標另標資料日期與頻率。';
+    (data.indices||[]).forEach(x=>setCard(x.code,x.value,x.change,x.change_pct,x.date+'・'+x.frequency,Math.abs(x.value)%1?2:0));
+    if(data.ism)setCard('ISM',data.ism.spread,null,null,'新訂單 '+data.ism.new_orders+'／存貨 '+data.ism.customer_inventories+'・'+data.ism.month,1);
+    const ec=(data.ec_futures||[])[0];
+    if(ec){$('ecPrice').textContent=fmt(ec.price,1);const c=$('ecChange');c.className='d '+cls(ec.change);c.textContent=signed(ec.change,1)+'（'+signed(ec.change_pct,2,'%')+'）';$('ecDate').textContent=ec.date||'';}
+    const body=$('ecContracts');
+    if(body&&(data.ec_futures||[]).length>1)body.innerHTML=data.ec_futures.slice(1).map(x=>'<tr><td>'+x.contract+'</td><td><b>'+fmt(x.price,1)+'</b></td><td class="'+cls(x.change_pct)+'">'+signed(x.change_pct,2,'%')+'</td></tr>').join('');
+    const rev=$('revenueBody');
+    if(rev&&(data.revenues||[]).length){
+      let last='',html='';
+      data.revenues.forEach(x=>{if(x.group!==last){last=x.group;html+='<tr class="grp"><td colspan="5">'+last+'</td></tr>';}
+        html+='<tr><td><b>'+x.name+'</b> <span class="sub">'+x.code+'</span></td><td><b>'+fmt(x.revenue_100m)+'</b></td><td class="'+cls(x.mom_pct)+'">'+signed(x.mom_pct,2,'%')+'</td><td class="'+cls(x.yoy_pct)+'">'+signed(x.yoy_pct,2,'%')+'</td><td class="'+cls(x.ytd_yoy_pct)+'">'+signed(x.ytd_yoy_pct,2,'%')+'</td></tr>';});
+      rev.innerHTML=html;
+    }
+    const idx=Object.fromEntries((data.indices||[]).map(x=>[x.code,x]));
+    const stocks=Object.fromEntries((data.stocks||[]).map(x=>[x.code,x]));
+    $('dailySummary').textContent='SCFI '+fmt(idx.SCFI?.value)+'（'+signed(idx.SCFI?.change_pct,2,'%')+'，'+(idx.SCFI?.date||'')+'）、CCFI '+fmt(idx.CCFI?.value)+'（'+signed(idx.CCFI?.change_pct,2,'%')+'）；BDI '+fmt(idx.BDI?.value,0)+'（'+signed(idx.BDI?.change_pct,2,'%')+'，'+(idx.BDI?.date||'')+'）。EC 主連 '+fmt(ec?.price,1)+'（'+signed(ec?.change_pct,2,'%')+'）。長榮 '+fmt(stocks['2603']?.price)+' 元（'+signed(stocks['2603']?.change_pct,2,'%')+'）、萬海 '+fmt(stocks['2615']?.price)+' 元（'+signed(stocks['2615']?.change_pct,2,'%')+'）。ISM 新訂單與客戶存貨差距 '+fmt(data.ism?.spread,1)+' 點（'+(data.ism?.month||'')+'）。';
+  }
+  async function load(manual){
+    const btn=$('refreshBtn'); btn.disabled=true; btn.textContent='更新中…';
+    try{const r=await fetch('shipping-data.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok)throw new Error(r.status); render(await r.json()); btn.textContent=manual?'已更新':'立即更新';}
+    catch(e){$('dataStatus').textContent='資料檔讀取失敗，請確認 shipping-data.json 已與本頁放在同一目錄。';btn.textContent='更新失敗，重試';}
+    finally{setTimeout(()=>{btn.disabled=false;if(btn.textContent==='已更新')btn.textContent='立即更新';},900);}
+  }
+  $('refreshBtn').addEventListener('click',()=>load(true));
+  load(false); setInterval(()=>load(false),60000);
+})();
+</script>
+</body>
+</html>
