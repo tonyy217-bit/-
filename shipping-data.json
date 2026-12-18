@@ -2,49 +2,49 @@
   "ec_futures": [
     {
       "contract": "EC 主連",
-      "price": 3801.0,
-      "change": 89.0,
-      "change_pct": 2.4,
+      "price": 3794.5,
+      "change": 82.5,
+      "change_pct": 2.22,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2703",
-      "price": 2475.5,
-      "change": 187.5,
-      "change_pct": 8.19,
+      "price": 2456.0,
+      "change": 168.0,
+      "change_pct": 7.34,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2704",
-      "price": 2153.5,
-      "change": 138.0,
-      "change_pct": 6.85,
+      "price": 2121.5,
+      "change": 106.0,
+      "change_pct": 5.26,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2705",
-      "price": 2318.5,
-      "change": 128.5,
-      "change_pct": 5.87,
+      "price": 2301.0,
+      "change": 111.0,
+      "change_pct": 5.07,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2706",
-      "price": 2695.0,
-      "change": 137.0,
-      "change_pct": 5.36,
+      "price": 2682.0,
+      "change": 124.0,
+      "change_pct": 4.85,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2709",
-      "price": 2112.0,
-      "change": 162.5,
-      "change_pct": 8.34,
+      "price": 2133.0,
+      "change": 183.5,
+      "change_pct": 9.41,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     }
@@ -241,16 +241,16 @@
       "price": 251.5,
       "change": -0.5,
       "change_pct": -0.2,
-      "time": "2026-12-18 13:24",
+      "time": "2026-12-18 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
       "code": "2609",
       "name": "陽明",
-      "price": 59.0,
-      "change": 0.3,
-      "change_pct": 0.51,
-      "time": "2026-12-18 13:24",
+      "price": 58.7,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "time": "2026-12-18 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -259,34 +259,34 @@
       "price": 98.5,
       "change": -0.9,
       "change_pct": -0.91,
-      "time": "2026-12-18 13:24",
+      "time": "2026-12-18 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
       "code": "2637",
       "name": "慧洋",
-      "price": 89.8,
-      "change": 0.8,
-      "change_pct": 0.9,
-      "time": "2026-12-18 13:24",
+      "price": 88.3,
+      "change": -0.7,
+      "change_pct": -0.79,
+      "time": "2026-12-18 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
       "code": "2606",
       "name": "裕民",
-      "price": 65.5,
-      "change": -0.2,
-      "change_pct": -0.3,
-      "time": "2026-12-18 13:24",
+      "price": 65.4,
+      "change": -0.3,
+      "change_pct": -0.46,
+      "time": "2026-12-18 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
       "code": "2617",
       "name": "台航",
-      "price": 27.2,
-      "change": 0.15,
-      "change_pct": 0.56,
-      "time": "2026-12-18 13:24",
+      "price": 27.25,
+      "change": 0.2,
+      "change_pct": 0.74,
+      "time": "2026-12-18 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -295,20 +295,20 @@
       "price": 52.1,
       "change": 0.2,
       "change_pct": 0.39,
-      "time": "2026-12-18 13:24",
+      "time": "2026-12-18 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
       "code": "2605",
       "name": "新興",
-      "price": 30.7,
-      "change": 0.45,
-      "change_pct": 1.49,
-      "time": "2026-12-18 13:24",
+      "price": 29.8,
+      "change": -0.45,
+      "change_pct": -1.49,
+      "time": "2026-12-18 13:30",
       "source": "Yahoo Finance（可能延遲）"
     }
   ],
-  "updated_at": "2026-12-18T13:47:40+08:00",
+  "updated_at": "2026-12-18T14:27:59+08:00",
   "institutional": {
     "date": "2026-12-17",
     "unit": "張",
