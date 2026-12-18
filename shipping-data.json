@@ -2,49 +2,49 @@
   "ec_futures": [
     {
       "contract": "EC 主連",
-      "price": 3794.5,
-      "change": 82.5,
-      "change_pct": 2.22,
+      "price": 3840.0,
+      "change": 128.0,
+      "change_pct": 3.45,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2703",
-      "price": 2456.0,
-      "change": 168.0,
-      "change_pct": 7.34,
+      "price": 2525.0,
+      "change": 237.0,
+      "change_pct": 10.36,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2704",
-      "price": 2121.5,
-      "change": 106.0,
-      "change_pct": 5.26,
+      "price": 2157.0,
+      "change": 141.5,
+      "change_pct": 7.02,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2705",
-      "price": 2301.0,
-      "change": 111.0,
-      "change_pct": 5.07,
+      "price": 2320.0,
+      "change": 130.0,
+      "change_pct": 5.94,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2706",
-      "price": 2682.0,
-      "change": 124.0,
-      "change_pct": 4.85,
+      "price": 2726.0,
+      "change": 168.0,
+      "change_pct": 6.57,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2709",
-      "price": 2133.0,
-      "change": 183.5,
-      "change_pct": 9.41,
+      "price": 2130.0,
+      "change": 180.5,
+      "change_pct": 9.26,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     }
@@ -308,7 +308,7 @@
       "source": "Yahoo Finance（可能延遲）"
     }
   ],
-  "updated_at": "2026-12-18T14:27:59+08:00",
+  "updated_at": "2026-12-18T15:38:43+08:00",
   "institutional": {
     "date": "2026-12-17",
     "unit": "張",
