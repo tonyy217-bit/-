@@ -2,49 +2,49 @@
   "ec_futures": [
     {
       "contract": "EC 主連",
-      "price": 3789.5,
-      "change": 77.5,
-      "change_pct": 2.09,
+      "price": 3801.0,
+      "change": 89.0,
+      "change_pct": 2.4,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2703",
-      "price": 2446.5,
-      "change": 158.5,
-      "change_pct": 6.93,
+      "price": 2475.5,
+      "change": 187.5,
+      "change_pct": 8.19,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2704",
-      "price": 2165.5,
-      "change": 150.0,
-      "change_pct": 7.44,
+      "price": 2153.5,
+      "change": 138.0,
+      "change_pct": 6.85,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2705",
-      "price": 2304.0,
-      "change": 114.0,
-      "change_pct": 5.21,
+      "price": 2318.5,
+      "change": 128.5,
+      "change_pct": 5.87,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2706",
-      "price": 2713.5,
-      "change": 155.5,
-      "change_pct": 6.08,
+      "price": 2695.0,
+      "change": 137.0,
+      "change_pct": 5.36,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2709",
-      "price": 2137.5,
-      "change": 188.0,
-      "change_pct": 9.64,
+      "price": 2112.0,
+      "change": 162.5,
+      "change_pct": 8.34,
       "date": "2026-12-18",
       "source": "新浪財經 EC 期貨行情"
     }
@@ -238,55 +238,55 @@
     {
       "code": "2603",
       "name": "長榮",
-      "price": 253.0,
-      "change": 1.0,
-      "change_pct": 0.4,
-      "time": "2026-12-18 12:48",
+      "price": 251.5,
+      "change": -0.5,
+      "change_pct": -0.2,
+      "time": "2026-12-18 13:24",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
       "code": "2609",
       "name": "陽明",
-      "price": 58.8,
-      "change": 0.1,
-      "change_pct": 0.17,
-      "time": "2026-12-18 12:48",
+      "price": 59.0,
+      "change": 0.3,
+      "change_pct": 0.51,
+      "time": "2026-12-18 13:24",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
       "code": "2615",
       "name": "萬海",
-      "price": 98.4,
-      "change": -1.0,
-      "change_pct": -1.01,
-      "time": "2026-12-18 12:48",
+      "price": 98.5,
+      "change": -0.9,
+      "change_pct": -0.91,
+      "time": "2026-12-18 13:24",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
       "code": "2637",
       "name": "慧洋",
-      "price": 89.2,
-      "change": 0.2,
-      "change_pct": 0.23,
-      "time": "2026-12-18 12:48",
+      "price": 89.8,
+      "change": 0.8,
+      "change_pct": 0.9,
+      "time": "2026-12-18 13:24",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
       "code": "2606",
       "name": "裕民",
-      "price": 65.6,
-      "change": -0.1,
-      "change_pct": -0.15,
-      "time": "2026-12-18 12:48",
+      "price": 65.5,
+      "change": -0.2,
+      "change_pct": -0.3,
+      "time": "2026-12-18 13:24",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
       "code": "2617",
       "name": "台航",
-      "price": 27.3,
-      "change": 0.25,
-      "change_pct": 0.92,
-      "time": "2026-12-18 12:48",
+      "price": 27.2,
+      "change": 0.15,
+      "change_pct": 0.56,
+      "time": "2026-12-18 13:24",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -295,20 +295,20 @@
       "price": 52.1,
       "change": 0.2,
       "change_pct": 0.39,
-      "time": "2026-12-18 12:48",
+      "time": "2026-12-18 13:24",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
       "code": "2605",
       "name": "新興",
-      "price": 30.6,
-      "change": 0.35,
-      "change_pct": 1.16,
-      "time": "2026-12-18 12:48",
+      "price": 30.7,
+      "change": 0.45,
+      "change_pct": 1.49,
+      "time": "2026-12-18 13:24",
       "source": "Yahoo Finance（可能延遲）"
     }
   ],
-  "updated_at": "2026-12-18T13:09:04+08:00",
+  "updated_at": "2026-12-18T13:47:40+08:00",
   "institutional": {
     "date": "2026-12-17",
     "unit": "張",
