@@ -55,10 +55,15 @@ def fetch(url, headers=None):
 
 def quote(symbol):
     raw = fetch(f"https://query1.finance.yahoo.com/v8/finance/chart/"
-                f"{urllib.parse.quote(symbol)}?range=1d&interval=1d")
-    meta = json.loads(raw)["chart"]["result"][0]["meta"]
-    price = meta.get("regularMarketPrice")
-    prev = meta.get("chartPreviousClose") or meta.get("previousClose")
+                f"{urllib.parse.quote(symbol)}?range=5d&interval=1d")
+    result = json.loads(raw)["chart"]["result"][0]
+    meta = result["meta"]
+    closes = [c for c in result["indicators"]["quote"][0].get("close", []) if c is not None]
+    price = meta.get("regularMarketPrice") or (closes[-1] if closes else None)
+    # Daily change vs previous trading day close. Do NOT use
+    # chartPreviousClose: with range=5d it is the close before the
+    # 5-day window, which caused cross-dashboard % mismatches.
+    prev = closes[-2] if len(closes) >= 2 else meta.get("previousClose")
     change = price - prev if price is not None and prev else None
     return price, change, (change / prev * 100 if change is not None and prev else None), meta
 
