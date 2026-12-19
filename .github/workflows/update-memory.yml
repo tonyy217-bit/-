@@ -1,0 +1,38 @@
+name: Update memory dashboard
+
+on:
+  schedule:
+    # Once per weekday at 18:40 Asia/Taipei (10:30 UTC), after the Taiwan close
+    # and the TWSE T86 institutional report. GitHub may delay scheduled runs.
+    - cron: "40 10 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-memory-dashboard
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch latest public data
+        run: python scripts/update_memory.py
+      - name: Commit data when changed
+        run: |
+          if git diff --quiet -- memory-data.json; then
+            echo "No data change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add memory-data.json
+          git commit -m "Update memory dashboard data"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
