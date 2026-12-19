@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T09:18:11+08:00",
+  "updated_at": "2026-12-19T09:55:45+08:00",
   "spot": [
     {
       "code": "DDR5_16Gb",
@@ -90,8 +90,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 806.37,
-      "change": 49.62,
-      "change_pct": 6.56,
+      "change": 4.58,
+      "change_pct": 0.57,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -102,8 +102,8 @@
       "market": "全球",
       "currency": "KRW",
       "price": 178100.0,
-      "change": 2200.0,
-      "change_pct": 1.25,
+      "change": -900.0,
+      "change_pct": -0.5,
       "time": "2026-12-18 14:30",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -114,8 +114,8 @@
       "market": "全球",
       "currency": "KRW",
       "price": 1225000.0,
-      "change": 60000.0,
-      "change_pct": 5.15,
+      "change": 1000.0,
+      "change_pct": 0.08,
       "time": "2026-12-18 14:30",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -126,8 +126,8 @@
       "market": "全球",
       "currency": "JPY",
       "price": 9623.0,
-      "change": 803.0,
-      "change_pct": 9.1,
+      "change": -67.0,
+      "change_pct": -0.69,
       "time": "2026-12-18 14:30",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -138,8 +138,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 92.32,
-      "change": 6.73,
-      "change_pct": 7.86,
+      "change": 0.31,
+      "change_pct": 0.34,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -150,8 +150,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 365.1,
-      "change": 61.21,
-      "change_pct": 20.14,
+      "change": 17.3,
+      "change_pct": 4.97,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -162,8 +162,8 @@
       "market": "台股",
       "currency": "TWD",
       "price": 289.0,
-      "change": 2.5,
-      "change_pct": 0.87,
+      "change": -28.5,
+      "change_pct": -8.98,
       "time": "2026-12-18 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -174,8 +174,8 @@
       "market": "台股",
       "currency": "TWD",
       "price": 101.5,
-      "change": 5.1,
-      "change_pct": 5.29,
+      "change": -11.0,
+      "change_pct": -9.78,
       "time": "2026-12-18 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -186,8 +186,8 @@
       "market": "台股",
       "currency": "TWD",
       "price": 62.4,
-      "change": 4.3,
-      "change_pct": 7.4,
+      "change": -1.1,
+      "change_pct": -1.73,
       "time": "2026-12-18 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -198,8 +198,8 @@
       "market": "台股",
       "currency": "TWD",
       "price": 1505.0,
-      "change": 10.0,
-      "change_pct": 0.67,
+      "change": -55.0,
+      "change_pct": -3.53,
       "time": "2026-12-18 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -210,8 +210,8 @@
       "market": "台股",
       "currency": "TWD",
       "price": 318.0,
-      "change": 67.5,
-      "change_pct": 26.95,
+      "change": 5.0,
+      "change_pct": 1.6,
       "time": "2026-12-18 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -222,8 +222,8 @@
       "market": "台股",
       "currency": "TWD",
       "price": 260.5,
-      "change": 42.0,
-      "change_pct": 19.22,
+      "change": -4.0,
+      "change_pct": -1.51,
       "time": "2026-12-18 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -234,8 +234,8 @@
       "market": "台股",
       "currency": "TWD",
       "price": 208.0,
-      "change": 11.0,
-      "change_pct": 5.58,
+      "change": -3.0,
+      "change_pct": -1.42,
       "time": "2026-12-18 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -246,8 +246,8 @@
       "market": "台股",
       "currency": "TWD",
       "price": 143.0,
-      "change": 8.0,
-      "change_pct": 5.93,
+      "change": -2.0,
+      "change_pct": -1.38,
       "time": "2026-12-18 13:30",
       "source": "Yahoo Finance（可能延遲）"
     }
@@ -389,6 +389,12 @@
       "source": "TVBS新聞"
     },
     {
+      "title": "2026 記憶體大變局：美光 HBM 供不應求帶動規格升級！南亞科、群聯獲利邏輯深度拆解 - 口袋證券",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9mSm8zZUtQNjMyWG1FQ3VOYUV6NUU2WDlkWXNISDRfZ3JKbE1FTmVlcjRyenlobTRkc3ZmTnBicHVKV3Q1bHRuU3o5NHoxb2NTOHNPd21R?oc=5",
+      "time": "2026-04-22 15:00",
+      "source": "口袋證券"
+    },
+    {
       "title": "記憶體族群全面重挫！南亞科跌破500元、華邦電跌逾8%，中國長鑫存儲新技術為何引發市場恐慌？ - 風傳媒",
       "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBoVWMxbGxRZVV5eU5TNk45NGRrVTFkVWVLTU1ackEzQzlacG92ZmxqdmIxbUl6eGdzUDJ0OGx6U0piaHB3Z3pSRjQ2czFaZw?oc=5",
       "time": "2026-10-13 15:00",
@@ -405,12 +411,6 @@
       "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5PN0hLdURTMVpzbG5wVHk0Z0o2MXJRVThxbHdqZnJkaXcyV3pOYXRsTndabHZHMGF5X1pjTE5jYzhvWDcxRWh5ZGZqWVdrbVFvR1dtSUdCOTNmeGdCU2w1Vmt6QnhabHkwSFdqTzB0SQ?oc=5",
       "time": "2026-08-26 15:00",
       "source": "理財周刊"
-    },
-    {
-      "title": "2026 記憶體大變局：美光 HBM 供不應求帶動規格升級！南亞科、群聯獲利邏輯深度拆解 - 口袋證券",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9mSm8zZUtQNjMyWG1FQ3VOYUV6NUU2WDlkWXNISDRfZ3JKbE1FTmVlcjRyenlobTRkc3ZmTnBicHVKV3Q1bHRuU3o5NHoxb2NTOHNPd21R?oc=5",
-      "time": "2026-04-22 15:00",
-      "source": "口袋證券"
     },
     {
       "title": "鎧俠喊「記憶體漲夠了」牽動全球市場，專訪重點、美光財報倒數、韓美股同步觀察｜股市話題｜豐雲學堂2026 年 12 月 - 永豐金證券",

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T09:24:28+08:00",
+  "updated_at": "2026-12-19T09:56:08+08:00",
   "stocks": [
     {
       "code": "NVDA",
@@ -8,8 +8,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 141.22,
-      "change": 3.45,
-      "change_pct": 2.5,
+      "change": 17.94,
+      "change_pct": 14.55,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -20,8 +20,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 512.84,
-      "change": 5.66,
-      "change_pct": 1.12,
+      "change": 58.39,
+      "change_pct": 12.85,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -32,8 +32,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 391.05,
-      "change": 2.0,
-      "change_pct": 0.51,
+      "change": 30.37,
+      "change_pct": 8.42,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -44,8 +44,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 175.2,
-      "change": -1.49,
-      "change_pct": -0.84,
+      "change": 16.05,
+      "change_pct": 10.08,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -56,8 +56,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 355.06,
-      "change": -2.01,
-      "change_pct": -0.56,
+      "change": 21.66,
+      "change_pct": 6.5,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -68,8 +68,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 1434.43,
-      "change": 38.23,
-      "change_pct": 2.74,
+      "change": 104.97,
+      "change_pct": 7.9,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -92,8 +92,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 806.37,
-      "change": -53.44,
-      "change_pct": -6.22,
+      "change": 4.58,
+      "change_pct": 0.57,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -104,8 +104,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 226.2,
-      "change": 6.53,
-      "change_pct": 2.97,
+      "change": 22.09,
+      "change_pct": 10.82,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -116,8 +116,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 191.81,
-      "change": 1.48,
-      "change_pct": 0.78,
+      "change": 10.68,
+      "change_pct": 5.9,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -128,8 +128,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 26.06,
-      "change": 0.62,
-      "change_pct": 2.44,
+      "change": 3.02,
+      "change_pct": 13.11,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -140,8 +140,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 452.15,
-      "change": 12.95,
-      "change_pct": 2.95,
+      "change": 29.86,
+      "change_pct": 7.07,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -152,8 +152,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 282.49,
-      "change": 2.57,
-      "change_pct": 0.92,
+      "change": 16.49,
+      "change_pct": 6.2,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -164,8 +164,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 264.38,
-      "change": 4.95,
-      "change_pct": 1.91,
+      "change": 14.09,
+      "change_pct": 5.63,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -176,8 +176,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 712.46,
-      "change": 8.66,
-      "change_pct": 1.23,
+      "change": 34.55,
+      "change_pct": 5.1,
       "time": "2026-12-19 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -188,8 +188,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 120.46,
-      "change": 0.45,
-      "change_pct": 0.37,
+      "change": 8.04,
+      "change_pct": 7.15,
       "time": "2026-12-19 05:04",
       "source": "Yahoo Finance（可能延遲）"
     },
