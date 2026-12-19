@@ -2,8 +2,9 @@ name: Update shipping dashboard
 
 on:
   schedule:
-    # Every 15 minutes. GitHub may delay scheduled runs when busy.
-    - cron: "*/15 * * * 1-5"
+    # Once per weekday at 18:30 Asia/Taipei (10:30 UTC), after the Taiwan close
+    # and the TWSE T86 institutional report. GitHub may delay scheduled runs.
+    - cron: "30 10 * * 1-5"
   workflow_dispatch:
 
 permissions:
