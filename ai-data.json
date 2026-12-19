@@ -1,0 +1,843 @@
+{
+  "updated_at": "2026-12-19T09:24:28+08:00",
+  "stocks": [
+    {
+      "code": "NVDA",
+      "name": "NVIDIA 輝達",
+      "group": "GPU/加速器",
+      "market": "全球",
+      "currency": "USD",
+      "price": 141.22,
+      "change": 3.45,
+      "change_pct": 2.5,
+      "time": "2026-12-19 05:00",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "AMD",
+      "name": "AMD 超微",
+      "group": "GPU/CPU",
+      "market": "全球",
+      "currency": "USD",
+      "price": 512.84,
+      "change": 5.66,
+      "change_pct": 1.12,
+      "time": "2026-12-19 05:00",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "AVGO",
+      "name": "Broadcom 博通",
+      "group": "ASIC/網路晶片",
+      "market": "全球",
+      "currency": "USD",
+      "price": 391.05,
+      "change": 2.0,
+      "change_pct": 0.51,
+      "time": "2026-12-19 05:00",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "MRVL",
+      "name": "Marvell 邁威爾",
+      "group": "ASIC/光通訊",
+      "market": "全球",
+      "currency": "USD",
+      "price": 175.2,
+      "change": -1.49,
+      "change_pct": -0.84,
+      "time": "2026-12-19 05:00",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "TSM",
+      "name": "台積電 ADR",
+      "group": "晶圓代工/CoWoS",
+      "market": "全球",
+      "currency": "USD",
+      "price": 355.06,
+      "change": -2.01,
+      "change_pct": -0.56,
+      "time": "2026-12-19 05:00",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "ASML",
+      "name": "ASML 艾司摩爾",
+      "group": "微影設備",
+      "market": "全球",
+      "currency": "USD",
+      "price": 1434.43,
+      "change": 38.23,
+      "change_pct": 2.74,
+      "time": "2026-12-19 05:00",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "000660.KS",
+      "name": "SK 海力士 SK hynix",
+      "group": "HBM",
+      "market": "全球",
+      "currency": "KRW",
+      "price": 1225000.0,
+      "change": 1000.0,
+      "change_pct": 0.08,
+      "time": "2026-12-18 14:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "MU",
+      "name": "美光 Micron",
+      "group": "HBM/DRAM",
+      "market": "全球",
+      "currency": "USD",
+      "price": 806.37,
+      "change": -53.44,
+      "change_pct": -6.22,
+      "time": "2026-12-19 05:00",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "ANET",
+      "name": "Arista Networks",
+      "group": "AI 網路交換器",
+      "market": "全球",
+      "currency": "USD",
+      "price": 226.2,
+      "change": 6.53,
+      "change_pct": 2.97,
+      "time": "2026-12-19 05:00",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "VRT",
+      "name": "Vertiv 維諦",
+      "group": "電源/散熱",
+      "market": "全球",
+      "currency": "USD",
+      "price": 191.81,
+      "change": 1.48,
+      "change_pct": 0.78,
+      "time": "2026-12-19 05:00",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "SMCI",
+      "name": "Super Micro 美超微",
+      "group": "AI 伺服器",
+      "market": "全球",
+      "currency": "USD",
+      "price": 26.06,
+      "change": 0.62,
+      "change_pct": 2.44,
+      "time": "2026-12-19 05:00",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "MSFT",
+      "name": "Microsoft 微軟",
+      "group": "雲端/OpenAI 生態",
+      "market": "全球",
+      "currency": "USD",
+      "price": 452.15,
+      "change": 12.95,
+      "change_pct": 2.95,
+      "time": "2026-12-19 05:00",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "GOOGL",
+      "name": "Alphabet Google",
+      "group": "雲端/TPU/Gemini",
+      "market": "全球",
+      "currency": "USD",
+      "price": 282.49,
+      "change": 2.57,
+      "change_pct": 0.92,
+      "time": "2026-12-19 05:00",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "AMZN",
+      "name": "Amazon 亞馬遜",
+      "group": "AWS/Trainium",
+      "market": "全球",
+      "currency": "USD",
+      "price": 264.38,
+      "change": 4.95,
+      "change_pct": 1.91,
+      "time": "2026-12-19 05:00",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "META",
+      "name": "Meta",
+      "group": "社群/Llama/自研晶片",
+      "market": "全球",
+      "currency": "USD",
+      "price": 712.46,
+      "change": 8.66,
+      "change_pct": 1.23,
+      "time": "2026-12-19 05:00",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "ORCL",
+      "name": "Oracle 甲骨文",
+      "group": "雲端/OpenAI 算力",
+      "market": "全球",
+      "currency": "USD",
+      "price": 120.46,
+      "change": 0.45,
+      "change_pct": 0.37,
+      "time": "2026-12-19 05:04",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "2330",
+      "name": "台積電",
+      "group": "晶圓代工/CoWoS",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 2125.0,
+      "change": 35.0,
+      "change_pct": 1.67,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "2317",
+      "name": "鴻海",
+      "group": "AI 伺服器/組裝",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 222.5,
+      "change": 6.5,
+      "change_pct": 3.01,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "2382",
+      "name": "廣達",
+      "group": "AI 伺服器 ODM",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 281.0,
+      "change": 10.5,
+      "change_pct": 3.88,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "3231",
+      "name": "緯創",
+      "group": "AI 伺服器 ODM",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 148.5,
+      "change": 4.5,
+      "change_pct": 3.12,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "6669",
+      "name": "緯穎",
+      "group": "雲端伺服器",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 1600.0,
+      "change": 35.0,
+      "change_pct": 2.24,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "2376",
+      "name": "技嘉",
+      "group": "伺服器/主機板",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 238.0,
+      "change": -1.0,
+      "change_pct": -0.42,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "2356",
+      "name": "英業達",
+      "group": "伺服器 ODM",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 41.3,
+      "change": 1.0,
+      "change_pct": 2.48,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "2345",
+      "name": "智邦",
+      "group": "AI 網通交換器",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 1840.0,
+      "change": 10.0,
+      "change_pct": 0.55,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "2308",
+      "name": "台達電",
+      "group": "電源/散熱",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 1050.0,
+      "change": 15.0,
+      "change_pct": 1.45,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "group": "散熱",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 2505.0,
+      "change": -75.0,
+      "change_pct": -2.91,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "3324",
+      "name": "雙鴻",
+      "group": "散熱",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 886.0,
+      "change": 23.0,
+      "change_pct": 2.67,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "3661",
+      "name": "世芯-KY",
+      "group": "ASIC 設計服務",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 4585.0,
+      "change": 105.0,
+      "change_pct": 2.34,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "3443",
+      "name": "創意",
+      "group": "ASIC 設計服務",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 6760.0,
+      "change": -135.0,
+      "change_pct": -1.96,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "3037",
+      "name": "欣興",
+      "group": "ABF 載板",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 633.0,
+      "change": -23.0,
+      "change_pct": -3.51,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "2368",
+      "name": "金像電",
+      "group": "伺服器 PCB",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 680.0,
+      "change": -38.0,
+      "change_pct": -5.29,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "2383",
+      "name": "台光電",
+      "group": "CCL 銅箔基板",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 3780.0,
+      "change": -230.0,
+      "change_pct": -5.74,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    },
+    {
+      "code": "3711",
+      "name": "日月光投控",
+      "group": "封裝測試",
+      "market": "台股",
+      "currency": "TWD",
+      "price": 526.0,
+      "change": -8.0,
+      "change_pct": -1.5,
+      "time": "2026-12-18 13:30",
+      "source": "Yahoo Finance（可能延遲）"
+    }
+  ],
+  "revenues": [
+    {
+      "code": "2330",
+      "name": "台積電",
+      "group": "晶圓代工/CoWoS",
+      "month": "2026-11",
+      "revenue_100m": 5619.07,
+      "mom_pct": -4.26,
+      "yoy_pct": 63.53,
+      "ytd_yoy_pct": 45.29,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "2317",
+      "name": "鴻海",
+      "group": "AI 伺服器/組裝",
+      "month": "2026-11",
+      "revenue_100m": 12607.97,
+      "mom_pct": -3.41,
+      "yoy_pct": 49.33,
+      "ytd_yoy_pct": 41.44,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "2382",
+      "name": "廣達",
+      "group": "AI 伺服器 ODM",
+      "month": "2026-11",
+      "revenue_100m": 3702.44,
+      "mom_pct": 4.81,
+      "yoy_pct": 91.89,
+      "ytd_yoy_pct": 99.05,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "3231",
+      "name": "緯創",
+      "group": "AI 伺服器 ODM",
+      "month": "2026-11",
+      "revenue_100m": 5608.67,
+      "mom_pct": 39.31,
+      "yoy_pct": 99.86,
+      "ytd_yoy_pct": 99.57,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "6669",
+      "name": "緯穎",
+      "group": "雲端伺服器",
+      "month": "2026-11",
+      "revenue_100m": 1715.66,
+      "mom_pct": 3.9,
+      "yoy_pct": 77.08,
+      "ytd_yoy_pct": 56.67,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "2376",
+      "name": "技嘉",
+      "group": "伺服器/主機板",
+      "month": "2026-11",
+      "revenue_100m": 629.53,
+      "mom_pct": -6.09,
+      "yoy_pct": 104.86,
+      "ytd_yoy_pct": 74.14,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "2356",
+      "name": "英業達",
+      "group": "伺服器 ODM",
+      "month": "2026-11",
+      "revenue_100m": 851.36,
+      "mom_pct": 6.47,
+      "yoy_pct": 63.23,
+      "ytd_yoy_pct": 44.76,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "2345",
+      "name": "智邦",
+      "group": "AI 網通交換器",
+      "month": "2026-11",
+      "revenue_100m": 465.99,
+      "mom_pct": 4.34,
+      "yoy_pct": 106.61,
+      "ytd_yoy_pct": 69.95,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "2308",
+      "name": "台達電",
+      "group": "電源/散熱",
+      "month": "2026-11",
+      "revenue_100m": 719.59,
+      "mom_pct": -3.63,
+      "yoy_pct": 42.37,
+      "ytd_yoy_pct": 36.93,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "group": "散熱",
+      "month": "2026-11",
+      "revenue_100m": 241.31,
+      "mom_pct": 9.18,
+      "yoy_pct": 38.82,
+      "ytd_yoy_pct": 61.88,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "3661",
+      "name": "世芯-KY",
+      "group": "ASIC 設計服務",
+      "month": "2026-11",
+      "revenue_100m": 105.45,
+      "mom_pct": 2.77,
+      "yoy_pct": 520.89,
+      "ytd_yoy_pct": 97.82,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "3443",
+      "name": "創意",
+      "group": "ASIC 設計服務",
+      "month": "2026-11",
+      "revenue_100m": 86.01,
+      "mom_pct": 1.99,
+      "yoy_pct": 118.52,
+      "ytd_yoy_pct": 107.98,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "3037",
+      "name": "欣興",
+      "group": "ABF 載板",
+      "month": "2026-11",
+      "revenue_100m": 197.51,
+      "mom_pct": 4.03,
+      "yoy_pct": 71.14,
+      "ytd_yoy_pct": 43.8,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "2368",
+      "name": "金像電",
+      "group": "伺服器 PCB",
+      "month": "2026-11",
+      "revenue_100m": 93.69,
+      "mom_pct": -5.49,
+      "yoy_pct": 71.81,
+      "ytd_yoy_pct": 70.08,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "2383",
+      "name": "台光電",
+      "group": "CCL 銅箔基板",
+      "month": "2026-11",
+      "revenue_100m": 265.12,
+      "mom_pct": 8.33,
+      "yoy_pct": 226.14,
+      "ytd_yoy_pct": 124.71,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "3711",
+      "name": "日月光投控",
+      "group": "封裝測試",
+      "month": "2026-11",
+      "revenue_100m": 950.3,
+      "mom_pct": 7.24,
+      "yoy_pct": 61.56,
+      "ytd_yoy_pct": 35.12,
+      "source": "證交所 OpenAPI"
+    }
+  ],
+  "institutional": {
+    "date": "2026-12-18",
+    "unit": "張",
+    "source": "證交所三大法人買賣超日報（T86）",
+    "rows": [
+      {
+        "code": "2330",
+        "name": "台積電",
+        "foreign_lots": 6480.1,
+        "trust_lots": -2788.6,
+        "dealer_lots": 881.1,
+        "total_lots": 4572.5
+      },
+      {
+        "code": "2317",
+        "name": "鴻海",
+        "foreign_lots": 2891.9,
+        "trust_lots": 13271.7,
+        "dealer_lots": 358.5,
+        "total_lots": 16522.0
+      },
+      {
+        "code": "2382",
+        "name": "廣達",
+        "foreign_lots": -19456.0,
+        "trust_lots": 23235.7,
+        "dealer_lots": -85.8,
+        "total_lots": 3693.9
+      },
+      {
+        "code": "3231",
+        "name": "緯創",
+        "foreign_lots": 2019.1,
+        "trust_lots": 8808.4,
+        "dealer_lots": 124.0,
+        "total_lots": 10951.5
+      },
+      {
+        "code": "6669",
+        "name": "緯穎",
+        "foreign_lots": -5076.9,
+        "trust_lots": 6011.3,
+        "dealer_lots": -49.6,
+        "total_lots": 884.8
+      },
+      {
+        "code": "2376",
+        "name": "技嘉",
+        "foreign_lots": -2937.7,
+        "trust_lots": 3713.0,
+        "dealer_lots": 48.5,
+        "total_lots": 823.8
+      },
+      {
+        "code": "2356",
+        "name": "英業達",
+        "foreign_lots": 3475.8,
+        "trust_lots": -847.6,
+        "dealer_lots": 310.6,
+        "total_lots": 2938.8
+      },
+      {
+        "code": "2345",
+        "name": "智邦",
+        "foreign_lots": 914.1,
+        "trust_lots": 136.4,
+        "dealer_lots": -102.0,
+        "total_lots": 948.4
+      },
+      {
+        "code": "2308",
+        "name": "台達電",
+        "foreign_lots": 1633.0,
+        "trust_lots": 170.6,
+        "dealer_lots": -11.2,
+        "total_lots": 1792.4
+      },
+      {
+        "code": "3017",
+        "name": "奇鋐",
+        "foreign_lots": -115.7,
+        "trust_lots": 363.8,
+        "dealer_lots": -80.0,
+        "total_lots": 168.1
+      },
+      {
+        "code": "3661",
+        "name": "世芯-KY",
+        "foreign_lots": 199.1,
+        "trust_lots": 99.4,
+        "dealer_lots": 40.7,
+        "total_lots": 339.2
+      },
+      {
+        "code": "3443",
+        "name": "創意",
+        "foreign_lots": -39.7,
+        "trust_lots": 93.9,
+        "dealer_lots": -9.9,
+        "total_lots": 44.3
+      },
+      {
+        "code": "3037",
+        "name": "欣興",
+        "foreign_lots": -6601.0,
+        "trust_lots": 4553.2,
+        "dealer_lots": -387.8,
+        "total_lots": -2435.6
+      },
+      {
+        "code": "2368",
+        "name": "金像電",
+        "foreign_lots": 259.8,
+        "trust_lots": -451.5,
+        "dealer_lots": -88.6,
+        "total_lots": -280.3
+      },
+      {
+        "code": "2383",
+        "name": "台光電",
+        "foreign_lots": -90.2,
+        "trust_lots": 114.9,
+        "dealer_lots": -105.8,
+        "total_lots": -81.1
+      },
+      {
+        "code": "3711",
+        "name": "日月光投控",
+        "foreign_lots": 2317.0,
+        "trust_lots": -2747.9,
+        "dealer_lots": 129.7,
+        "total_lots": -301.2
+      }
+    ]
+  },
+  "news": [
+    {
+      "title": "2026年AI概念股有哪些公司？還值得投資嗎？4圖表帶你看懂上中下游產業趨勢！｜豐雲學堂2026 年 12 月 - 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMi5gNBVV95cUxOcUthX1kzUlFCQzNwS1dQX09Ba2k0UThscXdtb1pUTDhMNml1ZTlhQzdMS202dS04S1g2VGNmd0hOcmdIWmcwYXBZWGdHQ0pOc2F0YzhPb1dUYjAtR1BfQ3Y4X2phMVUxelBCaW5oVFZOLWhmb2ZIY19yUy0xMGRKM21QQ2lrVjJXN2I1ZnJxM2xXcUFDWGZUWVQtNUVEVl83ZzdjekdkYkFBdF9qR1hKRFZkYnk1b2NtNnl6WFFHdXpUT0ExbDk0a1BDY2dDNl9mTVdydUgyUUUzM2VyM0pPenNMQW5sNVJscTVoR3Y1OExINjBmVjlwTE9ZclpCazZOMlh0N25rOW8xVVRKWldUejl6eEQ4TEJXckZjYjZaRVh6WFdRNF93cUl4ZV8tZUJhSXIyMHNBYjZROUdiRXA5dVdZclZ2MngzbjVpSWlNZzF6TEV6UUF6VXhGaHg5WlJGdTRWWTRuSXM2LWlJcG9oMlNWTUFKelNlYy11TTdvTFlDQUcwSlBHWVpNNERHOURibkUzM0NUTUlnS1VmVk1xdWhhVDdyTGJGb19MeFh0U1YxOHplWFhVVjRmbHBOVWRKdERXTXJqcnRwSEpBamRIakdQa0JhazJwYWhuaTZhY1JadzNHbVE?oc=5",
+      "time": "2026-10-02 19:38",
+      "source": "永豐金證券"
+    },
+    {
+      "title": "NVIDIA管理層大地震！研調揭AI供應鏈六大觀察 ASIC競爭升溫 - 鉅亨網",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9IQTJiTDRIQXptQW1VWGtSbTBKOHh3R3JhWEhWQVFZOWRiUVl6V0hSaXM3YUYwZnE0UUlXbW16SlBuM2xQSnlDbkxZWXNFcTg?oc=5",
+      "time": "2026-11-15 16:00",
+      "source": "鉅亨網"
+    },
+    {
+      "title": "輝達AI伺服器喊漲15%！台廠供應鏈吃補　6檔成焦點 - ETtoday財經雲",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9UTTMyN2tLOXozSzNWMWp3dy11SWRNb2VKRnRCVXBuZ0h2VVQ3andReFJPdkJSZzFORTM1aHE0UUZBbDVnSDExTjFfRWJGdVdFTkHSAVBBVV95cUxOdGhiZjZvM0hpekZFbk5ucko2Ml93TUVDWEQ0YzEwZjJiWFJCMGhaVFF5N0JwQXlPOF9ZcTM0bElfTllnRzJKN1EzVGN1aUdWZg?oc=5",
+      "time": "2026-08-23 15:00",
+      "source": "ETtoday財經雲"
+    },
+    {
+      "title": "後黃仁勳時代AI晶片產業迎變局 研調解析6大觀察重點 - 自由財經",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBILXZoanZLSkZFT09jQ2J5ZkpPRjRfdTNQSXVCa0VFNFZDdjFEcEpleHdpWm1RdzFKYnhZMlAwRk12VXB2NGJQN2h5d0RGc0pGelV2Q3VUOGlsWFVXMFJV0gFkQVVfeXFMUGdmQ2FiNnZNUS1yY1NzQl9tUGNNRDdkOXk2c2pPQm91VGxfNmZpLTF2b2ZwM0FlUVZYM0VIRTY3Z1ZzWXYzajFiUy1kVmluVHVNZXo0TGRIcXBUWU1ZV012Vl9LeQ?oc=5",
+      "time": "2026-11-14 16:00",
+      "source": "自由財經"
+    },
+    {
+      "title": "Counterpoint 指出未來五年 AI 伺服器晶片逾1.3億顆 營收近2兆美元 - 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE16Qm5UdXVsZFVabUppNWVDb3E3dW9KWGoyNFhUc1UyR2c0ZE5jRGNmUnBtb0J1T2EtQk5uYjVjWEpFZnpkNUl2WUFXdFNGRXBIUDY0TmwtSmVTUdIBX0FVX3lxTE5LNlg0WVFBQVF1aHZ2SGNJV0RiRWh3NDFhX3JZUG90QWlEWTZpeU9YUVM5aVROcjZudDVFWk9LMU1RT0pfLWthZVg5bFJQb0hFTFlaUnpUOGhHeGZyS1pn?oc=5",
+      "time": "2026-08-26 15:00",
+      "source": "經濟日報"
+    },
+    {
+      "title": "張瀞文專欄：一個近乎完美的商業模式─黃仁勳如何用別人的資產負債表，打造輝達AI帝國 | 張瀞文 | 評論 - 風傳媒",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5ocUJlWWFsdmhUbTJxNlMyT3hxMEg4ZEwyMU9kSzV4bkVoT1YyUTNEamFPVkNYVFhlRzRZNm1XOVRmRVEzcHY5Uk1talJhQQ?oc=5",
+      "time": "2026-08-28 15:00",
+      "source": "風傳媒"
+    },
+    {
+      "title": "九大雲端業者資本支出近9000億美元 AI供應鏈迎商機 - 台灣好新聞",
+      "link": "https://news.google.com/rss/articles/CBMiygJBVV95cUxNVkV4M0p6QmJNZHJxTVJpdFh0ZzVST05hSWoySTI1Um11dGpzb1hfd0NzRXRKTEljTzN3X2MtTnlqblpYNzF3YWQ1aWVzNm9HdUhMNlVybVgzRjBBazFJOFZJSkFhNU9IdVRUMUJjRVJKMUdGRENqRjdqNWE3SFExVjVibmNPdUlfZkxrMGhRSEhkVU9RYTZIQ2h3Y20yQjVYOGd5a1MxLWhrelBTQnloOFFsdGpkMTRWanFSVElQUG8wOWIyMUNuaVlYbndpZFh3ZGxuRURfY21RUlRMSmUxN19kRXM2Q0tMMGQ0T2xlbktwMkpDN3ZwTlMtSjZOVkF6Rl9SWkJMcldpSlhpTlhpdkJCTnI1cWpobEFlZTJySGFHYVBaeFE4bkQzclJwS2g4a2hteF9yeWtCRkI4eXpJWnZsSGc1UXpTUUE?oc=5",
+      "time": "2026-08-04 15:00",
+      "source": "台灣好新聞"
+    },
+    {
+      "title": "NVIDIA領導層異動牽動AI產業發展 Counterpoint Research解析六大觀察重點 - XFastest News",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBuZTAyTmI0WXFqZEdRck01dDZla2hQT3RxWkhwRFQyd29zVjQ2WUtrRldVX0p6eTk5SjBLanc2OHJCbnpOblZlYXF6R1JsaHNUTHJVWGNn?oc=5",
+      "time": "2026-11-16 16:00",
+      "source": "XFastest News"
+    },
+    {
+      "title": "市調：台積電CoWoS-L具良率優勢　居主流至2028年 - 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA3ZVRibG1mbUNabGNacTA5bG02WGRQdmVtWHNZbHl4Y21QVTZGd3c1MUloeW5GZW9IUm1QRW8wXzJWNGt1WkpUbHdmRVY0R1UyVDlIS3JmaDBqd9IBX0FVX3lxTE5nci1jWEpESVRXUFVsbUxwTVlmUVh4MEVUeGxIU1JtT3NGOVotWUNZRWl3eWZ0eUJDVHEwMnYxdWFybmdUSVFvRzh0VlNMVkxJVkd3d2stM005ZGRQSHZN?oc=5",
+      "time": "2026-09-18 15:00",
+      "source": "經濟日報"
+    },
+    {
+      "title": "川普、黃仁勳聯手反擊「AI末日論」 AI放慢爭議升級美中科技戰 台股資安、伺服器雙主線浮現 - 理財周刊",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE53MTlFamM0V3ZSVjdUQ0lPazhsY3ltdHNWSkZRMHpSaVFZSzloS0J4Y1Z2c0NiUU9IbU85cnRNX3BIZ3R4SzRNRjBUeVd4YXRHUHd0OUNuWUFuVklrTk1zY0pXVi1RQWdWV1dGcHdicw?oc=5",
+      "time": "2026-09-15 15:00",
+      "source": "理財周刊"
+    },
+    {
+      "title": "【美股巨頭】AMD漲2.6%卻被點名「減碼」？法人的錢悄悄換方向 - CMoney投資網誌",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRFM2bmhCRzA5UmNIMC1uSi03Z1ZDS1BuVW9CMzBZamJmQURPOEpFbUZ6Z0RsLVdXRG51ZEFRaUZYZzVFVkNLbDVXbUc0NnRrV1ZqNmJtSGxTVFdGQUZMY2M3ZFluM3NKQk1NLXVtSmVDaGRMRm9WMFEzY3c1OFRwcGpteDVlcVlZSkI4ZFJB?oc=5",
+      "time": "2026-06-23 15:00",
+      "source": "CMoney投資網誌"
+    },
+    {
+      "title": "黃仁勳下台，台積電會失去什麼？台灣AI供應鏈最怕的不是訂單消失！ | 張瀞文 | 新聞 - 風傳媒",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSamxHeTRLcnRiYWxCdHVkbTB0T25XaHFyQ3JFRHg2eTJyUHRLbjhaQjNWa0FEdm1RTDdFc1JxVURPMC0wT04wTjZGXzJEZw?oc=5",
+      "time": "2026-11-13 16:00",
+      "source": "風傳媒"
+    },
+    {
+      "title": "2025 HPC概念股有哪些？高效運算：投資商機、用途應用，台廠供應鏈最大受惠股 - 股股學院",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1wWFpwaTBzcUR4ZzYtb2xaSkZYVmRNQlpVZU0tUFlKeWxoOGRHRjZJdXZjUUhOMEN4YkUyM1dGZXdwTTBVaWV5TFp6ZkxvaGN4eXVmdDNBRGw2X1c3NVpqdEctVXVEdw?oc=5",
+      "time": "2025-07-30 15:00",
+      "source": "股股學院"
+    },
+    {
+      "title": "🎯【小心買錯】9月選股「不選市」！「獲利成長」才是關鍵，這幾類股可能先噴！ - 鉅亨號",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5zZ29KeVVydW96VG9YWWhueDR0RjVHb0QtUGhDWWNyc1oxN19jQlZFWWQ5SktxZFM4N0puV3lWRV8ySXZ4TGRaYg?oc=5",
+      "time": "2026-09-07 15:00",
+      "source": "鉅亨號"
+    },
+    {
+      "title": "微軟單季砸410億美元瘋搶算力！Q1 CapEx直衝500億：Azure缺貨掀台廠暴賺狂潮，台積電、廣達等受惠天花板名單全公開 - 台灣好新聞",
+      "link": "https://news.google.com/rss/articles/CBMi-gRBVV95cUxOdDFrUWJZWjU0bW5xeWJWMnVLX19sZHNoalFGV0NsZFA4VWRrMlQ4bUliNVE0enB2TWg1VXBnYlNkOVpqekk5cE1RaHB5VUxoMGJhSnVZeGVjVnRIZTNJNTU5YVZTcFlTcm44Q1F4blgxZnREaXVDdzZmaFYzS2EwM2FoVzhINU5RRkJsSDFCREFqUnkyUVhvOGJZcVZNb1NEQVBkeXlMR3dmR295RTBCRHM3NXZRUV83S2lKMGZZTjBMU0NKMkMwYTRucE5KSW1JcV95LU1yc1poeHFlVkVoRUZlZDJGVk8yQ2dmMkhURlFsbG9vVzBQU2FfdXJNdWRhNVRHbGIxME1DM0h2LWRwSnFGd3BhQlFnOEdyQTNadW5ZMTF4VUhwNmptSmtIbHZtdmNpQklxTTFmY1dxVWgwZmp0M3BkY1prclFkT0FzODJreDBQbDNRell4bWdteWRnTUJsRjRxYzFDdDF0MzJRci03ZTEtM3NIU2dzdEdWcjJlMmNiRlZUOERRVVozVW1ZcGxNNjcxOGI3WWxPQXFhRTFnc3hNS0YwN1JhRjBONENmX1pIRWNfbV9JenlHQ1hJei1ybEZ1S3pIVV9RUG5ra1QzcXBQTFJmcU9MWktCUVEtemJ1RFQ5bUJTVjJDNWpaYXBuLW5oUGVicDBkTnZycW93OThnV3l3M3VaYkI0cEhMQ2hkdzFMNlNwc2ZVcjBabEFTNC0xSzZvcXpHWWp5elU1bVVNX09vQk5VYzJsQ3RxTk1YaXJFVTI3OElremtMU3RLWkxpakNkdUw4SXVGZFhJMmVhU2FjcVlQejJhMHh1UGlOZ2VaVlVB?oc=5",
+      "time": "2026-07-30 15:00",
+      "source": "台灣好新聞"
+    },
+    {
+      "title": "第1季淡季不淡 AI 供應鏈2026年「長牛」態勢延續 - 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE45T21TMnhoNnpZcWhtQWFqbExqVFRGaUZReWx1dGpuOW5LNjM5blJGRGNFZDZNa2ZTd0hXTXZKUXBPYWxUaHRSZHhOTlQtSTZFT2U2Ylh0c08wUdIBX0FVX3lxTFBIaXg3V01lZVdLRFlha21fWU82SWxUV1pvSmZTUU8yLVVBaHdRNXQyNXhadnU3ZmF0cXhWRmh6WVNIWG5GM0NSLTU2dW9VZXlVZUdXVFdLenhtdEh0d1Qw?oc=5",
+      "time": "2026-01-22 16:00",
+      "source": "經濟日報"
+    },
+    {
+      "title": "2026 AI 概念股完整解析｜散熱、ASIC、ABF、HBM 龍頭清單整理 - Grenade 手榴彈",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE10d3dSbDRuVkN3VlNQZ1MtLWMwZmR3NHdhRGk2bWdwYzlPSXY2cmFkYlVUYmJPSlNoSHRLcUJBV2Jzb0xXR3M4YmprVGE3VWt0eWRpNGpwejZVRjA?oc=5",
+      "time": "2026-05-06 15:00",
+      "source": "Grenade 手榴彈"
+    },
+    {
+      "title": "Global Top 10 Semiconductor Q3 Scorecard: Nvidia Tops $100 Billion in a Quarter for First Time, Warning Bells Ring After Memory Giants' Windfall - BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ta3c4MkZfWmtPUUVhSHM2c2RIYjl2NzBid3F4M1Ztem1GR3Rwc3N2ME1laTRXdjRocGYwdjVoR2prdjhmYmJqN0w2QkhnQlNyYzFmaTN1anFXN0ZKRnB2aTVhTnVHY0ppMEpKdmRJM3hxRTRVS2c?oc=5",
+      "time": "2026-11-28 16:00",
+      "source": "BigGo Finance"
+    },
+    {
+      "title": "The Memory War - by Nick Nemeth and Liam Dalton Jr. - Mispriced Assets | Nick Nemeth",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5kT2VabGppRS1QdTJkZ3ZxbDZGb29sUV80SzBkSmVqc1FTY25JUmlrNFY4bGlhbXBfT0FUa1BHZ0dKS3g3U1FjeFRNMG1Sc2hYRjliOHY2RFdJSVR4c1FsQzYzTQ?oc=5",
+      "time": "2026-09-09 15:00",
+      "source": "Mispriced Assets | Nick Nemeth"
+    },
+    {
+      "title": "Skyrocketing component prices push Big Tech capex to record $725 billion — Microsoft alone attributes $25 billion of AI budget to increased memory and chip costs - Tom's Hardware",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWmJ3SzNCSjBYWnZjXzJVQjhCUDRFYUlUTEtzbUxpb1BJR3IxbTN2cmUxV3NyRm9zeVNrSEJPdXA0YXJON0hxUjg2Q3l2YXhpcjREbnhXUmhHVTNFb1lsMHBmVnFsdWNHYk9tQjNrekh5dFhJdjE4NnVBcS10SndIc3lWYjdtRW5qNGRjZEd2UnRrOXhZd1I5MlF3bjhIR2ctQjY4Q3JRcWpRQlRoa1BHSXdyWW5SeUxWcHMySWRvYzVibHluWGxR?oc=5",
+      "time": "2026-05-01 15:00",
+      "source": "Tom's Hardware"
+    }
+  ],
+  "notes": [
+    "股價、台股月營收、三大法人與新聞由 GitHub Actions 平日每日更新一次（台北 18:30）；頁面每 60 秒重讀 ai-data.json。",
+    "OpenAI 未上市、沒有股價，不列假價格；其算力採購與模型生態以微軟、Oracle 股價和新聞觀察。",
+    "雲端巨頭資本支出（capex）為季報數字、無即時免費 API，以新聞與財報追蹤，不假裝即時。",
+    "公開行情可能延遲，僅供觀察，非投資建議。",
+    "月營收與法人籌碼目前為證交所上市資料；上櫃的雙鴻、世芯-KY 股價有列，營收/籌碼待接櫃買中心來源。"
+  ]
+}

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>AI 產業鏈觀察儀表板｜GPU・ASIC・CoWoS・HBM・雲端</title>
+<style>
+:root{--bg:#eef1f8;--card:#fff;--ink:#16263b;--mut:#5f6b84;--gold:#4338ca;--gold-d:#312e81;--red:#c0392b;--grn:#1e8449;--line:#dfe4f0;--soft:#e7e9fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 40px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}
+.tab{border:0;background:transparent;color:#4c5872;font:inherit;font-weight:700;font-size:16px;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:42px}
+.tab.on{background:var(--gold);color:#fff}
+.meta{color:var(--mut);font-size:13.5px;margin:2px 2px 14px;line-height:1.6}.meta b{color:var(--gold-d)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}}
+.card{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:0 1px 4px rgba(35,40,90,.08);margin-bottom:12px}
+.grid .card{margin:0}
+.k{font-weight:800;font-size:15.5px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.k small{color:var(--mut);font-weight:500;font-size:12px;text-align:right}
+.v{font-size:30px;font-weight:800;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.d{font-size:14.5px;font-weight:700}.up{color:var(--red)}.dn{color:var(--grn)}.flat{color:var(--mut)}
+.dt{color:var(--mut);font-size:12.5px;margin-top:8px;line-height:1.5}
+h2{font-size:20px;margin:2px 0 4px}h2 .r{float:right;color:var(--mut);font-size:13px;font-weight:500}
+.note{color:var(--mut);font-size:13.5px;line-height:1.7;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;font-size:15px}
+th{color:var(--mut);font-size:13px;font-weight:600}th:first-child,td:first-child{text-align:left}
+td b{font-size:16px}.sub{color:var(--mut);font-size:12.5px}
+.grp td{background:var(--soft);color:var(--gold-d);font-weight:800;text-align:left;border-radius:8px}
+.pill{display:inline-block;background:var(--soft);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;color:#2c3260;margin:2px 4px 2px 0}
+.step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border:0}.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold);color:#fff;font-weight:800;display:grid;place-items:center}
+.step p{margin:3px 0;color:#3c4763;line-height:1.65;font-size:14.5px}.step b{font-size:16px}
+.warn{background:#fdf6e7;border:1px solid #ecd9ac;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;color:#6b5416}
+section[hidden]{display:none}
+.refresh{margin-left:auto;border:1px solid #a5b4fc;background:#eef0ff;color:#312e81;border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;min-height:42px}.refresh:disabled{opacity:.55;cursor:wait}
+.scroll{overflow-x:auto}
+.home{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;margin:2px 0 10px;background:var(--gold);color:#fff;border-radius:999px;font-size:18px;font-weight:800;text-decoration:none}
+.chip td{font-size:16.5px;font-weight:700;padding:12px 6px}.chip td.tot{font-size:19px;font-weight:800}.chip th{font-size:14px}
+.news a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15.5px;line-height:1.55}
+.news li{margin:0 0 14px}.news{padding-left:20px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-weight:800}
+.chain span{background:var(--soft);border-radius:10px;padding:8px 12px}.chain i{color:var(--gold);font-style:normal}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="index.html">← 回首頁</a>
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-t="ov">總覽</button>
+    <button class="tab" data-t="chain">產業鏈分析</button>
+    <button class="tab" data-t="chip">法人籌碼</button>
+    <button class="tab" data-t="rev">營收</button>
+    <button class="tab" data-t="news">新聞</button>
+    <button class="tab" data-t="daily">每日摘要</button>
+    <button class="tab" data-t="plan">更新方式</button><button class="refresh" id="refreshBtn" type="button">立即更新</button>
+  </nav>
+  <p class="meta" id="dataStatus">正在讀取 ai-data.json…</p>
+
+  <section id="ov">
+    <div class="grid" id="keyCards"></div>
+    <div class="cols" style="margin-top:12px">
+      <div class="card"><h2>全球 AI 產業鏈股價</h2><div class="scroll"><table>
+        <tr><th>公司</th><th>股價</th><th>漲跌</th></tr><tbody id="globalBody">
+        <tr><td colspan="3" class="sub">等待每日更新抓取…</td></tr></tbody></table></div>
+        <p class="note">NVIDIA/AMD 為 GPU，Broadcom/Marvell 為雲端 ASIC 與網路晶片，台積電 ADR 與 ASML 為製造與設備，SK 海力士/美光為 HBM，微軟/Google/Amazon/Meta/Oracle 為出錢的雲端巨頭。Yahoo Finance，可能延遲。</p></div>
+      <div class="card"><h2>台股 AI 供應鏈股價</h2><div class="scroll"><table>
+        <tr><th>公司</th><th>股價</th><th>漲跌</th></tr><tbody id="twBody">
+        <tr><td colspan="3" class="sub">等待每日更新抓取…</td></tr></tbody></table></div>
+        <p class="note">台積電製造，鴻海/廣達/緯創/緯穎/技嘉/英業達組裝伺服器，智邦網通，台達電/奇鋐/雙鴻電源散熱，世芯/創意 ASIC，欣興/金像電/台光電載板與 PCB。Yahoo Finance，可能延遲。</p></div>
+    </div>
+    <div class="card"><h2>怎麼看這頁</h2>
+      <p class="note" style="font-size:15px;color:#3c4763">錢從雲端巨頭的資本支出（capex）出發，流向 GPU/ASIC、HBM、CoWoS 封裝與伺服器組裝。先看微軟/Google/Amazon/Meta 有沒有繼續加碼 capex，再看 NVIDIA/Broadcom 訂單能見度，最後看台廠營收與法人籌碼有沒有跟上。OpenAI 未上市、沒有股價，用微軟/Oracle 與新聞觀察它的算力採購。</p></div>
+  </section>
+
+  <section id="chain" hidden>
+    <div class="card"><h2>產業鏈一條線看懂</h2>
+      <div class="chain"><span>設備材料</span><i>→</i><span>晶片設計</span><i>→</i><span>晶圓製造 + CoWoS</span><i>→</i><span>HBM 記憶體</span><i>→</i><span>伺服器組裝</span><i>→</i><span>雲端資料中心</span><i>→</i><span>模型與應用</span></div>
+      <p class="note" style="font-size:15px;color:#3c4763">貨往下游流、錢往上游流。雲端巨頭先編 capex 預算，下單給 NVIDIA/Broadcom 與伺服器廠；晶片廠再向台積電下晶圓與 CoWoS 訂單、向 SK 海力士/美光買 HBM；台積電擴產再買 ASML 等設備。任何一環缺貨（HBM、CoWoS、電力、散熱），整台伺服器就出不了貨。</p>
+    </div>
+    <div class="card"><h2>最上游：設備與材料（擴產先買它們）</h2>
+      <p><span class="pill">ASML（微影）</span><span class="pill">Applied Materials</span><span class="pill">Lam Research</span><span class="pill">Tokyo Electron</span><span class="pill">KLA</span></p>
+      <p class="note">先進製程與封裝擴產的領先指標。台積電、三星、SK 海力士的 capex 先反映在設備訂單；但交期長，訂單熱不等於產能馬上開出。</p>
+      <p><span class="pill">ABF 載板：欣興 3037、南電、景碩</span><span class="pill">伺服器 PCB：金像電 2368</span><span class="pill">CCL 銅箔基板：台光電 2383</span><span class="pill">矽晶圓/化學品</span></p>
+      <p class="note">AI 伺服器主板層數高、用料貴，PCB/CCL 隨伺服器出貨走；ABF 載板是 GPU/ASIC 封裝的底座，跟 CoWoS 產能綁在一起。</p>
+    </div>
+    <div class="card"><h2>晶片設計：GPU 與 ASIC 兩條路線</h2>
+      <div class="scroll"><table><tr><th>公司</th><th>位置</th><th>跟誰買 / 賣給誰</th></tr>
+      <tr><td><b>NVIDIA 輝達</b></td><td>GPU + CUDA 生態龍頭</td><td>向台積電買晶圓/CoWoS、向 SK 海力士/美光買 HBM；賣 GPU 與整櫃系統給雲端巨頭與伺服器廠</td></tr>
+      <tr><td><b>AMD 超微</b></td><td>GPU 第二供應商 + CPU</td><td>同樣向台積電與 HBM 廠採購；賣 Instinct GPU 給雲端與企業客戶</td></tr>
+      <tr><td><b>Broadcom 博通</b></td><td>雲端 ASIC + 網路晶片</td><td>幫 Google（TPU）、Meta 等設計自研晶片，交台積電製造；也賣交換器晶片給 Arista/智邦</td></tr>
+      <tr><td><b>Marvell 邁威爾</b></td><td>ASIC + 光通訊</td><td>幫 Amazon 等做自研晶片與光模組晶片，製造同樣靠台積電</td></tr>
+      <tr><td><b>世芯-KY 3661 / 創意 3443</b></td><td>ASIC 設計服務</td><td>接雲端/品牌客戶的客製晶片案，透過台積電投片；賺設計費與量產抽成</td></tr>
+      </table></div>
+      <p class="note">GPU 是通用貨、毛利高但貴；ASIC 是雲端巨頭為自己工作負載訂做的晶片，量大、單位成本低。兩條路線同時成長時，台積電與 HBM 是共同受惠者；互相搶單時，先受傷的是落敗那邊的供應鏈。</p>
+    </div>
+    <div class="card"><h2>製造與記憶體：瓶頸所在</h2>
+      <div class="scroll"><table><tr><th>公司</th><th>位置</th><th>上游 / 下游關係</th></tr>
+      <tr><td><b>台積電 2330 / TSM</b></td><td>先進製程 + CoWoS 封裝</td><td>買 ASML 等設備；賣晶圓與封裝給 NVIDIA、AMD、Broadcom、Apple 等所有晶片設計廠</td></tr>
+      <tr><td><b>SK 海力士 / 美光 / 三星</b></td><td>HBM 高頻寬記憶體</td><td>賣 HBM 給 GPU/ASIC 廠，與邏輯晶片在 CoWoS 上封在一起；HBM 缺貨，GPU 就出不了</td></tr>
+      <tr><td><b>日月光投控 3711</b></td><td>封裝測試</td><td>接晶片廠的封測訂單，先進封裝產能是台積電之外的第二來源</td></tr>
+      </table></div>
+      <p class="note">CoWoS 與 HBM 是這幾年最常被點名的瓶頸：訂單能見度以年計、價格用合約鎖定。看台積電 capex 與 HBM 廠法說，比看現貨價有用（HBM 沒有公開現貨價）。</p>
+    </div>
+    <div class="card"><h2>伺服器組裝、網通、電源散熱（台廠主場）</h2>
+      <div class="scroll"><table><tr><th>公司</th><th>位置</th><th>上游 / 下游關係</th></tr>
+      <tr><td><b>鴻海 2317</b></td><td>AI 伺服器整櫃組裝</td><td>買 GPU、主板、機櫃零組件，組裝整櫃賣雲端巨頭與 NVIDIA 生態系</td></tr>
+      <tr><td><b>廣達 2382 / 緯創 3231 / 英業達 2356</b></td><td>伺服器 ODM</td><td>替雲端巨頭設計製造伺服器；緯穎 6669 是緯創旗下專做雲端資料中心</td></tr>
+      <tr><td><b>技嘉 2376 / Super Micro</b></td><td>伺服器與主機板</td><td>賣整機與主機板給企業、通路與雲端客戶</td></tr>
+      <tr><td><b>智邦 2345 / Arista</b></td><td>AI 網路交換器</td><td>買 Broadcom 等交換器晶片，做成高速交換器賣雲端資料中心；GPU 越多、互連需求越大</td></tr>
+      <tr><td><b>台達電 2308 / Vertiv</b></td><td>電源與散熱系統</td><td>賣電源供應、液冷與機房基礎設施；AI 機櫃功耗暴增，電力與散熱變成出貨門檻</td></tr>
+      <tr><td><b>奇鋐 3017 / 雙鴻 3324</b></td><td>散熱模組/液冷</td><td>賣散熱片、水冷板給伺服器廠；跟 GPU 出貨量與液冷滲透率走</td></tr>
+      </table></div>
+      <p class="note">組裝廠營收金額大、毛利薄，賺的是規模與良率；散熱、電源、網通單價隨規格升級而漲，毛利通常比純組裝好。台廠月營收是最即時的出貨溫度計。</p>
+    </div>
+    <div class="card"><h2>下游：雲端巨頭與模型生態（出錢的人）</h2>
+      <div class="scroll"><table><tr><th>公司</th><th>位置</th><th>買什麼 / 賣什麼</th></tr>
+      <tr><td><b>Microsoft 微軟</b></td><td>Azure + OpenAI 最大夥伴</td><td>買 NVIDIA GPU 與伺服器、自研 Maia 晶片；賣雲端算力與 Copilot，OpenAI 模型跑在 Azure 上</td></tr>
+      <tr><td><b>OpenAI（未上市）</b></td><td>ChatGPT / GPT 模型</td><td>向微軟、Oracle 等採購天量算力；賣 API 與訂閱。沒有股價，看合作夥伴與新聞</td></tr>
+      <tr><td><b>Google Alphabet</b></td><td>GCP + TPU + Gemini</td><td>自研 TPU（Broadcom 協助設計、台積電製造），也買 NVIDIA GPU；賣雲端與 AI 服務</td></tr>
+      <tr><td><b>Amazon</b></td><td>AWS + Trainium</td><td>自研 Trainium/Inferentia（Marvell 等協助），買 GPU 補足；賣雲端算力，投資 Anthropic</td></tr>
+      <tr><td><b>Meta</b></td><td>社群 + Llama + 自研 MTIA</td><td>買大量 NVIDIA GPU 訓練模型、推自研晶片；AI 投入靠廣告收入回收，沒有雲端對外賣算力</td></tr>
+      <tr><td><b>Oracle</b></td><td>雲端 + OpenAI 算力合約</td><td>建資料中心買 GPU，租算力給 OpenAI 等客戶</td></tr>
+      </table></div>
+      <p class="note">整條鏈的總需求 = 雲端巨頭 capex。capex 上修，上游全面受惠；capex 喊停或模型收入跟不上，先殺估值、再砍訂單，組裝與零組件廠最先感受到。</p>
+      <div class="warn">觀察順序建議：先看雲端巨頭 capex 指引與財報，再看 NVIDIA/Broadcom 訂單能見度，再看台積電/HBM 瓶頸消息，最後用台廠月營收與法人籌碼確認出貨。本頁僅供觀察，非投資建議。</div>
+    </div>
+  </section>
+
+  <section id="chip" hidden><div class="card">
+    <h2>三大法人買賣超（張）<span class="r" id="chipDate"></span></h2>
+    <div class="scroll"><table class="chip"><tr><th>公司</th><th>外資</th><th>投信</th><th>自營商</th><th>合計</th></tr>
+    <tbody id="chipBody"><tr><td colspan="5" class="sub">等待每日更新抓取…</td></tr></tbody></table></div>
+    <p class="note" id="chipNote">紅色買超、綠色賣超，單位：張。來源：證交所 T86，每日盤後公布，GitHub Actions 自動更新。</p>
+  </div></section>
+
+  <section id="rev" hidden><div class="card">
+    <h2>台股 AI 供應鏈月營收（億元）<span class="r" id="revMonth"></span></h2>
+    <div class="scroll"><table><tr><th>公司</th><th>當月營收</th><th>月增減</th><th>年增</th><th>累計年增</th></tr>
+    <tbody id="revenueBody"><tr><td colspan="5" class="sub">等待每日更新抓取…</td></tr></tbody></table></div>
+    <p class="note">證交所 OpenAPI 自動更新。營收是出貨的落後確認，要跟雲端 capex 與晶片訂單消息一起看。</p>
+  </div></section>
+
+  <section id="news" hidden><div class="card"><h2>AI 產業鏈新聞</h2>
+    <ul class="news" id="newsList"><li class="sub">等待每日更新抓取…</li></ul>
+    <p class="note">Google News RSS 自動彙整，標題與連結屬原媒體；點標題看原文。</p>
+  </div></section>
+
+  <section id="daily" hidden><div class="card"><h2>每日摘要</h2>
+    <p class="note" id="dailySummary" style="font-size:17px;line-height:1.8;color:#24304d">讀取資料中…</p></div></section>
+
+  <section id="plan" hidden><div class="card"><h2>更新方式與資料頻率</h2>
+    <p class="note" style="font-size:15px;color:#3c4763">本頁讀取同目錄 ai-data.json。GitHub Actions 平日台北 18:50 更新一次（台股收盤與法人資料出來後），頁面每 60 秒重讀，「立即更新」手動重讀。</p>
+    <div class="step"><div class="num">1</div><div><b>分頻率抓</b><p><span class="pill">股價：每日</span><span class="pill">法人籌碼：每日盤後</span><span class="pill">月營收：每月</span><span class="pill">新聞：每日</span><span class="pill">雲端 capex：每季財報（看新聞）</span></p></div></div>
+    <div class="step"><div class="num">2</div><div><b>排程寫入，網頁只讀</b><p>Actions 執行 scripts/update_ai.py 更新 ai-data.json；網頁不放任何金鑰。</p></div></div>
+    <div class="step"><div class="num">3</div><div><b>沒有的數字不編</b><p>OpenAI 未上市、沒有股價；HBM 與 CoWoS 產能為合約制、無公開即時報價。這些以新聞與財報追蹤，不列假價格。</p></div></div>
+    <div class="warn">限制講清楚：股價、營收、法人、新聞每日自動更新；雲端 capex 與模型生態靠季報與新聞。公開行情可能延遲，僅供觀察，非投資建議。</div>
+  </div></section>
+</div>
+<script>
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');
+  ['ov','chain','chip','rev','news','daily','plan'].forEach(function(id){document.getElementById(id).hidden=id!==b.dataset.t});
+  window.scrollTo(0,0);
+})});
+(function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt=(v,d=2)=>v===null||v===undefined||isNaN(Number(v))?'—':Number(v).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const signed=(v,d=2,s='')=>v===null||v===undefined?'—':(Number(v)>0?'+':'')+fmt(v,d)+s;
+  const cls=v=>Number(v)>0?'up':Number(v)<0?'dn':'flat';
+  function stockRows(list){
+    if(!list.length)return '<tr><td colspan="3" class="sub">尚無資料，等待每日更新。</td></tr>';
+    return list.map(x=>'<tr><td><b>'+esc(x.name)+'</b> <span class="sub">'+esc(x.code)+'・'+esc(x.group||'')+'</span></td><td><b>'+fmt(x.price,x.price>=1000?0:2)+'</b> <span class="sub">'+esc(x.currency||'')+'</span></td><td class="'+cls(x.change_pct)+'">'+signed(x.change_pct,2,'%')+'</td></tr>').join('');
+  }
+  function render(data){
+    $('dataStatus').innerHTML='資料檔更新 <b>'+new Date(data.updated_at).toLocaleString('zh-TW',{hour12:false})+'</b>・平日 18:50 每日更新一次・頁面每 60 秒重讀・每個指標另標日期。';
+    const stocks=data.stocks||[];
+    const st=Object.fromEntries(stocks.map(x=>[x.code,x]));
+    $('keyCards').innerHTML=['NVDA','TSM','AVGO','MSFT'].map(c=>st[c]).filter(Boolean).map(x=>'<div class="card"><div class="k">'+esc(x.name)+'<small>'+esc(x.group||'')+'</small></div><div class="v">'+fmt(x.price,x.price>=1000?0:2)+'</div><div class="d '+cls(x.change_pct)+'">'+signed(x.change_pct,2,'%')+' <span class="sub">'+esc(x.currency||'')+'</span></div><div class="dt">'+esc(x.time||'')+'・Yahoo Finance（可能延遲）</div></div>').join('');
+    $('globalBody').innerHTML=stockRows(stocks.filter(x=>x.market==='全球'));
+    $('twBody').innerHTML=stockRows(stocks.filter(x=>x.market==='台股'));
+    const inst=data.institutional;
+    if(inst&&(inst.rows||[]).length){
+      $('chipDate').textContent=inst.date||'';
+      const lot=v=>{const n=Number(v);return (n>0?'+':n<0?'−':'')+Math.abs(n).toLocaleString('zh-TW',{maximumFractionDigits:1});};
+      $('chipBody').innerHTML=inst.rows.map(x=>'<tr><td><b>'+esc(x.name)+'</b> <span class="sub">'+esc(x.code)+'</span></td><td class="'+cls(x.foreign_lots)+'">'+lot(x.foreign_lots)+'</td><td class="'+cls(x.trust_lots)+'">'+lot(x.trust_lots)+'</td><td class="'+cls(x.dealer_lots)+'">'+lot(x.dealer_lots)+'</td><td class="tot '+cls(x.total_lots)+'">'+lot(x.total_lots)+'</td></tr>').join('');
+      $('chipNote').textContent='紅色買超、綠色賣超，單位：張。來源：'+(inst.source||'證交所 T86')+'，資料日期 '+(inst.date||'')+'。';
+    }
+    const rev=data.revenues||[];
+    if(rev.length){
+      $('revMonth').textContent=rev[0].month||'';
+      let last='',html='';
+      rev.forEach(x=>{if(x.group!==last){last=x.group;html+='<tr class="grp"><td colspan="5">'+esc(last)+'</td></tr>';}
+        html+='<tr><td><b>'+esc(x.name)+'</b> <span class="sub">'+esc(x.code)+'</span></td><td><b>'+fmt(x.revenue_100m)+'</b></td><td class="'+cls(x.mom_pct)+'">'+signed(x.mom_pct,2,'%')+'</td><td class="'+cls(x.yoy_pct)+'">'+signed(x.yoy_pct,2,'%')+'</td><td class="'+cls(x.ytd_yoy_pct)+'">'+signed(x.ytd_yoy_pct,2,'%')+'</td></tr>';});
+      $('revenueBody').innerHTML=html;
+    }
+    const news=data.news||[];
+    if(news.length)$('newsList').innerHTML=news.map(x=>'<li><a href="'+esc(x.link)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a><div class="sub">'+esc(x.source||'')+'・'+esc(x.time||'')+'</div></li>').join('');
+    $('dailySummary').textContent=
+      (st.NVDA?'NVIDIA '+fmt(st.NVDA.price)+' 美元（'+signed(st.NVDA.change_pct,2,'%')+'）、':'')+
+      (st.AVGO?'Broadcom '+fmt(st.AVGO.price)+' 美元（'+signed(st.AVGO.change_pct,2,'%')+'）、':'')+
+      (st.TSM?'台積電 ADR '+fmt(st.TSM.price)+' 美元（'+signed(st.TSM.change_pct,2,'%')+'）、':'')+
+      (st.MSFT?'微軟 '+fmt(st.MSFT.price)+' 美元（'+signed(st.MSFT.change_pct,2,'%')+'）。':'')+
+      (st['2330']?'台積電 '+fmt(st['2330'].price,0)+' 元（'+signed(st['2330'].change_pct,2,'%')+'）、':'')+
+      (st['2317']?'鴻海 '+fmt(st['2317'].price)+' 元（'+signed(st['2317'].change_pct,2,'%')+'）、':'')+
+      (st['2382']?'廣達 '+fmt(st['2382'].price,0)+' 元（'+signed(st['2382'].change_pct,2,'%')+'）。':'')+
+      (inst&&inst.rows?'三大法人（'+inst.date+'）：'+inst.rows.slice(0,3).map(x=>x.name+' '+signed(x.total_lots,1,' 張')).join('、')+'。':'')+
+      'OpenAI 未上市無股價，看微軟/Oracle 與新聞；雲端 capex 看季報。';
+  }
+  async function load(manual){
+    const btn=$('refreshBtn');btn.disabled=true;btn.textContent='更新中…';
+    try{const r=await fetch('ai-data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);render(await r.json());btn.textContent=manual?'已更新':'立即更新';}
+    catch(e){$('dataStatus').textContent='資料檔讀取失敗，請確認 ai-data.json 已與本頁放在同一目錄。';btn.textContent='更新失敗，重試';}
+    finally{setTimeout(()=>{btn.disabled=false;if(btn.textContent==='已更新')btn.textContent='立即更新';},900);}
+  }
+  $('refreshBtn').addEventListener('click',()=>load(true));
+  load(false);setInterval(()=>load(false),60000);
+})();
+</script>
+</body>
+</html>
