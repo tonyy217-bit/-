@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>記憶體觀察儀表板｜DRAM・NAND・HBM</title>
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#16263b;--mut:#68738c;--gold:#0f766e;--gold-d:#0b5a54;--red:#c0392b;--grn:#1e8449;--line:#e0e7e4;--soft:#e6f2ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 40px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}
+.tab{border:0;background:transparent;color:#5b6782;font:inherit;font-weight:700;font-size:16px;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:42px}
+.tab.on{background:var(--gold);color:#fff}
+.meta{color:var(--mut);font-size:13.5px;margin:2px 2px 14px;line-height:1.6}.meta b{color:var(--gold-d)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}}
+.card{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:0 1px 4px rgba(30,60,50,.07);margin-bottom:12px}
+.grid .card{margin:0}
+.k{font-weight:800;font-size:15.5px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.k small{color:var(--mut);font-weight:500;font-size:12px;text-align:right}
+.v{font-size:30px;font-weight:800;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.d{font-size:14.5px;font-weight:700}.up{color:var(--red)}.dn{color:var(--grn)}.flat{color:var(--mut)}
+.dt{color:var(--mut);font-size:12.5px;margin-top:8px;line-height:1.5}
+h2{font-size:20px;margin:2px 0 4px}h2 .r{float:right;color:var(--mut);font-size:13px;font-weight:500}
+.note{color:var(--mut);font-size:13.5px;line-height:1.7;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;font-size:15px}
+th{color:var(--mut);font-size:13px;font-weight:600}th:first-child,td:first-child{text-align:left}
+td b{font-size:16px}.sub{color:var(--mut);font-size:12.5px}
+.grp td{background:var(--soft);color:var(--gold-d);font-weight:800;text-align:left;border-radius:8px}
+.pill{display:inline-block;background:var(--soft);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;color:#2c4a45;margin:2px 4px 2px 0}
+.step{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border:0}.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold);color:#fff;font-weight:800;display:grid;place-items:center}
+.step p{margin:3px 0;color:#3c4763;line-height:1.65;font-size:14.5px}.step b{font-size:16px}
+.warn{background:#fdf6e7;border:1px solid #ecd9ac;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;color:#6b5416}
+section[hidden]{display:none}
+.refresh{margin-left:auto;border:1px solid #7fc4bb;background:#eefaf7;color:#0b5a54;border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;min-height:42px}.refresh:disabled{opacity:.55;cursor:wait}
+.scroll{overflow-x:auto}
+.home{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;margin:2px 0 10px;background:var(--gold);color:#fff;border-radius:999px;font-size:18px;font-weight:800;text-decoration:none}
+.chip td{font-size:16.5px;font-weight:700;padding:12px 6px}.chip td.tot{font-size:19px;font-weight:800}.chip th{font-size:14px}
+.news a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15.5px;line-height:1.55}
+.news li{margin:0 0 14px}.news{padding-left:20px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-weight:800}
+.chain span{background:var(--soft);border-radius:10px;padding:8px 12px}.chain i{color:var(--gold);font-style:normal}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="index.html">← 回首頁</a>
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-t="ov">總覽</button>
+    <button class="tab" data-t="spot">現貨價</button>
+    <button class="tab" data-t="chain">產業鏈分析</button>
+    <button class="tab" data-t="chip">法人籌碼</button>
+    <button class="tab" data-t="rev">營收</button>
+    <button class="tab" data-t="news">新聞</button>
+    <button class="tab" data-t="daily">每日摘要</button>
+    <button class="tab" data-t="plan">更新方式</button><button class="refresh" id="refreshBtn" type="button">立即更新</button>
+  </nav>
+  <p class="meta" id="dataStatus">正在讀取 memory-data.json…</p>
+
+  <section id="ov">
+    <div class="grid" id="spotCards"></div>
+    <div class="cols" style="margin-top:12px">
+      <div class="card"><h2>全球原廠股價</h2><div class="scroll"><table>
+        <tr><th>公司</th><th>股價</th><th>漲跌</th></tr><tbody id="globalBody">
+        <tr><td colspan="3" class="sub">等待每日更新抓取…</td></tr></tbody></table></div>
+        <p class="note">美光、三星、SK 海力士為 DRAM/HBM 三大原廠；鎧俠、SanDisk、WDC 以 NAND 為主。Yahoo Finance，可能延遲。</p></div>
+      <div class="card"><h2>台股記憶體股價</h2><div class="scroll"><table>
+        <tr><th>公司</th><th>股價</th><th>漲跌</th></tr><tbody id="twBody">
+        <tr><td colspan="3" class="sub">等待每日更新抓取…</td></tr></tbody></table></div>
+        <p class="note">南亞科、華邦電、旺宏為製造；群聯為控制晶片與模組；威剛、創見、十銓、宇瞻為模組。Yahoo Finance，可能延遲。</p></div>
+    </div>
+    <div class="card"><h2>怎麼看這頁</h2>
+      <p class="note" style="font-size:15px;color:#3c4763">現貨價是領先指標、合約價決定原廠營收、HBM 是年度合約看新聞與大廠股價。現貨跌而合約漲，代表通路去庫存與原廠議價力同時存在，兩邊都要看，不要只看一個。</p></div>
+  </section>
+
+  <section id="spot" hidden><div class="card">
+    <h2>DRAM / NAND 現貨與合約價</h2>
+    <div class="scroll"><table><tr><th>品項</th><th>價格</th><th>漲跌</th><th>日期</th><th>頻率</th></tr>
+    <tbody id="spotBody"></tbody></table></div>
+    <p class="note" id="spotNote"></p>
+    <div class="warn">HBM 沒有公開現貨價：它以年度合約賣給 AI 加速器客戶，價格看財報、法說與新聞，不列假價格。DRAM/NAND 現貨與合約價目前為 TrendForce/DRAMeXchange 公開報導種子值並標明日期，穩定或授權來源接通前不假裝即時。</div>
+  </div></section>
+
+  <section id="chain" hidden>
+    <div class="card"><h2>產業鏈一條線看懂</h2>
+      <div class="chain"><span>設備</span><i>→</i><span>材料</span><i>→</i><span>DRAM/NAND 原廠</span><i>→</i><span>封裝測試</span><i>→</i><span>模組 / 控制晶片</span><i>→</i><span>終端客戶</span></div>
+      <p class="note" style="font-size:15px;color:#3c4763">錢往上游流、貨往下游流。原廠擴產先買設備與材料；原廠漲價，模組廠成本先受壓、庫存先增值；終端需求（AI 伺服器、PC、手機）決定整條鏈的量與價。</p>
+    </div>
+    <div class="card"><h2>上游：設備與材料（原廠的供應商）</h2>
+      <p><span class="pill">ASML</span><span class="pill">Applied Materials</span><span class="pill">Lam Research</span><span class="pill">Tokyo Electron</span><span class="pill">KLA</span></p>
+      <p class="note">微影、蝕刻、沉積、檢測設備。原廠資本支出（capex）先反映在設備訂單，是擴產的領先指標；但設備交期長，訂單熱不等于產能馬上開出。</p>
+      <p><span class="pill">矽晶圓：信越、SUMCO、環球晶</span><span class="pill">光罩/光阻/化學品</span><span class="pill">ABF 載板：欣興、南電、景碩</span></p>
+      <p class="note">材料隨晶圓投片量走。HBM 還需要先進封裝（CoWoS 等）與載板產能，封裝常是 HBM 出貨的瓶頸，不只是 DRAM 晶圓本身。</p>
+    </div>
+    <div class="card"><h2>中游：DRAM / NAND 原廠（定價權所在）</h2>
+      <div class="scroll"><table><tr><th>公司</th><th>位置</th><th>跟誰買 / 賣給誰</th></tr>
+      <tr><td><b>三星電子</b></td><td>DRAM+HBM+NAND 最大</td><td>買設備材料；賣給伺服器、PC、手機品牌與模組廠</td></tr>
+      <tr><td><b>SK 海力士</b></td><td>HBM 領先、DRAM+NAND</td><td>HBM 主要賣 AI 加速器生態系；一般 DRAM 賣模組與品牌廠</td></tr>
+      <tr><td><b>美光 Micron</b></td><td>美國 DRAM+HBM+NAND</td><td>同上；財報是全球記憶體景氣的風向球</td></tr>
+      <tr><td><b>鎧俠 / SanDisk / WDC</b></td><td>NAND 為主</td><td>賣 SSD、手機儲存與模組廠；受 NAND 合約價影響最大</td></tr>
+      <tr><td><b>南亞科 2408</b></td><td>台廠 DRAM 製造</td><td>買設備材料；賣 DDR 顆粒給模組廠與工控/消費客戶</td></tr>
+      <tr><td><b>華邦電 2344</b></td><td>利基 DRAM + NOR Flash</td><td>賣工控、車用、消費電子；與標準型 DRAM 景氣相關但較分散</td></tr>
+      <tr><td><b>旺宏 2337</b></td><td>NOR Flash + NAND</td><td>賣工控、車用、遊戲與消費客戶</td></tr>
+      </table></div>
+      <p class="note">三大原廠掌握標準型 DRAM 與 HBM 定價；台廠規模較小，價格多跟隨國際現貨/合約價，毛利對報價漲跌很敏感。</p>
+    </div>
+    <div class="card"><h2>下游：模組、控制晶片與通路</h2>
+      <div class="scroll"><table><tr><th>公司</th><th>位置</th><th>上游 / 下游關係</th></tr>
+      <tr><td><b>群聯 8299</b></td><td>NAND 控制晶片 + 模組</td><td>買 NAND 顆粒（鎧俠等原廠），賣 SSD/儲存方案給品牌與工控客戶；顆粒漲價時庫存增值、但採購成本上升</td></tr>
+      <tr><td><b>威剛 3260 / 創見 2451</b></td><td>記憶體模組</td><td>買 DRAM/NAND 顆粒做成模組與 SSD，賣通路、品牌與工控；賺的是加工與庫存價差</td></tr>
+      <tr><td><b>十銓 4967 / 宇瞻 8271</b></td><td>模組（電競/工控）</td><td>同上，客群較利基，波動跟顆粒價與庫存水位走</td></tr>
+      </table></div>
+      <p class="note">模組廠不是原廠：它們不決定顆粒價。報價上漲初期常因低價庫存受惠，漲太久、終端買不動時又先被去庫存打到。</p>
+    </div>
+    <div class="card"><h2>終端客戶：誰在買、買什麼</h2>
+      <p><span class="pill">AI 伺服器：HBM + DDR5 RDIMM</span><span class="pill">PC：DDR5 模組 + SSD</span><span class="pill">手機：LPDDR + UFS</span><span class="pill">車用/工控：利基 DRAM + NOR</span></p>
+      <p class="note">AI 需求拉 HBM 與伺服器 DRAM，合約鎖量鎖價、能見度高；PC/手機是現貨價的主要買盤，年底盤點與去庫存常讓現貨先跌。這就是「HBM 很熱、現貨在跌」可以同時發生的原因。</p>
+      <div class="warn">觀察順序建議：先看現貨價方向，再看合約價是否跟上，再看原廠股價與台廠營收/法人籌碼，最後用新聞確認 HBM 與 capex 敘事。本頁僅供觀察，非投資建議。</div>
+    </div>
+  </section>
+
+  <section id="chip" hidden><div class="card">
+    <h2>三大法人買賣超（張）<span class="r" id="chipDate"></span></h2>
+    <div class="scroll"><table class="chip"><tr><th>公司</th><th>外資</th><th>投信</th><th>自營商</th><th>合計</th></tr>
+    <tbody id="chipBody"><tr><td colspan="5" class="sub">等待每日更新抓取…</td></tr></tbody></table></div>
+    <p class="note" id="chipNote">紅色買超、綠色賣超，單位：張。來源：證交所 T86，每日盤後公布，GitHub Actions 自動更新。</p>
+  </div></section>
+
+  <section id="rev" hidden><div class="card">
+    <h2>台股記憶體月營收（億元）<span class="r" id="revMonth"></span></h2>
+    <div class="scroll"><table><tr><th>公司</th><th>當月營收</th><th>月增減</th><th>年增</th><th>累計年增</th></tr>
+    <tbody id="revenueBody"><tr><td colspan="5" class="sub">等待每日更新抓取…</td></tr></tbody></table></div>
+    <p class="note">證交所 OpenAPI 自動更新。營收是落後指標，要跟現貨/合約價方向一起看。</p>
+  </div></section>
+
+  <section id="news" hidden><div class="card"><h2>記憶體新聞</h2>
+    <ul class="news" id="newsList"><li class="sub">等待每日更新抓取…</li></ul>
+    <p class="note">Google News RSS 自動彙整，標題與連結屬原媒體；點標題看原文。</p>
+  </div></section>
+
+  <section id="daily" hidden><div class="card"><h2>每日摘要</h2>
+    <p class="note" id="dailySummary" style="font-size:17px;line-height:1.8;color:#24304d">讀取資料中…</p></div></section>
+
+  <section id="plan" hidden><div class="card"><h2>更新方式與資料頻率</h2>
+    <p class="note" style="font-size:15px;color:#3c4763">本頁讀取同目錄 memory-data.json。GitHub Actions 平日台北 18:30 更新一次（台股收盤與法人資料出來後），頁面每 60 秒重讀，「立即更新」手動重讀。</p>
+    <div class="step"><div class="num">1</div><div><b>分頻率抓</b><p><span class="pill">股價：每日</span><span class="pill">法人籌碼：每日盤後</span><span class="pill">現貨價：每日（種子值待來源）</span><span class="pill">合約價：每月</span><span class="pill">月營收：每月</span><span class="pill">新聞：每日</span></p></div></div>
+    <div class="step"><div class="num">2</div><div><b>排程寫入，網頁只讀</b><p>Actions 執行 scripts/update_memory.py 更新 memory-data.json；網頁不放任何金鑰。</p></div></div>
+    <div class="step"><div class="num">3</div><div><b>授權要逐項確認</b><p>TrendForce/DRAMeXchange 報價為授權資料；目前只放公開報導種子值並標日期與來源，轉載完整報價前要確認使用條款。</p></div></div>
+    <div class="warn">限制講清楚：現貨/合約價尚無穩定免費 API，種子值不會自動變新；股價、營收、法人、新聞會每日自動更新。公開行情可能延遲，僅供觀察，非投資建議。</div>
+  </div></section>
+</div>
+<script>
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');
+  ['ov','spot','chain','chip','rev','news','daily','plan'].forEach(function(id){document.getElementById(id).hidden=id!==b.dataset.t});
+  window.scrollTo(0,0);
+})});
+(function(){
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt=(v,d=2)=>v===null||v===undefined||isNaN(Number(v))?'—':Number(v).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const signed=(v,d=2,s='')=>v===null||v===undefined?'—':(Number(v)>0?'+':'')+fmt(v,d)+s;
+  const cls=v=>Number(v)>0?'up':Number(v)<0?'dn':'flat';
+  function stockRows(list){
+    if(!list.length)return '<tr><td colspan="3" class="sub">尚無資料，等待每日更新。</td></tr>';
+    return list.map(x=>'<tr><td><b>'+esc(x.name)+'</b> <span class="sub">'+esc(x.code)+'・'+esc(x.group||'')+'</span></td><td><b>'+fmt(x.price,x.price>=1000?0:2)+'</b> <span class="sub">'+esc(x.currency||'')+'</span></td><td class="'+cls(x.change_pct)+'">'+signed(x.change_pct,2,'%')+'</td></tr>').join('');
+  }
+  function render(data){
+    $('dataStatus').innerHTML='資料檔更新 <b>'+new Date(data.updated_at).toLocaleString('zh-TW',{hour12:false})+'</b>・平日 18:30 每日更新一次・頁面每 60 秒重讀・每個指標另標日期。';
+    const spot=data.spot||[];
+    $('spotCards').innerHTML=spot.slice(0,4).map(x=>'<div class="card"><div class="k">'+esc(x.name)+'<small>'+esc(x.unit||'')+'</small></div><div class="v">'+fmt(x.value,x.value<20?3:2)+'</div><div class="d '+cls(x.change_pct)+'">'+signed(x.change_pct,2,'%')+'</div><div class="dt">'+esc(x.date)+'・'+esc(x.frequency)+'</div></div>').join('');
+    $('spotBody').innerHTML=spot.map(x=>'<tr><td><b>'+esc(x.name)+'</b><div class="sub">'+esc(x.source||'')+'</div></td><td><b>'+fmt(x.value,x.value<20?3:2)+'</b> <span class="sub">'+esc(x.unit||'')+'</span></td><td class="'+cls(x.change_pct)+'">'+signed(x.change_pct,2,'%')+'</td><td>'+esc(x.date)+'</td><td>'+esc(x.frequency)+'</td></tr>').join('');
+    $('spotNote').textContent=(data.notes||[]).join(' ');
+    const stocks=data.stocks||[];
+    $('globalBody').innerHTML=stockRows(stocks.filter(x=>x.market==='全球'));
+    $('twBody').innerHTML=stockRows(stocks.filter(x=>x.market==='台股'));
+    const inst=data.institutional;
+    if(inst&&(inst.rows||[]).length){
+      $('chipDate').textContent=inst.date||'';
+      const lot=v=>{const n=Number(v);return (n>0?'+':n<0?'−':'')+Math.abs(n).toLocaleString('zh-TW',{maximumFractionDigits:1});};
+      $('chipBody').innerHTML=inst.rows.map(x=>'<tr><td><b>'+esc(x.name)+'</b> <span class="sub">'+esc(x.code)+'</span></td><td class="'+cls(x.foreign_lots)+'">'+lot(x.foreign_lots)+'</td><td class="'+cls(x.trust_lots)+'">'+lot(x.trust_lots)+'</td><td class="'+cls(x.dealer_lots)+'">'+lot(x.dealer_lots)+'</td><td class="tot '+cls(x.total_lots)+'">'+lot(x.total_lots)+'</td></tr>').join('');
+      $('chipNote').textContent='紅色買超、綠色賣超，單位：張。來源：'+(inst.source||'證交所 T86')+'，資料日期 '+(inst.date||'')+'。';
+    }
+    const rev=data.revenues||[];
+    if(rev.length){
+      $('revMonth').textContent=rev[0].month||'';
+      let last='',html='';
+      rev.forEach(x=>{if(x.group!==last){last=x.group;html+='<tr class="grp"><td colspan="5">'+esc(last)+'</td></tr>';}
+        html+='<tr><td><b>'+esc(x.name)+'</b> <span class="sub">'+esc(x.code)+'</span></td><td><b>'+fmt(x.revenue_100m)+'</b></td><td class="'+cls(x.mom_pct)+'">'+signed(x.mom_pct,2,'%')+'</td><td class="'+cls(x.yoy_pct)+'">'+signed(x.yoy_pct,2,'%')+'</td><td class="'+cls(x.ytd_yoy_pct)+'">'+signed(x.ytd_yoy_pct,2,'%')+'</td></tr>';});
+      $('revenueBody').innerHTML=html;
+    }
+    const news=data.news||[];
+    if(news.length)$('newsList').innerHTML=news.map(x=>'<li><a href="'+esc(x.link)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a><div class="sub">'+esc(x.source||'')+'・'+esc(x.time||'')+'</div></li>').join('');
+    const byCode=Object.fromEntries(spot.map(x=>[x.code,x]));
+    const st=Object.fromEntries(stocks.map(x=>[x.code,x]));
+    $('dailySummary').textContent=
+      'DDR5 16Gb 現貨 '+fmt(byCode.DDR5_16Gb?.value)+' 美元（'+signed(byCode.DDR5_16Gb?.change_pct,2,'%')+'，'+(byCode.DDR5_16Gb?.date||'')+'）、DDR4 8Gb '+fmt(byCode.DDR4_8Gb?.value)+' 美元（'+signed(byCode.DDR4_8Gb?.change_pct,2,'%')+'）、512Gb TLC NAND wafer '+fmt(byCode.NAND_512TLC?.value,3)+' 美元（'+signed(byCode.NAND_512TLC?.change_pct,2,'%')+'，'+(byCode.NAND_512TLC?.date||'')+'）。'+
+      (st.MU?'美光 '+fmt(st.MU.price)+' 美元（'+signed(st.MU.change_pct,2,'%')+'）、':'')+
+      (st['2408']?'南亞科 '+fmt(st['2408'].price)+' 元（'+signed(st['2408'].change_pct,2,'%')+'）、':'')+
+      (st['8299']?'群聯 '+fmt(st['8299'].price)+' 元（'+signed(st['8299'].change_pct,2,'%')+'）。':'')+
+      (inst&&inst.rows?'三大法人（'+inst.date+'）：'+inst.rows.slice(0,3).map(x=>x.name+' '+signed(x.total_lots,1,' 張')).join('、')+'。':'')+
+      '現貨為公開報導種子值，日期見現貨價分頁；HBM 無公開現貨價，看新聞與原廠股價。';
+  }
+  async function load(manual){
+    const btn=$('refreshBtn');btn.disabled=true;btn.textContent='更新中…';
+    try{const r=await fetch('memory-data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);render(await r.json());btn.textContent=manual?'已更新':'立即更新';}
+    catch(e){$('dataStatus').textContent='資料檔讀取失敗，請確認 memory-data.json 已與本頁放在同一目錄。';btn.textContent='更新失敗，重試';}
+    finally{setTimeout(()=>{btn.disabled=false;if(btn.textContent==='已更新')btn.textContent='立即更新';},900);}
+  }
+  $('refreshBtn').addEventListener('click',()=>load(true));
+  load(false);setInterval(()=>load(false),60000);
+})();
+</script>
+</body>
+</html>
