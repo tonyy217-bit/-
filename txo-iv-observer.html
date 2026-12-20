@@ -327,7 +327,7 @@
           </div>
           <div>
             <label for="calcF" class="mb-1 block text-xs text-slate-400">遠期價格 F</label>
-            <input id="calcF" type="number" step="0.5" value="23120" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-sm text-slate-100" />
+            <input id="calcF" type="number" step="0.5" value="38729" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-sm text-slate-100" />
           </div>
           <div>
             <label for="calcK" class="mb-1 block text-xs text-slate-400">履約價 K</label>
@@ -401,7 +401,7 @@
       TFO: { name: 'TFO 金融選擇權', multiplier: 250, unit: '點', isStock: false },
       CDO: { name: 'CDO 台積電 (2330)', multiplier: 2000, unit: '元', isStock: true },
       DHO: { name: 'DHO 鴻海 (2317)', multiplier: 2000, unit: '元', isStock: true },
-      DKO: { name: 'DKO 聯發科 (2454)', multiplier: 2000, unit: '元', isStock: true },
+      DKO: { name: 'DKO 廣達 (2454)', multiplier: 2000, unit: '元', isStock: true },
       CKO: { name: 'CKO 國泰金 (2882)', multiplier: 2000, unit: '元', isStock: true },
       CAO: { name: 'CAO 南亞 (1303)', multiplier: 2000, unit: '元', isStock: true },
       CBO: { name: 'CBO 中鋼 (2002)', multiplier: 2000, unit: '元', isStock: true },
@@ -652,11 +652,11 @@
         isDemo: true,
         contracts: {
           TXO: buildSyntheticContract('TXO', {
-            '202612W4': { dte: 3,  fut: 23120, atmVol: 0.195, skew: 0.042, curv: 0.18, span: 14 },
-            '202701W1': { dte: 10, fut: 23135, atmVol: 0.188, skew: 0.036, curv: 0.14, span: 14 },
-            '202701':   { dte: 31, fut: 23160, atmVol: 0.178, skew: 0.032, curv: 0.11, span: 16 },
-            '202702':   { dte: 59, fut: 23190, atmVol: 0.184, skew: 0.028, curv: 0.09, span: 14 },
-            '202703':   { dte: 87, fut: 23215, atmVol: 0.191, skew: 0.026, curv: 0.08, span: 12 }
+            '202612W4': { dte: 3,  fut: 38570, atmVol: 0.195, skew: 0.042, curv: 0.18, span: 14 },
+            '202701W1': { dte: 10, fut: 38540, atmVol: 0.188, skew: 0.036, curv: 0.14, span: 14 },
+            '202701':   { dte: 31, fut: 38729, atmVol: 0.178, skew: 0.032, curv: 0.11, span: 16 },
+            '202702':   { dte: 59, fut: 38903, atmVol: 0.184, skew: 0.028, curv: 0.09, span: 14 },
+            '202703':   { dte: 87, fut: 38975, atmVol: 0.191, skew: 0.026, curv: 0.08, span: 12 }
           }, 50, 100, 9500, txoTick),
           CDO: buildSyntheticContract('CDO', {
             '202701': { dte: 31, fut: 1065, atmVol: 0.315, skew: 0.022, curv: 0.14, span: 10 },
@@ -875,7 +875,7 @@
       const exps = cObj.expiries;
 
       if (!state.selectedExpiry || !state.computed[state.selectedExpiry]) {
-        state.selectedExpiry = exps[0]?.code || null;
+        state.selectedExpiry = (exps.find(e=>/^\d{6}$/.test(e.code)) || exps[0])?.code || null; // default monthly, not weekly
       }
       const validVisible = new Set([...state.visibleExpiries].filter((x) => state.computed[x]));
       state.visibleExpiries = validVisible.size > 0 ? validVisible : new Set(exps.slice(0, 4).map((e) => e.code));
@@ -1233,7 +1233,7 @@
         badgeText.textContent = label || '範例快照 (含 TXO + 個股)';
       } else {
         badge.className = 'inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300';
-        badgeText.textContent = `盤後資料：${data.date} (${keys.length} 檔標的)`;
+        badgeText.textContent = `盤後資料：${data.date} (${keys.length} 檔標的)` + (data.reference?.TX?.settlement ? ` · 台指期${data.reference.TX.month}結算 ${data.reference.TX.settlement}` : '');
       }
       renderAll();
     }
@@ -1302,7 +1302,7 @@
     async function initData() {
       if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
         try {
-          const resp = await fetch('./data/taifex-opt-eod.json', { cache: 'no-store' });
+          const resp = await fetch('./data/taifex-opt-eod.json?v=' + Date.now(), {cache:'no-store'});
           if (resp.ok) {
             const json = await resp.json();
             applyDataset(json); // normalizeDataset throws if empty/expired -> demo below
