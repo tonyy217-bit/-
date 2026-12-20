@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>期交所選擇權盤後隱含波動率觀察器（臺指 &amp; 個股選擇權）</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b1120;
+      color: #e2e8f0;
+      font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.88) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(8px);
+    }
+    .tab-btn.active {
+      background-color: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+    .expiry-pill.active {
+      border-color: currentColor;
+      background-color: rgba(56, 189, 248, 0.14);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-500/15 ring-1 ring-sky-400/30">
+          <svg class="h-5 w-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 17l6-6 4 4 8-8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M17 7h4v4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight text-slate-100 sm:text-lg">
+            TAIFEX 選擇權隱含波動率觀察器
+          </h1>
+          <p class="text-xs text-slate-400">
+            支援臺指選擇權 (TXO) 與個股選擇權 · Put-Call Parity 遠期反推 · Black-76 IV / Greeks / GEX
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="dataBadge" class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+          <span id="dataBadgeText">載入中...</span>
+        </span>
+        <label class="cursor-pointer rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-sky-300">
+          匯入 JSON
+          <input id="fileInput" type="file" accept=".json" class="hidden" />
+        </label>
+        <button id="btnResetDemo" type="button" class="rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white">
+          重載範例
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-5 px-4 py-5 sm:px-6">
+    <!-- Toast -->
+    <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-lg border border-sky-500/40 bg-slate-900/95 px-4 py-2.5 text-xs font-medium text-sky-200 shadow-xl backdrop-blur"></div>
+
+    <!-- Control Bar -->
+    <section class="glass-card rounded-2xl p-4">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+        <!-- Contract / Underlying Selector -->
+        <div>
+          <label for="contractSelect" class="mb-1 block text-xs font-medium text-slate-400">選擇權標的契約</label>
+          <select id="contractSelect" class="w-full rounded-lg border border-sky-500/40 bg-slate-900 px-3 py-2 text-sm font-medium text-sky-200 focus:border-sky-400 focus:outline-none"></select>
+        </div>
+
+        <!-- Primary Expiry Selector -->
+        <div>
+          <label for="expirySelect" class="mb-1 block text-xs font-medium text-slate-400">主要檢視到期日</label>
+          <select id="expirySelect" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-sm text-slate-100 focus:border-sky-500 focus:outline-none"></select>
+        </div>
+
+        <!-- Price Basis -->
+        <div>
+          <label for="priceBasisSelect" class="mb-1 block text-xs font-medium text-slate-400">反算價格基準</label>
+          <select id="priceBasisSelect" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:border-sky-500 focus:outline-none">
+            <option value="settlement">結算價 (Settlement)</option>
+            <option value="mid">委買委賣中價 (Mid)</option>
+            <option value="close">當日收盤價 (Close)</option>
+          </select>
+        </div>
+
+        <!-- Forward Mode -->
+        <div>
+          <label for="forwardModeSelect" class="mb-1 block text-xs font-medium text-slate-400">遠期價格 F 來源</label>
+          <select id="forwardModeSelect" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:border-sky-500 focus:outline-none">
+            <option value="pcp">Put-Call Parity 反推</option>
+            <option value="futures">對應期貨結算價</option>
+          </select>
+        </div>
+
+        <!-- Risk-free rate -->
+        <div>
+          <div class="mb-1 flex items-center justify-between">
+            <label for="rateInput" class="text-xs font-medium text-slate-400">無風險利率 r</label>
+            <span id="rateVal" class="font-mono text-xs text-sky-300">1.50%</span>
+          </div>
+          <input id="rateInput" type="range" min="0" max="5" step="0.05" value="1.50" class="mt-1.5 w-full accent-sky-400" />
+        </div>
+
+        <!-- Smile Mode -->
+        <div>
+          <label for="smileModeSelect" class="mb-1 block text-xs font-medium text-slate-400">微笑曲線模式</label>
+          <select id="smileModeSelect" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:border-sky-500 focus:outline-none">
+            <option value="otm">價外拼接 (OTM)</option>
+            <option value="call">僅繪製 Call IV</option>
+            <option value="put">僅繪製 Put IV</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div class="glass-card rounded-xl p-3.5">
+        <div class="text-xs text-slate-400">合成遠期價 F</div>
+        <div id="kpiForward" class="mt-1 font-mono text-lg font-bold text-slate-100">--</div>
+        <div id="kpiBasis" class="mt-0.5 font-mono text-[11px] text-slate-400">--</div>
+      </div>
+      <div class="glass-card rounded-xl p-3.5">
+        <div class="text-xs text-slate-400">ATM 隱含波動率</div>
+        <div id="kpiAtmIv" class="mt-1 font-mono text-lg font-bold text-sky-400">--</div>
+        <div id="kpiDte" class="mt-0.5 font-mono text-[11px] text-slate-400">--</div>
+      </div>
+      <div class="glass-card rounded-xl p-3.5">
+        <div class="text-xs text-slate-400">25D Skew (P−C)</div>
+        <div id="kpiSkew" class="mt-1 font-mono text-lg font-bold text-amber-300">--</div>
+        <div id="kpiSkewSub" class="mt-0.5 font-mono text-[11px] text-slate-400">--</div>
+      </div>
+      <div class="glass-card rounded-xl p-3.5">
+        <div class="text-xs text-slate-400">P/C OI Ratio</div>
+        <div id="kpiPcr" class="mt-1 font-mono text-lg font-bold text-emerald-400">--</div>
+        <div id="kpiOiTotal" class="mt-0.5 font-mono text-[11px] text-slate-400">--</div>
+      </div>
+      <div class="glass-card rounded-xl p-3.5">
+        <div class="text-xs text-slate-400">Max Pain 履約價</div>
+        <div id="kpiMaxPain" class="mt-1 font-mono text-lg font-bold text-purple-300">--</div>
+        <div id="kpiWalls" class="mt-0.5 font-mono text-[11px] text-slate-400">--</div>
+      </div>
+      <div class="glass-card rounded-xl p-3.5">
+        <div class="text-xs text-slate-400">估算淨 GEX</div>
+        <div id="kpiNetGex" class="mt-1 font-mono text-lg font-bold text-slate-100">--</div>
+        <div id="kpiGexNote" class="mt-0.5 text-[11px] text-slate-400">每 1% 波動 (百萬 TWD)</div>
+      </div>
+    </section>
+
+    <!-- View Tabs -->
+    <nav class="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-3">
+      <button type="button" data-tab="smile" class="tab-btn active rounded-lg border border-transparent px-3.5 py-2 text-xs font-semibold transition sm:text-sm">
+        波動率微笑 &amp; 期限結構
+      </button>
+      <button type="button" data-tab="oi" class="tab-btn rounded-lg border border-transparent px-3.5 py-2 text-xs font-semibold text-slate-400 transition hover:text-slate-200 sm:text-sm">
+        未平倉量 (OI) &amp; Gamma 分布
+      </button>
+      <button type="button" data-tab="chain" class="tab-btn rounded-lg border border-transparent px-3.5 py-2 text-xs font-semibold text-slate-400 transition hover:text-slate-200 sm:text-sm">
+        完整選擇權鏈與希臘字母
+      </button>
+      <button type="button" data-tab="calculator" class="tab-btn rounded-lg border border-transparent px-3.5 py-2 text-xs font-semibold text-slate-400 transition hover:text-slate-200 sm:text-sm">
+        單檔 Black-76 反算器
+      </button>
+    </nav>
+
+    <!-- TAB 1: Smile & Term Structure -->
+    <section id="tab-smile" class="tab-panel space-y-5">
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="smileTitle" class="text-sm font-semibold text-slate-100 sm:text-base">跨到期日 Volatility Smile（隱含波動率微笑曲線）</h2>
+            <p class="text-xs text-slate-400">點選上方到期日標籤可開關對比；切換標的選單可立即檢視 TXO 或個股選擇權微笑曲線</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400">X 軸：</span>
+            <button id="btnXStrike" type="button" class="rounded-md border border-sky-500/50 bg-sky-500/15 px-2.5 py-1 text-xs font-medium text-sky-300">履約價 K</button>
+            <button id="btnXMoneyness" type="button" class="rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-300 hover:text-white">價內外 %</button>
+          </div>
+        </div>
+        <div id="expiryPills" class="mb-3 flex flex-wrap gap-2"></div>
+        <div class="relative h-80 w-full">
+          <canvas id="smileChart"></canvas>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="mb-3">
+            <h3 class="text-sm font-semibold text-slate-100">ATM IV 期限結構 (Term Structure)</h3>
+            <p class="text-xs text-slate-400">比較近遠月契約平價隱波，觀察財報 / 除權息 / 宏觀事件溢價</p>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="termChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="mb-3">
+            <h3 class="text-sm font-semibold text-slate-100">各到期日 25D Put / ATM / 25D Call 隱波比較</h3>
+            <p class="text-xs text-slate-400">比較下檔避險（Put Skew）與上檔追價（Call Skew）的偏斜結構</p>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="skewChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: OI & GEX -->
+    <section id="tab-oi" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="mb-3">
+            <h2 class="text-sm font-semibold text-slate-100 sm:text-base">未平倉量分布 (Call / Put OI Wall)</h2>
+            <p id="oiSubtitle" class="text-xs text-slate-400">主要契約各履約價未平倉口數</p>
+          </div>
+          <div class="relative h-80 w-full">
+            <canvas id="oiChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="mb-3">
+            <h2 class="text-sm font-semibold text-slate-100 sm:text-base">估算淨 Gamma Exposure (Net GEX)</h2>
+            <p id="gexSubtitle" class="text-xs text-slate-400">以 Call OI 正 Gamma、Put OI 負 Gamma 估算每 1% 漲跌之名目 Gamma 曝險（百萬 TWD）</p>
+          </div>
+          <div class="relative h-80 w-full">
+            <canvas id="gexChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Option Chain Table -->
+    <section id="tab-chain" class="tab-panel hidden space-y-4">
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-semibold text-slate-100 sm:text-base">選擇權 T 字報價與反算 IV / Greeks</h2>
+            <p id="chainSubtitle" class="text-xs text-slate-400">--</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="chainRangeFilter" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-200 focus:border-sky-500 focus:outline-none">
+              <option value="12">平價 ±12%</option>
+              <option value="25">平價 ±25%</option>
+              <option value="all">全部履約價</option>
+            </select>
+            <button id="btnExportCsv" type="button" class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/25">
+              匯出反算結果 CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[820px] border-collapse text-right font-mono text-xs">
+            <thead>
+              <tr class="border-b border-slate-700/80 text-[11px] text-slate-400">
+                <th colspan="6" class="bg-rose-500/10 px-2 py-2 text-center font-sans font-semibold text-rose-300">買權 CALL</th>
+                <th class="bg-slate-800/90 px-3 py-2 text-center font-sans font-semibold text-slate-200">履約價</th>
+                <th colspan="6" class="bg-emerald-500/10 px-2 py-2 text-center font-sans font-semibold text-emerald-300">賣權 PUT</th>
+              </tr>
+              <tr class="border-b border-slate-800 text-[11px] text-slate-400">
+                <th class="px-2 py-2">OI</th>
+                <th class="px-2 py-2">Delta</th>
+                <th class="px-2 py-2 text-sky-300">IV (%)</th>
+                <th class="px-2 py-2">買/賣</th>
+                <th class="px-2 py-2">收盤</th>
+                <th class="px-2 py-2">結算</th>
+                <th class="bg-slate-800/60 px-3 py-2 text-center text-slate-200">Strike</th>
+                <th class="px-2 py-2">結算</th>
+                <th class="px-2 py-2">收盤</th>
+                <th class="px-2 py-2">買/賣</th>
+                <th class="px-2 py-2 text-sky-300">IV (%)</th>
+                <th class="px-2 py-2">Delta</th>
+                <th class="px-2 py-2">OI</th>
+              </tr>
+            </thead>
+            <tbody id="chainTableBody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Standalone Black-76 Calculator -->
+    <section id="tab-calculator" class="tab-panel hidden">
+      <div class="glass-card rounded-2xl p-4 sm:p-6">
+        <h2 class="text-sm font-semibold text-slate-100 sm:text-base">單檔選擇權 Black-76 隱含波動率即時反算器</h2>
+        <p class="mt-0.5 text-xs text-slate-400">手動輸入任一履約價與權利金，立即反算 IV 與 Greeks（支援臺指點數或個股股價單位）</p>
+
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          <div>
+            <label for="calcType" class="mb-1 block text-xs text-slate-400">買賣權</label>
+            <select id="calcType" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100">
+              <option value="C">Call (買權)</option>
+              <option value="P">Put (賣權)</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcF" class="mb-1 block text-xs text-slate-400">遠期價格 F</label>
+            <input id="calcF" type="number" step="0.5" value="23120" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-sm text-slate-100" />
+          </div>
+          <div>
+            <label for="calcK" class="mb-1 block text-xs text-slate-400">履約價 K</label>
+            <input id="calcK" type="number" step="0.5" value="23100" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-sm text-slate-100" />
+          </div>
+          <div>
+            <label for="calcPrice" class="mb-1 block text-xs text-slate-400">權利金</label>
+            <input id="calcPrice" type="number" step="0.1" value="385" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-sm text-slate-100" />
+          </div>
+          <div>
+            <label for="calcDte" class="mb-1 block text-xs text-slate-400">剩餘天數 (DTE)</label>
+            <input id="calcDte" type="number" step="1" min="1" value="25" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-sm text-slate-100" />
+          </div>
+          <div>
+            <label for="calcR" class="mb-1 block text-xs text-slate-400">無風險利率 (%)</label>
+            <input id="calcR" type="number" step="0.05" value="1.50" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-sm text-slate-100" />
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
+          <div class="rounded-xl border border-sky-500/30 bg-sky-500/10 p-3.5">
+            <div class="text-xs text-sky-300">反算 IV</div>
+            <div id="resIv" class="mt-1 font-mono text-xl font-bold text-sky-200">--</div>
+          </div>
+          <div class="rounded-xl border border-slate-700/80 bg-slate-900/70 p-3.5">
+            <div class="text-xs text-slate-400">Delta (Δ)</div>
+            <div id="resDelta" class="mt-1 font-mono text-lg font-semibold text-slate-100">--</div>
+          </div>
+          <div class="rounded-xl border border-slate-700/80 bg-slate-900/70 p-3.5">
+            <div class="text-xs text-slate-400">Gamma (Γ × 100)</div>
+            <div id="resGamma" class="mt-1 font-mono text-lg font-semibold text-slate-100">--</div>
+          </div>
+          <div class="rounded-xl border border-slate-700/80 bg-slate-900/70 p-3.5">
+            <div class="text-xs text-slate-400">Vega (每 1% IV)</div>
+            <div id="resVega" class="mt-1 font-mono text-lg font-semibold text-slate-100">--</div>
+          </div>
+          <div class="rounded-xl border border-slate-700/80 bg-slate-900/70 p-3.5">
+            <div class="text-xs text-slate-400">Theta (每日)</div>
+            <div id="resTheta" class="mt-1 font-mono text-lg font-semibold text-rose-300">--</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Note -->
+    <footer class="border-t border-slate-800/80 pt-4 text-xs text-slate-500">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="footerSpec">模型說明：歐式 Black-76 + Put-Call Parity 遠期反推；TXO 乘數 NT$50/點、個股選擇權標準乘數 2,000 股/口。</span>
+        <span>部署至 GitHub Pages 後自動讀取 <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-slate-300">data/taifex-opt-eod.json</code>。</span>
+      </div>
+      <p class="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 leading-relaxed text-amber-200/90">
+        免責聲明：本頁僅供研究與教育用途，<strong>不是投資建議、要約或招攬</strong>，不保證資料正確、完整或即時。
+        資料為期交所盤後（EOD）資料、非即時行情；IV／Greeks／GEX 為 Black-76 與 Put-Call Parity 模型估算，
+        受結算價、利率假設、到期日（週三曆日估算，遇假日以期交所公告為準）與 GEX 符號假設影響，
+        與實際成交價格及風險可能有重大差異。範例快照為合成示範資料、非真實行情。選擇權交易具高度風險，
+        決策前請查證期交所原始資料並自行評估，盈虧自負。
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. Quantitative Engine: Normal CDF/PDF, Black-76, IV Solver, Greeks
+    // =========================================================================
+    const SQRT_2PI = Math.sqrt(2 * Math.PI);
+    const SQRT_2 = Math.SQRT2;
+
+    const CONTRACT_LABELS = {
+      TXO: { name: 'TXO 臺指選擇權', multiplier: 50, unit: '點', isStock: false },
+      TEO: { name: 'TEO 電子選擇權', multiplier: 1000, unit: '點', isStock: false },
+      TFO: { name: 'TFO 金融選擇權', multiplier: 250, unit: '點', isStock: false },
+      CDO: { name: 'CDO 台積電 (2330)', multiplier: 2000, unit: '元', isStock: true },
+      DHO: { name: 'DHO 鴻海 (2317)', multiplier: 2000, unit: '元', isStock: true },
+      DKO: { name: 'DKO 聯發科 (2454)', multiplier: 2000, unit: '元', isStock: true },
+      CKO: { name: 'CKO 國泰金 (2882)', multiplier: 2000, unit: '元', isStock: true },
+      CAO: { name: 'CAO 南亞 (1303)', multiplier: 2000, unit: '元', isStock: true },
+      CBO: { name: 'CBO 中鋼 (2002)', multiplier: 2000, unit: '元', isStock: true },
+      CCO: { name: 'CCO 聯電 (2303)', multiplier: 2000, unit: '元', isStock: true },
+      CEO: { name: 'CEO 富邦金 (2881)', multiplier: 2000, unit: '元', isStock: true }
+    };
+
+    function getContractMeta(code) {
+      return CONTRACT_LABELS[code] || { name: `${code} 個股選擇權`, multiplier: 2000, unit: '元', isStock: true };
+    }
+
+    // Finite-number guards: NaN/Infinity must never reach pricing, charts or CSV.
+    const isFin = (v) => typeof v === 'number' && Number.isFinite(v);
+    const finOrNull = (v) => { const n = Number(v); return Number.isFinite(n) ? n : null; };
+    const posOrNull = (v) => { const n = finOrNull(v); return (n !== null && n > 0) ? n : null; };
+
+    // --- Real calendar DTE -------------------------------------------------
+    // DTE is always recomputed as expiryDate - data date; a stored `dte`
+    // in the JSON is never trusted (it goes stale the next day).
+    function parseDateOnly(raw) {
+      if (!raw) return null;
+      const str = String(raw).trim();
+      let m = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (m) return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+      const digits = str.replace(/[\/-]/g, '');
+      if (/^\d{8}$/.test(digits)) return new Date(Date.UTC(+digits.slice(0, 4), +digits.slice(4, 6) - 1, +digits.slice(6, 8)));
+      if (/^\d{7}$/.test(digits)) return new Date(Date.UTC(+digits.slice(0, 3) + 1911, +digits.slice(3, 5) - 1, +digits.slice(5, 7)));
+      return null;
+    }
+    function isoDate(d) { return d ? d.toISOString().slice(0, 10) : null; }
+    function nthWednesday(year, month, n) {
+      if (month < 1 || month > 12 || n < 1 || n > 5) return null;
+      const first = new Date(Date.UTC(year, month - 1, 1));
+      const offset = (3 - first.getUTCDay() + 7) % 7; // 3 = Wednesday
+      const day = 1 + offset + (n - 1) * 7;
+      const d = new Date(Date.UTC(year, month - 1, day));
+      return d.getUTCMonth() === month - 1 ? d : null; // W5 may not exist
+    }
+    function expiryDateFromCode(code) {
+      const m = String(code || '').trim().match(/^(\d{4})(\d{2})(?:W(\d))?$/);
+      if (!m) return null;
+      // Monthly = 3rd Wednesday; W1..W5 = that week's Wednesday.
+      // Holiday shifts are not in the feed; TAIFEX announcement prevails.
+      return nthWednesday(+m[1], +m[2], m[3] ? +m[3] : 3);
+    }
+    function sanitizeSide(o) {
+      const src = (o && typeof o === 'object') ? o : {};
+      const num = (v) => { const n = finOrNull(v); return (n !== null && n > 0) ? n : 0; };
+      const oi = finOrNull(src.oi);
+      return { settle: num(src.settle), close: num(src.close), bid: num(src.bid), ask: num(src.ask),
+               oi: (oi !== null && oi > 0) ? oi : 0 };
+    }
+    // Validate + normalize a dataset BEFORE it replaces current state.
+    // Throws on empty/invalid data so a bad import/fetch keeps the old data.
+    function normalizeDataset(data) {
+      if (!data || typeof data !== 'object' || !data.contracts || typeof data.contracts !== 'object') {
+        throw new Error('資料格式不符（缺 contracts）');
+      }
+      const asOf = parseDateOnly(data.date) || (() => { const t = new Date(); return new Date(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())); })();
+      const contracts = {};
+      for (const [code, cObj] of Object.entries(data.contracts)) {
+        if (!cObj || !Array.isArray(cObj.expiries)) continue;
+        const expiries = [];
+        for (const exp of cObj.expiries) {
+          if (!exp || !Array.isArray(exp.chain)) continue;
+          const expDate = parseDateOnly(exp.expiryDate) || expiryDateFromCode(exp.code);
+          if (!expDate) continue; // unknown expiry: drop, never invent DTE
+          const dte = Math.round((expDate - asOf) / 86400000);
+          if (!Number.isFinite(dte) || dte < 0) continue; // expired as of data date
+          const chain = exp.chain
+            .map((r) => ({ strike: posOrNull(r && r.strike), call: sanitizeSide(r && r.call), put: sanitizeSide(r && r.put) }))
+            .filter((r) => r.strike !== null)
+            .sort((a, b) => a.strike - b.strike);
+          if (chain.length < 3) continue;
+          expiries.push({
+            code: String(exp.code || isoDate(expDate)),
+            expiryDate: isoDate(expDate),
+            dte,
+            futuresPrice: posOrNull(exp.futuresPrice), // missing month stays null
+            chain
+          });
+        }
+        if (expiries.length) {
+          expiries.sort((a, b) => a.dte - b.dte);
+          contracts[code] = { contract: code, ...getContractMeta(code),
+            name: cObj.name || getContractMeta(code).name,
+            multiplier: posOrNull(cObj.multiplier) || getContractMeta(code).multiplier,
+            unit: cObj.unit || getContractMeta(code).unit,
+            isStock: cObj.isStock !== undefined ? !!cObj.isStock : getContractMeta(code).isStock,
+            expiries };
+        }
+      }
+      if (!Object.keys(contracts).length) throw new Error('資料為空或全部到期日已過期，未覆寫目前資料');
+      return { ...data, date: data.date || isoDate(asOf), contracts };
+    }
+
+    function normPDF(x) {
+      return Math.exp(-0.5 * x * x) / SQRT_2PI;
+    }
+
+    function erf(x) {
+      const sign = x >= 0 ? 1 : -1;
+      const ax = Math.abs(x);
+      const t = 1.0 / (1.0 + 0.3275911 * ax);
+      const y = 1.0 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-ax * ax);
+      return sign * y;
+    }
+
+    function normCDF(x) {
+      return 0.5 * (1.0 + erf(x / SQRT_2));
+    }
+
+    function black76Price(F, K, T, r, sigma, isCall) {
+      if (![F, K, T, r, sigma].every(isFin)) return null;
+      if (T <= 0 || sigma <= 0 || F <= 0 || K <= 0) {
+        const intrinsic = isCall ? Math.max(F - K, 0) : Math.max(K - F, 0);
+        return Math.exp(-r * Math.max(T, 0)) * intrinsic;
+      }
+      const df = Math.exp(-r * T);
+      const volSqrtT = sigma * Math.sqrt(T);
+      const d1 = (Math.log(F / K) + 0.5 * sigma * sigma * T) / volSqrtT;
+      const d2 = d1 - volSqrtT;
+      return isCall
+        ? df * (F * normCDF(d1) - K * normCDF(d2))
+        : df * (K * normCDF(-d2) - F * normCDF(-d1));
+    }
+
+    function black76Greeks(F, K, T, r, sigma, isCall) {
+      if (![F, K, T, r, sigma].every(isFin) || T <= 0 || sigma <= 0 || F <= 0 || K <= 0) {
+        return { delta: null, gamma: null, vega: null, theta: null };
+      }
+      const df = Math.exp(-r * T);
+      const sqrtT = Math.sqrt(T);
+      const volSqrtT = sigma * sqrtT;
+      const d1 = (Math.log(F / K) + 0.5 * sigma * sigma * T) / volSqrtT;
+      const nd1 = normPDF(d1);
+
+      const delta = isCall ? df * normCDF(d1) : -df * normCDF(-d1);
+      const gamma = (df * nd1) / (F * volSqrtT);
+      const vega = df * F * nd1 * sqrtT * 0.01;
+      const price = black76Price(F, K, T, r, sigma, isCall);
+      const thetaAnnual = -(df * F * nd1 * sigma) / (2 * sqrtT) + r * price;
+      const out = { delta, gamma, vega, theta: thetaAnnual / 365 };
+      return Object.values(out).every(isFin) ? out : { delta: null, gamma: null, vega: null, theta: null };
+    }
+
+    function solveBlack76IV(marketPrice, F, K, T, r, isCall) {
+      if (![marketPrice, F, K, T, r].every(isFin) || marketPrice <= 0 || F <= 0 || K <= 0 || T <= 0) return null;
+      const df = Math.exp(-r * T);
+      const intrinsic = df * (isCall ? Math.max(F - K, 0) : Math.max(K - F, 0));
+      if (marketPrice <= intrinsic + 1e-6) return null;
+
+      let low = 0.005;
+      let high = 3.5;
+      const pLow = black76Price(F, K, T, r, low, isCall);
+      const pHigh = black76Price(F, K, T, r, high, isCall);
+      if (marketPrice < pLow || marketPrice > pHigh) return null;
+
+      let sigma = 0.28;
+      for (let i = 0; i < 40; i++) {
+        const price = black76Price(F, K, T, r, sigma, isCall);
+        const diff = price - marketPrice;
+        if (Math.abs(diff) < 1e-5) return sigma;
+        if (diff > 0) high = Math.min(high, sigma);
+        else low = Math.max(low, sigma);
+
+        const sqrtT = Math.sqrt(T);
+        const d1 = (Math.log(F / K) + 0.5 * sigma * sigma * T) / (sigma * sqrtT);
+        const vegaRaw = df * F * normPDF(d1) * sqrtT;
+        if (vegaRaw > 1e-6) {
+          const next = sigma - diff / vegaRaw;
+          if (next > low && next < high) {
+            sigma = next;
+            continue;
+          }
+        }
+        sigma = 0.5 * (low + high);
+      }
+      return 0.5 * (low + high);
+    }
+
+    // =========================================================================
+    // 2. Built-in Realistic Sample Snapshot (TXO + Stock Options Demo Data)
+    // =========================================================================
+    function buildSyntheticContract(code, expirySpecs, stepSmall, stepLarge, oiBase, tickFn) {
+      const r = 0.015;
+      const expiries = [];
+      for (const [expCode, cfg] of Object.entries(expirySpecs)) {
+        const T = cfg.dte / 365;
+        const F = cfg.fut;
+        const step = cfg.dte <= 14 ? stepSmall : stepLarge;
+        const center = Math.round(F / step) * step;
+        const span = cfg.span || 12;
+        const chain = [];
+
+        for (let i = -span; i <= span; i++) {
+          const K = Number((center + i * step).toFixed(2));
+          if (K <= 0) continue;
+          const m = Math.log(K / F);
+          const ivTrue = Math.max(0.10, cfg.atmVol - cfg.skew * (m / Math.sqrt(Math.max(T, 0.02))) * 0.25 + cfg.curv * m * m * 7.5);
+          const cTheo = black76Price(F, K, T, r, ivTrue, true);
+          const pTheo = black76Price(F, K, T, r, ivTrue, false);
+
+          const cSettle = tickFn(cTheo);
+          const pSettle = tickFn(pTheo);
+          const spC = Math.max(tickFn(cSettle * 0.03), tickFn(0.1));
+          const spP = Math.max(tickFn(pSettle * 0.03), tickFn(0.1));
+
+          const distFactor = Math.exp(-0.5 * Math.pow((K - F) / (step * 4.8), 2));
+          const callBias = K >= F ? 1.45 : 0.45;
+          const putBias = K <= F ? 1.50 : 0.40;
+          const scale = cfg.dte <= 35 ? 1.0 : 0.35;
+
+          const callOi = Math.max(5, Math.round(scale * oiBase * (0.18 + distFactor * callBias) * (0.85 + 0.3 * Math.abs(Math.sin(K * 0.07)))));
+          const putOi = Math.max(5, Math.round(scale * oiBase * (0.20 + distFactor * putBias) * (0.85 + 0.3 * Math.abs(Math.cos(K * 0.05)))));
+
+          chain.push({
+            strike: K,
+            call: {
+              settle: cSettle,
+              close: tickFn(cSettle * (1 + 0.004 * Math.sin(K))),
+              bid: Math.max(tickFn(0.05), tickFn(cSettle - spC / 2)),
+              ask: tickFn(cSettle + spC / 2),
+              oi: callOi
+            },
+            put: {
+              settle: pSettle,
+              close: tickFn(pSettle * (1 - 0.004 * Math.cos(K))),
+              bid: Math.max(tickFn(0.05), tickFn(pSettle - spP / 2)),
+              ask: tickFn(pSettle + spP / 2),
+              oi: putOi
+            }
+          });
+        }
+        const expDate = new Date(); expDate.setDate(expDate.getDate() + cfg.dte);
+        expiries.push({ code: expCode, expiryDate: expDate.toISOString().slice(0, 10), dte: cfg.dte, futuresPrice: F, chain });
+      }
+      expiries.sort((a, b) => a.dte - b.dte);
+      return { contract: code, ...getContractMeta(code), expiries };
+    }
+
+    function generateDemoSnapshot() {
+      const txoTick = (p) => p < 0.2 ? 0.1 : p < 10 ? Math.round(p * 10) / 10 : p < 50 ? Math.round(p * 2) / 2 : Math.round(p);
+      const stockTick = (p) => p < 0.05 ? 0.05 : p < 10 ? Math.round(p * 20) / 20 : p < 50 ? Math.round(p * 10) / 10 : Math.round(p * 2) / 2;
+
+      return {
+        date: '範例快照 (Demo)',
+        isDemo: true,
+        contracts: {
+          TXO: buildSyntheticContract('TXO', {
+            '202612W4': { dte: 3,  fut: 23120, atmVol: 0.195, skew: 0.042, curv: 0.18, span: 14 },
+            '202701W1': { dte: 10, fut: 23135, atmVol: 0.188, skew: 0.036, curv: 0.14, span: 14 },
+            '202701':   { dte: 31, fut: 23160, atmVol: 0.178, skew: 0.032, curv: 0.11, span: 16 },
+            '202702':   { dte: 59, fut: 23190, atmVol: 0.184, skew: 0.028, curv: 0.09, span: 14 },
+            '202703':   { dte: 87, fut: 23215, atmVol: 0.191, skew: 0.026, curv: 0.08, span: 12 }
+          }, 50, 100, 9500, txoTick),
+          CDO: buildSyntheticContract('CDO', {
+            '202701': { dte: 31, fut: 1065, atmVol: 0.315, skew: 0.022, curv: 0.14, span: 10 },
+            '202702': { dte: 59, fut: 1070, atmVol: 0.305, skew: 0.018, curv: 0.11, span: 10 },
+            '202703': { dte: 87, fut: 1074, atmVol: 0.298, skew: 0.015, curv: 0.09, span: 9 }
+          }, 20, 20, 420, stockTick),
+          DKO: buildSyntheticContract('DKO', {
+            '202701': { dte: 31, fut: 1380, atmVol: 0.345, skew: 0.015, curv: 0.13, span: 10 },
+            '202702': { dte: 59, fut: 1386, atmVol: 0.332, skew: 0.012, curv: 0.10, span: 10 },
+            '202703': { dte: 87, fut: 1392, atmVol: 0.324, skew: 0.010, curv: 0.09, span: 9 }
+          }, 25, 25, 210, stockTick),
+          DHO: buildSyntheticContract('DHO', {
+            '202701': { dte: 31, fut: 192, atmVol: 0.365, skew: -0.010, curv: 0.15, span: 10 },
+            '202702': { dte: 59, fut: 193, atmVol: 0.350, skew: -0.008, curv: 0.12, span: 10 },
+            '202703': { dte: 87, fut: 194, atmVol: 0.340, skew: -0.006, curv: 0.10, span: 9 }
+          }, 5, 5, 360, stockTick)
+        }
+      };
+    }
+
+    // =========================================================================
+    // 3. State & Analytics Pipeline
+    // =========================================================================
+    const PALETTE = ['#38bdf8', '#f472b6', '#34d399', '#fbbf24', '#a78bfa', '#fb7185'];
+
+    const state = {
+      dataset: null,
+      selectedContract: 'TXO',
+      selectedExpiry: null,
+      visibleExpiries: new Set(),
+      priceBasis: 'settlement',
+      forwardMode: 'pcp',
+      rate: 0.015,
+      smileMode: 'otm',
+      xAxisMode: 'strike',
+      chainRange: '12',
+      computed: {}
+    };
+
+    const charts = { smile: null, term: null, skew: null, oi: null, gex: null };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function getActiveContractObj() {
+      return state.dataset.contracts[state.selectedContract];
+    }
+
+    function getOptionPrice(sideObj, basis) {
+      if (!sideObj) return null;
+      if (basis === 'mid' && posOrNull(sideObj.bid) && posOrNull(sideObj.ask)) {
+        return 0.5 * (sideObj.bid + sideObj.ask);
+      }
+      const first = basis === 'close' ? posOrNull(sideObj.close) : posOrNull(sideObj.settle);
+      const second = basis === 'close' ? posOrNull(sideObj.settle) : posOrNull(sideObj.close);
+      return first !== null ? first : second;
+    }
+
+    function computeSyntheticForward(exp, r, basis) {
+      const T = Math.max(exp.dte, 0.5) / 365;
+      const erT = Math.exp(r * T);
+      const candidates = [];
+      for (const row of exp.chain) {
+        const c = getOptionPrice(row.call, basis);
+        const p = getOptionPrice(row.put, basis);
+        if (c !== null && p !== null && isFin(row.strike)) {
+          const f = row.strike + erT * (c - p);
+          if (isFin(f) && f > 0) candidates.push({ K: row.strike, diff: Math.abs(c - p), F: f });
+        }
+      }
+      if (!candidates.length) return null; // PCP unavailable; caller decides, disclosed in UI
+      candidates.sort((a, b) => a.diff - b.diff);
+      const top = candidates.slice(0, Math.min(3, candidates.length));
+      const avg = top.reduce((acc, x) => acc + x.F, 0) / top.length;
+      return (isFin(avg) && avg > 0) ? avg : null;
+    }
+
+    function interpolateAtTarget(points, targetX) {
+      points = points.filter((pt) => isFin(pt.x) && isFin(pt.y));
+      if (!points.length || !isFin(targetX)) return null;
+      if (points.length === 1) return points[0].y;
+      for (let i = 0; i < points.length - 1; i++) {
+        const a = points[i], b = points[i + 1];
+        if ((a.x <= targetX && targetX <= b.x) || (b.x <= targetX && targetX <= a.x)) {
+          if (Math.abs(b.x - a.x) < 1e-9) return a.y;
+          return a.y + ((targetX - a.x) / (b.x - a.x)) * (b.y - a.y);
+        }
+      }
+      let best = points[0], minD = Math.abs(points[0].x - targetX);
+      for (const pt of points) {
+        const d = Math.abs(pt.x - targetX);
+        if (d < minD) { minD = d; best = pt; }
+      }
+      return best.y;
+    }
+
+    function computeActiveContractAnalytics() {
+      state.computed = {};
+      const cObj = getActiveContractObj();
+      if (!cObj) return;
+      const mult = cObj.multiplier || getContractMeta(cObj.contract).multiplier;
+      const r = state.rate;
+      const basis = state.priceBasis;
+
+      for (const exp of cObj.expiries) {
+        const T = Math.max(exp.dte, 0.5) / 365;
+        const pcpF = computeSyntheticForward(exp, r, basis);
+        const futF = posOrNull(exp.futuresPrice); // null when that month has no futures price
+        const F = state.forwardMode === 'futures' ? (futF !== null ? futF : pcpF) : (pcpF !== null ? pcpF : futF);
+
+        const rows = [];
+        const callDeltaPts = [], putDeltaPts = [], atmCandidates = [];
+        let totalCallOi = 0, totalPutOi = 0, netGex = 0;
+        let maxCallWall = { strike: null, oi: -1 };
+        let maxPutWall = { strike: null, oi: -1 };
+
+        for (const row of exp.chain) {
+          const K = row.strike;
+          const cPrice = getOptionPrice(row.call, basis);
+          const pPrice = getOptionPrice(row.put, basis);
+          const cIv = solveBlack76IV(cPrice, F, K, T, r, true);
+          const pIv = solveBlack76IV(pPrice, F, K, T, r, false);
+          const cGreeks = cIv ? black76Greeks(F, K, T, r, cIv, true) : { delta: null, gamma: null, vega: null, theta: null };
+          const pGreeks = pIv ? black76Greeks(F, K, T, r, pIv, false) : { delta: null, gamma: null, vega: null, theta: null };
+
+          const cOi = Math.max(0, finOrNull(row.call?.oi) || 0);
+          const pOi = Math.max(0, finOrNull(row.put?.oi) || 0);
+          totalCallOi += cOi;
+          totalPutOi += pOi;
+          if (cOi > maxCallWall.oi) maxCallWall = { strike: K, oi: cOi };
+          if (pOi > maxPutWall.oi) maxPutWall = { strike: K, oi: pOi };
+
+          const callGex = (F !== null && isFin(cGreeks.gamma)) ? cGreeks.gamma * cOi * mult * F * (F * 0.01) / 1e6 : 0;
+          const putGex = (F !== null && isFin(pGreeks.gamma)) ? -pGreeks.gamma * pOi * mult * F * (F * 0.01) / 1e6 : 0;
+          const strikeNetGex = callGex + putGex;
+          netGex += strikeNetGex;
+
+          const otmIv = (F !== null && K < F) ? pIv : cIv;
+          const moneyness = (F !== null && isFin(K)) ? ((K / F) - 1) * 100 : null;
+
+          if (F !== null && cIv && cGreeks.delta !== null && K >= F * 0.85 && K <= F * 1.25) {
+            callDeltaPts.push({ x: cGreeks.delta, y: cIv * 100 });
+          }
+          if (F !== null && pIv && pGreeks.delta !== null && K <= F * 1.15 && K >= F * 0.75) {
+            putDeltaPts.push({ x: Math.abs(pGreeks.delta), y: pIv * 100 });
+          }
+          if (otmIv) atmCandidates.push({ x: K, y: otmIv * 100 });
+
+          rows.push({
+            strike: K,
+            moneyness,
+            call: { ...row.call, priceUsed: cPrice, iv: cIv, ...cGreeks },
+            put: { ...row.put, priceUsed: pPrice, iv: pIv, ...pGreeks },
+            otmIv,
+            netGex: strikeNetGex
+          });
+        }
+
+        let maxPainStrike = null, minPain = Infinity;
+        for (const cand of rows) {
+          let pain = 0;
+          for (const r2 of rows) {
+            pain += Math.max(0, cand.strike - r2.strike) * (r2.call.oi || 0);
+            pain += Math.max(0, r2.strike - cand.strike) * (r2.put.oi || 0);
+          }
+          if (pain < minPain) { minPain = pain; maxPainStrike = cand.strike; }
+        }
+
+        callDeltaPts.sort((a, b) => a.x - b.x);
+        putDeltaPts.sort((a, b) => a.x - b.x);
+        atmCandidates.sort((a, b) => a.x - b.x);
+
+        const atmIv = F !== null ? interpolateAtTarget(atmCandidates, F) : null;
+        const iv25C = interpolateAtTarget(callDeltaPts, 0.25);
+        const iv25P = interpolateAtTarget(putDeltaPts, 0.25);
+        const skew25 = (iv25P !== null && iv25C !== null) ? (iv25P - iv25C) : null;
+
+        state.computed[exp.code] = {
+          code: exp.code, expiryDate: exp.expiryDate, dte: exp.dte, F, pcpF, futuresPrice: futF,
+          atmIv, iv25C, iv25P, skew25, totalCallOi, totalPutOi,
+          pcr: totalCallOi > 0 ? (totalPutOi / totalCallOi) * 100 : null,
+          maxCallWall, maxPutWall, maxPainStrike, netGex, rows
+        };
+      }
+    }
+
+    // =========================================================================
+    // 4. UI Rendering
+    // =========================================================================
+    function populateContractSelector() {
+      const sel = document.getElementById('contractSelect');
+      sel.innerHTML = '';
+      const keys = Object.keys(state.dataset.contracts);
+      if (!state.dataset.contracts[state.selectedContract]) {
+        state.selectedContract = keys[0];
+      }
+      for (const code of keys) {
+        const cObj = state.dataset.contracts[code];
+        const opt = document.createElement('option');
+        opt.value = code;
+        opt.textContent = cObj.name || getContractMeta(code).name;
+        if (code === state.selectedContract) opt.selected = true;
+        sel.appendChild(opt);
+      }
+    }
+
+    function populateExpiryControls() {
+      const cObj = getActiveContractObj();
+      const sel = document.getElementById('expirySelect');
+      sel.innerHTML = '';
+      const exps = cObj.expiries;
+
+      if (!state.selectedExpiry || !state.computed[state.selectedExpiry]) {
+        state.selectedExpiry = exps[0]?.code || null;
+      }
+      const validVisible = new Set([...state.visibleExpiries].filter((x) => state.computed[x]));
+      state.visibleExpiries = validVisible.size > 0 ? validVisible : new Set(exps.slice(0, 4).map((e) => e.code));
+
+      for (const exp of exps) {
+        const opt = document.createElement('option');
+        opt.value = exp.code;
+        opt.textContent = `${exp.code} ${exp.expiryDate || ''} (${exp.dte} 天)`;
+        if (exp.code === state.selectedExpiry) opt.selected = true;
+        sel.appendChild(opt);
+      }
+
+      const pillBox = document.getElementById('expiryPills');
+      pillBox.innerHTML = '';
+      exps.forEach((exp, idx) => {
+        const color = PALETTE[idx % PALETTE.length];
+        const active = state.visibleExpiries.has(exp.code);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `expiry-pill inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-medium transition ${
+          active ? 'active text-slate-100' : 'border-slate-700 bg-slate-900/60 text-slate-400 hover:text-slate-200'
+        }`;
+        if (active) btn.style.borderColor = color;
+        btn.innerHTML = `<span class="h-2 w-2 rounded-full" style="background:${color}"></span>${exp.code} ${exp.expiryDate || ''} (${exp.dte}d)`;
+        btn.addEventListener('click', () => {
+          if (state.visibleExpiries.has(exp.code)) {
+            if (state.visibleExpiries.size > 1) state.visibleExpiries.delete(exp.code);
+          } else {
+            state.visibleExpiries.add(exp.code);
+          }
+          populateExpiryControls();
+          renderSmileChart();
+        });
+        pillBox.appendChild(btn);
+      });
+    }
+
+    function renderKpis() {
+      const cObj = getActiveContractObj();
+      const info = state.computed[state.selectedExpiry];
+      if (!info) return;
+      const unit = cObj.unit || '點';
+      const dec = cObj.isStock ? 2 : 1;
+
+      document.getElementById('smileTitle').textContent = `${cObj.name} — 跨到期日 Volatility Smile`;
+      document.getElementById('kpiForward').textContent = isFin(info.F) ? info.F.toFixed(dec) : '--';
+      const diffFut = (isFin(info.F) && isFin(info.futuresPrice)) ? (info.F - info.futuresPrice) : null;
+      document.getElementById('kpiBasis').textContent = diffFut !== null
+        ? `較對應期貨 ${diffFut >= 0 ? '+' : ''}${diffFut.toFixed(dec)} ${unit}`
+        : (state.forwardMode === 'futures' ? '該月期貨價缺失，改用 PCP 遠期' : 'Put-Call Parity 遠期');
+
+      document.getElementById('kpiAtmIv').textContent = isFin(info.atmIv) ? `${info.atmIv.toFixed(2)}%` : '--';
+      document.getElementById('kpiDte').textContent = `到期 ${info.expiryDate || '--'} · 剩餘 ${info.dte} 日曆天`;
+
+      document.getElementById('kpiSkew').textContent = isFin(info.skew25)
+        ? `${info.skew25 >= 0 ? '+' : ''}${info.skew25.toFixed(2)}%`
+        : '--';
+      document.getElementById('kpiSkewSub').textContent = (info.iv25P && info.iv25C)
+        ? `25P ${info.iv25P.toFixed(1)}% / 25C ${info.iv25C.toFixed(1)}%`
+        : '--';
+
+      document.getElementById('kpiPcr').textContent = isFin(info.pcr) ? `${info.pcr.toFixed(1)}%` : '--';
+      const fmtOi = (n) => n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
+      document.getElementById('kpiOiTotal').textContent = `P ${fmtOi(info.totalPutOi)} / C ${fmtOi(info.totalCallOi)}`;
+
+      document.getElementById('kpiMaxPain').textContent = info.maxPainStrike ? info.maxPainStrike.toLocaleString() : '--';
+      document.getElementById('kpiWalls').textContent = `壓 ${info.maxCallWall.strike || '--'} / 撐 ${info.maxPutWall.strike || '--'}`;
+
+      const gexEl = document.getElementById('kpiNetGex');
+      gexEl.textContent = isFin(info.netGex) ? `${info.netGex >= 0 ? '+' : ''}${info.netGex.toFixed(1)}` : '--';
+      gexEl.className = `mt-1 font-mono text-lg font-bold ${info.netGex >= 0 ? 'text-sky-400' : 'text-rose-400'}`;
+    }
+
+    const commonChartOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'nearest', intersect: false },
+      plugins: {
+        legend: { labels: { color: '#cbd5e1', font: { family: 'Inter, Noto Sans TC', size: 11 } } },
+        tooltip: {
+          backgroundColor: 'rgba(15, 23, 42, 0.95)',
+          titleColor: '#f8fafc',
+          bodyColor: '#cbd5e1',
+          borderColor: 'rgba(56, 189, 248, 0.35)',
+          borderWidth: 1
+        }
+      },
+      scales: {
+        x: { grid: { color: 'rgba(148, 163, 184, 0.08)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 11 } } },
+        y: { grid: { color: 'rgba(148, 163, 184, 0.08)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 11 } } }
+      }
+    };
+
+    function renderSmileChart() {
+      const cObj = getActiveContractObj();
+      const ctx = document.getElementById('smileChart').getContext('2d');
+      if (charts.smile) charts.smile.destroy();
+
+      const datasets = [];
+      cObj.expiries.forEach((exp, idx) => {
+        if (!state.visibleExpiries.has(exp.code)) return;
+        const info = state.computed[exp.code];
+        const color = PALETTE[idx % PALETTE.length];
+        const pts = [];
+
+        for (const r of info.rows) {
+          const iv = state.smileMode === 'otm' ? r.otmIv : (state.smileMode === 'call' ? r.call.iv : r.put.iv);
+          if (isFin(iv) && iv > 0.02 && iv < 2.0 && isFin(r.moneyness) && Math.abs(r.moneyness) <= 25) {
+            pts.push({
+              x: state.xAxisMode === 'strike' ? r.strike : Number(r.moneyness.toFixed(2)),
+              y: Number((iv * 100).toFixed(2))
+            });
+          }
+        }
+        datasets.push({
+          label: `${exp.code} (${exp.dte}d)`,
+          data: pts,
+          borderColor: color,
+          backgroundColor: color,
+          borderWidth: 2,
+          pointRadius: 2.5,
+          pointHoverRadius: 5,
+          tension: 0.25,
+          fill: false
+        });
+      });
+
+      charts.smile = new Chart(ctx, {
+        type: 'line',
+        data: { datasets },
+        options: {
+          ...commonChartOptions,
+          parsing: false,
+          scales: {
+            x: {
+              ...commonChartOptions.scales.x,
+              type: 'linear',
+              title: {
+                display: true,
+                text: state.xAxisMode === 'strike' ? `履約價 Strike (${cObj.unit || '點'})` : '價內外程度 Moneyness (K/F - 1, %)',
+                color: '#94a3b8',
+                font: { size: 11 }
+              }
+            },
+            y: {
+              ...commonChartOptions.scales.y,
+              title: { display: true, text: '隱含波動率 IV (%)', color: '#94a3b8', font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderTermAndSkewCharts() {
+      const cObj = getActiveContractObj();
+      const exps = cObj.expiries.map((e) => state.computed[e.code]);
+      const labels = exps.map((e) => `${e.code} (${e.dte}d)`);
+
+      const termCtx = document.getElementById('termChart').getContext('2d');
+      if (charts.term) charts.term.destroy();
+      charts.term = new Chart(termCtx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: 'ATM IV (%)',
+            data: exps.map((e) => isFin(e.atmIv) ? Number(e.atmIv.toFixed(2)) : null),
+            borderColor: '#38bdf8',
+            backgroundColor: 'rgba(56, 189, 248, 0.16)',
+            borderWidth: 2.5,
+            pointRadius: 4,
+            fill: true,
+            tension: 0.2
+          }]
+        },
+        options: {
+          ...commonChartOptions,
+          scales: {
+            ...commonChartOptions.scales,
+            y: { ...commonChartOptions.scales.y, title: { display: true, text: 'ATM IV (%)', color: '#94a3b8', font: { size: 11 } } }
+          }
+        }
+      });
+
+      const skewCtx = document.getElementById('skewChart').getContext('2d');
+      if (charts.skew) charts.skew.destroy();
+      charts.skew = new Chart(skewCtx, {
+        type: 'bar',
+        data: {
+          labels: exps.map((e) => e.code),
+          datasets: [
+            { label: '25D Put IV (%)', data: exps.map((e) => isFin(e.iv25P) ? Number(e.iv25P.toFixed(2)) : null), backgroundColor: 'rgba(244, 114, 182, 0.75)', borderRadius: 4 },
+            { label: 'ATM IV (%)', data: exps.map((e) => isFin(e.atmIv) ? Number(e.atmIv.toFixed(2)) : null), backgroundColor: 'rgba(56, 189, 248, 0.75)', borderRadius: 4 },
+            { label: '25D Call IV (%)', data: exps.map((e) => isFin(e.iv25C) ? Number(e.iv25C.toFixed(2)) : null), backgroundColor: 'rgba(52, 211, 153, 0.75)', borderRadius: 4 }
+          ]
+        },
+        options: commonChartOptions
+      });
+    }
+
+    function renderOiAndGexCharts() {
+      const cObj = getActiveContractObj();
+      const info = state.computed[state.selectedExpiry];
+      if (!info) return;
+
+      document.getElementById('oiSubtitle').textContent =
+        `${cObj.name} · ${info.code} ${info.expiryDate || ''} (${info.dte}d) ｜ 合成遠期 F = ${isFin(info.F) ? info.F.toFixed(cObj.isStock ? 2 : 1) : '--'} ｜ Max Pain = ${info.maxPainStrike ?? '--'}`;
+      document.getElementById('gexSubtitle').textContent =
+        `乘數 ${cObj.multiplier.toLocaleString()} ${cObj.isStock ? '股/口' : 'TWD/點'} · 估算每 1% 漲跌之淨 Gamma 曝險（百萬 TWD）`;
+
+      const filtered = info.rows.filter((r) => isFin(r.moneyness) && Math.abs(r.moneyness) <= 18);
+      const labels = filtered.map((r) => r.strike);
+
+      const oiCtx = document.getElementById('oiChart').getContext('2d');
+      if (charts.oi) charts.oi.destroy();
+      charts.oi = new Chart(oiCtx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Call OI (口)', data: filtered.map((r) => r.call.oi || 0), backgroundColor: 'rgba(244, 63, 94, 0.72)', borderRadius: 3 },
+            { label: 'Put OI (口)', data: filtered.map((r) => r.put.oi || 0), backgroundColor: 'rgba(16, 185, 129, 0.72)', borderRadius: 3 }
+          ]
+        },
+        options: commonChartOptions
+      });
+
+      const gexCtx = document.getElementById('gexChart').getContext('2d');
+      if (charts.gex) charts.gex.destroy();
+      charts.gex = new Chart(gexCtx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Net GEX (百萬 TWD / 1% 波動)',
+            data: filtered.map((r) => Number(r.netGex.toFixed(2))),
+            backgroundColor: filtered.map((r) => r.netGex >= 0 ? 'rgba(56, 189, 248, 0.78)' : 'rgba(251, 113, 133, 0.78)'),
+            borderRadius: 3
+          }]
+        },
+        options: commonChartOptions
+      });
+    }
+
+    function renderChainTable() {
+      const cObj = getActiveContractObj();
+      const info = state.computed[state.selectedExpiry];
+      if (!info) return;
+      const dec = cObj.isStock ? 2 : 1;
+
+      document.getElementById('chainSubtitle').textContent =
+        `${cObj.name} · ${info.code} ${info.expiryDate || ''} (${info.dte} 天) ｜ 遠期 F = ${isFin(info.F) ? info.F.toFixed(dec) : '--'} ｜ 基準：${state.priceBasis.toUpperCase()} ｜ r = ${(state.rate * 100).toFixed(2)}%`;
+
+      const tbody = document.getElementById('chainTableBody');
+      tbody.innerHTML = '';
+
+      const rangeLim = state.chainRange === 'all' ? 999 : Number(state.chainRange);
+      const rows = info.rows.filter((r) => isFin(r.moneyness) && Math.abs(r.moneyness) <= rangeLim);
+
+      let atmStrike = rows[0]?.strike, minDist = Infinity;
+      for (const r of rows) {
+        const d = isFin(info.F) ? Math.abs(r.strike - info.F) : Infinity;
+        if (d < minDist) { minDist = d; atmStrike = r.strike; }
+      }
+
+      const fmt = (v, d = dec) => (v !== null && v !== undefined && Number.isFinite(v)) ? v.toFixed(d) : '—';
+      const fmtIv = (iv) => (iv !== null && Number.isFinite(iv)) ? `${(iv * 100).toFixed(2)}%` : '—';
+
+      for (const r of rows) {
+        const tr = document.createElement('tr');
+        const isAtm = r.strike === atmStrike;
+        tr.className = isAtm ? 'bg-sky-500/15 font-semibold text-white' : 'hover:bg-slate-800/50 text-slate-300';
+        tr.innerHTML = `
+          <td class="px-2 py-1.5 text-slate-400">${(r.call.oi || 0).toLocaleString()}</td>
+          <td class="px-2 py-1.5">${fmt(r.call.delta, 2)}</td>
+          <td class="px-2 py-1.5 text-sky-300">${fmtIv(r.call.iv)}</td>
+          <td class="px-2 py-1.5 text-slate-400">${fmt(r.call.bid)} / ${fmt(r.call.ask)}</td>
+          <td class="px-2 py-1.5">${fmt(r.call.close)}</td>
+          <td class="px-2 py-1.5 text-rose-300">${fmt(r.call.settle)}</td>
+          <td class="bg-slate-800/70 px-3 py-1.5 text-center font-bold ${isAtm ? 'text-sky-300' : 'text-slate-100'}">${r.strike}</td>
+          <td class="px-2 py-1.5 text-emerald-300">${fmt(r.put.settle)}</td>
+          <td class="px-2 py-1.5">${fmt(r.put.close)}</td>
+          <td class="px-2 py-1.5 text-slate-400">${fmt(r.put.bid)} / ${fmt(r.put.ask)}</td>
+          <td class="px-2 py-1.5 text-sky-300">${fmtIv(r.put.iv)}</td>
+          <td class="px-2 py-1.5">${fmt(r.put.delta, 2)}</td>
+          <td class="px-2 py-1.5 text-slate-400">${(r.put.oi || 0).toLocaleString()}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function updateCalculator() {
+      const isCall = document.getElementById('calcType').value === 'C';
+      const F = parseFloat(document.getElementById('calcF').value);
+      const K = parseFloat(document.getElementById('calcK').value);
+      const price = parseFloat(document.getElementById('calcPrice').value);
+      const dte = parseFloat(document.getElementById('calcDte').value);
+      const r = parseFloat(document.getElementById('calcR').value) / 100;
+
+      if (![F, K, price, dte, r].every(isFin) || F <= 0 || K <= 0 || price <= 0 || dte < 0) {
+        document.getElementById('resIv').textContent = '輸入無效';
+        ['resDelta','resGamma','resVega','resTheta'].forEach((id) => document.getElementById(id).textContent = '—');
+        return;
+      }
+      const T = Math.max(dte, 0.5) / 365;
+      const iv = solveBlack76IV(price, F, K, T, r, isCall);
+      if (iv === null) {
+        document.getElementById('resIv').textContent = '無解 (低於內含值)';
+        document.getElementById('resDelta').textContent = '—';
+        document.getElementById('resGamma').textContent = '—';
+        document.getElementById('resVega').textContent = '—';
+        document.getElementById('resTheta').textContent = '—';
+        return;
+      }
+      const g = black76Greeks(F, K, T, r, iv, isCall);
+      if (![g.delta, g.gamma, g.vega, g.theta].every(isFin)) {
+        document.getElementById('resIv').textContent = `${(iv * 100).toFixed(2)}%`;
+        ['resDelta','resGamma','resVega','resTheta'].forEach((id) => document.getElementById(id).textContent = '—');
+        return;
+      }
+      document.getElementById('resIv').textContent = `${(iv * 100).toFixed(2)}%`;
+      document.getElementById('resDelta').textContent = g.delta.toFixed(4);
+      document.getElementById('resGamma').textContent = (g.gamma * 100).toFixed(4);
+      document.getElementById('resVega').textContent = g.vega.toFixed(3);
+      document.getElementById('resTheta').textContent = g.theta.toFixed(3);
+    }
+
+    function renderAll() {
+      populateContractSelector();
+      computeActiveContractAnalytics();
+      populateExpiryControls();
+      renderKpis();
+      renderSmileChart();
+      renderTermAndSkewCharts();
+      renderOiAndGexCharts();
+      renderChainTable();
+      updateCalculator();
+    }
+
+    // =========================================================================
+    // 5. Data Loading (Auto-fetch data/taifex-opt-eod.json or Demo + Upload)
+    // =========================================================================
+    function applyDataset(rawData, label) {
+      const data = normalizeDataset(rawData); // throws on empty -> caller keeps previous dataset
+      state.dataset = data;
+      const keys = Object.keys(data.contracts);
+      state.selectedContract = keys.includes('TXO') ? 'TXO' : keys[0];
+      state.selectedExpiry = null;
+      state.visibleExpiries.clear();
+
+      const badge = document.getElementById('dataBadge');
+      const badgeText = document.getElementById('dataBadgeText');
+      if (data.isDemo) {
+        badge.className = 'inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300';
+        badgeText.textContent = label || '範例快照 (含 TXO + 個股)';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300';
+        badgeText.textContent = `盤後資料：${data.date} (${keys.length} 檔標的)`;
+      }
+      renderAll();
+    }
+
+    function parseRawTaifexArray(arr) {
+      const byContract = new Map();
+      let tradeDate = '';
+      const parseNum = (v) => {
+        if (v === '-' || v === '' || v === null || v === undefined || v === 'NULL') return 0;
+        const n = parseFloat(v);
+        return Number.isFinite(n) ? n : 0;
+      };
+
+      for (const row of arr) {
+        if (!row || typeof row !== 'object') continue;
+        const contract = String(row.Contract || '').trim();
+        if (!contract) continue;
+        const session = String(row.TradingSession || 'Regular').trim();
+        if (session !== 'Regular' && session !== '一般' && session !== '') continue;
+        const expCode = String(row['ContractMonth(Week)'] || '').trim();
+        const strike = parseNum(row.StrikePrice);
+        if (!expCode || strike <= 0) continue;
+        if (!tradeDate && row.Date) tradeDate = String(row.Date).trim();
+
+        if (!byContract.has(contract)) byContract.set(contract, new Map());
+        const expMap = byContract.get(contract);
+        if (!expMap.has(expCode)) expMap.set(expCode, new Map());
+        const sMap = expMap.get(expCode);
+        if (!sMap.has(strike)) sMap.set(strike, { strike, call: {}, put: {} });
+
+        const sideStr = String(row.CallPut || '').trim().toLowerCase();
+        const side = (sideStr === 'call' || sideStr === 'c' || sideStr === '買權') ? 'call'
+          : (sideStr === 'put' || sideStr === 'p' || sideStr === '賣權') ? 'put' : null;
+        if (!side) continue;
+        sMap.get(strike)[side] = {
+          settle: parseNum(row.SettlementPrice),
+          close: parseNum(row.Close),
+          bid: parseNum(row.BestBid),
+          ask: parseNum(row.BestAsk),
+          oi: parseNum(row.OpenInterest)
+        };
+      }
+
+      const contracts = {};
+      const asOf = parseDateOnly(tradeDate);
+      for (const [contract, expMap] of byContract.entries()) {
+        const expiries = [];
+        for (const [expCode, sMap] of expMap.entries()) {
+          const chain = [...sMap.values()].sort((a, b) => a.strike - b.strike);
+          if (chain.length < 3) continue;
+          const expDate = expiryDateFromCode(expCode);
+          if (!expDate || !asOf) continue; // real DTE only; no 14+28 fallback
+          const dte = Math.round((expDate - asOf) / 86400000);
+          if (dte < 0) continue;
+          expiries.push({ code: expCode, expiryDate: isoDate(expDate), dte, futuresPrice: null, chain });
+        }
+        expiries.sort((a, b) => a.dte - b.dte);
+        if (expiries.length > 0) {
+          contracts[contract] = { contract, ...getContractMeta(contract), expiries };
+        }
+      }
+      if (!Object.keys(contracts).length) throw new Error('找不到有效的期交所選擇權資料');
+      return { date: tradeDate || '已匯入資料', isDemo: false, contracts };
+    }
+
+    async function initData() {
+      if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
+        try {
+          const resp = await fetch('./data/taifex-opt-eod.json', { cache: 'no-store' });
+          if (resp.ok) {
+            const json = await resp.json();
+            applyDataset(json); // normalizeDataset throws if empty/expired -> demo below
+            return;
+          }
+        } catch (_e) {
+          // Fallback to demo snapshot
+        }
+      }
+      applyDataset(generateDemoSnapshot(), '範例快照 (含 TXO + 台積電/聯發科/鴻海)');
+    }
+
+    // =========================================================================
+    // 6. Event Listeners
+    // =========================================================================
+    document.getElementById('contractSelect').addEventListener('change', (e) => {
+      state.selectedContract = e.target.value;
+      state.selectedExpiry = null;
+      state.visibleExpiries.clear();
+      renderAll();
+      const info = state.computed[state.selectedExpiry];
+      if (info && info.F) {
+        document.getElementById('calcF').value = info.F.toFixed(1);
+        document.getElementById('calcK').value = Math.round(info.F);
+        document.getElementById('calcDte').value = info.dte;
+        updateCalculator();
+      }
+    });
+
+    document.getElementById('expirySelect').addEventListener('change', (e) => {
+      state.selectedExpiry = e.target.value;
+      renderKpis();
+      renderOiAndGexCharts();
+      renderChainTable();
+    });
+
+    document.getElementById('priceBasisSelect').addEventListener('change', (e) => {
+      state.priceBasis = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById('forwardModeSelect').addEventListener('change', (e) => {
+      state.forwardMode = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById('rateInput').addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      state.rate = val / 100;
+      document.getElementById('rateVal').textContent = `${val.toFixed(2)}%`;
+      renderAll();
+    });
+
+    document.getElementById('smileModeSelect').addEventListener('change', (e) => {
+      state.smileMode = e.target.value;
+      renderSmileChart();
+    });
+
+    document.getElementById('btnXStrike').addEventListener('click', () => {
+      state.xAxisMode = 'strike';
+      document.getElementById('btnXStrike').className = 'rounded-md border border-sky-500/50 bg-sky-500/15 px-2.5 py-1 text-xs font-medium text-sky-300';
+      document.getElementById('btnXMoneyness').className = 'rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-300 hover:text-white';
+      renderSmileChart();
+    });
+
+    document.getElementById('btnXMoneyness').addEventListener('click', () => {
+      state.xAxisMode = 'moneyness';
+      document.getElementById('btnXMoneyness').className = 'rounded-md border border-sky-500/50 bg-sky-500/15 px-2.5 py-1 text-xs font-medium text-sky-300';
+      document.getElementById('btnXStrike').className = 'rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-300 hover:text-white';
+      renderSmileChart();
+    });
+
+    document.getElementById('chainRangeFilter').addEventListener('change', (e) => {
+      state.chainRange = e.target.value;
+      renderChainTable();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.classList.remove('active');
+          b.classList.add('text-slate-400');
+        });
+        btn.classList.add('active');
+        btn.classList.remove('text-slate-400');
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+        if (target === 'oi') renderOiAndGexCharts();
+        if (target === 'smile') { renderSmileChart(); renderTermAndSkewCharts(); }
+      });
+    });
+
+    ['calcType', 'calcF', 'calcK', 'calcPrice', 'calcDte', 'calcR'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateCalculator);
+    });
+
+    document.getElementById('btnResetDemo').addEventListener('click', () => {
+      applyDataset(generateDemoSnapshot(), '範例快照 (含 TXO + 個股)');
+      showToast('已重載內建 TXO + 個股選擇權範例快照');
+    });
+
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '').trim());
+          if (Array.isArray(parsed)) {
+            applyDataset(parseRawTaifexArray(parsed));
+            showToast(`已成功解析期交所原始 JSON (${file.name})`);
+          } else if (parsed && parsed.contracts) {
+            applyDataset({ ...parsed, isDemo: false });
+            showToast(`已載入盤後快照 (${parsed.date || file.name})`);
+          } else {
+            showToast('JSON 格式不符，請匯入 taifex-opt-eod.json 或期交所 DailyMarketReportOpt JSON');
+          }
+        } catch (err) {
+          showToast(`讀取失敗：${err.message}`);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const cObj = getActiveContractObj();
+      const info = state.computed[state.selectedExpiry];
+      if (!info) return;
+      const headers = ['Contract', 'Expiry', 'ExpiryDate', 'DTE', 'Forward', 'Strike', 'Call_Settle', 'Call_IV_Pct', 'Call_Delta', 'Call_OI', 'Put_Settle', 'Put_IV_Pct', 'Put_Delta', 'Put_OI', 'Net_GEX_M'];
+      const lines = [headers.join(',')];
+      for (const r of info.rows) {
+        lines.push([
+          cObj.contract, info.code, info.expiryDate || '', info.dte, isFin(info.F) ? info.F.toFixed(2) : '', r.strike,
+          isFin(r.call.settle) ? r.call.settle : '', isFin(r.call.iv) ? (r.call.iv * 100).toFixed(3) : '', isFin(r.call.delta) ? r.call.delta.toFixed(4) : '', r.call.oi || 0,
+          isFin(r.put.settle) ? r.put.settle : '', isFin(r.put.iv) ? (r.put.iv * 100).toFixed(3) : '', isFin(r.put.delta) ? r.put.delta.toFixed(4) : '', r.put.oi || 0,
+          isFin(r.netGex) ? r.netGex.toFixed(3) : ''
+        ].join(','));
+      }
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${cObj.contract}_${info.code}_IV.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`已匯出 ${cObj.contract}_${info.code}_IV.csv`);
+    });
+
+    window.addEventListener('DOMContentLoaded', initData);
+  </script>
+</body>
+</html>
