@@ -509,7 +509,7 @@
       if (!data || typeof data !== 'object' || !data.contracts || typeof data.contracts !== 'object') {
         throw new Error('資料格式不符（缺 contracts）');
       }
-      const asOf = parseDateOnly(data.date) || (() => { const t = new Date(); return new Date(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())); })();
+      const todayTaipei = (() => { const t = new Date(Date.now() + 8 * 3600e3); return new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate())); })(); const asOf = parseDateOnly(data.date) || (() => { const t = new Date(); return new Date(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())); })();
       const contracts = {};
       for (const [code, cObj] of Object.entries(data.contracts)) {
         if (!cObj || !Array.isArray(cObj.expiries)) continue;
@@ -519,7 +519,7 @@
           const expDate = expiryDateFromCode(exp.code) || parseDateOnly(exp.expiryDate); // code wins: fixes F expiries + holiday shifts in old JSON
           if (!expDate) continue; // unknown expiry: drop, never invent DTE
           const dte = Math.round((expDate - asOf) / 86400000);
-          if (!Number.isFinite(dte) || dte < 0) continue; // expired as of data date
+          if (!Number.isFinite(dte) || dte < 0 || expDate < todayTaipei) continue; // expired (as of data date or today in Taipei)
           const chain = exp.chain
             .map((r) => ({ strike: posOrNull(r && r.strike), call: sanitizeSide(r && r.call), put: sanitizeSide(r && r.put) }))
             .filter((r) => r.strike !== null)
