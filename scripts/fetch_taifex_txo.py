@@ -2,7 +2,7 @@
 """
 Fetch daily EOD TAIFEX Options (TXO + Stock Options) and Futures (TX + Stock Futures)
 from TAIFEX OpenAPI, match futures settlement prices, compute exact calendar DTE for
-Taiwan weekly/monthly Wednesday expiries, and output `data/taifex-opt-eod.json`.
+Taiwan weekly Wednesday (W) / Friday (F) and monthly expiries, and output `data/taifex-opt-eod.json`.
 
 Uses Python 3 standard library only (zero external dependencies).
 """
@@ -84,27 +84,60 @@ def parse_taifex_date(raw) -> dt.date | None:
     return None
 
 
-def nth_wednesday(year: int, month: int, n: int) -> dt.date | None:
+def nth_weekday(year: int, month: int, n: int, weekday: int) -> dt.date | None:
     if not (1 <= month <= 12 and 1 <= n <= 5):
         return None
     cal = calendar.monthcalendar(year, month)
-    weds = [week[calendar.WEDNESDAY] for week in cal if week[calendar.WEDNESDAY] != 0]
-    if n > len(weds):
-        return None  # e.g. W5 in a 4-Wednesday month: do not clamp to W4
-    return dt.date(year, month, weds[n - 1])
+    days = [week[weekday] for week in cal if week[weekday] != 0]
+    if n > len(days):
+        return None  # e.g. W5/F5 in a 4-week month: do not clamp to week 4
+    return dt.date(year, month, days[n - 1])
+
+# TAIFEX weekday closures (2026-2027 published schedule; typhoon/force-majeure
+# closures are announced ad hoc and cannot be known in advance).
+# If the nominal expiry (Wed/Fri) is a closure, TAIFEX moves the last trading
+# day to the NEXT business day (e.g. 202612F4: Fri 2026-12-25 closed ->
+# Mon 2026-12-28; 202701F1: Fri 2027-01-01 closed -> Mon 2027-01-04).
+TAIFEX_HOLIDAYS = {
+    dt.date(2026,1,1), dt.date(2026,2,12), dt.date(2026,2,13),
+    dt.date(2026,2,16), dt.date(2026,2,17), dt.date(2026,2,18),
+    dt.date(2026,2,19), dt.date(2026,2,20), dt.date(2026,2,27),
+    dt.date(2026,4,3), dt.date(2026,4,6), dt.date(2026,5,1),
+    dt.date(2026,6,19), dt.date(2026,9,25), dt.date(2026,9,28),
+    dt.date(2026,10,9), dt.date(2026,10,26), dt.date(2026,12,25),
+    dt.date(2027,1,1), dt.date(2027,2,2), dt.date(2027,2,3),
+    dt.date(2027,2,4), dt.date(2027,2,5), dt.date(2027,2,8),
+    dt.date(2027,2,9), dt.date(2027,2,10), dt.date(2027,3,1),
+    dt.date(2027,4,5), dt.date(2027,4,6), dt.date(2027,4,30),
+    dt.date(2027,6,9), dt.date(2027,9,15), dt.date(2027,9,28),
+    dt.date(2027,10,11), dt.date(2027,10,25), dt.date(2027,12,24),
+    dt.date(2027,12,31),
+}
+
+
+def next_business_day(d: dt.date) -> dt.date:
+    """TAIFEX rule: expiry on a holiday/weekend moves to the next business day."""
+    while d.weekday() >= 5 or d in TAIFEX_HOLIDAYS:
+        d += dt.timedelta(days=1)
+    return d
 
 
 def estimate_expiry_date(code: str) -> dt.date | None:
-    m = re.match(r"^(\d{4})(\d{2})(?:W(\d))?$", code.strip())
+    m = re.match(r"^(\d{4})(\d{2})(?:([WF])(\d))?$", code.strip())
     if not m:
         return None
     year, month = int(m.group(1)), int(m.group(2))
-    # Monthly contracts expire on the 3rd Wednesday; W1..W5 on that week's Wednesday.
-    # NOTE: TAIFEX shifts expiry when that Wednesday is a holiday; the OpenAPI
-    # daily report carries no expiry-date field, so this is the calendar date
-    # and the official TAIFEX announcement prevails on holiday weeks.
-    week_num = int(m.group(3)) if m.group(3) else 3
-    return nth_wednesday(year, month, week_num)
+    # Monthly = 3rd Wednesday; W1..W5 = that week's Wednesday (TXO + stock
+    # weekly); F1..F5 = that week's Friday (TXO Friday weekly, since 2025).
+    # Holiday nominal expiry -> next business day (see TAIFEX_HOLIDAYS).
+    kind, week = m.group(3), m.group(4)
+    if kind == "F":
+        nominal = nth_weekday(year, month, int(week), calendar.FRIDAY)
+    elif kind == "W":
+        nominal = nth_weekday(year, month, int(week), calendar.WEDNESDAY)
+    else:
+        nominal = nth_weekday(year, month, 3, calendar.WEDNESDAY)
+    return next_business_day(nominal) if nominal else None
 
 
 def main() -> int:
@@ -167,11 +200,15 @@ def main() -> int:
                 "put": {},
             }
 
+        bid = parse_num(row.get("BestBid"))
+        ask = parse_num(row.get("BestAsk"))
+        if bid > 0 and ask > 0 and bid > ask:
+            bid, ask = ask, bid  # crossed EOD quote: fields transposed, swap back
         grouped[c_code][exp_code][strike][side] = {
             "settle": parse_num(row.get("SettlementPrice")),
             "close": parse_num(row.get("Close")),
-            "bid": parse_num(row.get("BestBid")),
-            "ask": parse_num(row.get("BestAsk")),
+            "bid": bid,
+            "ask": ask,
             "oi": oi,
         }
         contract_oi_total[c_code] = contract_oi_total.get(c_code, 0) + oi
