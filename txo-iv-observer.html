@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="dark">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
-      darkMode: 'class',
+      darkMode: 'class', // light theme: dark class intentionally not applied
       theme: {
         extend: {
           fontFamily: {
@@ -24,60 +24,61 @@
   </script>
   <style>
     body {
-      background-color: #0b1120;
-      color: #e2e8f0;
+      background-color: #f1f5f9;
+      color: #0f172a;
       font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif;
     }
     .glass-card {
-      background: linear-gradient(180deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.88) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      border: 1px solid #cbd5e1;
       backdrop-filter: blur(8px);
     }
     .tab-btn.active {
-      background-color: rgba(56, 189, 248, 0.16);
-      color: #38bdf8;
-      border-color: rgba(56, 189, 248, 0.5);
+      background-color: rgba(2, 132, 199, 0.12);
+      color: #0369a1;
+      border-color: rgba(2, 132, 199, 0.55);
     }
     .expiry-pill.active {
       border-color: currentColor;
-      background-color: rgba(56, 189, 248, 0.14);
+      background-color: rgba(2, 132, 199, 0.10);
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+<body class="min-h-screen antialiased selection:bg-sky-200 selection:text-sky-900">
   <!-- Top Header -->
-  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+  <header class="sticky top-0 z-30 border-b border-slate-300 bg-white/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
       <div class="flex items-center gap-3">
-        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-500/15 ring-1 ring-sky-400/30">
-          <svg class="h-5 w-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-100 ring-1 ring-sky-300">
+          <svg class="h-5 w-5 text-sky-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M3 17l6-6 4 4 8-8" stroke-linecap="round" stroke-linejoin="round" />
             <path d="M17 7h4v4" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </div>
         <div>
-          <h1 class="text-base font-bold tracking-tight text-slate-100 sm:text-lg">
+          <h1 class="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
             TAIFEX 選擇權隱含波動率觀察器
           </h1>
-          <p class="text-xs text-slate-400">
+          <p class="text-xs text-slate-600">
             支援臺指選擇權 (TXO) 與個股選擇權 · Put-Call Parity 遠期反推 · Black-76 IV / Greeks / GEX
           </p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <span id="dataBadge" class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300">
+        <span id="dataBadge" class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-700">
           <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
           <span id="dataBadgeText">載入中...</span>
         </span>
-        <label class="cursor-pointer rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-sky-300">
+        <label class="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 transition hover:border-sky-500/50 hover:text-sky-700">
           匯入 JSON
           <input id="fileInput" type="file" accept=".json" class="hidden" />
         </label>
-        <button id="btnResetDemo" type="button" class="rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white">
+        <button id="btnResetDemo" type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-slate-400 hover:text-slate-900">
           重載範例
         </button>
       </div>
@@ -86,27 +87,27 @@
 
   <main class="mx-auto max-w-7xl space-y-5 px-4 py-5 sm:px-6">
     <!-- Toast -->
-    <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-lg border border-sky-500/40 bg-slate-900/95 px-4 py-2.5 text-xs font-medium text-sky-200 shadow-xl backdrop-blur"></div>
+    <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-lg border border-sky-500/40 bg-white/95 px-4 py-2.5 text-xs font-medium text-sky-800 shadow-xl backdrop-blur"></div>
 
     <!-- Control Bar -->
     <section class="glass-card rounded-2xl p-4">
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
         <!-- Contract / Underlying Selector -->
         <div>
-          <label for="contractSelect" class="mb-1 block text-xs font-medium text-slate-400">選擇權標的契約</label>
-          <select id="contractSelect" class="w-full rounded-lg border border-sky-500/40 bg-slate-900 px-3 py-2 text-sm font-medium text-sky-200 focus:border-sky-400 focus:outline-none"></select>
+          <label for="contractSelect" class="mb-1 block text-xs font-medium text-slate-600">選擇權標的契約</label>
+          <select id="contractSelect" class="w-full rounded-lg border border-sky-500/40 bg-white px-3 py-2 text-sm font-medium text-sky-800 focus:border-sky-400 focus:outline-none"></select>
         </div>
 
         <!-- Primary Expiry Selector -->
         <div>
-          <label for="expirySelect" class="mb-1 block text-xs font-medium text-slate-400">主要檢視到期日</label>
-          <select id="expirySelect" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-sm text-slate-100 focus:border-sky-500 focus:outline-none"></select>
+          <label for="expirySelect" class="mb-1 block text-xs font-medium text-slate-600">主要檢視到期日</label>
+          <select id="expirySelect" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900 focus:border-sky-500 focus:outline-none"></select>
         </div>
 
         <!-- Price Basis -->
         <div>
-          <label for="priceBasisSelect" class="mb-1 block text-xs font-medium text-slate-400">反算價格基準</label>
-          <select id="priceBasisSelect" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:border-sky-500 focus:outline-none">
+          <label for="priceBasisSelect" class="mb-1 block text-xs font-medium text-slate-600">反算價格基準</label>
+          <select id="priceBasisSelect" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none">
             <option value="settlement">結算價 (Settlement)</option>
             <option value="mid">委買委賣中價 (Mid)</option>
             <option value="close">當日收盤價 (Close)</option>
@@ -115,8 +116,8 @@
 
         <!-- Forward Mode -->
         <div>
-          <label for="forwardModeSelect" class="mb-1 block text-xs font-medium text-slate-400">遠期價格 F 來源</label>
-          <select id="forwardModeSelect" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:border-sky-500 focus:outline-none">
+          <label for="forwardModeSelect" class="mb-1 block text-xs font-medium text-slate-600">遠期價格 F 來源</label>
+          <select id="forwardModeSelect" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none">
             <option value="pcp">Put-Call Parity 反推</option>
             <option value="futures">對應期貨結算價</option>
           </select>
@@ -125,16 +126,16 @@
         <!-- Risk-free rate -->
         <div>
           <div class="mb-1 flex items-center justify-between">
-            <label for="rateInput" class="text-xs font-medium text-slate-400">無風險利率 r</label>
-            <span id="rateVal" class="font-mono text-xs text-sky-300">1.50%</span>
+            <label for="rateInput" class="text-xs font-medium text-slate-600">無風險利率 r</label>
+            <span id="rateVal" class="font-mono text-xs text-sky-700">1.50%</span>
           </div>
-          <input id="rateInput" type="range" min="0" max="5" step="0.05" value="1.50" class="mt-1.5 w-full accent-sky-400" />
+          <input id="rateInput" type="range" min="0" max="5" step="0.05" value="1.50" class="mt-1.5 w-full accent-sky-600" />
         </div>
 
         <!-- Smile Mode -->
         <div>
-          <label for="smileModeSelect" class="mb-1 block text-xs font-medium text-slate-400">微笑曲線模式</label>
-          <select id="smileModeSelect" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 focus:border-sky-500 focus:outline-none">
+          <label for="smileModeSelect" class="mb-1 block text-xs font-medium text-slate-600">微笑曲線模式</label>
+          <select id="smileModeSelect" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-sky-500 focus:outline-none">
             <option value="otm">價外拼接 (OTM)</option>
             <option value="call">僅繪製 Call IV</option>
             <option value="put">僅繪製 Put IV</option>
@@ -146,49 +147,49 @@
     <!-- KPI Cards -->
     <section class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
       <div class="glass-card rounded-xl p-3.5">
-        <div class="text-xs text-slate-400">合成遠期價 F</div>
-        <div id="kpiForward" class="mt-1 font-mono text-lg font-bold text-slate-100">--</div>
-        <div id="kpiBasis" class="mt-0.5 font-mono text-[11px] text-slate-400">--</div>
+        <div class="text-xs text-slate-600">合成遠期價 F</div>
+        <div id="kpiForward" class="mt-1 font-mono text-lg font-bold text-slate-900">—</div>
+        <div id="kpiBasis" class="mt-0.5 font-mono text-[11px] text-slate-600">—</div>
       </div>
       <div class="glass-card rounded-xl p-3.5">
-        <div class="text-xs text-slate-400">ATM 隱含波動率</div>
-        <div id="kpiAtmIv" class="mt-1 font-mono text-lg font-bold text-sky-400">--</div>
-        <div id="kpiDte" class="mt-0.5 font-mono text-[11px] text-slate-400">--</div>
+        <div class="text-xs text-slate-600">ATM 隱含波動率</div>
+        <div id="kpiAtmIv" class="mt-1 font-mono text-lg font-bold text-sky-700">—</div>
+        <div id="kpiDte" class="mt-0.5 font-mono text-[11px] text-slate-600">—</div>
       </div>
       <div class="glass-card rounded-xl p-3.5">
-        <div class="text-xs text-slate-400">25D Skew (P−C)</div>
-        <div id="kpiSkew" class="mt-1 font-mono text-lg font-bold text-amber-300">--</div>
-        <div id="kpiSkewSub" class="mt-0.5 font-mono text-[11px] text-slate-400">--</div>
+        <div class="text-xs text-slate-600">25D Skew (P−C)</div>
+        <div id="kpiSkew" class="mt-1 font-mono text-lg font-bold text-amber-700">—</div>
+        <div id="kpiSkewSub" class="mt-0.5 font-mono text-[11px] text-slate-600">—</div>
       </div>
       <div class="glass-card rounded-xl p-3.5">
-        <div class="text-xs text-slate-400">P/C OI Ratio</div>
-        <div id="kpiPcr" class="mt-1 font-mono text-lg font-bold text-emerald-400">--</div>
-        <div id="kpiOiTotal" class="mt-0.5 font-mono text-[11px] text-slate-400">--</div>
+        <div class="text-xs text-slate-600">P/C OI Ratio</div>
+        <div id="kpiPcr" class="mt-1 font-mono text-lg font-bold text-emerald-700">—</div>
+        <div id="kpiOiTotal" class="mt-0.5 font-mono text-[11px] text-slate-600">—</div>
       </div>
       <div class="glass-card rounded-xl p-3.5">
-        <div class="text-xs text-slate-400">Max Pain 履約價</div>
-        <div id="kpiMaxPain" class="mt-1 font-mono text-lg font-bold text-purple-300">--</div>
-        <div id="kpiWalls" class="mt-0.5 font-mono text-[11px] text-slate-400">--</div>
+        <div class="text-xs text-slate-600">Max Pain 履約價</div>
+        <div id="kpiMaxPain" class="mt-1 font-mono text-lg font-bold text-purple-700">—</div>
+        <div id="kpiWalls" class="mt-0.5 font-mono text-[11px] text-slate-600">—</div>
       </div>
       <div class="glass-card rounded-xl p-3.5">
-        <div class="text-xs text-slate-400">估算淨 GEX</div>
-        <div id="kpiNetGex" class="mt-1 font-mono text-lg font-bold text-slate-100">--</div>
-        <div id="kpiGexNote" class="mt-0.5 text-[11px] text-slate-400">每 1% 波動 (百萬 TWD)</div>
+        <div class="text-xs text-slate-600">估算淨 GEX</div>
+        <div id="kpiNetGex" class="mt-1 font-mono text-lg font-bold text-slate-900">—</div>
+        <div id="kpiGexNote" class="mt-0.5 text-[11px] text-slate-600">每 1% 波動 (百萬 TWD)</div>
       </div>
     </section>
 
     <!-- View Tabs -->
-    <nav class="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-3">
+    <nav class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
       <button type="button" data-tab="smile" class="tab-btn active rounded-lg border border-transparent px-3.5 py-2 text-xs font-semibold transition sm:text-sm">
         波動率微笑 &amp; 期限結構
       </button>
-      <button type="button" data-tab="oi" class="tab-btn rounded-lg border border-transparent px-3.5 py-2 text-xs font-semibold text-slate-400 transition hover:text-slate-200 sm:text-sm">
+      <button type="button" data-tab="oi" class="tab-btn rounded-lg border border-transparent px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:text-slate-800 sm:text-sm">
         未平倉量 (OI) &amp; Gamma 分布
       </button>
-      <button type="button" data-tab="chain" class="tab-btn rounded-lg border border-transparent px-3.5 py-2 text-xs font-semibold text-slate-400 transition hover:text-slate-200 sm:text-sm">
+      <button type="button" data-tab="chain" class="tab-btn rounded-lg border border-transparent px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:text-slate-800 sm:text-sm">
         完整選擇權鏈與希臘字母
       </button>
-      <button type="button" data-tab="calculator" class="tab-btn rounded-lg border border-transparent px-3.5 py-2 text-xs font-semibold text-slate-400 transition hover:text-slate-200 sm:text-sm">
+      <button type="button" data-tab="calculator" class="tab-btn rounded-lg border border-transparent px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:text-slate-800 sm:text-sm">
         單檔 Black-76 反算器
       </button>
     </nav>
@@ -198,13 +199,13 @@
       <div class="glass-card rounded-2xl p-4 sm:p-5">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 id="smileTitle" class="text-sm font-semibold text-slate-100 sm:text-base">跨到期日 Volatility Smile（隱含波動率微笑曲線）</h2>
-            <p class="text-xs text-slate-400">點選上方到期日標籤可開關對比；切換標的選單可立即檢視 TXO 或個股選擇權微笑曲線</p>
+            <h2 id="smileTitle" class="text-sm font-semibold text-slate-900 sm:text-base">跨到期日 Volatility Smile（隱含波動率微笑曲線）</h2>
+            <p class="text-xs text-slate-600">點選上方到期日標籤可開關對比；切換標的選單可立即檢視 TXO 或個股選擇權微笑曲線</p>
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-xs text-slate-400">X 軸：</span>
-            <button id="btnXStrike" type="button" class="rounded-md border border-sky-500/50 bg-sky-500/15 px-2.5 py-1 text-xs font-medium text-sky-300">履約價 K</button>
-            <button id="btnXMoneyness" type="button" class="rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-300 hover:text-white">價內外 %</button>
+            <span class="text-xs text-slate-600">X 軸：</span>
+            <button id="btnXStrike" type="button" class="rounded-md border border-sky-500/50 bg-sky-500/15 px-2.5 py-1 text-xs font-medium text-sky-700">履約價 K</button>
+            <button id="btnXMoneyness" type="button" class="rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 hover:text-slate-900">價內外 %</button>
           </div>
         </div>
         <div id="expiryPills" class="mb-3 flex flex-wrap gap-2"></div>
@@ -216,8 +217,8 @@
       <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <div class="glass-card rounded-2xl p-4 sm:p-5">
           <div class="mb-3">
-            <h3 class="text-sm font-semibold text-slate-100">ATM IV 期限結構 (Term Structure)</h3>
-            <p class="text-xs text-slate-400">比較近遠月契約平價隱波，觀察財報 / 除權息 / 宏觀事件溢價</p>
+            <h3 class="text-sm font-semibold text-slate-900">ATM IV 期限結構 (Term Structure)</h3>
+            <p class="text-xs text-slate-600">比較近遠月契約平價隱波，觀察財報 / 除權息 / 宏觀事件溢價</p>
           </div>
           <div class="relative h-64 w-full">
             <canvas id="termChart"></canvas>
@@ -226,8 +227,8 @@
 
         <div class="glass-card rounded-2xl p-4 sm:p-5">
           <div class="mb-3">
-            <h3 class="text-sm font-semibold text-slate-100">各到期日 25D Put / ATM / 25D Call 隱波比較</h3>
-            <p class="text-xs text-slate-400">比較下檔避險（Put Skew）與上檔追價（Call Skew）的偏斜結構</p>
+            <h3 class="text-sm font-semibold text-slate-900">各到期日 25D Put / ATM / 25D Call 隱波比較</h3>
+            <p class="text-xs text-slate-600">比較下檔避險（Put Skew）與上檔追價（Call Skew）的偏斜結構</p>
           </div>
           <div class="relative h-64 w-full">
             <canvas id="skewChart"></canvas>
@@ -241,8 +242,8 @@
       <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <div class="glass-card rounded-2xl p-4 sm:p-5">
           <div class="mb-3">
-            <h2 class="text-sm font-semibold text-slate-100 sm:text-base">未平倉量分布 (Call / Put OI Wall)</h2>
-            <p id="oiSubtitle" class="text-xs text-slate-400">主要契約各履約價未平倉口數</p>
+            <h2 class="text-sm font-semibold text-slate-900 sm:text-base">未平倉量分布 (Call / Put OI Wall)</h2>
+            <p id="oiSubtitle" class="text-xs text-slate-600">主要契約各履約價未平倉口數</p>
           </div>
           <div class="relative h-80 w-full">
             <canvas id="oiChart"></canvas>
@@ -251,8 +252,8 @@
 
         <div class="glass-card rounded-2xl p-4 sm:p-5">
           <div class="mb-3">
-            <h2 class="text-sm font-semibold text-slate-100 sm:text-base">估算淨 Gamma Exposure (Net GEX)</h2>
-            <p id="gexSubtitle" class="text-xs text-slate-400">以 Call OI 正 Gamma、Put OI 負 Gamma 估算每 1% 漲跌之名目 Gamma 曝險（百萬 TWD）</p>
+            <h2 class="text-sm font-semibold text-slate-900 sm:text-base">估算淨 Gamma Exposure (Net GEX)</h2>
+            <p id="gexSubtitle" class="text-xs text-slate-600">以 Call OI 正 Gamma、Put OI 負 Gamma 估算每 1% 漲跌之名目 Gamma 曝險（百萬 TWD）</p>
           </div>
           <div class="relative h-80 w-full">
             <canvas id="gexChart"></canvas>
@@ -266,16 +267,16 @@
       <div class="glass-card rounded-2xl p-4 sm:p-5">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-sm font-semibold text-slate-100 sm:text-base">選擇權 T 字報價與反算 IV / Greeks</h2>
-            <p id="chainSubtitle" class="text-xs text-slate-400">--</p>
+            <h2 class="text-sm font-semibold text-slate-900 sm:text-base">選擇權 T 字報價與反算 IV / Greeks</h2>
+            <p id="chainSubtitle" class="text-xs text-slate-600">—</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <select id="chainRangeFilter" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-200 focus:border-sky-500 focus:outline-none">
+            <select id="chainRangeFilter" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-sky-500 focus:outline-none">
               <option value="12">平價 ±12%</option>
               <option value="25">平價 ±25%</option>
               <option value="all">全部履約價</option>
             </select>
-            <button id="btnExportCsv" type="button" class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/25">
+            <button id="btnExportCsv" type="button" class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-medium text-emerald-700 transition hover:bg-emerald-500/25">
               匯出反算結果 CSV
             </button>
           </div>
@@ -284,28 +285,28 @@
         <div class="overflow-x-auto">
           <table class="w-full min-w-[820px] border-collapse text-right font-mono text-xs">
             <thead>
-              <tr class="border-b border-slate-700/80 text-[11px] text-slate-400">
-                <th colspan="6" class="bg-rose-500/10 px-2 py-2 text-center font-sans font-semibold text-rose-300">買權 CALL</th>
-                <th class="bg-slate-800/90 px-3 py-2 text-center font-sans font-semibold text-slate-200">履約價</th>
-                <th colspan="6" class="bg-emerald-500/10 px-2 py-2 text-center font-sans font-semibold text-emerald-300">賣權 PUT</th>
+              <tr class="border-b border-slate-300 text-[11px] text-slate-600">
+                <th colspan="6" class="bg-rose-500/10 px-2 py-2 text-center font-sans font-semibold text-rose-700">買權 CALL</th>
+                <th class="bg-slate-200 px-3 py-2 text-center font-sans font-semibold text-slate-800">履約價</th>
+                <th colspan="6" class="bg-emerald-500/10 px-2 py-2 text-center font-sans font-semibold text-emerald-700">賣權 PUT</th>
               </tr>
-              <tr class="border-b border-slate-800 text-[11px] text-slate-400">
+              <tr class="border-b border-slate-200 text-[11px] text-slate-600">
                 <th class="px-2 py-2">OI</th>
                 <th class="px-2 py-2">Delta</th>
-                <th class="px-2 py-2 text-sky-300">IV (%)</th>
+                <th class="px-2 py-2 text-sky-700">IV (%)</th>
                 <th class="px-2 py-2">買/賣</th>
                 <th class="px-2 py-2">收盤</th>
                 <th class="px-2 py-2">結算</th>
-                <th class="bg-slate-800/60 px-3 py-2 text-center text-slate-200">Strike</th>
+                <th class="bg-slate-100 px-3 py-2 text-center text-slate-800">Strike</th>
                 <th class="px-2 py-2">結算</th>
                 <th class="px-2 py-2">收盤</th>
                 <th class="px-2 py-2">買/賣</th>
-                <th class="px-2 py-2 text-sky-300">IV (%)</th>
+                <th class="px-2 py-2 text-sky-700">IV (%)</th>
                 <th class="px-2 py-2">Delta</th>
                 <th class="px-2 py-2">OI</th>
               </tr>
             </thead>
-            <tbody id="chainTableBody" class="divide-y divide-slate-800/70"></tbody>
+            <tbody id="chainTableBody" class="divide-y divide-slate-200"></tbody>
           </table>
         </div>
       </div>
@@ -314,74 +315,74 @@
     <!-- TAB 4: Standalone Black-76 Calculator -->
     <section id="tab-calculator" class="tab-panel hidden">
       <div class="glass-card rounded-2xl p-4 sm:p-6">
-        <h2 class="text-sm font-semibold text-slate-100 sm:text-base">單檔選擇權 Black-76 隱含波動率即時反算器</h2>
-        <p class="mt-0.5 text-xs text-slate-400">手動輸入任一履約價與權利金，立即反算 IV 與 Greeks（支援臺指點數或個股股價單位）</p>
+        <h2 class="text-sm font-semibold text-slate-900 sm:text-base">單檔選擇權 Black-76 隱含波動率即時反算器</h2>
+        <p class="mt-0.5 text-xs text-slate-600">手動輸入任一履約價與權利金，立即反算 IV 與 Greeks（支援臺指點數或個股股價單位）</p>
 
         <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
           <div>
-            <label for="calcType" class="mb-1 block text-xs text-slate-400">買賣權</label>
-            <select id="calcType" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100">
+            <label for="calcType" class="mb-1 block text-xs text-slate-600">買賣權</label>
+            <select id="calcType" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900">
               <option value="C">Call (買權)</option>
               <option value="P">Put (賣權)</option>
             </select>
           </div>
           <div>
-            <label for="calcF" class="mb-1 block text-xs text-slate-400">遠期價格 F</label>
-            <input id="calcF" type="number" step="0.5" value="38729" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-sm text-slate-100" />
+            <label for="calcF" class="mb-1 block text-xs text-slate-600">遠期價格 F</label>
+            <input id="calcF" type="number" step="0.5" value="38729" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900" />
           </div>
           <div>
-            <label for="calcK" class="mb-1 block text-xs text-slate-400">履約價 K</label>
-            <input id="calcK" type="number" step="0.5" value="23100" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-sm text-slate-100" />
+            <label for="calcK" class="mb-1 block text-xs text-slate-600">履約價 K</label>
+            <input id="calcK" type="number" step="0.5" value="23100" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900" />
           </div>
           <div>
-            <label for="calcPrice" class="mb-1 block text-xs text-slate-400">權利金</label>
-            <input id="calcPrice" type="number" step="0.1" value="385" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-sm text-slate-100" />
+            <label for="calcPrice" class="mb-1 block text-xs text-slate-600">權利金</label>
+            <input id="calcPrice" type="number" step="0.1" value="385" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900" />
           </div>
           <div>
-            <label for="calcDte" class="mb-1 block text-xs text-slate-400">剩餘天數 (DTE)</label>
-            <input id="calcDte" type="number" step="1" min="1" value="25" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-sm text-slate-100" />
+            <label for="calcDte" class="mb-1 block text-xs text-slate-600">剩餘天數 (DTE)</label>
+            <input id="calcDte" type="number" step="1" min="1" value="25" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900" />
           </div>
           <div>
-            <label for="calcR" class="mb-1 block text-xs text-slate-400">無風險利率 (%)</label>
-            <input id="calcR" type="number" step="0.05" value="1.50" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono text-sm text-slate-100" />
+            <label for="calcR" class="mb-1 block text-xs text-slate-600">無風險利率 (%)</label>
+            <input id="calcR" type="number" step="0.05" value="1.50" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm text-slate-900" />
           </div>
         </div>
 
         <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
           <div class="rounded-xl border border-sky-500/30 bg-sky-500/10 p-3.5">
-            <div class="text-xs text-sky-300">反算 IV</div>
-            <div id="resIv" class="mt-1 font-mono text-xl font-bold text-sky-200">--</div>
+            <div class="text-xs text-sky-700">反算 IV</div>
+            <div id="resIv" class="mt-1 font-mono text-xl font-bold text-sky-800">—</div>
           </div>
-          <div class="rounded-xl border border-slate-700/80 bg-slate-900/70 p-3.5">
-            <div class="text-xs text-slate-400">Delta (Δ)</div>
-            <div id="resDelta" class="mt-1 font-mono text-lg font-semibold text-slate-100">--</div>
+          <div class="rounded-xl border border-slate-300 bg-slate-50 p-3.5">
+            <div class="text-xs text-slate-600">Delta (Δ)</div>
+            <div id="resDelta" class="mt-1 font-mono text-lg font-semibold text-slate-900">—</div>
           </div>
-          <div class="rounded-xl border border-slate-700/80 bg-slate-900/70 p-3.5">
-            <div class="text-xs text-slate-400">Gamma (Γ × 100)</div>
-            <div id="resGamma" class="mt-1 font-mono text-lg font-semibold text-slate-100">--</div>
+          <div class="rounded-xl border border-slate-300 bg-slate-50 p-3.5">
+            <div class="text-xs text-slate-600">Gamma (Γ × 100)</div>
+            <div id="resGamma" class="mt-1 font-mono text-lg font-semibold text-slate-900">—</div>
           </div>
-          <div class="rounded-xl border border-slate-700/80 bg-slate-900/70 p-3.5">
-            <div class="text-xs text-slate-400">Vega (每 1% IV)</div>
-            <div id="resVega" class="mt-1 font-mono text-lg font-semibold text-slate-100">--</div>
+          <div class="rounded-xl border border-slate-300 bg-slate-50 p-3.5">
+            <div class="text-xs text-slate-600">Vega (每 1% IV)</div>
+            <div id="resVega" class="mt-1 font-mono text-lg font-semibold text-slate-900">—</div>
           </div>
-          <div class="rounded-xl border border-slate-700/80 bg-slate-900/70 p-3.5">
-            <div class="text-xs text-slate-400">Theta (每日)</div>
-            <div id="resTheta" class="mt-1 font-mono text-lg font-semibold text-rose-300">--</div>
+          <div class="rounded-xl border border-slate-300 bg-slate-50 p-3.5">
+            <div class="text-xs text-slate-600">Theta (每日)</div>
+            <div id="resTheta" class="mt-1 font-mono text-lg font-semibold text-rose-700">—</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Footer Note -->
-    <footer class="border-t border-slate-800/80 pt-4 text-xs text-slate-500">
+    <footer class="border-t border-slate-200/80 pt-4 text-xs text-slate-600">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span id="footerSpec">模型說明：歐式 Black-76 + Put-Call Parity 遠期反推；TXO 乘數 NT$50/點、個股選擇權標準乘數 2,000 股/口。</span>
-        <span>部署至 GitHub Pages 後自動讀取 <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-slate-300">data/taifex-opt-eod.json</code>。</span>
+        <span>部署至 GitHub Pages 後自動讀取 <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-slate-700">data/taifex-opt-eod.json</code>。</span>
       </div>
-      <p class="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 leading-relaxed text-amber-200/90">
+      <p class="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 leading-relaxed text-amber-900">
         免責聲明：本頁僅供研究與教育用途，<strong>不是投資建議、要約或招攬</strong>，不保證資料正確、完整或即時。
         資料為期交所盤後（EOD）資料、非即時行情；IV／Greeks／GEX 為 Black-76 與 Put-Call Parity 模型估算，
-        受結算價、利率假設、到期日（週三曆日估算，遇假日以期交所公告為準）與 GEX 符號假設影響，
+        受結算價、利率假設、到期日（週三 W／週五 F 曆日推算，遇假日順延次一營業日，颱風等臨時休市以期交所公告為準）與 GEX 符號假設影響，
         與實際成交價格及風險可能有重大差異。範例快照為合成示範資料、非真實行情。選擇權交易具高度風險，
         決策前請查證期交所原始資料並自行評估，盈虧自負。
       </p>
@@ -432,26 +433,47 @@
       return null;
     }
     function isoDate(d) { return d ? d.toISOString().slice(0, 10) : null; }
-    function nthWednesday(year, month, n) {
+    function nthWeekday(year, month, n, weekday) {
       if (month < 1 || month > 12 || n < 1 || n > 5) return null;
       const first = new Date(Date.UTC(year, month - 1, 1));
-      const offset = (3 - first.getUTCDay() + 7) % 7; // 3 = Wednesday
+      const offset = (weekday - first.getUTCDay() + 7) % 7;
       const day = 1 + offset + (n - 1) * 7;
       const d = new Date(Date.UTC(year, month - 1, day));
-      return d.getUTCMonth() === month - 1 ? d : null; // W5 may not exist
+      return d.getUTCMonth() === month - 1 ? d : null; // W5/F5 may not exist
+    }
+    // TAIFEX weekday closures 2026-2027 (published schedule; typhoon closures
+    // are ad hoc). Nominal expiry on a closure -> NEXT business day, e.g.
+    // 202612F4 Fri 12/25 closed -> Mon 12/28; 202701F1 Fri 1/1 -> Mon 1/4.
+    const TAIFEX_HOLIDAYS = new Set([
+      '2026-01-01','2026-02-12','2026-02-13','2026-02-16','2026-02-17','2026-02-18','2026-02-19','2026-02-20','2026-02-27',
+      '2026-04-03','2026-04-06','2026-05-01','2026-06-19','2026-09-25','2026-09-28','2026-10-09','2026-10-26','2026-12-25',
+      '2027-01-01','2027-02-02','2027-02-03','2027-02-04','2027-02-05','2027-02-08','2027-02-09','2027-02-10','2027-03-01',
+      '2027-04-05','2027-04-06','2027-04-30','2027-06-09','2027-09-15','2027-09-28','2027-10-11','2027-10-25','2027-12-24','2027-12-31'
+    ]);
+    function nextBusinessDay(d) {
+      const out = new Date(d.getTime());
+      while (out.getUTCDay() === 0 || out.getUTCDay() === 6 || TAIFEX_HOLIDAYS.has(isoDate(out))) {
+        out.setUTCDate(out.getUTCDate() + 1);
+      }
+      return out;
     }
     function expiryDateFromCode(code) {
-      const m = String(code || '').trim().match(/^(\d{4})(\d{2})(?:W(\d))?$/);
+      const m = String(code || '').trim().match(/^(\d{4})(\d{2})(?:([WF])(\d))?$/);
       if (!m) return null;
-      // Monthly = 3rd Wednesday; W1..W5 = that week's Wednesday.
-      // Holiday shifts are not in the feed; TAIFEX announcement prevails.
-      return nthWednesday(+m[1], +m[2], m[3] ? +m[3] : 3);
+      // Monthly = 3rd Wednesday; W1..W5 = Wednesday weekly; F1..F5 = Friday
+      // weekly (TXO Friday contracts). Holiday -> next business day.
+      const nominal = m[3] === 'F' ? nthWeekday(+m[1], +m[2], +m[4], 5)
+        : m[3] === 'W' ? nthWeekday(+m[1], +m[2], +m[4], 3)
+        : nthWeekday(+m[1], +m[2], 3, 3);
+      return nominal ? nextBusinessDay(nominal) : null;
     }
     function sanitizeSide(o) {
       const src = (o && typeof o === 'object') ? o : {};
       const num = (v) => { const n = finOrNull(v); return (n !== null && n > 0) ? n : 0; };
       const oi = finOrNull(src.oi);
-      return { settle: num(src.settle), close: num(src.close), bid: num(src.bid), ask: num(src.ask),
+      let bid = num(src.bid), ask = num(src.ask);
+      if (bid > 0 && ask > 0 && bid > ask) { const t = bid; bid = ask; ask = t; } // crossed quote: swap back
+      return { settle: num(src.settle), close: num(src.close), bid, ask,
                oi: (oi !== null && oi > 0) ? oi : 0 };
     }
     // Validate + normalize a dataset BEFORE it replaces current state.
@@ -467,7 +489,7 @@
         const expiries = [];
         for (const exp of cObj.expiries) {
           if (!exp || !Array.isArray(exp.chain)) continue;
-          const expDate = parseDateOnly(exp.expiryDate) || expiryDateFromCode(exp.code);
+          const expDate = expiryDateFromCode(exp.code) || parseDateOnly(exp.expiryDate); // code wins: fixes F expiries + holiday shifts in old JSON
           if (!expDate) continue; // unknown expiry: drop, never invent DTE
           const dte = Math.round((expDate - asOf) / 86400000);
           if (!Number.isFinite(dte) || dte < 0) continue; // expired as of data date
@@ -653,6 +675,8 @@
         contracts: {
           TXO: buildSyntheticContract('TXO', {
             '202612W4': { dte: 3,  fut: 38570, atmVol: 0.195, skew: 0.042, curv: 0.18, span: 14 },
+            '202612F4': { dte: 8,  fut: 38620, atmVol: 0.190, skew: 0.040, curv: 0.16, span: 14 },
+            '202701F1': { dte: 15, fut: 38680, atmVol: 0.186, skew: 0.037, curv: 0.14, span: 14 },
             '202701W1': { dte: 10, fut: 38540, atmVol: 0.188, skew: 0.036, curv: 0.14, span: 14 },
             '202701':   { dte: 31, fut: 38729, atmVol: 0.178, skew: 0.032, curv: 0.11, span: 16 },
             '202702':   { dte: 59, fut: 38903, atmVol: 0.184, skew: 0.028, curv: 0.09, span: 14 },
@@ -680,7 +704,7 @@
     // =========================================================================
     // 3. State & Analytics Pipeline
     // =========================================================================
-    const PALETTE = ['#38bdf8', '#f472b6', '#34d399', '#fbbf24', '#a78bfa', '#fb7185'];
+    const PALETTE = ['#0284c7', '#db2777', '#059669', '#d97706', '#7c3aed', '#e11d48'];
 
     const state = {
       dataset: null,
@@ -775,8 +799,8 @@
         const rows = [];
         const callDeltaPts = [], putDeltaPts = [], atmCandidates = [];
         let totalCallOi = 0, totalPutOi = 0, netGex = 0;
-        let maxCallWall = { strike: null, oi: -1 };
-        let maxPutWall = { strike: null, oi: -1 };
+        let maxCallWall = { strike: null, oi: 0 };
+        let maxPutWall = { strike: null, oi: 0 };
 
         for (const row of exp.chain) {
           const K = row.strike;
@@ -791,8 +815,11 @@
           const pOi = Math.max(0, finOrNull(row.put?.oi) || 0);
           totalCallOi += cOi;
           totalPutOi += pOi;
-          if (cOi > maxCallWall.oi) maxCallWall = { strike: K, oi: cOi };
-          if (pOi > maxPutWall.oi) maxPutWall = { strike: K, oi: pOi };
+          // Walls must be on the correct side of F and within +-18% (same range
+          // as the OI chart): a far-OTM lottery strike or a Put wall above spot
+          // is not support, and a Call wall below spot is not resistance.
+          if (F !== null && K >= F && K <= F * 1.18 && cOi > maxCallWall.oi) maxCallWall = { strike: K, oi: cOi };
+          if (F !== null && K <= F && K >= F * 0.82 && pOi > maxPutWall.oi) maxPutWall = { strike: K, oi: pOi };
 
           const callGex = (F !== null && isFin(cGreeks.gamma)) ? cGreeks.gamma * cOi * mult * F * (F * 0.01) / 1e6 : 0;
           const putGex = (F !== null && isFin(pGreeks.gamma)) ? -pGreeks.gamma * pOi * mult * F * (F * 0.01) / 1e6 : 0;
@@ -896,7 +923,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `expiry-pill inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-medium transition ${
-          active ? 'active text-slate-100' : 'border-slate-700 bg-slate-900/60 text-slate-400 hover:text-slate-200'
+          active ? 'active text-slate-900' : 'border-slate-300 bg-white text-slate-600 hover:text-slate-800'
         }`;
         if (active) btn.style.borderColor = color;
         btn.innerHTML = `<span class="h-2 w-2 rounded-full" style="background:${color}"></span>${exp.code} ${exp.expiryDate || ''} (${exp.dte}d)`;
@@ -921,32 +948,34 @@
       const dec = cObj.isStock ? 2 : 1;
 
       document.getElementById('smileTitle').textContent = `${cObj.name} — 跨到期日 Volatility Smile`;
-      document.getElementById('kpiForward').textContent = isFin(info.F) ? info.F.toFixed(dec) : '--';
+      document.getElementById('kpiForward').textContent = isFin(info.F) ? info.F.toFixed(dec) : '—';
       const diffFut = (isFin(info.F) && isFin(info.futuresPrice)) ? (info.F - info.futuresPrice) : null;
       document.getElementById('kpiBasis').textContent = diffFut !== null
         ? `較對應期貨 ${diffFut >= 0 ? '+' : ''}${diffFut.toFixed(dec)} ${unit}`
         : (state.forwardMode === 'futures' ? '該月期貨價缺失，改用 PCP 遠期' : 'Put-Call Parity 遠期');
 
-      document.getElementById('kpiAtmIv').textContent = isFin(info.atmIv) ? `${info.atmIv.toFixed(2)}%` : '--';
-      document.getElementById('kpiDte').textContent = `到期 ${info.expiryDate || '--'} · 剩餘 ${info.dte} 日曆天`;
+      document.getElementById('kpiAtmIv').textContent = isFin(info.atmIv) ? `${info.atmIv.toFixed(2)}%` : '—';
+      document.getElementById('kpiDte').textContent = `到期 ${info.expiryDate || '—'} · 剩餘 ${info.dte} 日曆天`;
 
       document.getElementById('kpiSkew').textContent = isFin(info.skew25)
         ? `${info.skew25 >= 0 ? '+' : ''}${info.skew25.toFixed(2)}%`
-        : '--';
+        : '—';
       document.getElementById('kpiSkewSub').textContent = (info.iv25P && info.iv25C)
         ? `25P ${info.iv25P.toFixed(1)}% / 25C ${info.iv25C.toFixed(1)}%`
-        : '--';
+        : '—';
 
-      document.getElementById('kpiPcr').textContent = isFin(info.pcr) ? `${info.pcr.toFixed(1)}%` : '--';
+      document.getElementById('kpiPcr').textContent = isFin(info.pcr) ? `${info.pcr.toFixed(1)}%` : '—';
       const fmtOi = (n) => n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
       document.getElementById('kpiOiTotal').textContent = `P ${fmtOi(info.totalPutOi)} / C ${fmtOi(info.totalCallOi)}`;
 
-      document.getElementById('kpiMaxPain').textContent = info.maxPainStrike ? info.maxPainStrike.toLocaleString() : '--';
-      document.getElementById('kpiWalls').textContent = `壓 ${info.maxCallWall.strike || '--'} / 撐 ${info.maxPutWall.strike || '--'}`;
+      document.getElementById('kpiMaxPain').textContent = info.maxPainStrike ? info.maxPainStrike.toLocaleString() : '—';
+      const wallTxt = (w) => (w && w.strike && w.oi > 0) ? `${w.strike.toLocaleString()} (${w.oi.toLocaleString()}口)` : '—';
+      document.getElementById('kpiWalls').textContent = `壓 ${wallTxt(info.maxCallWall)} / 撐 ${wallTxt(info.maxPutWall)}`;
+      document.getElementById('kpiWalls').title = '壓力 = F 上方 +18% 內 Call OI 最大履約價；支撐 = F 下方 -18% 內 Put OI 最大履約價';
 
       const gexEl = document.getElementById('kpiNetGex');
-      gexEl.textContent = isFin(info.netGex) ? `${info.netGex >= 0 ? '+' : ''}${info.netGex.toFixed(1)}` : '--';
-      gexEl.className = `mt-1 font-mono text-lg font-bold ${info.netGex >= 0 ? 'text-sky-400' : 'text-rose-400'}`;
+      gexEl.textContent = isFin(info.netGex) ? `${info.netGex >= 0 ? '+' : ''}${info.netGex.toFixed(1)}` : '—';
+      gexEl.className = `mt-1 font-mono text-lg font-bold ${info.netGex >= 0 ? 'text-sky-700' : 'text-rose-700'}`;
     }
 
     const commonChartOptions = {
@@ -954,18 +983,18 @@
       maintainAspectRatio: false,
       interaction: { mode: 'nearest', intersect: false },
       plugins: {
-        legend: { labels: { color: '#cbd5e1', font: { family: 'Inter, Noto Sans TC', size: 11 } } },
+        legend: { labels: { color: '#334155', font: { family: 'Inter, Noto Sans TC', size: 11 } } },
         tooltip: {
-          backgroundColor: 'rgba(15, 23, 42, 0.95)',
-          titleColor: '#f8fafc',
-          bodyColor: '#cbd5e1',
-          borderColor: 'rgba(56, 189, 248, 0.35)',
+          backgroundColor: 'rgba(255, 255, 255, 0.97)',
+          titleColor: '#0f172a',
+          bodyColor: '#334155',
+          borderColor: 'rgba(2, 132, 199, 0.45)',
           borderWidth: 1
         }
       },
       scales: {
-        x: { grid: { color: 'rgba(148, 163, 184, 0.08)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 11 } } },
-        y: { grid: { color: 'rgba(148, 163, 184, 0.08)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 11 } } }
+        x: { grid: { color: 'rgba(100, 116, 139, 0.18)' }, ticks: { color: '#475569', font: { family: 'JetBrains Mono', size: 11 } } },
+        y: { grid: { color: 'rgba(100, 116, 139, 0.18)' }, ticks: { color: '#475569', font: { family: 'JetBrains Mono', size: 11 } } }
       }
     };
 
@@ -1016,13 +1045,13 @@
               title: {
                 display: true,
                 text: state.xAxisMode === 'strike' ? `履約價 Strike (${cObj.unit || '點'})` : '價內外程度 Moneyness (K/F - 1, %)',
-                color: '#94a3b8',
+                color: '#475569',
                 font: { size: 11 }
               }
             },
             y: {
               ...commonChartOptions.scales.y,
-              title: { display: true, text: '隱含波動率 IV (%)', color: '#94a3b8', font: { size: 11 } }
+              title: { display: true, text: '隱含波動率 IV (%)', color: '#475569', font: { size: 11 } }
             }
           }
         }
@@ -1043,8 +1072,8 @@
           datasets: [{
             label: 'ATM IV (%)',
             data: exps.map((e) => isFin(e.atmIv) ? Number(e.atmIv.toFixed(2)) : null),
-            borderColor: '#38bdf8',
-            backgroundColor: 'rgba(56, 189, 248, 0.16)',
+            borderColor: '#0284c7',
+            backgroundColor: 'rgba(2, 132, 199, 0.14)',
             borderWidth: 2.5,
             pointRadius: 4,
             fill: true,
@@ -1055,7 +1084,7 @@
           ...commonChartOptions,
           scales: {
             ...commonChartOptions.scales,
-            y: { ...commonChartOptions.scales.y, title: { display: true, text: 'ATM IV (%)', color: '#94a3b8', font: { size: 11 } } }
+            y: { ...commonChartOptions.scales.y, title: { display: true, text: 'ATM IV (%)', color: '#475569', font: { size: 11 } } }
           }
         }
       });
@@ -1067,9 +1096,9 @@
         data: {
           labels: exps.map((e) => e.code),
           datasets: [
-            { label: '25D Put IV (%)', data: exps.map((e) => isFin(e.iv25P) ? Number(e.iv25P.toFixed(2)) : null), backgroundColor: 'rgba(244, 114, 182, 0.75)', borderRadius: 4 },
-            { label: 'ATM IV (%)', data: exps.map((e) => isFin(e.atmIv) ? Number(e.atmIv.toFixed(2)) : null), backgroundColor: 'rgba(56, 189, 248, 0.75)', borderRadius: 4 },
-            { label: '25D Call IV (%)', data: exps.map((e) => isFin(e.iv25C) ? Number(e.iv25C.toFixed(2)) : null), backgroundColor: 'rgba(52, 211, 153, 0.75)', borderRadius: 4 }
+            { label: '25D Put IV (%)', data: exps.map((e) => isFin(e.iv25P) ? Number(e.iv25P.toFixed(2)) : null), backgroundColor: 'rgba(219, 39, 119, 0.72)', borderRadius: 4 },
+            { label: 'ATM IV (%)', data: exps.map((e) => isFin(e.atmIv) ? Number(e.atmIv.toFixed(2)) : null), backgroundColor: 'rgba(2, 132, 199, 0.72)', borderRadius: 4 },
+            { label: '25D Call IV (%)', data: exps.map((e) => isFin(e.iv25C) ? Number(e.iv25C.toFixed(2)) : null), backgroundColor: 'rgba(5, 150, 105, 0.72)', borderRadius: 4 }
           ]
         },
         options: commonChartOptions
@@ -1082,7 +1111,7 @@
       if (!info) return;
 
       document.getElementById('oiSubtitle').textContent =
-        `${cObj.name} · ${info.code} ${info.expiryDate || ''} (${info.dte}d) ｜ 合成遠期 F = ${isFin(info.F) ? info.F.toFixed(cObj.isStock ? 2 : 1) : '--'} ｜ Max Pain = ${info.maxPainStrike ?? '--'}`;
+        `${cObj.name} · ${info.code} ${info.expiryDate || ''} (${info.dte}d) ｜ 合成遠期 F = ${isFin(info.F) ? info.F.toFixed(cObj.isStock ? 2 : 1) : '—'} ｜ Max Pain = ${info.maxPainStrike ?? '—'}`;
       document.getElementById('gexSubtitle').textContent =
         `乘數 ${cObj.multiplier.toLocaleString()} ${cObj.isStock ? '股/口' : 'TWD/點'} · 估算每 1% 漲跌之淨 Gamma 曝險（百萬 TWD）`;
 
@@ -1096,8 +1125,8 @@
         data: {
           labels,
           datasets: [
-            { label: 'Call OI (口)', data: filtered.map((r) => r.call.oi || 0), backgroundColor: 'rgba(244, 63, 94, 0.72)', borderRadius: 3 },
-            { label: 'Put OI (口)', data: filtered.map((r) => r.put.oi || 0), backgroundColor: 'rgba(16, 185, 129, 0.72)', borderRadius: 3 }
+            { label: 'Call OI (口)', data: filtered.map((r) => r.call.oi || 0), backgroundColor: 'rgba(225, 29, 72, 0.72)', borderRadius: 3 },
+            { label: 'Put OI (口)', data: filtered.map((r) => r.put.oi || 0), backgroundColor: 'rgba(5, 150, 105, 0.72)', borderRadius: 3 }
           ]
         },
         options: commonChartOptions
@@ -1112,7 +1141,7 @@
           datasets: [{
             label: 'Net GEX (百萬 TWD / 1% 波動)',
             data: filtered.map((r) => Number(r.netGex.toFixed(2))),
-            backgroundColor: filtered.map((r) => r.netGex >= 0 ? 'rgba(56, 189, 248, 0.78)' : 'rgba(251, 113, 133, 0.78)'),
+            backgroundColor: filtered.map((r) => r.netGex >= 0 ? 'rgba(2, 132, 199, 0.78)' : 'rgba(225, 29, 72, 0.78)'),
             borderRadius: 3
           }]
         },
@@ -1127,7 +1156,7 @@
       const dec = cObj.isStock ? 2 : 1;
 
       document.getElementById('chainSubtitle').textContent =
-        `${cObj.name} · ${info.code} ${info.expiryDate || ''} (${info.dte} 天) ｜ 遠期 F = ${isFin(info.F) ? info.F.toFixed(dec) : '--'} ｜ 基準：${state.priceBasis.toUpperCase()} ｜ r = ${(state.rate * 100).toFixed(2)}%`;
+        `${cObj.name} · ${info.code} ${info.expiryDate || ''} (${info.dte} 天) ｜ 遠期 F = ${isFin(info.F) ? info.F.toFixed(dec) : '—'} ｜ 基準：${state.priceBasis.toUpperCase()} ｜ r = ${(state.rate * 100).toFixed(2)}%`;
 
       const tbody = document.getElementById('chainTableBody');
       tbody.innerHTML = '';
@@ -1141,27 +1170,28 @@
         if (d < minDist) { minDist = d; atmStrike = r.strike; }
       }
 
-      const fmt = (v, d = dec) => (v !== null && v !== undefined && Number.isFinite(v)) ? v.toFixed(d) : '—';
+      const fmt = (v, d = dec) => (v !== null && v !== undefined && Number.isFinite(v) && v !== 0) ? v.toFixed(d) : '—'; // 0 price = missing quote
+      const fmtDelta = (v) => (v !== null && v !== undefined && Number.isFinite(v)) ? v.toFixed(2) : '—';
       const fmtIv = (iv) => (iv !== null && Number.isFinite(iv)) ? `${(iv * 100).toFixed(2)}%` : '—';
 
       for (const r of rows) {
         const tr = document.createElement('tr');
         const isAtm = r.strike === atmStrike;
-        tr.className = isAtm ? 'bg-sky-500/15 font-semibold text-white' : 'hover:bg-slate-800/50 text-slate-300';
+        tr.className = isAtm ? 'bg-sky-500/15 font-semibold text-slate-900' : 'hover:bg-slate-100 text-slate-700';
         tr.innerHTML = `
-          <td class="px-2 py-1.5 text-slate-400">${(r.call.oi || 0).toLocaleString()}</td>
-          <td class="px-2 py-1.5">${fmt(r.call.delta, 2)}</td>
-          <td class="px-2 py-1.5 text-sky-300">${fmtIv(r.call.iv)}</td>
-          <td class="px-2 py-1.5 text-slate-400">${fmt(r.call.bid)} / ${fmt(r.call.ask)}</td>
+          <td class="px-2 py-1.5 text-slate-600">${(r.call.oi || 0).toLocaleString()}</td>
+          <td class="px-2 py-1.5">${fmtDelta(r.call.delta)}</td>
+          <td class="px-2 py-1.5 text-sky-700">${fmtIv(r.call.iv)}</td>
+          <td class="px-2 py-1.5 text-slate-600">${fmt(r.call.bid)} / ${fmt(r.call.ask)}</td>
           <td class="px-2 py-1.5">${fmt(r.call.close)}</td>
-          <td class="px-2 py-1.5 text-rose-300">${fmt(r.call.settle)}</td>
-          <td class="bg-slate-800/70 px-3 py-1.5 text-center font-bold ${isAtm ? 'text-sky-300' : 'text-slate-100'}">${r.strike}</td>
-          <td class="px-2 py-1.5 text-emerald-300">${fmt(r.put.settle)}</td>
+          <td class="px-2 py-1.5 text-rose-700">${fmt(r.call.settle)}</td>
+          <td class="bg-slate-100 px-3 py-1.5 text-center font-bold ${isAtm ? 'text-sky-700' : 'text-slate-900'}">${r.strike}</td>
+          <td class="px-2 py-1.5 text-emerald-700">${fmt(r.put.settle)}</td>
           <td class="px-2 py-1.5">${fmt(r.put.close)}</td>
-          <td class="px-2 py-1.5 text-slate-400">${fmt(r.put.bid)} / ${fmt(r.put.ask)}</td>
-          <td class="px-2 py-1.5 text-sky-300">${fmtIv(r.put.iv)}</td>
-          <td class="px-2 py-1.5">${fmt(r.put.delta, 2)}</td>
-          <td class="px-2 py-1.5 text-slate-400">${(r.put.oi || 0).toLocaleString()}</td>
+          <td class="px-2 py-1.5 text-slate-600">${fmt(r.put.bid)} / ${fmt(r.put.ask)}</td>
+          <td class="px-2 py-1.5 text-sky-700">${fmtIv(r.put.iv)}</td>
+          <td class="px-2 py-1.5">${fmtDelta(r.put.delta)}</td>
+          <td class="px-2 py-1.5 text-slate-600">${(r.put.oi || 0).toLocaleString()}</td>
         `;
         tbody.appendChild(tr);
       }
@@ -1229,10 +1259,10 @@
       const badge = document.getElementById('dataBadge');
       const badgeText = document.getElementById('dataBadgeText');
       if (data.isDemo) {
-        badge.className = 'inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300';
+        badge.className = 'inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-700';
         badgeText.textContent = label || '範例快照 (含 TXO + 個股)';
       } else {
-        badge.className = 'inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300';
+        badge.className = 'inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-700';
         badgeText.textContent = `盤後資料：${data.date} (${keys.length} 檔標的)` + (data.reference?.TX?.settlement ? ` · 台指期${data.reference.TX.month}結算 ${data.reference.TX.settlement}` : '');
       }
       renderAll();
@@ -1268,11 +1298,12 @@
         const side = (sideStr === 'call' || sideStr === 'c' || sideStr === '買權') ? 'call'
           : (sideStr === 'put' || sideStr === 'p' || sideStr === '賣權') ? 'put' : null;
         if (!side) continue;
+        let bid = parseNum(row.BestBid), ask = parseNum(row.BestAsk);
+        if (bid > 0 && ask > 0 && bid > ask) { const t = bid; bid = ask; ask = t; }
         sMap.get(strike)[side] = {
           settle: parseNum(row.SettlementPrice),
           close: parseNum(row.Close),
-          bid: parseNum(row.BestBid),
-          ask: parseNum(row.BestAsk),
+          bid, ask,
           oi: parseNum(row.OpenInterest)
         };
       }
@@ -1363,15 +1394,15 @@
 
     document.getElementById('btnXStrike').addEventListener('click', () => {
       state.xAxisMode = 'strike';
-      document.getElementById('btnXStrike').className = 'rounded-md border border-sky-500/50 bg-sky-500/15 px-2.5 py-1 text-xs font-medium text-sky-300';
-      document.getElementById('btnXMoneyness').className = 'rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-300 hover:text-white';
+      document.getElementById('btnXStrike').className = 'rounded-md border border-sky-500/50 bg-sky-500/15 px-2.5 py-1 text-xs font-medium text-sky-700';
+      document.getElementById('btnXMoneyness').className = 'rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 hover:text-slate-900';
       renderSmileChart();
     });
 
     document.getElementById('btnXMoneyness').addEventListener('click', () => {
       state.xAxisMode = 'moneyness';
-      document.getElementById('btnXMoneyness').className = 'rounded-md border border-sky-500/50 bg-sky-500/15 px-2.5 py-1 text-xs font-medium text-sky-300';
-      document.getElementById('btnXStrike').className = 'rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-300 hover:text-white';
+      document.getElementById('btnXMoneyness').className = 'rounded-md border border-sky-500/50 bg-sky-500/15 px-2.5 py-1 text-xs font-medium text-sky-700';
+      document.getElementById('btnXStrike').className = 'rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 hover:text-slate-900';
       renderSmileChart();
     });
 
@@ -1385,10 +1416,10 @@
         const target = btn.dataset.tab;
         document.querySelectorAll('.tab-btn').forEach((b) => {
           b.classList.remove('active');
-          b.classList.add('text-slate-400');
+          b.classList.add('text-slate-600');
         });
         btn.classList.add('active');
-        btn.classList.remove('text-slate-400');
+        btn.classList.remove('text-slate-600');
         document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
         document.getElementById(`tab-${target}`).classList.remove('hidden');
         if (target === 'oi') renderOiAndGexCharts();
