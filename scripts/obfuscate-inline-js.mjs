@@ -11,6 +11,8 @@
 //   all files obfuscate and compile successfully.
 // - Already-obfuscated blocks carry a marker and are skipped, so the
 //   script is idempotent.
+// - Compute-heavy pages (LIGHT_FILES) use a lighter profile: the strong
+//   profile made the FCN Monte Carlo pages take >30s to load.
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -58,6 +60,19 @@ const OPTIONS = {
   transformObjectKeys: false,
   unicodeEscapeSequence: false,
 };
+const LIGHT_FILES = new Set([
+  'fcn-tw-valuation.html',
+  'fcn-us-valuation.html',
+]);
+const LIGHT_OPTIONS = {
+  ...OPTIONS,
+  controlFlowFlattening: false,
+  numbersToExpressions: false,
+  splitStrings: false,
+  stringArrayCallsTransform: false,
+  stringArrayWrappersChainedCalls: false,
+  stringArrayWrappersCount: 1,
+};
 
 function walk(dir, out) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -76,8 +91,8 @@ function attrValue(attrs, name) {
   return m[1] !== undefined ? m[1] : m[2] !== undefined ? m[2] : m[3];
 }
 
-function obfuscate(code, label, isModule) {
-  const result = JavaScriptObfuscator.obfuscate(code, OPTIONS).getObfuscatedCode();
+function obfuscate(code, label, isModule, options) {
+  const result = JavaScriptObfuscator.obfuscate(code, options).getObfuscatedCode();
   if (!isModule) {
     // Compile-only syntax check for classic scripts.
     new vm.Script(result, { filename: label });
@@ -102,6 +117,8 @@ for (const file of files) {
   const lower = rel.toLowerCase();
   if (lower.endsWith('.html') || lower.endsWith('.htm')) {
     htmlFiles += 1;
+    const light = LIGHT_FILES.has(path.basename(rel));
+    const options = light ? LIGHT_OPTIONS : OPTIONS;
     const original = fs.readFileSync(file, 'utf8');
     let blocks = 0;
     const replaced = original.replace(
@@ -114,7 +131,7 @@ for (const file of files) {
         if (!code.trim()) { skippedBlocks += 1; return whole; }
         if (code.trimStart().startsWith(MARKER)) { skippedBlocks += 1; return whole; }
         blocks += 1;
-        const done = obfuscate(code, rel + ' block ' + blocks, type === 'module');
+        const done = obfuscate(code, rel + ' block ' + blocks, type === 'module', options);
         return '<script' + attrs + '>' + done + '</' + 'script>';
       }
     );
@@ -122,7 +139,8 @@ for (const file of files) {
       obfuscatedBlocks += blocks;
       changedFiles += 1;
       outputs.push({ file, rel, content: replaced });
-      console.log(rel + ': ' + blocks + ' inline block(s), ' +
+      console.log(rel + ': ' + blocks + ' inline block(s)' +
+        (light ? ' [light profile]' : '') + ', ' +
         original.length + ' -> ' + replaced.length + ' chars');
     } else {
       console.log(rel + ': no inline JavaScript to obfuscate');
@@ -132,7 +150,7 @@ for (const file of files) {
              !lower.startsWith('.github/')) {
     const original = fs.readFileSync(file, 'utf8');
     if (!original.trim() || original.trimStart().startsWith(MARKER)) continue;
-    const done = obfuscate(original, rel, false);
+    const done = obfuscate(original, rel, false, OPTIONS);
     obfuscatedBlocks += 1;
     changedFiles += 1;
     outputs.push({ file, rel, content: done + '\n' });
