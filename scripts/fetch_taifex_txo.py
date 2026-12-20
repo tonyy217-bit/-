@@ -30,12 +30,24 @@ CONTRACT_META = {
     "TFO": {"name": "TFO 金融選擇權", "multiplier": 250, "unit": "點", "isStock": False, "fut": "TF"},
     "CDO": {"name": "CDO 台積電 (2330)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "CDF"},
     "DHO": {"name": "DHO 鴻海 (2317)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "DHF"},
-    "DKO": {"name": "DKO 聯發科 (2454)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "DKF"},
+    "DKO": {"name": "DKO 廣達 (2382)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "DKF"},
     "CKO": {"name": "CKO 國泰金 (2882)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "CKF"},
     "CAO": {"name": "CAO 南亞 (1303)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "CAF"},
     "CBO": {"name": "CBO 中鋼 (2002)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "CBF"},
     "CCO": {"name": "CCO 聯電 (2303)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "CCF"},
     "CEO": {"name": "CEO 富邦金 (2881)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "CEF"},
+    "TGO": {"name": "TGO 黃金選擇權", "multiplier": 100, "unit": "元", "isStock": False, "fut": "TGF"},
+    "NYO": {"name": "NYO 元大台灣50ETF (0050)", "multiplier": 10000, "unit": "元", "isStock": True, "fut": "NYF"},
+    "CZO": {"name": "CZO 長榮 (2603)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "CZF"},
+    "CHO": {"name": "CHO 友達 (2409)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "CHF"},
+    "DVO": {"name": "DVO 聯發科 (2454)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "DVF"},
+    "DXO": {"name": "DXO 緯創 (3231)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "DXF"},
+    "DQO": {"name": "DQO 群創 (3481)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "DQF"},
+    "IRO": {"name": "IRO 欣興 (3037)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "IRF"},
+    "OZO": {"name": "OZO 日月光投控 (3711)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "OZF"},
+    "DSO": {"name": "DSO 宏碁 (2353)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "DSF"},
+    "DJO": {"name": "DJO 華碩 (2357)", "multiplier": 2000, "unit": "元", "isStock": True, "fut": "DJF"},
+    "OOO": {"name": "OOO 群益深証中小ETF", "multiplier": 10000, "unit": "元", "isStock": True, "fut": "OOF"},
 }
 
 
@@ -178,7 +190,7 @@ def main() -> int:
     contracts_out = {}
     for c_code in sorted_contracts:
         # Filter out completely dormant stock option contracts with zero OI
-        if c_code != "TXO" and contract_oi_total.get(c_code, 0) < 10:
+        if False:  # include all contracts incl. zero-OI stock options (user asked for more)
             continue
 
         meta = CONTRACT_META.get(
@@ -228,8 +240,11 @@ def main() -> int:
                 "expiries": expiries,
             }
 
+    tx_months = fut_map.get("TX", {})
+    tx_near = min(tx_months) if tx_months else None
     payload = {
         "date": trade_date.isoformat(),
+        "reference": {"TX": {"month": tx_near, "settlement": tx_months.get(tx_near) if tx_near else None}},
         "updatedAtUtc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "isDemo": False,
         "contracts": contracts_out,
