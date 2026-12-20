@@ -154,7 +154,7 @@
         </h1>
       </div>
 
-      <!-- 頂部三大區塊快速切換 -->
+      <!-- 頂部四大區塊快速切換 -->
       <nav class="flex items-center gap-2 text-xs sm:text-sm">
         <button onclick="navigateTo('home')" id="nav-home" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-white font-medium transition">
           首頁總覽
@@ -162,13 +162,13 @@
         <button onclick="navigateTo('reports')" id="nav-reports" class="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-sky-500/50 transition">
           研究報告
         </button>
-        <button onclick="navigateTo('games')" id="nav-games" class="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-amber-500/50 transition">
-          網頁遊戲
+        <button onclick="navigateTo('industry')" id="nav-industry" class="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-cyan-500/50 transition">
+          產業觀察
         </button>
         <button onclick="navigateTo('derivatives')" id="nav-derivatives" class="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-emerald-500/50 transition">
           衍商評價
         </button>
-        <button type="button" id="navThemeToggle" data-site-theme-btn="1" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-amber-300 hover:border-amber-400 font-semibold transition">
+        <button onclick="navigateTo('games')" id="nav-games" class="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-amber-500/50 transition">網頁遊戲</button><button type="button" id="navThemeToggle" data-site-theme-btn="1" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-amber-300 hover:border-amber-400 font-semibold transition">
           ☀️ 切換淺色
         </button>
       </nav>
@@ -176,16 +176,16 @@
   </header>
 
   <main class="max-w-5xl w-full mx-auto px-6 py-10 flex-1">
-    <!-- ==================== 1. 首頁：三大主區塊 ==================== -->
+    <!-- ==================== 1. 首頁：四大主區塊 ==================== -->
     <section id="view-home" class="space-y-8">
       <div class="space-y-2">
         <h2 class="text-xl sm:text-2xl font-bold text-white">請選擇要進入的專區</h2>
-        <p class="text-sm text-slate-400">依照「研究報告」、「網頁遊戲」、「衍商評價」三大主軸分類，另設「產業觀察」彙整航運、記憶體、AI 與 TXO 儀表板；點選卡片即可進入對應子分類與完整清單。</p>
+        <p class="text-sm text-slate-400">依照「研究報告」、「產業觀察」、「衍商評價」、「網頁遊戲」四大主軸分類，點選卡片即可進入對應子分類與完整清單。</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
         <!-- 入口一：研究報告 -->
-        <button onclick="navigateTo('reports')" class="group text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:border-sky-500/70 hover:shadow-lg hover:shadow-sky-500/10 transition flex flex-col justify-between">
+        <button onclick="navigateTo('reports')" class="group order-1 text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:border-sky-500/70 hover:shadow-lg hover:shadow-sky-500/10 transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-2xl">📊</span>
@@ -202,8 +202,8 @@
           </div>
         </button>
 
-        <!-- 入口二：網頁遊戲 -->
-        <button onclick="navigateTo('games')" class="group text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:border-amber-500/70 hover:shadow-lg hover:shadow-amber-500/10 transition flex flex-col justify-between">
+        <!-- 入口二：產業觀察 --><button onclick="navigateTo('industry')" class="group order-2 text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:border-cyan-500/70 hover:shadow-lg hover:shadow-cyan-500/10 transition flex flex-col justify-between"><div><div class="flex items-center justify-between mb-4"><span class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-2xl">🔭</span><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">4 個儀表板</span></div><h3 class="text-xl font-bold text-white group-hover:text-cyan-300 transition">產業觀察</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">航運、記憶體、AI 產業鏈與台指選擇權波動率，四個自動更新的觀察儀表板集中一處，點選進入查看。</p></div><div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400"><span>航運・記憶體・AI・TXO</span><span class="text-cyan-400 font-semibold group-hover:translate-x-0.5 transition">進入分類 →</span></div></button><!-- 入口四：網頁遊戲 -->
+        <button onclick="navigateTo('games')" class="group order-4 text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:border-amber-500/70 hover:shadow-lg hover:shadow-amber-500/10 transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-2xl">🎮</span>
@@ -221,7 +221,7 @@
         </button>
 
         <!-- 入口三：衍商評價 -->
-        <button onclick="navigateTo('derivatives')" class="group text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:border-emerald-500/70 hover:shadow-lg hover:shadow-emerald-500/10 transition flex flex-col justify-between">
+        <button onclick="navigateTo('derivatives')" class="group order-3 text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:border-emerald-500/70 hover:shadow-lg hover:shadow-emerald-500/10 transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl">📈</span>
@@ -243,7 +243,7 @@
         <div style="color:#b9c7dd;font-size:15px;line-height:1.6;">從最基本到最困難，36 集教學影片、每集約 20 分鐘，附講義。期貨、選擇權、Swap、FCN、TRF 一次講清楚。先看約 3 分鐘試看片，完整 36 集即將上架。</div>
         <div style="color:#f5c542;font-size:15px;font-weight:700;margin-top:10px;">進入課程專區 →</div>
       </a>
-      <!-- 產業觀察：航運／記憶體／AI／TXO 儀表板 -->       <section id="industry-observation" aria-labelledby="industry-observation-title">         <div class="flex flex-wrap items-center gap-3">           <h2 id="industry-observation-title" class="text-xl sm:text-2xl font-bold text-white">🔭 產業觀察</h2>           <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">4 個儀表板</span>         </div>         <p class="mt-2 text-sm text-slate-400 leading-relaxed">航運、記憶體、AI 產業鏈與台指選擇權波動率，四個自動更新的觀察儀表板集中一處。</p>         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin-top:14px;">           <a href="shipping-dashboard.html" style="display:block;background:#10294d;border:1px solid #55c7e8;border-radius:14px;padding:18px 20px;margin:0;text-decoration:none;color:#e8eef7;font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;">
+      </section><!-- ==================== 產業觀察 ==================== -->       <section id="view-industry" class="hidden space-y-8">         <button onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition">← 返回四大主區</button><div class="flex flex-wrap items-center gap-3">           <h2 id="industry-observation-title" class="text-xl sm:text-2xl font-bold text-white">🔭 產業觀察</h2>           <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">4 個儀表板</span>         </div>         <p class="mt-2 text-sm text-slate-400 leading-relaxed">航運、記憶體、AI 產業鏈與台指選擇權波動率，四個自動更新的觀察儀表板集中一處。</p>         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin-top:14px;">           <a href="shipping-dashboard.html" style="display:block;background:#10294d;border:1px solid #55c7e8;border-radius:14px;padding:18px 20px;margin:0;text-decoration:none;color:#e8eef7;font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;">
         <div style="color:#55c7e8;font-size:20px;font-weight:700;margin-bottom:6px;">🚢 大航運儀表板</div>
         <div style="color:#b9c7dd;font-size:15px;line-height:1.6;">SCFI／CCFI、BDI／BCI／BPI／BSI、歐線集運 EC 期貨、ISM 新訂單與客戶存貨、台灣航運股與月營收，依各資料發布頻率自動更新。</div>
         <div style="color:#55c7e8;font-size:15px;font-weight:700;margin-top:10px;">查看航運儀表板 →</div>
@@ -258,14 +258,14 @@
         <div style="color:#b9c7dd;font-size:15px;line-height:1.6;">NVIDIA／AMD／Broadcom、台積電 CoWoS 與 HBM 瓶頸、台灣 AI 伺服器供應鏈、雲端巨頭 capex 與產業鏈上下游分析，平日傍晚自動更新。</div>
         <div style="color:#34d399;font-size:15px;font-weight:700;margin-top:10px;">查看 AI 產業鏈儀表板 →</div>
       </a>
-      <a href="txo-iv-observer.html" style="display:block;background:#10294d;border:1px solid #f472b6;border-radius:14px;padding:18px 20px;margin:0;text-decoration:none;"><div style="color:#f472b6;font-size:20px;font-weight:700;margin-bottom:6px;">📈 TXO IV Observer</div><div style="color:#b9c7dd;font-size:15px;line-height:1.6;">台指選擇權隱含波動率觀察：每日盤後自動更新（資料來源 TAIFEX），追蹤 IV 曲面、偏斜與期限結構。</div><div style="color:#f472b6;font-size:15px;font-weight:700;margin-top:10px;">查看 TXO IV Observer →</div></a></div></section>
+      <a href="txo-iv-observer.html" style="display:block;background:#10294d;border:1px solid #f472b6;border-radius:14px;padding:18px 20px;margin:0;text-decoration:none;"><div style="color:#f472b6;font-size:20px;font-weight:700;margin-bottom:6px;">📈 TXO IV Observer</div><div style="color:#b9c7dd;font-size:15px;line-height:1.6;">台指選擇權隱含波動率觀察：每日盤後自動更新（資料來源 TAIFEX），追蹤 IV 曲面、偏斜與期限結構。</div><div style="color:#f472b6;font-size:15px;font-weight:700;margin-top:10px;">查看 TXO IV Observer →</div></a></div>
     </section>
 
     <!-- ==================== 2. 報告分類頁 ==================== -->
     <section id="view-reports" class="hidden space-y-8">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <button onclick="navigateTo('home')" class="text-xs font-medium text-sky-400 hover:text-sky-300 transition">← 返回三大主區</button>
+          <button onclick="navigateTo('home')" class="text-xs font-medium text-sky-400 hover:text-sky-300 transition">← 返回四大主區</button>
           <h2 class="mt-1.5 text-2xl font-bold text-white flex items-center gap-2.5">
             <span>📊</span> 市場研究報告（日報 &amp; 週報）
           </h2>
@@ -418,7 +418,7 @@
     <section id="view-games" class="hidden space-y-8">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <button onclick="navigateTo('home')" class="text-xs font-medium text-amber-400 hover:text-amber-300 transition">← 返回三大主區</button>
+          <button onclick="navigateTo('home')" class="text-xs font-medium text-amber-400 hover:text-amber-300 transition">← 返回四大主區</button>
           <h2 class="mt-1.5 text-2xl font-bold text-white flex items-center gap-2.5">
             <span>🎮</span> 經典網頁遊戲
           </h2>
@@ -571,7 +571,7 @@
     <section id="view-derivatives" class="hidden space-y-8">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <button onclick="navigateTo('home')" class="text-xs font-medium text-emerald-400 hover:text-emerald-300 transition">← 返回三大主區</button>
+          <button onclick="navigateTo('home')" class="text-xs font-medium text-emerald-400 hover:text-emerald-300 transition">← 返回四大主區</button>
           <h2 class="mt-1.5 text-2xl font-bold text-white flex items-center gap-2.5">
             <span>📈</span> 結構型商品評價與避險模型
           </h2>
@@ -667,7 +667,7 @@
   </main>
 
   <script>
-    const VIEWS = ["home", "reports", "games", "derivatives"];
+    const VIEWS = ["home", "reports", "industry", "derivatives", "games"];
 
     function navigateTo(view, updateHash = true) {
       if (!VIEWS.includes(view)) view = "home";
