@@ -1,0 +1,64 @@
+name: Obfuscate website JS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [obfuscate-js]
+    paths:
+      - '.github/workflows/obfuscate-js.yml'
+      - 'scripts/obfuscate-inline-js.mjs'
+      - 'scripts/check-pages.mjs'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: obfuscate-js
+  cancel-in-progress: false
+
+jobs:
+  obfuscate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install obfuscator and puppeteer-core (outside the repo)
+        run: |
+          mkdir -p /tmp/obf-deps
+          cd /tmp/obf-deps
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund javascript-obfuscator@4.1.1 puppeteer-core@23.11.1
+          ln -s /tmp/obf-deps/node_modules "$GITHUB_WORKSPACE/node_modules"
+          CHROME_BIN="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          echo "CHROME_PATH=$CHROME_BIN" >> "$GITHUB_ENV"
+          "$CHROME_BIN" --version
+
+      - name: Baseline page check (before obfuscation)
+        run: node scripts/check-pages.mjs baseline /tmp/page-baseline.json
+
+      - name: Obfuscate inline JavaScript in all pages
+        run: node scripts/obfuscate-inline-js.mjs
+
+      - name: Page check after obfuscation (must match baseline)
+        run: node scripts/check-pages.mjs compare /tmp/page-baseline.json
+
+      - name: Commit obfuscated pages
+        run: |
+          rm -f node_modules
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html' '*.htm'
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git diff --cached --stat
+          git commit -m "Obfuscate inline JavaScript in all pages"
+          git push origin "HEAD:${{ github.ref_name }}"
