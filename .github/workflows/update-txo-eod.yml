@@ -1,0 +1,62 @@
+name: Update TAIFEX Options EOD IV Data
+
+on:
+  schedule:
+    # 11:30 UTC Mon-Fri = 19:30 Asia/Taipei Mon-Fri (after TAIFEX EOD publish)
+    - cron: "30 11 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-txo-eod
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Script exits non-zero on empty/invalid/stale feed and never
+      # overwrites data/taifex-opt-eod.json in that case, so a failed
+      # run leaves the last good data published.
+      - name: Fetch TAIFEX EOD options/futures
+        run: python3 scripts/fetch_taifex_txo.py
+
+      - name: Validate output (non-empty, no NaN/Infinity)
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          def reject(x):
+              raise ValueError(f"non-finite constant in JSON: {x}")
+          with open("data/taifex-opt-eod.json", encoding="utf-8") as f:
+              data = json.load(f, parse_constant=reject)
+          contracts = data.get("contracts") or {}
+          if not contracts:
+              sys.exit("contracts empty; refusing to publish")
+          for code, c in contracts.items():
+              for exp in c.get("expiries", []):
+                  assert exp.get("expiryDate"), (code, exp.get("code"))
+                  assert isinstance(exp.get("dte"), int) and exp["dte"] >= 0, (code, exp)
+                  fp = exp.get("futuresPrice")
+                  assert fp is None or fp > 0, (code, exp.get("code"), fp)
+          print(f"OK date={data.get('date')} contracts={len(contracts)}")
+          PY
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/taifex-opt-eod.json
+          if git diff --cached --quiet; then
+            echo "No data change; nothing to commit."
+            exit 0
+          fi
+          git commit -m "Update TAIFEX options EOD data"
+          git push
