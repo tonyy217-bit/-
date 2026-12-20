@@ -263,7 +263,7 @@ def main() -> int:
             if exp_date is None:
                 continue  # unknown expiry: skip rather than invent a DTE
             dte = (exp_date - trade_date).days  # real calendar DTE as of trade date; 0 = expiry day
-            if dte < 0:
+            if dte < 0 or exp_date < dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date():  # expired in Taipei (e.g. Friday expiry in weekend EOD snapshot)
                 continue
             chain = [grouped[c_code][exp_code][k] for k in sorted(grouped[c_code][exp_code].keys())]
             if len(chain) < 3:
