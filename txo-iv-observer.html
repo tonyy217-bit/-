@@ -53,6 +53,7 @@
   <header class="sticky top-0 z-30 border-b border-slate-300 bg-white/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
       <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-bold text-slate-900 transition hover:border-sky-500 hover:text-sky-700" aria-label="回首頁">← 回首頁</a>
         <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-100 ring-1 ring-sky-300">
           <svg class="h-5 w-5 text-sky-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M3 17l6-6 4 4 8-8" stroke-linecap="round" stroke-linejoin="round" />
@@ -398,16 +399,42 @@
 
     const CONTRACT_LABELS = {
       TXO: { name: 'TXO 臺指選擇權', multiplier: 50, unit: '點', isStock: false },
+      TGO: { name: 'TGO 黃金選擇權', multiplier: 100, unit: '元', isStock: false },
       TEO: { name: 'TEO 電子選擇權', multiplier: 1000, unit: '點', isStock: false },
       TFO: { name: 'TFO 金融選擇權', multiplier: 250, unit: '點', isStock: false },
-      CDO: { name: 'CDO 台積電 (2330)', multiplier: 2000, unit: '元', isStock: true },
-      DHO: { name: 'DHO 鴻海 (2317)', multiplier: 2000, unit: '元', isStock: true },
-      DKO: { name: 'DKO 廣達 (2454)', multiplier: 2000, unit: '元', isStock: true },
-      CKO: { name: 'CKO 國泰金 (2882)', multiplier: 2000, unit: '元', isStock: true },
-      CAO: { name: 'CAO 南亞 (1303)', multiplier: 2000, unit: '元', isStock: true },
-      CBO: { name: 'CBO 中鋼 (2002)', multiplier: 2000, unit: '元', isStock: true },
       CCO: { name: 'CCO 聯電 (2303)', multiplier: 2000, unit: '元', isStock: true },
-      CEO: { name: 'CEO 富邦金 (2881)', multiplier: 2000, unit: '元', isStock: true }
+      DHO: { name: 'DHO 鴻海 (2317)', multiplier: 2000, unit: '元', isStock: true },
+      CDO: { name: 'CDO 台積電 (2330)', multiplier: 2000, unit: '元', isStock: true },
+      CDA: { name: 'CDA 台積電調整契約 (2330)', multiplier: 2000, unit: '元', isStock: true },
+      NYO: { name: 'NYO 元大台灣50ETF (0050)', multiplier: 10000, unit: '元', isStock: true },
+      CKO: { name: 'CKO 國泰金 (2882)', multiplier: 2000, unit: '元', isStock: true },
+      CZO: { name: 'CZO 長榮 (2603)', multiplier: 2000, unit: '元', isStock: true },
+      CHO: { name: 'CHO 友達 (2409)', multiplier: 2000, unit: '元', isStock: true },
+      OKO: { name: 'OKO 富邦深100ETF (00639)', multiplier: 1000, unit: '元', isStock: true },
+      DXO: { name: 'DXO 緯創 (3231)', multiplier: 2000, unit: '元', isStock: true },
+      CEO: { name: 'CEO 富邦金 (2881)', multiplier: 2000, unit: '元', isStock: true },
+      DQO: { name: 'DQO 群創 (3481)', multiplier: 2000, unit: '元', isStock: true },
+      DVO: { name: 'DVO 聯發科 (2454)', multiplier: 2000, unit: '元', isStock: true },
+      OAO: { name: 'OAO 富邦上証ETF (006205)', multiplier: 1000, unit: '元', isStock: true },
+      CSO: { name: 'CSO 華新 (1605)', multiplier: 2000, unit: '元', isStock: true },
+      CAO: { name: 'CAO 南亞 (1303)', multiplier: 2000, unit: '元', isStock: true },
+      CFO: { name: 'CFO 台塑 (1301)', multiplier: 2000, unit: '元', isStock: true },
+      OBO: { name: 'OBO 元大上證50ETF (006206)', multiplier: 1000, unit: '元', isStock: true },
+      DFO: { name: 'DFO 台泥 (1101)', multiplier: 2000, unit: '元', isStock: true },
+      OJO: { name: 'OJO 國泰中國A50ETF (00636)', multiplier: 1000, unit: '元', isStock: true },
+      CBO: { name: 'CBO 中鋼 (2002)', multiplier: 2000, unit: '元', isStock: true },
+      HSO: { name: 'HSO 長榮航 (2618)', multiplier: 2000, unit: '元', isStock: true },
+      CGO: { name: 'CGO 仁寶 (2324)', multiplier: 2000, unit: '元', isStock: true },
+      CMO: { name: 'CMO 台新金 (2887)', multiplier: 2000, unit: '元', isStock: true },
+      CNO: { name: 'CNO 中信金 (2891)', multiplier: 2000, unit: '元', isStock: true },
+      DGO: { name: 'DGO 台化 (1326)', multiplier: 2000, unit: '元', isStock: true },
+      DJO: { name: 'DJO 華碩 (2357)', multiplier: 2000, unit: '元', isStock: true },
+      DKO: { name: 'DKO 廣達 (2382)', multiplier: 2000, unit: '元', isStock: true },
+      DSO: { name: 'DSO 宏碁 (2353)', multiplier: 2000, unit: '元', isStock: true },
+      IJO: { name: 'IJO 大立光 (3008)', multiplier: 2000, unit: '元', isStock: true },
+      IRO: { name: 'IRO 欣興 (3037)', multiplier: 2000, unit: '元', isStock: true },
+      OOO: { name: 'OOO 群益深証中小ETF (00643)', multiplier: 1000, unit: '元', isStock: true },
+      OZO: { name: 'OZO 日月光投控 (3711)', multiplier: 2000, unit: '元', isStock: true }
     };
 
     function getContractMeta(code) {
@@ -509,8 +536,9 @@
         if (expiries.length) {
           expiries.sort((a, b) => a.dte - b.dte);
           contracts[code] = { contract: code, ...getContractMeta(code),
-            name: cObj.name || getContractMeta(code).name,
-            multiplier: posOrNull(cObj.multiplier) || getContractMeta(code).multiplier,
+            // Known labels win over stale/generic names in old JSON (e.g. "CFO 個股選擇權")
+            name: CONTRACT_LABELS[code] ? CONTRACT_LABELS[code].name : (cObj.name || getContractMeta(code).name),
+            multiplier: CONTRACT_LABELS[code] ? CONTRACT_LABELS[code].multiplier : (posOrNull(cObj.multiplier) || getContractMeta(code).multiplier),
             unit: cObj.unit || getContractMeta(code).unit,
             isStock: cObj.isStock !== undefined ? !!cObj.isStock : getContractMeta(code).isStock,
             expiries };
