@@ -29,6 +29,12 @@ th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
 summary{cursor:pointer;font-weight:700}
 details table{min-width:0;margin-top:8px}
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;margin:14px -2px 4px;background:var(--bg);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.tabs button.active{background:var(--accent);border-color:var(--accent);color:#0d1117}
+.tabpage[hidden]{display:none}
+.tabpage>h2:first-child{margin-top:14px}
 </style>
 </head>
 <body>
@@ -37,24 +43,41 @@ details table{min-width:0;margin-top:8px}
 <h1>ETF 套利觀察儀表板</h1>
 <div class="sub" id="meta">載入中…</div>
 
+<nav class="tabs" id="tabs">
+<button type="button" data-tab="overview" class="active">總覽</button>
+<button type="button" data-tab="hot">熱門 ETF</button>
+<button type="button" data-tab="active">主動進出</button>
+<button type="button" data-tab="top">前十大持股</button>
+<button type="button" data-tab="list">全清單</button>
+</nav>
+
+<section class="tabpage" id="tab-overview">
 <div class="kpis" id="kpis"></div>
 
 <h2>折溢價排行與套利訊號</h2>
 <div class="sub">折溢價以投信預估淨值計算；淨空間＝|折溢價|－來回成本。成本假設見下方說明，未扣買賣價差與滑價前都不算可套利。</div>
 <div class="tablewrap"><table id="premiumTable"></table></div>
 
+<h2>配對價差（折溢價差）</h2>
+<div class="grid" id="pairs"></div>
+</section>
+
+<section class="tabpage" id="tab-hot" hidden>
 <h2>熱門 ETF 一覽</h2>
 <div class="tablewrap"><table id="etfTable"></table></div>
 
-<h2>配對價差（折溢價差）</h2>
-<div class="grid" id="pairs"></div>
+</section>
 
+<section class="tabpage" id="tab-active" hidden>
 <h2>主動式 ETF 進出表與共識榜</h2>
 <div class="sub" id="activeNote"></div>
 <div class="tablewrap"><table id="changeTable"></table></div>
 <h2>跨主動 ETF 共識榜</h2>
 <div class="tablewrap"><table id="consensusTable"></table></div>
 
+</section>
+
+<section class="tabpage" id="tab-top" hidden>
 <h2>熱門被動 ETF 前十大持股</h2>
 <div class="sub">點開看前十大持股與權重；來源與資料日期逐檔標示，月報口徑會註明。</div>
 <div id="passiveTop"></div>
@@ -62,14 +85,46 @@ details table{min-width:0;margin-top:8px}
 <h2>主動式 ETF 前十大持股（點開展開）</h2>
 <div class="sub" id="coverageNote"></div>
 <div id="holdings"></div>
+</section>
+
+<section class="tabpage" id="tab-list" hidden>
 <h2>主動式 ETF 持股尚未接通</h2>
 <div class="tablewrap"><table id="unavailableTable"></table></div>
 
 <h2>主動式 ETF 全清單（依規模）</h2>
 <div class="tablewrap"><table id="activeTable"></table></div>
 
+</section>
+
 <div class="foot" id="foot"></div>
 </div>
+<script>
+(function(){
+  var TABS=["overview","hot","active","top","list"];
+  function show(name,scroll){
+    if(TABS.indexOf(name)<0) name="overview";
+    TABS.forEach(function(t){
+      document.getElementById("tab-"+t).hidden = (t!==name);
+    });
+    document.querySelectorAll("#tabs button").forEach(function(b){
+      var on=b.dataset.tab===name;
+      b.classList.toggle("active",on);
+      if(on) b.scrollIntoView({block:"nearest",inline:"center"});
+    });
+    if(scroll) window.scrollTo({top:0,behavior:"smooth"});
+  }
+  document.querySelectorAll("#tabs button").forEach(function(b){
+    b.addEventListener("click",function(){
+      history.replaceState(null,"","#"+b.dataset.tab);
+      show(b.dataset.tab,true);
+    });
+  });
+  window.addEventListener("hashchange",function(){
+    show(location.hash.slice(1),false);
+  });
+  show(location.hash.slice(1),false);
+})();
+</script>
 <script>
 const fmt=(v,d=2)=>v===null||v===undefined?"—":Number(v).toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(v,d=2)=>v===null||v===undefined?"—":(v>0?"+":"")+fmt(v,d)+"%";
