@@ -1,0 +1,455 @@
+{
+  "ec_futures": [
+    {
+      "contract": "EC 主連",
+      "price": 3806.5,
+      "change": 29.0,
+      "change_pct": 0.77,
+      "date": "2026-12-21",
+      "source": "新浪財經 EC 期貨行情"
+    },
+    {
+      "contract": "EC2703",
+      "price": 2562.0,
+      "change": 130.0,
+      "change_pct": 5.35,
+      "date": "2026-12-21",
+      "source": "新浪財經 EC 期貨行情"
+    },
+    {
+      "contract": "EC2704",
+      "price": 2120.5,
+      "change": -27.0,
+      "change_pct": -1.26,
+      "date": "2026-12-21",
+      "source": "新浪財經 EC 期貨行情"
+    },
+    {
+      "contract": "EC2705",
+      "price": 2308.5,
+      "change": 17.0,
+      "change_pct": 0.74,
+      "date": "2026-12-21",
+      "source": "新浪財經 EC 期貨行情"
+    },
+    {
+      "contract": "EC2706",
+      "price": 2725.0,
+      "change": 39.0,
+      "change_pct": 1.45,
+      "date": "2026-12-21",
+      "source": "新浪財經 EC 期貨行情"
+    },
+    {
+      "contract": "EC2709",
+      "price": 2103.5,
+      "change": 3.0,
+      "change_pct": 0.14,
+      "date": "2026-12-21",
+      "source": "新浪財經 EC 期貨行情"
+    }
+  ],
+  "indices": [
+    {
+      "change": -30,
+      "change_pct": -0.93,
+      "code": "BDI",
+      "date": "2026-12-16",
+      "frequency": "每日",
+      "name": "波羅的海乾散貨",
+      "source": "截圖種子資料，待自動來源接通",
+      "value": 3193
+    },
+    {
+      "change": -45,
+      "change_pct": -0.89,
+      "code": "BCI",
+      "date": "2026-12-16",
+      "frequency": "每日",
+      "name": "海岬型",
+      "source": "截圖種子資料，待自動來源接通",
+      "value": 5033
+    },
+    {
+      "change": -41,
+      "change_pct": -1.73,
+      "code": "BPI",
+      "date": "2026-12-16",
+      "frequency": "每日",
+      "name": "巴拿馬型",
+      "source": "截圖種子資料，待自動來源接通",
+      "value": 2333
+    },
+    {
+      "change": -4,
+      "change_pct": -0.21,
+      "code": "BSI",
+      "date": "2026-12-16",
+      "frequency": "每日",
+      "name": "超輕便型",
+      "source": "截圖種子資料，待自動來源接通",
+      "value": 1946
+    },
+    {
+      "change": 109.19,
+      "change_pct": 3.03,
+      "code": "SCFI",
+      "date": "2026-12-11",
+      "frequency": "每週",
+      "name": "上海出口貨櫃",
+      "source": "上海航運交易所公開報導",
+      "value": 3715.63
+    },
+    {
+      "change": 31.49,
+      "change_pct": 1.67,
+      "code": "CCFI",
+      "date": "2026-12-11",
+      "frequency": "每週",
+      "name": "中國出口貨櫃",
+      "source": "上海航運交易所公開報導",
+      "value": 1917.29
+    },
+    {
+      "change": 0,
+      "change_pct": 0,
+      "code": "FBX",
+      "date": "2026-12-16",
+      "frequency": "每日",
+      "name": "貨櫃運價",
+      "source": "截圖種子資料，待自動來源接通",
+      "value": 3520
+    },
+    {
+      "change": null,
+      "change_pct": null,
+      "code": "WCI",
+      "date": "2026-12-16",
+      "frequency": "每週",
+      "name": "Drewry 世界貨櫃",
+      "source": "截圖種子資料，待自動來源接通",
+      "value": 4358
+    }
+  ],
+  "ism": {
+    "customer_inventories": 42.6,
+    "frequency": "每月",
+    "month": "2026-11",
+    "new_orders": 56.9,
+    "source": "ISM 製造業 PMI",
+    "spread": 14.3
+  },
+  "notes": [
+    "EC 期貨與台股報價由 GitHub Actions 定時更新；頁面每 60 秒重新讀取 shipping-data.json。",
+    "BDI/BCI/BPI/BSI 本身每日發布，SCFI/CCFI/WCI 每週發布，ISM 與營收每月發布，不存在逐秒即時值。",
+    "截圖種子資料會在自動來源接通後被新值覆蓋；畫面同時顯示資料日期，避免把舊值誤認為即時值。"
+  ],
+  "revenues": [
+    {
+      "code": "2603",
+      "name": "長榮",
+      "group": "貨櫃",
+      "month": "2026-11",
+      "revenue_100m": 507.25,
+      "mom_pct": -5.37,
+      "yoy_pct": 83.57,
+      "ytd_yoy_pct": 27.11,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "2605",
+      "name": "新興",
+      "group": "散裝",
+      "month": "2026-11",
+      "revenue_100m": 8.58,
+      "mom_pct": 8.92,
+      "yoy_pct": 78.01,
+      "ytd_yoy_pct": 52.27,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "2606",
+      "name": "裕民",
+      "group": "散裝",
+      "month": "2026-11",
+      "revenue_100m": 19.4,
+      "mom_pct": -10.86,
+      "yoy_pct": 35.09,
+      "ytd_yoy_pct": 29.16,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "2609",
+      "name": "陽明",
+      "group": "貨櫃",
+      "month": "2026-11",
+      "revenue_100m": 211.7,
+      "mom_pct": 0.6,
+      "yoy_pct": 66.51,
+      "ytd_yoy_pct": 26.86,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "2612",
+      "name": "中航",
+      "group": "散裝",
+      "month": "2026-11",
+      "revenue_100m": 5.23,
+      "mom_pct": -1.96,
+      "yoy_pct": 29.17,
+      "ytd_yoy_pct": 15.71,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "2615",
+      "name": "萬海",
+      "group": "貨櫃",
+      "month": "2026-11",
+      "revenue_100m": 231.32,
+      "mom_pct": -1.32,
+      "yoy_pct": 113.09,
+      "ytd_yoy_pct": 42.45,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "2617",
+      "name": "台航",
+      "group": "散裝",
+      "month": "2026-11",
+      "revenue_100m": 4.89,
+      "mom_pct": 1.26,
+      "yoy_pct": 31.64,
+      "ytd_yoy_pct": 20.6,
+      "source": "證交所 OpenAPI"
+    },
+    {
+      "code": "2637",
+      "name": "慧洋-KY",
+      "group": "散裝",
+      "month": "2026-11",
+      "revenue_100m": 21.7,
+      "mom_pct": -3.75,
+      "yoy_pct": 30.16,
+      "ytd_yoy_pct": 32.93,
+      "source": "證交所 OpenAPI"
+    }
+  ],
+  "stocks": [
+    {
+      "code": "2603",
+      "name": "長榮",
+      "price": 262.0,
+      "change": 10.5,
+      "change_pct": 4.17,
+      "time": "2026-12-21 13:30",
+      "source": "Yahoo Finance（可能延遲）",
+      "pb": 0.89,
+      "pe_ttm": 6.85,
+      "dividend_yield_pct": 6.36,
+      "valuation_date": "20261218",
+      "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
+    },
+    {
+      "code": "2609",
+      "name": "陽明",
+      "price": 60.3,
+      "change": 1.6,
+      "change_pct": 2.73,
+      "time": "2026-12-21 13:30",
+      "source": "Yahoo Finance（可能延遲）",
+      "pb": 0.59,
+      "pe_ttm": 7.32,
+      "dividend_yield_pct": 3.41,
+      "valuation_date": "20261218",
+      "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
+    },
+    {
+      "code": "2615",
+      "name": "萬海",
+      "price": 104.0,
+      "change": 5.5,
+      "change_pct": 5.58,
+      "time": "2026-12-21 13:30",
+      "source": "Yahoo Finance（可能延遲）",
+      "pb": 0.89,
+      "pe_ttm": 5.42,
+      "dividend_yield_pct": 3.05,
+      "valuation_date": "20261218",
+      "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
+    },
+    {
+      "code": "2637",
+      "name": "慧洋",
+      "price": 89.3,
+      "change": 1.0,
+      "change_pct": 1.13,
+      "time": "2026-12-21 13:30",
+      "source": "Yahoo Finance（可能延遲）",
+      "pb": 1.26,
+      "pe_ttm": 7.61,
+      "dividend_yield_pct": 3.96,
+      "valuation_date": "20261218",
+      "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
+    },
+    {
+      "code": "2606",
+      "name": "裕民",
+      "price": 67.9,
+      "change": 2.5,
+      "change_pct": 3.82,
+      "time": "2026-12-21 13:30",
+      "source": "Yahoo Finance（可能延遲）",
+      "pb": 1.3,
+      "pe_ttm": 8.9,
+      "dividend_yield_pct": 4.28,
+      "valuation_date": "20261218",
+      "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
+    },
+    {
+      "code": "2617",
+      "name": "台航",
+      "price": 28.4,
+      "change": 1.15,
+      "change_pct": 4.22,
+      "time": "2026-12-21 13:30",
+      "source": "Yahoo Finance（可能延遲）",
+      "pb": 0.61,
+      "pe_ttm": 7.72,
+      "dividend_yield_pct": 5.5,
+      "valuation_date": "20261218",
+      "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
+    },
+    {
+      "code": "2612",
+      "name": "中航",
+      "price": 53.0,
+      "change": 0.9,
+      "change_pct": 1.73,
+      "time": "2026-12-21 13:30",
+      "source": "Yahoo Finance（可能延遲）",
+      "pb": 0.72,
+      "pe_ttm": 8.49,
+      "dividend_yield_pct": 4.22,
+      "valuation_date": "20261218",
+      "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
+    },
+    {
+      "code": "2605",
+      "name": "新興",
+      "price": 32.35,
+      "change": 2.55,
+      "change_pct": 8.56,
+      "time": "2026-12-21 13:30",
+      "source": "Yahoo Finance（可能延遲）",
+      "pb": 0.87,
+      "pe_ttm": 5.13,
+      "dividend_yield_pct": 3.36,
+      "valuation_date": "20261218",
+      "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
+    }
+  ],
+  "updated_at": "2026-12-21T19:43:56+08:00",
+  "institutional": {
+    "date": "2026-12-21",
+    "unit": "張",
+    "source": "證交所三大法人買賣超日報（T86）",
+    "rows": [
+      {
+        "code": "2603",
+        "name": "長榮",
+        "foreign_lots": 4003.7,
+        "trust_lots": -1402.2,
+        "dealer_lots": 402.7,
+        "total_lots": 3004.3,
+        "foreign_shares": 4003712,
+        "trust_shares": -1402164,
+        "dealer_shares": 402712,
+        "total_shares": 3004260
+      },
+      {
+        "code": "2609",
+        "name": "陽明",
+        "foreign_lots": 2228.1,
+        "trust_lots": 2165.0,
+        "dealer_lots": 696.1,
+        "total_lots": 5089.1,
+        "foreign_shares": 2228055,
+        "trust_shares": 2165000,
+        "dealer_shares": 696089,
+        "total_shares": 5089144
+      },
+      {
+        "code": "2615",
+        "name": "萬海",
+        "foreign_lots": 2569.4,
+        "trust_lots": 66.6,
+        "dealer_lots": 895.5,
+        "total_lots": 3531.5,
+        "foreign_shares": 2569414,
+        "trust_shares": 66562,
+        "dealer_shares": 895506,
+        "total_shares": 3531482
+      },
+      {
+        "code": "2637",
+        "name": "慧洋",
+        "foreign_lots": -80.0,
+        "trust_lots": 2.0,
+        "dealer_lots": 31.1,
+        "total_lots": -47.0,
+        "foreign_shares": -80032,
+        "trust_shares": 2000,
+        "dealer_shares": 31059,
+        "total_shares": -46973
+      },
+      {
+        "code": "2606",
+        "name": "裕民",
+        "foreign_lots": -155.5,
+        "trust_lots": 491.0,
+        "dealer_lots": 276.9,
+        "total_lots": 612.4,
+        "foreign_shares": -155466,
+        "trust_shares": 491000,
+        "dealer_shares": 276893,
+        "total_shares": 612427
+      },
+      {
+        "code": "2617",
+        "name": "台航",
+        "foreign_lots": 390.2,
+        "trust_lots": 0.0,
+        "dealer_lots": 32.0,
+        "total_lots": 422.2,
+        "foreign_shares": 390160,
+        "trust_shares": 0,
+        "dealer_shares": 32000,
+        "total_shares": 422160
+      },
+      {
+        "code": "2612",
+        "name": "中航",
+        "foreign_lots": 92.1,
+        "trust_lots": 0.0,
+        "dealer_lots": -1.0,
+        "total_lots": 91.1,
+        "foreign_shares": 92124,
+        "trust_shares": 0,
+        "dealer_shares": -1000,
+        "total_shares": 91124
+      },
+      {
+        "code": "2605",
+        "name": "新興",
+        "foreign_lots": 1896.0,
+        "trust_lots": 0.0,
+        "dealer_lots": -331.2,
+        "total_lots": 1564.8,
+        "foreign_shares": 1896000,
+        "trust_shares": 0,
+        "dealer_shares": -331240,
+        "total_shares": 1564760
+      }
+    ]
+  }
+}
