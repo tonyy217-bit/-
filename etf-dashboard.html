@@ -26,6 +26,9 @@ th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
 .card p{color:var(--muted);line-height:1.7;font-size:14px;margin:6px 0}
 .foot{color:var(--muted);font-size:13px;line-height:1.8;margin-top:28px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+details table{min-width:0;margin-top:8px}
 </style>
 </head>
 <body>
@@ -52,8 +55,15 @@ th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
 <h2>跨主動 ETF 共識榜</h2>
 <div class="tablewrap"><table id="consensusTable"></table></div>
 
-<h2>主動式 ETF 持股快照（已接通來源）</h2>
-<div class="grid" id="holdings"></div>
+<h2>熱門被動 ETF 前十大持股</h2>
+<div class="sub">點開看前十大持股與權重；來源與資料日期逐檔標示，月報口徑會註明。</div>
+<div id="passiveTop"></div>
+
+<h2>主動式 ETF 前十大持股（點開展開）</h2>
+<div class="sub" id="coverageNote"></div>
+<div id="holdings"></div>
+<h2>主動式 ETF 持股尚未接通</h2>
+<div class="tablewrap"><table id="unavailableTable"></table></div>
 
 <h2>主動式 ETF 全清單（依規模）</h2>
 <div class="tablewrap"><table id="activeTable"></table></div>
@@ -76,7 +86,7 @@ fetch("etf-data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
     ["最大折溢價",`${esc(top.code)} ${pct(top.premium_pct)}`,`${esc(top.name)}，扣成本淨空間 ${pct(top.net_edge_pct)}`],
     ["留意檔數",`${watch} 檔`,`|折溢價| ≥ ${d.cost_model.watch_threshold_pct}%（含偏高/偏深）`],
     ["來回成本假設",`${d.cost_model.round_trip_cost_pct}%`,d.cost_model.assumption],
-    ["主動式 ETF 總規模",`${fmt(activeAum,0)} 億`,`${d.active_etfs.length} 檔；持股股數已接通 ${d.active_holdings.covered_etfs.length} 檔來源`],
+    ["主動式 ETF 總規模",`${fmt(activeAum,0)} 億`,`${d.active_etfs.length} 檔；每日股數已接通 ${(d.active_holdings.daily_share_codes||[]).length} 檔`],
   ].map(([l,v,n])=>`<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div><div class="note">${n}</div></div>`).join("");
 
   const head=cols=>"<tr>"+cols.map(c=>`<th>${c}</th>`).join("")+"</tr>";
@@ -128,15 +138,39 @@ fetch("etf-data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
       <td>${esc(c.add_etfs.join("、")||"—")}</td><td>${esc(c.reduce_etfs.join("、")||"—")}</td></tr>`).join("")
       :`<tr><td colspan="6">尚無共識資料</td></tr>`);
 
-  document.getElementById("holdings").innerHTML=ah.holdings.map(h=>{
-    const top=[...(h.holdings||[])].sort((a,b)=>(b.weight_pct||0)-(a.weight_pct||0)).slice(0,5);
-    const monthly=h.monthly_top_holdings;
-    return `<div class="card"><b>${esc(h.code)}</b>
-      <p>來源：${esc(h.source)}<br>持股基準日：${esc(h.holdings_date||"—")}｜單位淨值：${fmt(h.nav)}</p>
-      ${top.length?`<p>${top.map(t=>`${esc(t.stock_code)} ${esc(t.stock_name||"")} ${fmt(t.weight_pct)}%`).join("<br>")}</p>`:""}
-      ${monthly?`<p>月報前十大（${esc(monthly.date)}）：<br>${monthly.items.slice(0,5).map(t=>`${esc(t.stock_name||"")} ${fmt(t.weight_pct)}%`).join("<br>")}</p>`:""}
-      ${h.holdings_note?`<p>${esc(h.holdings_note)}</p>`:""}</div>`;
+  const topTable=items=>`<div class="tablewrap"><table>
+    ${head(["#","股票","股數","權重"])}
+    ${items.map((t,i)=>`<tr><td>${i+1}</td>
+      <td>${esc(t.stock_code||"")} ${esc(t.stock_name||"")}</td>
+      <td>${t.shares===null||t.shares===undefined?"—":fmt(t.shares,0)}</td>
+      <td><b>${t.weight_pct===null||t.weight_pct===undefined?"—":fmt(t.weight_pct)+"%"}</b></td></tr>`).join("")}
+    </table></div>`;
+
+  document.getElementById("passiveTop").innerHTML=(d.passive_top_holdings||[]).map(x=>{
+    const items=[...(x.items||[])].sort((a,b)=>(b.weight_pct||0)-(a.weight_pct||0)).slice(0,10);
+    return `<details><summary>${esc(x.code)} ${esc(x.name||"")} 前十大持股</summary>
+      <p class="sub">來源：${esc(x.source||"尚未接通")}｜資料日期：${esc(x.holdings_date||"—")}${x.note?"｜"+esc(x.note):""}</p>
+      ${items.length?topTable(items):'<p class="sub">尚無資料</p>'}</details>`;
   }).join("");
+
+  document.getElementById("coverageNote").textContent=ah.coverage_note||"";
+  document.getElementById("holdings").innerHTML=ah.holdings.map(h=>{
+    const top=[...(h.holdings||[])].sort((a,b)=>(b.weight_pct||0)-(a.weight_pct||0)).slice(0,10);
+    const monthly=h.monthly_top_holdings;
+    const monthlyItems=monthly?monthly.items.map(t=>({stock_code:null,stock_name:t.stock_name,shares:null,weight_pct:t.weight_pct})):[];
+    return `<details><summary>${esc(h.code)} ${esc(h.name||"")} 前十大持股${h.aum_yi?`（規模 ${fmt(h.aum_yi,0)} 億）`:""}</summary>
+      <p class="sub">來源：${esc(h.source)}｜持股基準日：${esc(h.holdings_date||"—")}｜單位淨值：${fmt(h.nav)}${h.holdings?`｜完整持股 ${h.holdings.length} 檔，每日股數進出表涵蓋`:""}</p>
+      ${top.length?topTable(top):""}
+      ${monthlyItems.length?`<p class="sub">月報前十大（${esc(monthly.date)}，無每日股數）</p>${topTable(monthlyItems.slice(0,10))}`:""}
+      ${h.holdings_note?`<p class="sub">${esc(h.holdings_note)}</p>`:""}</details>`;
+  }).join("");
+
+  const unav=ah.unavailable||[];
+  document.getElementById("unavailableTable").innerHTML=
+    head(["代號","名稱","規模(億)","尚未接通原因"])+
+    (unav.length?unav.map(a=>`<tr><td>${esc(a.code)}</td><td>${esc(a.name||"")}</td>
+      <td>${fmt(a.aum_yi,0)}</td><td style="white-space:normal">${esc(a.reason)}</td></tr>`).join("")
+      :`<tr><td colspan="4">全部已接通</td></tr>`);
 
   document.getElementById("activeTable").innerHTML=
     head(["代號","名稱","類型","規模(億)","折溢價"])+
