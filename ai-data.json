@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T19:45:33+08:00",
+  "updated_at": "2026-12-22T08:46:17+08:00",
   "stocks": [
     {
       "code": "NVDA",
@@ -7,10 +7,10 @@
       "group": "GPU/加速器",
       "market": "全球",
       "currency": "USD",
-      "price": 141.22,
-      "change": 3.45,
-      "change_pct": 2.5,
-      "time": "2026-12-19 05:00",
+      "price": 141.44,
+      "change": 0.22,
+      "change_pct": 0.16,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -19,10 +19,10 @@
       "group": "GPU/CPU",
       "market": "全球",
       "currency": "USD",
-      "price": 512.84,
-      "change": 5.66,
-      "change_pct": 1.12,
-      "time": "2026-12-19 05:00",
+      "price": 504.94,
+      "change": -7.9,
+      "change_pct": -1.54,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -31,10 +31,10 @@
       "group": "ASIC/網路晶片",
       "market": "全球",
       "currency": "USD",
-      "price": 391.05,
-      "change": 2.0,
-      "change_pct": 0.51,
-      "time": "2026-12-19 05:00",
+      "price": 399.79,
+      "change": 8.74,
+      "change_pct": 2.24,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -43,10 +43,10 @@
       "group": "ASIC/光通訊",
       "market": "全球",
       "currency": "USD",
-      "price": 175.2,
-      "change": -1.49,
-      "change_pct": -0.84,
-      "time": "2026-12-19 05:00",
+      "price": 174.9,
+      "change": -0.3,
+      "change_pct": -0.17,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -55,10 +55,10 @@
       "group": "晶圓代工/CoWoS",
       "market": "全球",
       "currency": "USD",
-      "price": 355.06,
-      "change": -2.01,
-      "change_pct": -0.56,
-      "time": "2026-12-19 05:00",
+      "price": 358.04,
+      "change": 2.98,
+      "change_pct": 0.84,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -67,10 +67,10 @@
       "group": "微影設備",
       "market": "全球",
       "currency": "USD",
-      "price": 1434.43,
-      "change": 38.23,
-      "change_pct": 2.74,
-      "time": "2026-12-19 05:00",
+      "price": 1408.56,
+      "change": -25.87,
+      "change_pct": -1.8,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -79,10 +79,10 @@
       "group": "HBM",
       "market": "全球",
       "currency": "KRW",
-      "price": 1247000.0,
-      "change": 22000.0,
-      "change_pct": 1.8,
-      "time": "2026-12-21 14:30",
+      "price": 1217000.0,
+      "change": -30000.0,
+      "change_pct": -2.41,
+      "time": "2026-12-22 08:26",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -91,10 +91,10 @@
       "group": "HBM/DRAM",
       "market": "全球",
       "currency": "USD",
-      "price": 806.37,
-      "change": -53.44,
-      "change_pct": -6.22,
-      "time": "2026-12-19 05:00",
+      "price": 800.0,
+      "change": -6.37,
+      "change_pct": -0.79,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -103,10 +103,10 @@
       "group": "AI 網路交換器",
       "market": "全球",
       "currency": "USD",
-      "price": 226.2,
-      "change": 6.53,
-      "change_pct": 2.97,
-      "time": "2026-12-19 05:00",
+      "price": 230.67,
+      "change": 4.47,
+      "change_pct": 1.98,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -115,10 +115,10 @@
       "group": "電源/散熱",
       "market": "全球",
       "currency": "USD",
-      "price": 191.81,
-      "change": 1.48,
-      "change_pct": 0.78,
-      "time": "2026-12-19 05:00",
+      "price": 195.08,
+      "change": 3.27,
+      "change_pct": 1.7,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -127,10 +127,10 @@
       "group": "AI 伺服器",
       "market": "全球",
       "currency": "USD",
-      "price": 26.06,
-      "change": 0.62,
-      "change_pct": 2.44,
-      "time": "2026-12-19 05:00",
+      "price": 26.45,
+      "change": 0.39,
+      "change_pct": 1.5,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -139,10 +139,10 @@
       "group": "雲端/OpenAI 生態",
       "market": "全球",
       "currency": "USD",
-      "price": 452.15,
-      "change": 12.95,
-      "change_pct": 2.95,
-      "time": "2026-12-19 05:00",
+      "price": 458.76,
+      "change": 6.61,
+      "change_pct": 1.46,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -151,10 +151,10 @@
       "group": "雲端/TPU/Gemini",
       "market": "全球",
       "currency": "USD",
-      "price": 282.49,
-      "change": 2.57,
-      "change_pct": 0.92,
-      "time": "2026-12-19 05:00",
+      "price": 290.16,
+      "change": 7.67,
+      "change_pct": 2.72,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -163,10 +163,10 @@
       "group": "AWS/Trainium",
       "market": "全球",
       "currency": "USD",
-      "price": 264.38,
-      "change": 4.95,
-      "change_pct": 1.91,
-      "time": "2026-12-19 05:00",
+      "price": 269.62,
+      "change": 5.24,
+      "change_pct": 1.98,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -175,10 +175,10 @@
       "group": "社群/Llama/自研晶片",
       "market": "全球",
       "currency": "USD",
-      "price": 712.46,
-      "change": 8.66,
-      "change_pct": 1.23,
-      "time": "2026-12-19 05:00",
+      "price": 722.49,
+      "change": 10.03,
+      "change_pct": 1.41,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -187,10 +187,10 @@
       "group": "雲端/OpenAI 算力",
       "market": "全球",
       "currency": "USD",
-      "price": 120.46,
-      "change": 0.45,
-      "change_pct": 0.37,
-      "time": "2026-12-19 05:04",
+      "price": 120.98,
+      "change": 0.52,
+      "change_pct": 0.43,
+      "time": "2026-12-22 05:04",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -725,6 +725,12 @@
       "source": "鉅亨網"
     },
     {
+      "title": "Nvidia領導層異動牽動AI產業發展 - 電子工程專輯",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaGxiM0U2cGdxdzEyMUVQd2RKdzNMd3ZxWjRuMXZqRXhCX0hicndCLTdGN2pnRzVoNld1NWR3TG5oNFJqRjV6M0xRNDFTanJobHFXVjBJRk03eTRfSk0xRW16MzRKelFZYTE5ei1YV1J6dElDWmsyVjl3SlEwSWZYSEVBMmJhNVJZRTdJVDNQb09Db213em1tdnBBWDE?oc=5",
+      "time": "2026-11-17 16:00",
+      "source": "電子工程專輯"
+    },
+    {
       "title": "輝達AI伺服器喊漲15%！台廠供應鏈吃補　6檔成焦點 - ETtoday財經雲",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9UTTMyN2tLOXozSzNWMWp3dy11SWRNb2VKRnRCVXBuZ0h2VVQ3andReFJPdkJSZzFORTM1aHE0UUZBbDVnSDExTjFfRWJGdVdFTkHSAVBBVV95cUxOdGhiZjZvM0hpekZFbk5ucko2Ml93TUVDWEQ0YzEwZjJiWFJCMGhaVFF5N0JwQXlPOF9ZcTM0bElfTllnRzJKN1EzVGN1aUdWZg?oc=5",
       "time": "2026-08-23 15:00",
@@ -737,45 +743,15 @@
       "source": "自由財經"
     },
     {
-      "title": "市調：台積電CoWoS-L具良率優勢　居主流至2028年 - 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA3ZVRibG1mbUNabGNacTA5bG02WGRQdmVtWHNZbHl4Y21QVTZGd3c1MUloeW5GZW9IUm1QRW8wXzJWNGt1WkpUbHdmRVY0R1UyVDlIS3JmaDBqd9IBX0FVX3lxTE5nci1jWEpESVRXUFVsbUxwTVlmUVh4MEVUeGxIU1JtT3NGOVotWUNZRWl3eWZ0eUJDVHEwMnYxdWFybmdUSVFvRzh0VlNMVkxJVkd3d2stM005ZGRQSHZN?oc=5",
-      "time": "2026-09-18 15:00",
-      "source": "經濟日報"
-    },
-    {
-      "title": "張瀞文專欄：一個近乎完美的商業模式─黃仁勳如何用別人的資產負債表，打造輝達AI帝國 | 張瀞文 | 評論 - 風傳媒",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5ocUJlWWFsdmhUbTJxNlMyT3hxMEg4ZEwyMU9kSzV4bkVoT1YyUTNEamFPVkNYVFhlRzRZNm1XOVRmRVEzcHY5Uk1talJhQQ?oc=5",
-      "time": "2026-08-28 15:00",
-      "source": "風傳媒"
-    },
-    {
       "title": "九大雲端業者資本支出近9000億美元 AI供應鏈迎商機 - 台灣好新聞",
       "link": "https://news.google.com/rss/articles/CBMiygJBVV95cUxNVkV4M0p6QmJNZHJxTVJpdFh0ZzVST05hSWoySTI1Um11dGpzb1hfd0NzRXRKTEljTzN3X2MtTnlqblpYNzF3YWQ1aWVzNm9HdUhMNlVybVgzRjBBazFJOFZJSkFhNU9IdVRUMUJjRVJKMUdGRENqRjdqNWE3SFExVjVibmNPdUlfZkxrMGhRSEhkVU9RYTZIQ2h3Y20yQjVYOGd5a1MxLWhrelBTQnloOFFsdGpkMTRWanFSVElQUG8wOWIyMUNuaVlYbndpZFh3ZGxuRURfY21RUlRMSmUxN19kRXM2Q0tMMGQ0T2xlbktwMkpDN3ZwTlMtSjZOVkF6Rl9SWkJMcldpSlhpTlhpdkJCTnI1cWpobEFlZTJySGFHYVBaeFE4bkQzclJwS2g4a2hteF9yeWtCRkI4eXpJWnZsSGc1UXpTUUE?oc=5",
       "time": "2026-08-04 15:00",
       "source": "台灣好新聞"
     },
     {
-      "title": "NVIDIA領導層異動牽動AI產業發展 Counterpoint Research解析六大觀察重點 - XFastest News",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBuZTAyTmI0WXFqZEdRck01dDZla2hQT3RxWkhwRFQyd29zVjQ2WUtrRldVX0p6eTk5SjBLanc2OHJCbnpOblZlYXF6R1JsaHNUTHJVWGNn?oc=5",
-      "time": "2026-11-16 16:00",
-      "source": "XFastest News"
-    },
-    {
-      "title": "【美股巨頭】AMD漲2.6%卻被點名「減碼」？法人的錢悄悄換方向 - CMoney投資網誌",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRFM2bmhCRzA5UmNIMC1uSi03Z1ZDS1BuVW9CMzBZamJmQURPOEpFbUZ6Z0RsLVdXRG51ZEFRaUZYZzVFVkNLbDVXbUc0NnRrV1ZqNmJtSGxTVFdGQUZMY2M3ZFluM3NKQk1NLXVtSmVDaGRMRm9WMFEzY3c1OFRwcGpteDVlcVlZSkI4ZFJB?oc=5",
-      "time": "2026-06-23 15:00",
-      "source": "CMoney投資網誌"
-    },
-    {
-      "title": "2025 HPC概念股有哪些？高效運算：投資商機、用途應用，台廠供應鏈最大受惠股 - 股股學院",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1wWFpwaTBzcUR4ZzYtb2xaSkZYVmRNQlpVZU0tUFlKeWxoOGRHRjZJdXZjUUhOMEN4YkUyM1dGZXdwTTBVaWV5TFp6ZkxvaGN4eXVmdDNBRGw2X1c3NVpqdEctVXVEdw?oc=5",
-      "time": "2025-07-30 15:00",
-      "source": "股股學院"
-    },
-    {
-      "title": "黃仁勳下台，台積電會失去什麼？台灣AI供應鏈最怕的不是訂單消失！ | 張瀞文 | 新聞 - 風傳媒",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSamxHeTRLcnRiYWxCdHVkbTB0T25XaHFyQ3JFRHg2eTJyUHRLbjhaQjNWa0FEdm1RTDdFc1JxVURPMC0wT04wTjZGXzJEZw?oc=5",
-      "time": "2026-11-13 16:00",
+      "title": "張瀞文專欄：一個近乎完美的商業模式─黃仁勳如何用別人的資產負債表，打造輝達AI帝國 | 張瀞文 | 評論 - 風傳媒",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5ocUJlWWFsdmhUbTJxNlMyT3hxMEg4ZEwyMU9kSzV4bkVoT1YyUTNEamFPVkNYVFhlRzRZNm1XOVRmRVEzcHY5Uk1talJhQQ?oc=5",
+      "time": "2026-08-28 15:00",
       "source": "風傳媒"
     },
     {
@@ -797,16 +773,34 @@
       "source": "經濟日報"
     },
     {
-      "title": "微軟單季砸410億美元瘋搶算力！Q1 CapEx直衝500億：Azure缺貨掀台廠暴賺狂潮，台積電、廣達等受惠天花板名單全公開 - 台灣好新聞",
-      "link": "https://news.google.com/rss/articles/CBMi-gRBVV95cUxOdDFrUWJZWjU0bW5xeWJWMnVLX19sZHNoalFGV0NsZFA4VWRrMlQ4bUliNVE0enB2TWg1VXBnYlNkOVpqekk5cE1RaHB5VUxoMGJhSnVZeGVjVnRIZTNJNTU5YVZTcFlTcm44Q1F4blgxZnREaXVDdzZmaFYzS2EwM2FoVzhINU5RRkJsSDFCREFqUnkyUVhvOGJZcVZNb1NEQVBkeXlMR3dmR295RTBCRHM3NXZRUV83S2lKMGZZTjBMU0NKMkMwYTRucE5KSW1JcV95LU1yc1poeHFlVkVoRUZlZDJGVk8yQ2dmMkhURlFsbG9vVzBQU2FfdXJNdWRhNVRHbGIxME1DM0h2LWRwSnFGd3BhQlFnOEdyQTNadW5ZMTF4VUhwNmptSmtIbHZtdmNpQklxTTFmY1dxVWgwZmp0M3BkY1prclFkT0FzODJreDBQbDNRell4bWdteWRnTUJsRjRxYzFDdDF0MzJRci03ZTEtM3NIU2dzdEdWcjJlMmNiRlZUOERRVVozVW1ZcGxNNjcxOGI3WWxPQXFhRTFnc3hNS0YwN1JhRjBONENmX1pIRWNfbV9JenlHQ1hJei1ybEZ1S3pIVV9RUG5ra1QzcXBQTFJmcU9MWktCUVEtemJ1RFQ5bUJTVjJDNWpaYXBuLW5oUGVicDBkTnZycW93OThnV3l3M3VaYkI0cEhMQ2hkdzFMNlNwc2ZVcjBabEFTNC0xSzZvcXpHWWp5elU1bVVNX09vQk5VYzJsQ3RxTk1YaXJFVTI3OElremtMU3RLWkxpakNkdUw4SXVGZFhJMmVhU2FjcVlQejJhMHh1UGlOZ2VaVlVB?oc=5",
-      "time": "2026-07-30 15:00",
-      "source": "台灣好新聞"
+      "title": "川普、黃仁勳聯手反擊「AI末日論」 AI放慢爭議升級美中科技戰 台股資安、伺服器雙主線浮現 - 理財周刊",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE53MTlFamM0V3ZSVjdUQ0lPazhsY3ltdHNWSkZRMHpSaVFZSzloS0J4Y1Z2c0NiUU9IbU85cnRNX3BIZ3R4SzRNRjBUeVd4YXRHUHd0OUNuWUFuVklrTk1zY0pXVi1RQWdWV1dGcHdicw?oc=5",
+      "time": "2026-09-15 15:00",
+      "source": "理財周刊"
     },
     {
-      "title": "把握拉回甜甜價、鴻海、強茂⊕、華邦電、千如、茂達 - 鉅亨網",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1YSzZ0V3RuNWtHOU9ieXBqeTN4Mi0ydjZRYWdBaDAzcnZuZ0ZKQmh2R1BIdHNudmFTLTZrOWVSZkIzb1JNd1NXOWZCbHA0MEk?oc=5",
-      "time": "2026-05-18 15:00",
-      "source": "鉅亨網"
+      "title": "【美股巨頭】AMD漲2.6%卻被點名「減碼」？法人的錢悄悄換方向 - CMoney投資網誌",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRFM2bmhCRzA5UmNIMC1uSi03Z1ZDS1BuVW9CMzBZamJmQURPOEpFbUZ6Z0RsLVdXRG51ZEFRaUZYZzVFVkNLbDVXbUc0NnRrV1ZqNmJtSGxTVFdGQUZMY2M3ZFluM3NKQk1NLXVtSmVDaGRMRm9WMFEzY3c1OFRwcGpteDVlcVlZSkI4ZFJB?oc=5",
+      "time": "2026-06-23 15:00",
+      "source": "CMoney投資網誌"
+    },
+    {
+      "title": "微軟單季砸410億美元瘋搶算力！Q1 CapEx直衝500億：Azure缺貨掀台廠暴賺狂潮，台積電、廣達等受惠天花板名單全公開 - 蕃新聞",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE51U0VDbFNJQUhLbURzQTFoQmcxQ2R2M2dCZXZiNWd6YVZhZHlpOU9QSHpleXhzTm1RMnBiTG96SkpTZnl5M2RaTXkwbGRWeHlUZlE?oc=5",
+      "time": "2026-07-30 15:00",
+      "source": "蕃新聞"
+    },
+    {
+      "title": "黃仁勳下台，台積電會失去什麼？台灣AI供應鏈最怕的不是訂單消失！ | 張瀞文 | 新聞 - 風傳媒",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSamxHeTRLcnRiYWxCdHVkbTB0T25XaHFyQ3JFRHg2eTJyUHRLbjhaQjNWa0FEdm1RTDdFc1JxVURPMC0wT04wTjZGXzJEZw?oc=5",
+      "time": "2026-11-13 16:00",
+      "source": "風傳媒"
+    },
+    {
+      "title": "2025 HPC概念股有哪些？高效運算：投資商機、用途應用，台廠供應鏈最大受惠股 - 股股學院",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1wWFpwaTBzcUR4ZzYtb2xaSkZYVmRNQlpVZU0tUFlKeWxoOGRHRjZJdXZjUUhOMEN4YkUyM1dGZXdwTTBVaWV5TFp6ZkxvaGN4eXVmdDNBRGw2X1c3NVpqdEctVXVEdw?oc=5",
+      "time": "2025-07-30 15:00",
+      "source": "股股學院"
     },
     {
       "title": "第1季淡季不淡 AI 供應鏈2026年「長牛」態勢延續 - 經濟日報",
@@ -815,9 +809,9 @@
       "source": "經濟日報"
     },
     {
-      "title": "川普、黃仁勳聯手反擊「AI末日論」 AI放慢爭議升級美中科技戰 台股資安、伺服器雙主線浮現 - 台灣好新聞",
-      "link": "https://news.google.com/rss/articles/CBMirARBVV95cUxOVjlBR3o2VDY4TlpvWWliQzVPSHVpdVZ0Q3JiUTlhUlptaHhXbW1OYzdVVUlfT1RXVURFaUxqZ25oQ3RvbHdBb0xZRGFuOEdXaEFiaUtZVFNiNGtOUXhXamR2TzNLbFFyZFA2al9vRmktNjEtT3FhTVJHczJ2d1M1Y1NsVE1GbUdKZTNUS25mRUlVZEhpaHNZTGI4c0hSZDdrcVd1b0dKcXZ4VmRRRmVCaHpKUjRmUFNsbkdNcGNkNmM4cW9tdzJhaTVtQmFjVURSR1pNd3F5OWtuSTgtY29Da2lPdE5uc0hhZHRUSmlvY1E4Vmg3TzF2cTlSdW03b0hSRURQWU9XdzFFck5OcElsNnFlY0FxeHhBcmJsZVRXNWY1bnNaTDRaSVJXdFpiakZVMVZVRklmdkFXaVR6MkVjOXdLSzFoMTR0RlZRTW84TElQdEtXdGsySV9SN05mNjRobzk3WkNlYW1qdTRhcmN3eE11X0U3RDZoM1A0UDhQOGk2OWw3TVIwV0V5eENNREFlN2JrTnlJTDE1OV9xeUVjZXBnaEQxd2hBSlFUU3ozX1pnaHpvZXo0SmhJVlpPS3JtUG9Fa0RHVFdwNXdWam03NXdPT3pJWVJ5SGFJQzFnbGJMdktqZWdXNU1EbGIzbXBxNkhweGxtcXpzY1NsaGlwTG55TXRNRkN4NUY0YVQwU18zLU5QOVRlSGJpMXdaNHBzb0FzeUVEcjItcm9C?oc=5",
-      "time": "2026-09-15 15:00",
+      "title": "【飆漲2962點創紀錄】微軟AI變現狂洗疑慮！台積電帶頭暴衝、00406A秒填息與年化19%真相大解密 - 台灣好新聞",
+      "link": "https://news.google.com/rss/articles/CBMilwRBVV95cUxQd21MSzduTGFfejRiVzNuZ2ZESlJNX05VR2xqcEZFQzZDRWszVkV5NmJPU2I3TWxOUC1UQ2xxUTFhSWRBZzhhTUFVR2xBaTVLREFFVFo2aHRzNmNXOFQwSzVXNlFCd2tjcHd6WTFYZVFDVDJNdERIeV9jMWQ1M09GYzh6NHh3NHBrQ0l6LUE4MGlIVXNnczdHUGNrekstbENNY3daSzRmaW83UWRYdVlfam0zT3dMcFlkdllXOWhVVUszdXl4N1AtSThicFNwbUFQQW8xTUZlem1rNHpNZ3ZRYjNhMlNSRFNDM3Vab1RIQWVoZVZycHdUN0hNZ0dLT1VzSUZYcGtyRkhRT1lXX3MwdE5qYldOc25EaXA5aXp6Z1NIbzlJSlN0M0pjLTJ2dUtuYjlxX1JFODByNW51bXRtaER0dTJmMVBVbmdCUC05YVlZYlgweTBwc1did3BhOTdqN3diT0JoUktzcHVnS2dscWFsUndLWm1rT3FlZjZLR2NxVXAzR2d5NkM0NURCQTN0ZDhDWUt5VndJNkZEV19qUGJMazVlOWZ6NGZHNjQ1NDdlZzdBRHFDaGJfWXJObWNGSmVhVzA0cnVnVjVyc3hIMUlfenRsSlQzanBJUlZFbEw0OVRKRUY2V0ZjNXpzX2VkbE5jdzVGY3E0RExfWXJIOVhWYnFMYWprYTQySGhDb2lHX2hYZ0s4?oc=5",
+      "time": "2026-07-31 15:00",
       "source": "台灣好新聞"
     },
     {
@@ -827,10 +821,16 @@
       "source": "Mispriced Assets | Nick Nemeth"
     },
     {
-      "title": "Global Top 10 Semiconductor Q3 Scorecard: Nvidia Tops $100 Billion in a Quarter for First Time, Warning Bells Ring After Memory Giants' Windfall - BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ta3c4MkZfWmtPUUVhSHM2c2RIYjl2NzBid3F4M1Ztem1GR3Rwc3N2ME1laTRXdjRocGYwdjVoR2prdjhmYmJqN0w2QkhnQlNyYzFmaTN1anFXN0ZKRnB2aTVhTnVHY0ppMEpKdmRJM3hxRTRVS2c?oc=5",
-      "time": "2026-11-28 16:00",
-      "source": "BigGo Finance"
+      "title": "Custom AI Chips Explained: TPU, Trainium, Maia, MTIA vs Nvidia - MLQ.ai",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5OVGZMYXh5ZG5QZHkwRVFDLVdackRmNHJHRG81OGsyblR5NnBITDVRX0xFVHJLX09aT1Z0VUNERGp1Tm9rSE5YcDNLSFljUmUzR3V0OC16dkcxdUMzeFBGbUZKRTZTR1hW?oc=5",
+      "time": "2026-11-11 16:00",
+      "source": "MLQ.ai"
+    },
+    {
+      "title": "The Largest Companies by Market Cap in December 2026 - The Motley Fool",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA1NUo0RjhSeGFhdTZUbG5xWmgybGJNam9uM3Zkb2I3QzRkdmJnbG1XMkVleEZEeTE2SnRreWptSDVTT0FiMmkwZnl4VUZGQkJleXVPLTdvQjZjOE1qN0FQSWxuaDgyOU1tdDNpb0VPMA?oc=5",
+      "time": "2026-12-06 16:00",
+      "source": "The Motley Fool"
     }
   ],
   "notes": [
