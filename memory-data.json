@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T09:11:13+08:00",
+  "updated_at": "2026-12-22T09:13:51+08:00",
   "spot": [
     {
       "code": "DDR5_16Gb",
@@ -14,12 +14,12 @@
     {
       "code": "DDR5_eTT",
       "name": "DDR5 16Gb eTT",
-      "value": 30.5,
-      "change_pct": -0.33,
-      "date": "2026-12-16",
+      "value": 30.0,
+      "change_pct": -0.5,
+      "date": "2026-12-21",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce/DRAMeXchange 公開報導種子值"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-21 18:10）"
     },
     {
       "code": "DDR4_16Gb",
@@ -101,10 +101,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 180700.0,
-      "change": -4900.0,
-      "change_pct": -2.64,
-      "time": "2026-12-22 08:51",
+      "price": 180500.0,
+      "change": -5100.0,
+      "change_pct": -2.75,
+      "time": "2026-12-22 08:53",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -113,10 +113,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 1211000.0,
-      "change": -36000.0,
-      "change_pct": -2.89,
-      "time": "2026-12-22 08:51",
+      "price": 1207000.0,
+      "change": -40000.0,
+      "change_pct": -3.21,
+      "time": "2026-12-22 08:53",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -125,10 +125,10 @@
       "group": "NAND",
       "market": "全球",
       "currency": "JPY",
-      "price": 9300.0,
-      "change": 4.0,
-      "change_pct": 0.04,
-      "time": "2026-12-22 08:56",
+      "price": 9307.0,
+      "change": 11.0,
+      "change_pct": 0.12,
+      "time": "2026-12-22 08:58",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
