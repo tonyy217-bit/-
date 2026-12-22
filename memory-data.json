@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T09:03:40+08:00",
+  "updated_at": "2026-12-22T09:05:50+08:00",
   "spot": [
     {
       "code": "DDR5_16Gb",
@@ -101,10 +101,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 181500.0,
-      "change": -4100.0,
-      "change_pct": -2.21,
-      "time": "2026-12-22 08:43",
+      "price": 181000.0,
+      "change": -4600.0,
+      "change_pct": -2.48,
+      "time": "2026-12-22 08:45",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -113,10 +113,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 1211000.0,
-      "change": -36000.0,
-      "change_pct": -2.89,
-      "time": "2026-12-22 08:43",
+      "price": 1210000.0,
+      "change": -37000.0,
+      "change_pct": -2.97,
+      "time": "2026-12-22 08:45",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -125,10 +125,10 @@
       "group": "NAND",
       "market": "全球",
       "currency": "JPY",
-      "price": 9311.0,
-      "change": 15.0,
-      "change_pct": 0.16,
-      "time": "2026-12-22 08:48",
+      "price": 9344.0,
+      "change": 48.0,
+      "change_pct": 0.52,
+      "time": "2026-12-22 08:50",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
