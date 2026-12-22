@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T10:17:59+08:00",
+  "updated_at": "2026-12-22T14:35:05+08:00",
   "spot": [
     {
       "code": "DDR5_16Gb",
@@ -101,10 +101,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 180800.0,
-      "change": -4800.0,
-      "change_pct": -2.59,
-      "time": "2026-12-22 09:57",
+      "price": 178200.0,
+      "change": -7400.0,
+      "change_pct": -3.99,
+      "time": "2026-12-22 14:14",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -113,10 +113,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 1200000.0,
-      "change": -47000.0,
-      "change_pct": -3.77,
-      "time": "2026-12-22 09:57",
+      "price": 1177000.0,
+      "change": -70000.0,
+      "change_pct": -5.61,
+      "time": "2026-12-22 14:14",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -125,10 +125,10 @@
       "group": "NAND",
       "market": "全球",
       "currency": "JPY",
-      "price": 9444.0,
-      "change": 148.0,
-      "change_pct": 1.59,
-      "time": "2026-12-22 10:02",
+      "price": 9097.0,
+      "change": -199.0,
+      "change_pct": -2.14,
+      "time": "2026-12-22 14:20",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -161,10 +161,10 @@
       "group": "DRAM",
       "market": "台股",
       "currency": "TWD",
-      "price": 305.5,
-      "change": 6.0,
-      "change_pct": 2.0,
-      "time": "2026-12-22 09:57",
+      "price": 288.5,
+      "change": -11.0,
+      "change_pct": -3.67,
+      "time": "2026-12-22 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -173,10 +173,10 @@
       "group": "DRAM/NOR",
       "market": "台股",
       "currency": "TWD",
-      "price": 107.5,
-      "change": 4.0,
-      "change_pct": 3.86,
-      "time": "2026-12-22 09:57",
+      "price": 104.0,
+      "change": 0.5,
+      "change_pct": 0.48,
+      "time": "2026-12-22 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -185,10 +185,10 @@
       "group": "NOR/NAND",
       "market": "台股",
       "currency": "TWD",
-      "price": 63.3,
-      "change": 0.9,
-      "change_pct": 1.44,
-      "time": "2026-12-22 09:57",
+      "price": 61.7,
+      "change": -0.7,
+      "change_pct": -1.12,
+      "time": "2026-12-22 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -197,10 +197,10 @@
       "group": "NAND 控制/模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 1625.0,
-      "change": 95.0,
-      "change_pct": 6.21,
-      "time": "2026-12-22 09:57",
+      "price": 1600.0,
+      "change": 70.0,
+      "change_pct": 4.58,
+      "time": "2026-12-22 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -209,10 +209,10 @@
       "group": "模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 336.0,
-      "change": 6.5,
-      "change_pct": 1.97,
-      "time": "2026-12-22 09:57",
+      "price": 342.0,
+      "change": 12.5,
+      "change_pct": 3.79,
+      "time": "2026-12-22 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -221,10 +221,10 @@
       "group": "模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 286.0,
-      "change": 5.5,
-      "change_pct": 1.96,
-      "time": "2026-12-22 09:57",
+      "price": 287.5,
+      "change": 7.0,
+      "change_pct": 2.5,
+      "time": "2026-12-22 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -233,10 +233,10 @@
       "group": "模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 214.5,
-      "change": 4.0,
-      "change_pct": 1.9,
-      "time": "2026-12-22 09:56",
+      "price": 209.5,
+      "change": -1.0,
+      "change_pct": -0.48,
+      "time": "2026-12-22 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -245,10 +245,10 @@
       "group": "模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 148.5,
-      "change": 3.5,
-      "change_pct": 2.41,
-      "time": "2026-12-22 09:54",
+      "price": 144.5,
+      "change": -0.5,
+      "change_pct": -0.34,
+      "time": "2026-12-22 13:30",
       "source": "Yahoo Finance（可能延遲）"
     }
   ],
@@ -395,16 +395,16 @@
       "source": "TVBS新聞"
     },
     {
-      "title": "記憶體概念股有哪些？記憶體原廠、控制IC、模組、封測四層台股一次看 - 數位時代",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNNjN3R2hLa2xDaE9aUEhtRnl1R2hqUTFfdi1XeXBDTGNWbmFoOW1yTHIycWN1SVBKN21XVWNiam50RllYN0tISE5aQTBwZGR5dWtEZlAwYUlfb21jYXgtM2hPWlZjcGliMC1aczdVOEFubkFIUXFjZzNTTXB1M3ViYjI2MEt0dzZidkE?oc=5",
-      "time": "2026-11-24 16:00",
-      "source": "數位時代"
-    },
-    {
       "title": "記憶體族群全面重挫！南亞科跌破500元、華邦電跌逾8%，中國長鑫存儲新技術為何引發市場恐慌？ - 風傳媒",
       "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBoVWMxbGxRZVV5eU5TNk45NGRrVTFkVWVLTU1ackEzQzlacG92ZmxqdmIxbUl6eGdzUDJ0OGx6U0piaHB3Z3pSRjQ2czFaZw?oc=5",
       "time": "2026-10-13 15:00",
       "source": "風傳媒"
+    },
+    {
+      "title": "記憶體概念股有哪些？記憶體原廠、控制IC、模組、封測四層台股一次看 - 數位時代",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNNjN3R2hLa2xDaE9aUEhtRnl1R2hqUTFfdi1XeXBDTGNWbmFoOW1yTHIycWN1SVBKN21XVWNiam50RllYN0tISE5aQTBwZGR5dWtEZlAwYUlfb21jYXgtM2hPWlZjcGliMC1aczdVOEFubkFIUXFjZzNTTXB1M3ViYjI2MEt0dzZidkE?oc=5",
+      "time": "2026-11-24 16:00",
+      "source": "數位時代"
     },
     {
       "title": "中國記憶體加速出海 台股誰受惠、誰受傷？南亞科短多長空 群聯成關鍵橋樑 - 理財週刊",
@@ -461,10 +461,10 @@
       "source": "旺得富理財網"
     },
     {
-      "title": "2026記憶體概念股有哪些？台股受惠名單、選股邏輯、何時停利一次看 - 商業周刊",
+      "title": "2026記憶體概念股有哪些？台股受惠名單、選股邏輯、何時停利一次看 - 商周",
       "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBCZUxtNzFzNThlbTJSeXlnelh3aEprU1Y4YXUtQWcwQU5rQ2ZncWMxdzROTFQxVFlYU1ZscFdaSXJsdkEwbUthZFVRTVc4UENWUkdYdmlOLXh1dGYtYmUyYWRsSUhkUQ?oc=5",
       "time": "2026-06-08 15:00",
-      "source": "商業周刊"
+      "source": "商周"
     },
     {
       "title": "鎧俠喊「記憶體漲夠了」牽動全球市場，專訪重點、美光財報倒數、韓美股同步觀察｜股市話題｜豐雲學堂2026 年 12 月 - 永豐金證券",
@@ -497,10 +497,10 @@
       "source": "永豐金證券"
     },
     {
-      "title": "Global DRAM and HBM Market Share: Quarterly - Counterpoint Research",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNYlIzVHpBVzJfYjhXUWxYSUg3VmFvTDF5Q3k3OWVzeXVpRHZVdU14OHFOZGVkRDNTTXhvMGN0OVllR3FNd19rVlRTTXp1U0NHSFd5RVFmc29UZk1vR2VmT2pINWZLcGxNTU8yYnBMWHZYUFZlTFI3R3o3T3RjMzQzN3FWNA?oc=5",
-      "time": "2026-12-09 16:00",
-      "source": "Counterpoint Research"
+      "title": "[News] HBM Profit Share at Samsung, SK hynix Reportedly to Fall Below 10% in 2026: Will 2027 Mark a Turning Point? - TrendForce",
+      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPbXZxNUZvMWkxbmpQOXF1WVRqTXNvdEVQUkxBQm1kWUVMN1ZHZ2ZOYW9jMzdET2h0RXlMUVRSWXAweEZQQlZWaHktem5TeXVlQ3lMNzFwSEdOOWl5TWRKaFRRT3VFaWozVWhtWDFzeEliMEpSakpNTEdBSjNOZm10WExYZFcyaEh1T1JyUGFvX0I5VnJ6UW93bzBRUlAydmhlU0xzTkpDX00wa0tfQXctc1VHcHhTY1ZzWU10RzBfbE5XM2I0UVpPdm5WZnRqRWRaaXdObWh2LWNXR1hfcHBCWnB3MzgxZ3gyNjJBbw?oc=5",
+      "time": "2026-12-22 12:18",
+      "source": "TrendForce"
     }
   ],
   "notes": [
