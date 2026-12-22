@@ -436,5 +436,5 @@ if(cs) cs.addEventListener('change',()=>setTimeout(apply,300));
 loadTxoIv();
 })();
 </script>
-<script>(function(){function f(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=n.nodeValue||'';if(t.indexOf('（台北）')>=0)n.nodeValue=t.replace('（台北）','(Asia/Taipei)');else if(/資料檔更新|更新\s*\d{4}[-/]/.test(t)&&t.indexOf('Asia/Taipei')<0)n.nodeValue=t+' (Asia/Taipei)';}}f();setInterval(f,1000);})();</script></body>
+<script>(function(){function f(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=n.nodeValue||'';if(t.indexOf('（台北）')>=0)n.nodeValue=t.replace('（台北）','(Asia/Taipei)');else if((/資料檔更新|資料更新|更新\s*\d{4}[-/]/.test(t)||(t.trim()==='更新'&&/\d{4}/.test(n.parentNode?n.parentNode.textContent:'')))&&t.indexOf('Asia/Taipei')<0)n.nodeValue=t+' (Asia/Taipei)';}}f();setInterval(f,1000);})();</script></body>
 </html>
