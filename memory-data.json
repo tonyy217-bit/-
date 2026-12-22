@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T08:55:21+08:00",
+  "updated_at": "2026-12-22T09:03:40+08:00",
   "spot": [
     {
       "code": "DDR5_16Gb",
@@ -90,8 +90,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 800.0,
-      "change": -6.37,
-      "change_pct": -0.79,
+      "change": -59.81,
+      "change_pct": -6.96,
       "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -101,10 +101,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 181600.0,
-      "change": -4000.0,
-      "change_pct": -2.16,
-      "time": "2026-12-22 08:35",
+      "price": 181500.0,
+      "change": -4100.0,
+      "change_pct": -2.21,
+      "time": "2026-12-22 08:43",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -113,10 +113,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 1212000.0,
-      "change": -35000.0,
-      "change_pct": -2.81,
-      "time": "2026-12-22 08:35",
+      "price": 1211000.0,
+      "change": -36000.0,
+      "change_pct": -2.89,
+      "time": "2026-12-22 08:43",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -125,10 +125,10 @@
       "group": "NAND",
       "market": "全球",
       "currency": "JPY",
-      "price": 9360.0,
-      "change": 64.0,
-      "change_pct": 0.69,
-      "time": "2026-12-22 08:40",
+      "price": 9311.0,
+      "change": 15.0,
+      "change_pct": 0.16,
+      "time": "2026-12-22 08:48",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -138,8 +138,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 91.85,
-      "change": -0.47,
-      "change_pct": -0.51,
+      "change": -4.7,
+      "change_pct": -4.87,
       "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
@@ -150,8 +150,8 @@
       "market": "全球",
       "currency": "USD",
       "price": 366.45,
-      "change": 1.35,
-      "change_pct": 0.37,
+      "change": -13.58,
+      "change_pct": -3.57,
       "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
