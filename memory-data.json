@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-22T09:05:50+08:00",
+  "updated_at": "2026-12-22T09:11:13+08:00",
   "spot": [
     {
       "code": "DDR5_16Gb",
       "name": "DDR5 16Gb 4800/5600",
-      "value": 52.5,
-      "change_pct": -1.32,
-      "date": "2026-12-16",
+      "value": 50.833,
+      "change_pct": -0.97,
+      "date": "2026-12-21",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce/DRAMeXchange 公開報導種子值，待穩定來源接通"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-21 18:10）"
     },
     {
       "code": "DDR5_eTT",
@@ -24,42 +24,42 @@
     {
       "code": "DDR4_16Gb",
       "name": "DDR4 16Gb 3200",
-      "value": 68.5,
-      "change_pct": -0.73,
-      "date": "2026-12-16",
+      "value": 66.25,
+      "change_pct": -1.12,
+      "date": "2026-12-21",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce/DRAMeXchange 公開報導種子值"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-21 18:10）"
     },
     {
       "code": "DDR4_8Gb",
       "name": "DDR4 8Gb 3200",
-      "value": 39.8,
-      "change_pct": -0.85,
-      "date": "2026-12-16",
+      "value": 38.8,
+      "change_pct": -0.51,
+      "date": "2026-12-21",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce/DRAMeXchange 公開報導種子值"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-21 18:10）"
     },
     {
       "code": "DDR3_4Gb",
       "name": "DDR3 4Gb 1600/1866",
-      "value": 13.85,
-      "change_pct": 0.97,
-      "date": "2026-12-16",
+      "value": 13.849,
+      "change_pct": 0.0,
+      "date": "2026-12-21",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce/DRAMeXchange 公開報導種子值"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-21 18:10）"
     },
     {
       "code": "NAND_512TLC",
       "name": "512Gb TLC NAND wafer",
       "value": 9.375,
       "change_pct": -6.89,
-      "date": "2026-12-15",
+      "date": "2026-12-14",
       "frequency": "每週",
       "unit": "USD",
-      "source": "TrendForce 公開報導種子值"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-14 14:40）"
     },
     {
       "code": "DDR4_CONTRACT",
@@ -101,10 +101,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 181000.0,
-      "change": -4600.0,
-      "change_pct": -2.48,
-      "time": "2026-12-22 08:45",
+      "price": 180700.0,
+      "change": -4900.0,
+      "change_pct": -2.64,
+      "time": "2026-12-22 08:51",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -113,10 +113,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 1210000.0,
-      "change": -37000.0,
-      "change_pct": -2.97,
-      "time": "2026-12-22 08:45",
+      "price": 1211000.0,
+      "change": -36000.0,
+      "change_pct": -2.89,
+      "time": "2026-12-22 08:51",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -125,10 +125,10 @@
       "group": "NAND",
       "market": "全球",
       "currency": "JPY",
-      "price": 9344.0,
-      "change": 48.0,
-      "change_pct": 0.52,
-      "time": "2026-12-22 08:50",
+      "price": 9300.0,
+      "change": 4.0,
+      "change_pct": 0.04,
+      "time": "2026-12-22 08:56",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -505,7 +505,7 @@
   ],
   "notes": [
     "股價、台股月營收、三大法人與新聞由 GitHub Actions 平日每日更新一次（台北 18:30）；頁面每 60 秒重讀 memory-data.json。",
-    "DRAM/NAND 現貨與合約價無穩定免費 API，目前為 TrendForce/DRAMeXchange 公開報導種子值並標明日期，不假裝即時；接通授權來源後由腳本覆蓋。",
+    "DRAM 現貨（每日）與 NAND wafer 現貨（每週）由腳本抓取 TrendForce 公開價格頁盤平均並標明 Last Update 日期；抓取失敗時保留上一筆舊值與舊日期。合約價為公開報導種子值。",
     "HBM 為年度合約、無公開現貨價，不列假價格；以新聞與大廠股價觀察。",
     "公開行情可能延遲，僅供觀察，非投資建議。",
     "月營收與法人籌碼目前為證交所上市資料；上櫃的群聯、威剛股價有列，營收/籌碼待接櫃買中心來源。"
