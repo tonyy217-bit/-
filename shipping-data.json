@@ -2,49 +2,49 @@
   "ec_futures": [
     {
       "contract": "EC 主連",
-      "price": 3775.0,
-      "change": -20.0,
-      "change_pct": -0.53,
+      "price": 3774.5,
+      "change": -20.5,
+      "change_pct": -0.54,
       "date": "2026-12-22",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2703",
-      "price": 2502.5,
-      "change": -28.5,
-      "change_pct": -1.13,
+      "price": 2494.0,
+      "change": -37.0,
+      "change_pct": -1.46,
       "date": "2026-12-22",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2704",
-      "price": 2088.0,
-      "change": -31.5,
-      "change_pct": -1.49,
+      "price": 2080.0,
+      "change": -39.5,
+      "change_pct": -1.86,
       "date": "2026-12-22",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2705",
-      "price": 2265.0,
-      "change": -26.0,
-      "change_pct": -1.13,
+      "price": 2265.5,
+      "change": -25.5,
+      "change_pct": -1.11,
       "date": "2026-12-22",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2706",
-      "price": 2688.0,
-      "change": -24.5,
-      "change_pct": -0.9,
+      "price": 2680.5,
+      "change": -32.0,
+      "change_pct": -1.18,
       "date": "2026-12-22",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2709",
-      "price": 2061.0,
-      "change": -59.5,
-      "change_pct": -2.81,
+      "price": 2063.0,
+      "change": -57.5,
+      "change_pct": -2.71,
       "date": "2026-12-22",
       "source": "新浪財經 EC 期貨行情"
     }
@@ -91,14 +91,14 @@
       "value": 1908.0
     },
     {
-      "change": 109.19,
-      "change_pct": 3.03,
+      "change": 97.28,
+      "change_pct": 2.62,
       "code": "SCFI",
-      "date": "2026-12-11",
+      "date": "2026-12-18",
       "frequency": "每週",
       "name": "上海出口貨櫃",
-      "source": "上海航運交易所公開報導",
-      "value": 3715.63
+      "source": "上海航運交易所公開頁自動抓取（週）",
+      "value": 3812.91
     },
     {
       "change": 31.49,
@@ -238,10 +238,10 @@
     {
       "code": "2603",
       "name": "長榮",
-      "price": 263.0,
-      "change": 1.0,
-      "change_pct": 0.38,
-      "time": "2026-12-22 09:09",
+      "price": 262.5,
+      "change": 0.5,
+      "change_pct": 0.19,
+      "time": "2026-12-22 09:11",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 0.93,
       "pe_ttm": 7.14,
@@ -252,10 +252,10 @@
     {
       "code": "2609",
       "name": "陽明",
-      "price": 61.3,
-      "change": 1.0,
-      "change_pct": 1.66,
-      "time": "2026-12-22 09:09",
+      "price": 60.9,
+      "change": 0.6,
+      "change_pct": 0.99,
+      "time": "2026-12-22 09:11",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 0.61,
       "pe_ttm": 7.52,
@@ -266,10 +266,10 @@
     {
       "code": "2615",
       "name": "萬海",
-      "price": 106.0,
-      "change": 2.0,
-      "change_pct": 1.91,
-      "time": "2026-12-22 09:09",
+      "price": 105.5,
+      "change": 1.5,
+      "change_pct": 1.45,
+      "time": "2026-12-22 09:11",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 0.94,
       "pe_ttm": 5.72,
@@ -280,10 +280,10 @@
     {
       "code": "2637",
       "name": "慧洋",
-      "price": 90.5,
-      "change": 1.2,
-      "change_pct": 1.34,
-      "time": "2026-12-22 09:08",
+      "price": 90.3,
+      "change": 1.0,
+      "change_pct": 1.12,
+      "time": "2026-12-22 09:10",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 1.27,
       "pe_ttm": 7.7,
@@ -294,10 +294,10 @@
     {
       "code": "2606",
       "name": "裕民",
-      "price": 68.9,
-      "change": 1.0,
-      "change_pct": 1.47,
-      "time": "2026-12-22 09:09",
+      "price": 68.6,
+      "change": 0.7,
+      "change_pct": 1.03,
+      "time": "2026-12-22 09:11",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 1.35,
       "pe_ttm": 9.24,
@@ -311,7 +311,7 @@
       "price": 29.1,
       "change": 0.7,
       "change_pct": 2.46,
-      "time": "2026-12-22 09:09",
+      "time": "2026-12-22 09:10",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 0.63,
       "pe_ttm": 8.05,
@@ -325,7 +325,7 @@
       "price": 53.6,
       "change": 0.6,
       "change_pct": 1.13,
-      "time": "2026-12-22 09:08",
+      "time": "2026-12-22 09:10",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 0.73,
       "pe_ttm": 8.63,
@@ -336,10 +336,10 @@
     {
       "code": "2605",
       "name": "新興",
-      "price": 32.55,
-      "change": 0.2,
-      "change_pct": 0.62,
-      "time": "2026-12-22 09:09",
+      "price": 32.6,
+      "change": 0.25,
+      "change_pct": 0.78,
+      "time": "2026-12-22 09:11",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 0.95,
       "pe_ttm": 5.57,
@@ -348,7 +348,7 @@
       "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
     }
   ],
-  "updated_at": "2026-12-22T09:29:17+08:00",
+  "updated_at": "2026-12-22T09:31:19+08:00",
   "institutional": {
     "date": "2026-12-21",
     "unit": "張",
@@ -454,6 +454,6 @@
   },
   "indices_meta": {
     "last_fetch": "",
-    "note": "BDI=3172.0 @2026-12-18; BCI=5045.0 @2026-12-18; BPI=2289.0 @2026-12-18; BSI=1908.0 @2026-12-18; FBX=3584.0 @2026-12-21; WCI=4609.0 @2026-12-17; 上海航運交易所公開頁自動抓取（週） failed: HTTP Error 404: ; 上海航運交易所公開頁自動抓取（週） failed: HTTP Error 404: "
+    "note": "BDI=3172.0 @2026-12-18; BCI=5045.0 @2026-12-18; BPI=2289.0 @2026-12-18; BSI=1908.0 @2026-12-18; FBX=3584.0 @2026-12-21; WCI=4609.0 @2026-12-17; SCFI=3812.91 @2026-12-18; 上海航運交易所公開頁自動抓取（週） failed: CCFI row not found"
   }
 }
