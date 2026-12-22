@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T08:46:17+08:00",
+  "updated_at": "2026-12-22T10:19:18+08:00",
   "stocks": [
     {
       "code": "NVDA",
@@ -79,10 +79,10 @@
       "group": "HBM",
       "market": "全球",
       "currency": "KRW",
-      "price": 1217000.0,
-      "change": -30000.0,
-      "change_pct": -2.41,
-      "time": "2026-12-22 08:26",
+      "price": 1199000.0,
+      "change": -48000.0,
+      "change_pct": -3.85,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -199,10 +199,10 @@
       "group": "晶圓代工/CoWoS",
       "market": "台股",
       "currency": "TWD",
-      "price": 2195.0,
-      "change": 70.0,
-      "change_pct": 3.29,
-      "time": "2026-12-21 13:30",
+      "price": 2170.0,
+      "change": -25.0,
+      "change_pct": -1.14,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -211,10 +211,10 @@
       "group": "AI 伺服器/組裝",
       "market": "台股",
       "currency": "TWD",
-      "price": 228.0,
-      "change": 5.5,
-      "change_pct": 2.47,
-      "time": "2026-12-21 13:30",
+      "price": 227.5,
+      "change": -0.5,
+      "change_pct": -0.22,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -223,10 +223,10 @@
       "group": "AI 伺服器 ODM",
       "market": "台股",
       "currency": "TWD",
-      "price": 285.5,
-      "change": 4.5,
-      "change_pct": 1.6,
-      "time": "2026-12-21 13:30",
+      "price": 289.0,
+      "change": 3.5,
+      "change_pct": 1.23,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -235,10 +235,10 @@
       "group": "AI 伺服器 ODM",
       "market": "台股",
       "currency": "TWD",
-      "price": 152.5,
-      "change": 4.0,
-      "change_pct": 2.69,
-      "time": "2026-12-21 13:30",
+      "price": 152.0,
+      "change": -0.5,
+      "change_pct": -0.33,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -248,9 +248,9 @@
       "market": "台股",
       "currency": "TWD",
       "price": 1675.0,
-      "change": 75.0,
-      "change_pct": 4.69,
-      "time": "2026-12-21 13:30",
+      "change": 0.0,
+      "change_pct": 0.0,
+      "time": "2026-12-22 09:58",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -259,10 +259,10 @@
       "group": "伺服器/主機板",
       "market": "台股",
       "currency": "TWD",
-      "price": 238.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "time": "2026-12-21 13:30",
+      "price": 241.0,
+      "change": 3.0,
+      "change_pct": 1.26,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -271,10 +271,10 @@
       "group": "伺服器 ODM",
       "market": "台股",
       "currency": "TWD",
-      "price": 41.65,
-      "change": 0.35,
-      "change_pct": 0.85,
-      "time": "2026-12-21 13:30",
+      "price": 41.9,
+      "change": 0.25,
+      "change_pct": 0.6,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -283,10 +283,10 @@
       "group": "AI 網通交換器",
       "market": "台股",
       "currency": "TWD",
-      "price": 1840.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "time": "2026-12-21 13:30",
+      "price": 1810.0,
+      "change": -30.0,
+      "change_pct": -1.63,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -295,10 +295,10 @@
       "group": "電源/散熱",
       "market": "台股",
       "currency": "TWD",
-      "price": 1110.0,
-      "change": 60.0,
-      "change_pct": 5.71,
-      "time": "2026-12-21 13:30",
+      "price": 1105.0,
+      "change": -5.0,
+      "change_pct": -0.45,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -307,10 +307,10 @@
       "group": "散熱",
       "market": "台股",
       "currency": "TWD",
-      "price": 2485.0,
-      "change": -20.0,
-      "change_pct": -0.8,
-      "time": "2026-12-21 13:30",
+      "price": 2435.0,
+      "change": -50.0,
+      "change_pct": -2.01,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -319,10 +319,10 @@
       "group": "散熱",
       "market": "台股",
       "currency": "TWD",
-      "price": 914.0,
-      "change": 28.0,
-      "change_pct": 3.16,
-      "time": "2026-12-21 13:30",
+      "price": 894.0,
+      "change": -20.0,
+      "change_pct": -2.19,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -331,10 +331,10 @@
       "group": "ASIC 設計服務",
       "market": "台股",
       "currency": "TWD",
-      "price": 4695.0,
-      "change": 110.0,
-      "change_pct": 2.4,
-      "time": "2026-12-21 13:30",
+      "price": 4780.0,
+      "change": 85.0,
+      "change_pct": 1.81,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -343,10 +343,10 @@
       "group": "ASIC 設計服務",
       "market": "台股",
       "currency": "TWD",
-      "price": 6800.0,
-      "change": 40.0,
-      "change_pct": 0.59,
-      "time": "2026-12-21 13:30",
+      "price": 7000.0,
+      "change": 200.0,
+      "change_pct": 2.94,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -355,10 +355,10 @@
       "group": "ABF 載板",
       "market": "台股",
       "currency": "TWD",
-      "price": 651.0,
-      "change": 18.0,
-      "change_pct": 2.84,
-      "time": "2026-12-21 13:30",
+      "price": 637.0,
+      "change": -14.0,
+      "change_pct": -2.15,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -367,10 +367,10 @@
       "group": "伺服器 PCB",
       "market": "台股",
       "currency": "TWD",
-      "price": 664.0,
-      "change": -16.0,
-      "change_pct": -2.35,
-      "time": "2026-12-21 13:30",
+      "price": 686.0,
+      "change": 22.0,
+      "change_pct": 3.31,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -379,10 +379,10 @@
       "group": "CCL 銅箔基板",
       "market": "台股",
       "currency": "TWD",
-      "price": 3725.0,
-      "change": -55.0,
-      "change_pct": -1.46,
-      "time": "2026-12-21 13:30",
+      "price": 3720.0,
+      "change": -5.0,
+      "change_pct": -0.13,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -391,10 +391,10 @@
       "group": "封裝測試",
       "market": "台股",
       "currency": "TWD",
-      "price": 548.0,
-      "change": 22.0,
-      "change_pct": 4.18,
-      "time": "2026-12-21 13:30",
+      "price": 550.0,
+      "change": 2.0,
+      "change_pct": 0.36,
+      "time": "2026-12-22 09:59",
       "source": "Yahoo Finance（可能延遲）"
     }
   ],
@@ -827,10 +827,10 @@
       "source": "MLQ.ai"
     },
     {
-      "title": "The Largest Companies by Market Cap in December 2026 - The Motley Fool",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA1NUo0RjhSeGFhdTZUbG5xWmgybGJNam9uM3Zkb2I3QzRkdmJnbG1XMkVleEZEeTE2SnRreWptSDVTT0FiMmkwZnl4VUZGQkJleXVPLTdvQjZjOE1qN0FQSWxuaDgyOU1tdDNpb0VPMA?oc=5",
-      "time": "2026-12-06 16:00",
-      "source": "The Motley Fool"
+      "title": "Nvidia sales are 'off the charts,' but Google, Amazon and others now make their own custom AI chips - CNBC",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOTW01VGRQN0xUaFo3SXAzeFVBZUF2VEw2S3M5Y05mcXp2SDdjclE3MGJYNzhhTmRMVWZad0VQSGR1VEJvOXZUclhWLUtvUDJqN0dwOXRZMzBEbXM0Mi1sZ29XR2ctVE1GcTBEcmY0R3J3emdCSXhDbG8ySzVmZnlkUV9BNWtzRC1McDVKSU50MmlmelBkVHJxS3BBRkNlTDJmUkHSAacBQVVfeXFMT1ZXWDJ0dmMtdDZGaEJPYWFFS09ScDc0ZFFyWWJ3Tnh4MGEzT1RiSElsZUFSWGx3enhHWDd5X0RNWFo0VVE2NmYzMVM4eHBvVmhsN3ZrQU5OeGRvRE94NloxUk9RV1ppNkRHdmRMQjR6X2RmWmU5Ql81WW1UWDlqNk5LYVNuWklLWXFFSnE3Yjl2bzF5c2lqNGRKS3RxbXNobEk1a1J3b3c?oc=5",
+      "time": "2025-11-21 16:00",
+      "source": "CNBC"
     }
   ],
   "notes": [
