@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T19:44:43+08:00",
+  "updated_at": "2026-12-22T08:55:21+08:00",
   "spot": [
     {
       "code": "DDR5_16Gb",
@@ -89,10 +89,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "USD",
-      "price": 806.37,
-      "change": -53.44,
-      "change_pct": -6.22,
-      "time": "2026-12-19 05:00",
+      "price": 800.0,
+      "change": -6.37,
+      "change_pct": -0.79,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -101,10 +101,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 185600.0,
-      "change": 7500.0,
-      "change_pct": 4.21,
-      "time": "2026-12-21 14:30",
+      "price": 181600.0,
+      "change": -4000.0,
+      "change_pct": -2.16,
+      "time": "2026-12-22 08:35",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -113,10 +113,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 1247000.0,
-      "change": 22000.0,
-      "change_pct": 1.8,
-      "time": "2026-12-21 14:30",
+      "price": 1212000.0,
+      "change": -35000.0,
+      "change_pct": -2.81,
+      "time": "2026-12-22 08:35",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -125,10 +125,10 @@
       "group": "NAND",
       "market": "全球",
       "currency": "JPY",
-      "price": 9296.0,
-      "change": -327.0,
-      "change_pct": -3.4,
-      "time": "2026-12-21 14:30",
+      "price": 9360.0,
+      "change": 64.0,
+      "change_pct": 0.69,
+      "time": "2026-12-22 08:40",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -137,10 +137,10 @@
       "group": "NAND",
       "market": "全球",
       "currency": "USD",
-      "price": 92.32,
-      "change": -4.23,
-      "change_pct": -4.38,
-      "time": "2026-12-19 05:00",
+      "price": 91.85,
+      "change": -0.47,
+      "change_pct": -0.51,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -149,10 +149,10 @@
       "group": "NAND/HDD",
       "market": "全球",
       "currency": "USD",
-      "price": 365.1,
-      "change": -14.93,
-      "change_pct": -3.93,
-      "time": "2026-12-19 05:00",
+      "price": 366.45,
+      "change": 1.35,
+      "change_pct": 0.37,
+      "time": "2026-12-22 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -437,12 +437,6 @@
       "source": "工商時報"
     },
     {
-      "title": "NAND現貨價重挫20%！美銀示警2027年首季恐跌價、DRAM漲勢延續 - 鉅亨網",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE90bU9iZTBUOE1fbWtYaHpMalU3YVJMWXRPTWVVX0xfRmdqMGpBSVk2eDNnRjFPRlFZLTJtS3JFb3JyMkQ5a2toOWtoY2FwVzQ?oc=5",
-      "time": "2026-11-17 16:00",
-      "source": "鉅亨網"
-    },
-    {
       "title": "記憶體集體大暴走！華邦電南亞科等12檔一字鎖漲停 分析師：非一日行情 - Yahoo股市",
       "link": "https://news.google.com/rss/articles/CBMi0wNBVV95cUxNRnp0VFhINmJpbVhFM3VoaVJxak1NeE5sN0xaWjcxdklKWG82Z1RndUNISjR4T1pfSjhfb2E0R1g5ck9kMldOSG9WMnh4aU8yNUtyLVlBU3Vlczl5Wkp1WUthZml4YTFnTXVVaG55eEdoa1FqVnhGUWVSMFRnaENsVXVySGRkalplVWcyRmRoaDA0WFY0YnV6T0ZoaDQzZFFXR3AwNDY3NU1sdmNyNFIydUs4NF9NZ3UzUEtLekhBVkFJVlBJZ1haYUdWWGdXeVVqWmdLVnhMWUpwZG56aE9pUUxNTllDN2R0WXJSLWxmd2t2N3hPVVA4ajVlQWUweWdBRGhTdUJjVEVwN1dicHU0dTF0S0VUZ21RODlqV2RFTEVFcVF5OEd5cVl6R01hWTc2eDNkQlJwMUdibER3dHQ3UGJmeWtKQkNWbjZ0d3JlV3I5RTF5bXpxLVJPN3JjZFpQdll5RHRiSUNuZ3dkZkx2Tl9HYWcwRUVpTFVqWEdlTXdGUUZoUXdDOGp2Mmc2V3B3YlNveEtZM0l1R0QzYkZDcjcxRWxoOHdGYXVEOUtHeVU5a1Izc0lUSm8wT2NyZDdEVHpSdDNpY2JyUkh3cDFOQTVKUQ?oc=5",
       "time": "2026-07-30 15:00",
@@ -465,6 +459,12 @@
       "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBCZUxtNzFzNThlbTJSeXlnelh3aEprU1Y4YXUtQWcwQU5rQ2ZncWMxdzROTFQxVFlYU1ZscFdaSXJsdkEwbUthZFVRTVc4UENWUkdYdmlOLXh1dGYtYmUyYWRsSUhkUQ?oc=5",
       "time": "2026-06-08 15:00",
       "source": "商業周刊"
+    },
+    {
+      "title": "AI需求旺 vs. 中國猛追趕！記憶體股強勢回神 後續緊盯「這些重點」 - UDN",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9mSVM3VWZ3cExTREJvb25vd0NmTzdEYXV0ZWlQUUZmOUxRbkc2NlJMRzducy0ycmNWNksxVTFzYmllMWlXN0xCRWkyS3NWaGJh0gFWQVVfeXFMTUluUDZieFlLT2RiWmFFNDR4Qm5Wa1pLRmtsN1BWX1NpeW80SmZWMWhyS0NlRmlNZHZlNXl4WWNVVGh5QllwcjdZNk5vUDZyUVZSQm82R3c?oc=5",
+      "time": "2026-10-16 15:00",
+      "source": "UDN"
     },
     {
       "title": "鎧俠喊「記憶體漲夠了」牽動全球市場，專訪重點、美光財報倒數、韓美股同步觀察｜股市話題｜豐雲學堂2026 年 12 月 - 永豐金證券",
