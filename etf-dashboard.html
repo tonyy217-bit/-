@@ -175,8 +175,8 @@ fetch("etf-data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
 
   const ah=d.active_holdings;
   document.getElementById("activeNote").textContent=
-    ah.diff?`比較 ${ah.previous_snapshot_date} → ${ah.snapshot_date} 快照；股數以每百萬單位正規化，排除申贖造成的假加減碼。`
-           :(ah.diff_note||"");
+    (ah.diff_note?ah.diff_note+"；":"")+
+    (ah.diff?`比較 ${ah.diff_from_date||ah.previous_snapshot_date} → ${ah.diff_to_date||ah.snapshot_date} 快照；股數以每百萬單位正規化，排除申贖造成的假加減碼。`:"");
   const changes=ah.diff?ah.diff.changes:[];
   document.getElementById("changeTable").innerHTML=
     head(["ETF","股票","動作","股數變化","正規化變化","目前權重","權重變化(pp)"])+
