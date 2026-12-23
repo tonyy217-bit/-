@@ -1,55 +1,55 @@
 {
-  "updated_at": "2026-12-23T14:36:00+08:00",
+  "updated_at": "2026-12-23T19:25:41+08:00",
   "spot": [
     {
       "code": "DDR5_16Gb",
       "name": "DDR5 16Gb 4800/5600",
-      "value": 50.167,
-      "change_pct": -1.31,
-      "date": "2026-12-22",
+      "value": 49.5,
+      "change_pct": -1.33,
+      "date": "2026-12-23",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-22 18:10）"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-23 18:10）"
     },
     {
       "code": "DDR5_eTT",
       "name": "DDR5 16Gb eTT",
-      "value": 30.0,
-      "change_pct": 0.0,
-      "date": "2026-12-22",
+      "value": 29.9,
+      "change_pct": -0.33,
+      "date": "2026-12-23",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-22 18:10）"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-23 18:10）"
     },
     {
       "code": "DDR4_16Gb",
       "name": "DDR4 16Gb 3200",
-      "value": 66.0,
-      "change_pct": -0.38,
-      "date": "2026-12-22",
+      "value": 65.5,
+      "change_pct": -0.76,
+      "date": "2026-12-23",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-22 18:10）"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-23 18:10）"
     },
     {
       "code": "DDR4_8Gb",
       "name": "DDR4 8Gb 3200",
-      "value": 38.56,
-      "change_pct": -0.62,
-      "date": "2026-12-22",
+      "value": 38.3,
+      "change_pct": -0.67,
+      "date": "2026-12-23",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-22 18:10）"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-23 18:10）"
     },
     {
       "code": "DDR3_4Gb",
       "name": "DDR3 4Gb 1600/1866",
       "value": 13.849,
       "change_pct": 0.0,
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-22 18:10）"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-23 18:10）"
     },
     {
       "code": "NAND_512TLC",
@@ -101,10 +101,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 180600.0,
-      "change": 1700.0,
-      "change_pct": 0.95,
-      "time": "2026-12-23 14:15",
+      "price": 180800.0,
+      "change": 1900.0,
+      "change_pct": 1.06,
+      "time": "2026-12-23 14:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -113,10 +113,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 1181000.0,
-      "change": -1000.0,
-      "change_pct": -0.08,
-      "time": "2026-12-23 14:15",
+      "price": 1177000.0,
+      "change": -5000.0,
+      "change_pct": -0.42,
+      "time": "2026-12-23 14:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -125,10 +125,10 @@
       "group": "NAND",
       "market": "全球",
       "currency": "JPY",
-      "price": 9248.0,
-      "change": 98.0,
-      "change_pct": 1.07,
-      "time": "2026-12-23 14:20",
+      "price": 9190.0,
+      "change": 40.0,
+      "change_pct": 0.44,
+      "time": "2026-12-23 14:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -321,65 +321,65 @@
     }
   ],
   "institutional": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "unit": "張",
     "source": "證交所三大法人買賣超日報（T86）",
     "rows": [
       {
         "code": "2408",
         "name": "南亞科",
-        "foreign_lots": -11610.1,
-        "trust_lots": 9305.8,
-        "dealer_lots": 138.9,
-        "total_lots": -2165.3
+        "foreign_lots": -10913.4,
+        "trust_lots": 7673.3,
+        "dealer_lots": -583.3,
+        "total_lots": -3823.4
       },
       {
         "code": "2344",
         "name": "華邦電",
-        "foreign_lots": 10354.6,
-        "trust_lots": 323.2,
-        "dealer_lots": 1264.7,
-        "total_lots": 11942.6
+        "foreign_lots": -3614.8,
+        "trust_lots": 181.7,
+        "dealer_lots": -750.1,
+        "total_lots": -4183.3
       },
       {
         "code": "2337",
         "name": "旺宏",
-        "foreign_lots": 3547.1,
-        "trust_lots": 27.0,
-        "dealer_lots": 378.2,
-        "total_lots": 3952.3
+        "foreign_lots": -2763.8,
+        "trust_lots": -3.0,
+        "dealer_lots": -98.3,
+        "total_lots": -2865.1
       },
       {
         "code": "2451",
         "name": "創見",
-        "foreign_lots": -1964.3,
-        "trust_lots": 5158.5,
-        "dealer_lots": -14.1,
-        "total_lots": 3180.2
+        "foreign_lots": -1311.9,
+        "trust_lots": 5120.0,
+        "dealer_lots": 52.0,
+        "total_lots": 3860.1
       },
       {
         "code": "4967",
         "name": "十銓",
-        "foreign_lots": -42.6,
-        "trust_lots": -79.0,
-        "dealer_lots": 1.2,
-        "total_lots": -120.4
+        "foreign_lots": 80.3,
+        "trust_lots": -81.0,
+        "dealer_lots": -13.5,
+        "total_lots": -14.2
       },
       {
         "code": "8271",
         "name": "宇瞻",
-        "foreign_lots": 84.6,
+        "foreign_lots": 105.8,
         "trust_lots": 0.0,
-        "dealer_lots": 7.6,
-        "total_lots": 92.1
+        "dealer_lots": -12.5,
+        "total_lots": 93.3
       }
     ]
   },
   "news": [
     {
-      "title": "潘健成領息加碼自家股！群聯、威剛、南亞科11 月營收亮眼，記憶體景氣還能多久？｜股市話題｜豐雲學堂2026 年 12 月 - 永豐金證券",
-      "link": "https://news.google.com/rss/articles/CBMirgRBVV95cUxOV0Y0MzBnSVpkMGNZWTB2SWs5LXdhSHEzcEw2aHRhV040S1Y5dzI0QmhZTmc5N2ZSdHZGQjNwYllKUjBXWVMwSzRCZEoya05YaTdzbHgwa2dVY3BsR0J2VWhKWWdUTWNQYm1STnJ5VDQ2YjZENHI2OHBNa05TOVBtUnpCZHZXdjN1TllDbXFDTXlhUVlUNHFEYzVnYWU0YTdTdEotT1QxdGZDa3dDVTc2QkQ4Zkl6U0hRMEh0RWxNQ2p5TzNxdXdwX3VxR1hhV0g4bE5DOFJuaFJGYUhPMVctS0VnaTR0aUZGdl9iU1VUXzFSbW55MjI1STNxYkRCdGZ4d0Z5MW9Udmo1bEowTmdHOWxxV3B4Ymo1Z0Y5RHBZMm5admFwRmxJN0M5V2NhZDNncHF3MkltVktVWjVuOFdNVnJzX2swcEYxeks2UUFqMlpwSVlHcEwteDU5NlgyUkpDLUJDZjd6WkhCMVBTd3g3dDV1WUNHbk9NR3ZkMm5VbnVmTVdlQmMxZVpLaW1xM3d6RDlubEg1NDl2bEE4NTFCbENpN0QyTThQRk5TQ3dtV2ppdHJvZFBiQWRXaTUzZDhsM0JRRTRUQzdUWXh2eTRSN3dlVUhZa0FpZmJiZVhCeWZsLWVTMDlqbkhHUmtfLWxnODBYckRVRVZMdGNUR0M1Z000cUFWLTFTa1huR1JQSk9HeFgyNjhxeFprTW9zNUVURE5KaDZiVWJrV1NiVWc?oc=5",
-      "time": "2026-12-08 16:00",
+      "title": "記憶體循環見頂了嗎？美光毛利率卡在87%，南亞科、華邦電2027 關鍵時程一次看｜產業熱話｜豐雲學堂2026 年 12 月 - 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMimwRBVV95cUxOOUp2ODVRZ3lWd2RfbnktZmk2dFk2R210ejh2OXg5STRNYWs5VXFfazlsSjRaTktXamU3VTZKM3FTUnVZTC1scXg4dDF2STBCRG9HZXFMRVlfcTd2cEkyZFV5dk5zTG5VSTlNS040Z1NBczh6cDh5WFRiSnhRNVVRZG9fZTlqUUw1NC1vcUpkc05tMEd3WENkZUozalMtM0hfeUV5ZGw2eHdiRzFKWVRxQjBZUzE3RDlKVHpfUmVvQUdzakItRmdkeDZmRnk1VlJ5TlR6My15WUZUaXpJZjVPbERpN3JRcXY4NlVLaDdFOFJ1eEJzejY4OGUxYXAtVU9Ob19NOXZ0UkVIUFZSQmFobGZnRDJtUFZZZENhT2JNRWF0SFVTQ3JMT1ZuM1lPcDJ0b1Y0ZmRlSkl5WnpEOWRTZ0dQYmhzOFAxSGxDM09aNjc4ZXl0ZFBvV3J1cm41Ql92cVBIVHQ2RzliN2xLbDBXc0JLU1NjRVV4V0JQeTdBNjQzbGgwY2hnLTdUUFVMYVYtc3FlcTA5czJsNnV5ZDNiclBza0RxdGlOQUU0S0g4ZzN5NzhDQldMd0pWS3gzTnNoVkplMnhjNUgySUFJREkyU1g1alZWVW1HRWlXUl8tVG1OakJ1eFFlYVpjNHFvX2RGS2dNcWNMOF9ORWRsNWkwWm1VRXEwM0NlZFEzV19rVHVGbEh6bDJpNW4xbw?oc=5",
+      "time": "2026-12-23 10:38",
       "source": "永豐金證券"
     },
     {
@@ -401,16 +401,16 @@
       "source": "風傳媒"
     },
     {
-      "title": "記憶體概念股有哪些？記憶體原廠、控制IC、模組、封測四層台股一次看 - 數位時代",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNNjN3R2hLa2xDaE9aUEhtRnl1R2hqUTFfdi1XeXBDTGNWbmFoOW1yTHIycWN1SVBKN21XVWNiam50RllYN0tISE5aQTBwZGR5dWtEZlAwYUlfb21jYXgtM2hPWlZjcGliMC1aczdVOEFubkFIUXFjZzNTTXB1M3ViYjI2MEt0dzZidkE?oc=5",
-      "time": "2026-11-24 16:00",
-      "source": "數位時代"
-    },
-    {
       "title": "中國記憶體加速出海 台股誰受惠、誰受傷？南亞科短多長空 群聯成關鍵橋樑 - 理財周刊",
       "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5PN0hLdURTMVpzbG5wVHk0Z0o2MXJRVThxbHdqZnJkaXcyV3pOYXRsTndabHZHMGF5X1pjTE5jYzhvWDcxRWh5ZGZqWVdrbVFvR1dtSUdCOTNmeGdCU2w1Vmt6QnhabHkwSFdqTzB0SQ?oc=5",
       "time": "2026-08-26 15:00",
       "source": "理財周刊"
+    },
+    {
+      "title": "記憶體概念股有哪些？記憶體原廠、控制IC、模組、封測四層台股一次看 - 數位時代",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNNjN3R2hLa2xDaE9aUEhtRnl1R2hqUTFfdi1XeXBDTGNWbmFoOW1yTHIycWN1SVBKN21XVWNiam50RllYN0tISE5aQTBwZGR5dWtEZlAwYUlfb21jYXgtM2hPWlZjcGliMC1aczdVOEFubkFIUXFjZzNTTXB1M3ViYjI2MEt0dzZidkE?oc=5",
+      "time": "2026-11-24 16:00",
+      "source": "數位時代"
     },
     {
       "title": "紅色風暴來襲！長鑫存儲2770億IPO砸盤，SK海力士、台記憶體全翻黑－科技新報TechNews - 商業周刊",
@@ -423,6 +423,12 @@
       "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE40N3VvMkxGVzl3ZjVyNEdWV3JSTUQwQ1pldjQ3dTVTRmZXRV90NHBVN0pScEY1eUlfdF9VUUhfbk50eUZHazhnaWduVQ?oc=5",
       "time": "2026-10-29 15:00",
       "source": "三立新聞"
+    },
+    {
+      "title": "潘健成領息加碼自家股！群聯、威剛、南亞科11 月營收亮眼，記憶體景氣還能多久？｜股市話題｜豐雲學堂2026 年 12 月 - 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMirgRBVV95cUxOV0Y0MzBnSVpkMGNZWTB2SWs5LXdhSHEzcEw2aHRhV040S1Y5dzI0QmhZTmc5N2ZSdHZGQjNwYllKUjBXWVMwSzRCZEoya05YaTdzbHgwa2dVY3BsR0J2VWhKWWdUTWNQYm1STnJ5VDQ2YjZENHI2OHBNa05TOVBtUnpCZHZXdjN1TllDbXFDTXlhUVlUNHFEYzVnYWU0YTdTdEotT1QxdGZDa3dDVTc2QkQ4Zkl6U0hRMEh0RWxNQ2p5TzNxdXdwX3VxR1hhV0g4bE5DOFJuaFJGYUhPMVctS0VnaTR0aUZGdl9iU1VUXzFSbW55MjI1STNxYkRCdGZ4d0Z5MW9Udmo1bEowTmdHOWxxV3B4Ymo1Z0Y5RHBZMm5admFwRmxJN0M5V2NhZDNncHF3MkltVktVWjVuOFdNVnJzX2swcEYxeks2UUFqMlpwSVlHcEwteDU5NlgyUkpDLUJDZjd6WkhCMVBTd3g3dDV1WUNHbk9NR3ZkMm5VbnVmTVdlQmMxZVpLaW1xM3d6RDlubEg1NDl2bEE4NTFCbENpN0QyTThQRk5TQ3dtV2ppdHJvZFBiQWRXaTUzZDhsM0JRRTRUQzdUWXh2eTRSN3dlVUhZa0FpZmJiZVhCeWZsLWVTMDlqbkhHUmtfLWxnODBYckRVRVZMdGNUR0M1Z000cUFWLTFTa1huR1JQSk9HeFgyNjhxeFprTW9zNUVURE5KaDZiVWJrV1NiVWc?oc=5",
+      "time": "2026-12-08 16:00",
+      "source": "永豐金證券"
     },
     {
       "title": "美光財報超預期！記憶體股卻走弱 專家示警「這變化」 - 經濟日報",
@@ -443,33 +449,21 @@
       "source": "工商時報"
     },
     {
-      "title": "南亞科EPS挑戰百元還能追？市場更看好2檔記憶體黑馬「它EPS衝69.9元」 目標價喊上218元 - FTNN 新聞網",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE95U1BpWE9sdTFfdW1kUExEUFdJLWpqNGlaQldLaFA0VTNyT0lPaUJCRTcweHBGbkFGNHFYOUUzdUkyai1NT1hXQ0V3NA?oc=5",
-      "time": "2026-10-11 15:00",
-      "source": "FTNN 新聞網"
-    },
-    {
-      "title": "2026記憶體概念股有哪些？美光財報後為何重挫？DRAM、HBM、NAND、NOR產業鏈與投資重點一次看！ - 永豐金證券",
-      "link": "https://news.google.com/rss/articles/CBMi1gNBVV95cUxNTjhtaWdGYnBpLUd0TWtuM3lSQ2hkUW0zcXBjNDd5WHgtRHl6T29nODNfTzhIOW9SU1ZiUGZSdDloTjFhUm1UNFhvZG9jSEt3UzlZcXlZUmdyT2tOdWNiSHpWQnlsMTdJTG9WaDhYSk9kODBZa2xLR0N5UGV6dmZMMmE0SFE5a2xNMFliUzVXLXFoNFJDM0dTUHliVTlRSGQtN0tSOWpDeG0yOWtMcnlnZ3NnM0I1eEpDQ1luTk0xRk5IdDlxLW1BQjk3QVhZRmhmWkVBWlJHSkxUYVVpUkY0ekprMWFZZk5Vb0tlOVJDUlU3cm1JQ3ZoU05mVWNNYnIwUGgzbllLUU14WlV2cTI1QS1tcHl6UEp1YldoaHB1S2ZkQ3d3dF9ncnltblNDRk1DelRKWmh5eF95d0xJd2JpUGlrcDF6RE13ZnQ2My04anpwZ1VUQXloSzdDMXAtVURVRXZIOTJacWRmUDA3Q1hlcTBrNlFkMjc2djNKUnJMdW1NRUJwSHVZUWxhd295RktQbmFPbGVKVVlMcWZxVHlWazExb25OaEhlU0cxLVcwYkZsbjZXbU1CZnJJNkV6WUVMOVgzd0ZKR0RWX2xjUkpEY0YyWWZ4dw?oc=5",
-      "time": "2026-07-29 09:01",
-      "source": "永豐金證券"
-    },
-    {
       "title": "記憶體多頭變天？南亞科高點崩落46％「華邦電、群聯也猛跌」專家示警1大變數：短線別碰、跌深適合存股- 上市櫃 - 旺得富理財網",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBiRVBQTGQyVFBPOFdGY0pZb0NTUFpocGhiTUJxeXRVUnFnb1RHUFNvZ2ZGQ3NzM29kWjc5c0U0b0l1YUlZN3lyVHR3RWNkaVQ3THpxVmRiQl9MZGY4M2o4cWdGX1o4XzhTS3c?oc=5",
       "time": "2026-11-19 16:00",
       "source": "旺得富理財網"
     },
     {
-      "title": "2026記憶體概念股有哪些？台股受惠名單、選股邏輯、何時停利一次看 - 商周",
+      "title": "2026記憶體概念股有哪些？台股受惠名單、選股邏輯、何時停利一次看 - 商業周刊",
       "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBCZUxtNzFzNThlbTJSeXlnelh3aEprU1Y4YXUtQWcwQU5rQ2ZncWMxdzROTFQxVFlYU1ZscFdaSXJsdkEwbUthZFVRTVc4UENWUkdYdmlOLXh1dGYtYmUyYWRsSUhkUQ?oc=5",
       "time": "2026-06-08 15:00",
-      "source": "商周"
+      "source": "商業周刊"
     },
     {
-      "title": "鎧俠喊「記憶體漲夠了」牽動全球市場，專訪重點、美光財報倒數、韓美股同步觀察｜股市話題｜豐雲學堂2026 年 12 月 - 永豐金證券",
-      "link": "https://news.google.com/rss/articles/CBMitARBVV95cUxQRGZOTnpQQ3NuVkVUMEtUcmJRRGJIUmt0eGpsc3dCNW9sT1gxcHIzalJ4bmo5bkpOQjNfSkcyclBDS1dKNko0U0REd3plWGE5THhkOS1OZm92WF9TV1lqUU50b3Z0MGluOU5rbmJzOUFoQUg3OEx5ckhGdENrOHpHR0k5eGhXZ1Qza3VNWkJWQW13ZjdNa2FnVEFYV3pTX1NkanVEc0N0bVk1OHdtcGhfNVpJb2s5eXY4ZkFHNHo2MUtpSVAyR1NGRUFEelhkMDJhMThKdFQ3TFdaczJ2Qk1sWFJRQ1NaUnVkYmtPdWxVeEI4WUNqMXVXWERsZDdwZG42eDF1MXRCdEkzaGx6cHNYanVpc1A4VHU5NjFFQ3hlSTJIRm1rblYwQllwVTZuOU1fOWtSVTFkeG5CeDk4MEN1bGZYVFVEbE1BdkRJcTBvNkR3Q3drVVE4cUs4TWJkUHVmdThsd01PT25zVV9qb0NUWlVvS2Y2VUoyMjNMcmhFYXRIM3drWmVDN2FjSVZHUW9wbEVJemg2c3pzNWp4b2VmN1JWSUlnNDVyT1Nfay1VcW5NVHVLMUhVSVRtd01oWkY4bV9pREpJams4SWVtMUIyQ2pVSU1DTXFPaEJNM0J3WXJPRzZ1eEszZURGVHpkSkJxVFpJQXBMYmJaVHdtVWlicDEwTng0Z1RGaWpJVTFJbzcwbTJWNEh3cUxDWnB6Tmxpd2hpZnlFNEFWV3pNcUdzb2NqLVQ?oc=5",
-      "time": "2026-09-10 15:00",
+      "title": "2026記憶體概念股有哪些？美光財報後為何重挫？DRAM、HBM、NAND、NOR產業鏈與投資重點一次看！ - 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMi1gNBVV95cUxNTjhtaWdGYnBpLUd0TWtuM3lSQ2hkUW0zcXBjNDd5WHgtRHl6T29nODNfTzhIOW9SU1ZiUGZSdDloTjFhUm1UNFhvZG9jSEt3UzlZcXlZUmdyT2tOdWNiSHpWQnlsMTdJTG9WaDhYSk9kODBZa2xLR0N5UGV6dmZMMmE0SFE5a2xNMFliUzVXLXFoNFJDM0dTUHliVTlRSGQtN0tSOWpDeG0yOWtMcnlnZ3NnM0I1eEpDQ1luTk0xRk5IdDlxLW1BQjk3QVhZRmhmWkVBWlJHSkxUYVVpUkY0ekprMWFZZk5Vb0tlOVJDUlU3cm1JQ3ZoU05mVWNNYnIwUGgzbllLUU14WlV2cTI1QS1tcHl6UEp1YldoaHB1S2ZkQ3d3dF9ncnltblNDRk1DelRKWmh5eF95d0xJd2JpUGlrcDF6RE13ZnQ2My04anpwZ1VUQXloSzdDMXAtVURVRXZIOTJacWRmUDA3Q1hlcTBrNlFkMjc2djNKUnJMdW1NRUJwSHVZUWxhd295RktQbmFPbGVKVVlMcWZxVHlWazExb25OaEhlU0cxLVcwYkZsbjZXbU1CZnJJNkV6WUVMOVgzd0ZKR0RWX2xjUkpEY0YyWWZ4dw?oc=5",
+      "time": "2026-07-29 09:01",
       "source": "永豐金證券"
     },
     {
@@ -479,9 +473,9 @@
       "source": "旺得富理財網"
     },
     {
-      "title": "記憶體股集體創高—從美股財報爆發到台股南亞科、華邦電的超級循環驗證，哪些ETF有布局？｜股市話題 - 永豐金證券",
-      "link": "https://news.google.com/rss/articles/CBMi8gRBVV95cUxNYVFHaDJRaEpWV1pHRHhVNjhNX1JrYmFud3hSQVZZMjBEMHdHaUhHR0VseFQ2TUE5NWRiZktPREljZ0VFelBYSkR0V0dmd3Jsa0plY0VreEw4VTNlTnh0R2FZOTZXRmgteXJZS0ZPNERldXByMXBJd3lOWWk0OGNwVU41ZlBtSzB2aHJrTy1raTFYN3U2ZVY1Q2QzY0h4cEFqNElYRy1IX3F0ZG1sWVZWcG9wcEpIVm4zdEItaERIcTZrS25qUUowQU81eHlFOGR1eDVKRFlJZ2QwNGNRNWlGdGJSNnd2TzVPc25WQzBQMW5BazJ0S2pjQl9ad0JjZ2VlY2RJcHBLeVNIdmZUODROWVNVTGdRTU11ZUdYYVhtQXJQeURQNDg2SFo2OWV1TjFWblp1MUFHd1RKOTZ1Sk43a05abk9zX2g4UWtPcVdEWnhPMTlZVzQ4ajdkZDRTTnktZ1dzVV9JOHBKd3Nwd1BqcERqVEE0MU8zSjg4TmF4eFBkZ0prMjBFQUwzVm94VWJDc2J3OUk4MjJWNEFWVzBacUtMTDg2ZmEySnZfUVVvSG9TM1NfTm1nVEtFQjVvX0pXbldfUEpDblQtbXRmZzdkRFd6VVhGNzhyaWp1bUFJeXlQcVBkTU9uMmpyS2pRUnZtMkN5YW1fX2tVMW1lbExmODdtbEYzREwySHF2X2JPQ01qR2tvZlZRNEFxaW4ybV9iQTZjaHVMQVNpZ2o0QnVlM0FIeUNKUHZiMlF3N2Q1Nk5WVlRWZ2U2eFpoTzhGWThtVklicE4wVUpKTlNybTBkWVVDaTc2d2NEeGRqN2RQR2tpUQ?oc=5",
-      "time": "2026-05-05 15:00",
+      "title": "鎧俠喊「記憶體漲夠了」牽動全球市場，專訪重點、美光財報倒數、韓美股同步觀察｜股市話題｜豐雲學堂2026 年 12 月 - 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMitARBVV95cUxQRGZOTnpQQ3NuVkVUMEtUcmJRRGJIUmt0eGpsc3dCNW9sT1gxcHIzalJ4bmo5bkpOQjNfSkcyclBDS1dKNko0U0REd3plWGE5THhkOS1OZm92WF9TV1lqUU50b3Z0MGluOU5rbmJzOUFoQUg3OEx5ckhGdENrOHpHR0k5eGhXZ1Qza3VNWkJWQW13ZjdNa2FnVEFYV3pTX1NkanVEc0N0bVk1OHdtcGhfNVpJb2s5eXY4ZkFHNHo2MUtpSVAyR1NGRUFEelhkMDJhMThKdFQ3TFdaczJ2Qk1sWFJRQ1NaUnVkYmtPdWxVeEI4WUNqMXVXWERsZDdwZG42eDF1MXRCdEkzaGx6cHNYanVpc1A4VHU5NjFFQ3hlSTJIRm1rblYwQllwVTZuOU1fOWtSVTFkeG5CeDk4MEN1bGZYVFVEbE1BdkRJcTBvNkR3Q3drVVE4cUs4TWJkUHVmdThsd01PT25zVV9qb0NUWlVvS2Y2VUoyMjNMcmhFYXRIM3drWmVDN2FjSVZHUW9wbEVJemg2c3pzNWp4b2VmN1JWSUlnNDVyT1Nfay1VcW5NVHVLMUhVSVRtd01oWkY4bV9pREpJams4SWVtMUIyQ2pVSU1DTXFPaEJNM0J3WXJPRzZ1eEszZURGVHpkSkJxVFpJQXBMYmJaVHdtVWlicDEwTng0Z1RGaWpJVTFJbzcwbTJWNEh3cUxDWnB6Tmxpd2hpZnlFNEFWV3pNcUdzb2NqLVQ?oc=5",
+      "time": "2026-09-10 15:00",
       "source": "永豐金證券"
     },
     {
@@ -491,16 +485,22 @@
       "source": "旺得富理財網"
     },
     {
+      "title": "記憶體股集體創高—從美股財報爆發到台股南亞科、華邦電的超級循環驗證，哪些ETF有布局？｜股市話題 - 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMi8gRBVV95cUxNYVFHaDJRaEpWV1pHRHhVNjhNX1JrYmFud3hSQVZZMjBEMHdHaUhHR0VseFQ2TUE5NWRiZktPREljZ0VFelBYSkR0V0dmd3Jsa0plY0VreEw4VTNlTnh0R2FZOTZXRmgteXJZS0ZPNERldXByMXBJd3lOWWk0OGNwVU41ZlBtSzB2aHJrTy1raTFYN3U2ZVY1Q2QzY0h4cEFqNElYRy1IX3F0ZG1sWVZWcG9wcEpIVm4zdEItaERIcTZrS25qUUowQU81eHlFOGR1eDVKRFlJZ2QwNGNRNWlGdGJSNnd2TzVPc25WQzBQMW5BazJ0S2pjQl9ad0JjZ2VlY2RJcHBLeVNIdmZUODROWVNVTGdRTU11ZUdYYVhtQXJQeURQNDg2SFo2OWV1TjFWblp1MUFHd1RKOTZ1Sk43a05abk9zX2g4UWtPcVdEWnhPMTlZVzQ4ajdkZDRTTnktZ1dzVV9JOHBKd3Nwd1BqcERqVEE0MU8zSjg4TmF4eFBkZ0prMjBFQUwzVm94VWJDc2J3OUk4MjJWNEFWVzBacUtMTDg2ZmEySnZfUVVvSG9TM1NfTm1nVEtFQjVvX0pXbldfUEpDblQtbXRmZzdkRFd6VVhGNzhyaWp1bUFJeXlQcVBkTU9uMmpyS2pRUnZtMkN5YW1fX2tVMW1lbExmODdtbEYzREwySHF2X2JPQ01qR2tvZlZRNEFxaW4ybV9iQTZjaHVMQVNpZ2o0QnVlM0FIeUNKUHZiMlF3N2Q1Nk5WVlRWZ2U2eFpoTzhGWThtVklicE4wVUpKTlNybTBkWVVDaTc2d2NEeGRqN2RQR2tpUQ?oc=5",
+      "time": "2026-05-05 15:00",
+      "source": "永豐金證券"
+    },
+    {
       "title": "南亞科7月營收暴衝438億元、晶豪科同步創高，台廠記憶體股連日漲停，DRAM缺口延續至何時？｜股市話題 - 永豐金證券",
       "link": "https://news.google.com/rss/articles/CBMi1gRBVV95cUxNYzM0Y2N3a2hlQzQyVmRMdVhSbDltZExuLXYzWi1SSnNiS0hUd2x0WkFYbl95MTQxTFUwV2FuZ1M1ZU43dXFKY1VSRTdXN0Rib29GOEM3X2VpU09mM2FiTkJIRi0zMEthVlRxWkc0aGtlbng4M2NRUTFHMzJqMmVJUGx4SEZTa2ZWWGI1akNXN2F5aG5weFBqaDNlR3o4aTlHMGdXNF9XTjJWLVJIeUtTUDRwMFdpdVVVZUcwa0JPRmQ3cjBBMnhFTURGMUd2WjNtVGI3NkNueGkxMzlwQVdaWnJ6elM3UjgzbVpENFdYUk1YVEp3ejVTS245ZWpWc1pCY3BnUzJGaFZyMTFjQUZuY29ZVHJzZ21ZaFFwODRHY0g1YlA4aFVXbVBwS1k1VUVLbTNjNzZ2UTUwWTF6NElYSnpVRG9aUG9GdUcyMk5IYnBISHZRLUhzMUZGQmhXS19IVmE5NE9PamN3N29LTkdVQmJOSHhNQ1BGR1d3UFlOY3o3MHNWTFg4eEdGa2MwQ3dpNGhCSUs1VUY0Z1ozOXlEN1R1SHhNbnZibk9qejcwX3VqNXhlNHc0RVNQMUY0LVhPelhFd2U1QjZsVzZ4Y2NUdnVOcWJjNVdOaVRTQjJPdFdwVDFJMUo3QVN5N0JVYUYxRHgyZEdIbWZBdHp0TjZ1a1laTThNaEtrSXdWTE04T3ZwNXFPZ0J4M0JKYmh4LVRPVzBMMUVTUUt2V2pBVzVYYkd3NUZqUFlnSDA0cWpRTGlsMG14ZzdDOE9ncDg1X1hmQVpJb0NR?oc=5",
       "time": "2026-08-05 10:03",
       "source": "永豐金證券"
     },
     {
-      "title": "[News] HBM Profit Share at Samsung, SK hynix Reportedly to Fall Below 10% in 2026: Will 2027 Mark a Turning Point? - TrendForce",
-      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPbXZxNUZvMWkxbmpQOXF1WVRqTXNvdEVQUkxBQm1kWUVMN1ZHZ2ZOYW9jMzdET2h0RXlMUVRSWXAweEZQQlZWaHktem5TeXVlQ3lMNzFwSEdOOWl5TWRKaFRRT3VFaWozVWhtWDFzeEliMEpSakpNTEdBSjNOZm10WExYZFcyaEh1T1JyUGFvX0I5VnJ6UW93bzBRUlAydmhlU0xzTkpDX00wa0tfQXctc1VHcHhTY1ZzWU10RzBfbE5XM2I0UVpPdm5WZnRqRWRaaXdObWh2LWNXR1hfcHBCWnB3MzgxZ3gyNjJBbw?oc=5",
-      "time": "2026-12-22 12:18",
-      "source": "TrendForce"
+      "title": "Global DRAM and HBM Market Share: Quarterly - Counterpoint Research",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNYlIzVHpBVzJfYjhXUWxYSUg3VmFvTDF5Q3k3OWVzeXVpRHZVdU14OHFOZGVkRDNTTXhvMGN0OVllR3FNd19rVlRTTXp1U0NHSFd5RVFmc29UZk1vR2VmT2pINWZLcGxNTU8yYnBMWHZYUFZlTFI3R3o3T3RjMzQzN3FWNA?oc=5",
+      "time": "2026-12-09 16:00",
+      "source": "Counterpoint Research"
     }
   ],
   "notes": [
