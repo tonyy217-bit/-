@@ -36,6 +36,7 @@ details table{min-width:0;margin-top:8px}
 .tabs button.active{background:var(--accent);border-color:var(--accent);color:#0d1117}
 .tabpage[hidden]{display:none}
 .tabpage>h2:first-child{margin-top:14px}
+th.sortable{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;padding-top:12px;padding-bottom:12px}th.sortable:hover{color:var(--text)}th .sort-ind{color:var(--accent);font-size:11px;margin-left:4px}
 </style>
 </head>
 <body>
@@ -241,5 +242,64 @@ fetch("etf-data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
   document.getElementById("meta").textContent="資料載入失敗："+e.message;
 });
 </script>
-<script>(function(){function f(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=n.nodeValue||'';if(t.indexOf('（台北）')>=0)n.nodeValue=t.replace('（台北）','(Asia/Taipei)');else if((/資料檔更新|資料更新|更新\s*\d{4}[-/]/.test(t)||(t.trim()==='更新'&&/\d{4}/.test(n.parentNode?n.parentNode.textContent:'')))&&t.indexOf('Asia/Taipei')<0)n.nodeValue=t+' (Asia/Taipei)';}}f();setInterval(f,1000);})();</script></body>
+<script>(function(){function f(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=n.nodeValue||'';if(t.indexOf('（台北）')>=0)n.nodeValue=t.replace('（台北）','(Asia/Taipei)');else if((/資料檔更新|資料更新|更新\s*\d{4}[-/]/.test(t)||(t.trim()==='更新'&&/\d{4}/.test(n.parentNode?n.parentNode.textContent:'')))&&t.indexOf('Asia/Taipei')<0)n.nodeValue=t+' (Asia/Taipei)';}}f();setInterval(f,1000);})();</script>
+<script>
+// 欄位排序：點標題排序，再點切換方向；數值/日期欄首次大到小，文字欄首次小到大；空值排最後
+(function(){
+  function cellVal(td){
+    if(!td) return null;
+    var t=(td.textContent||"").trim();
+    if(!t||t==="—"||t==="-"||t.indexOf("待公告")===0||t==="未揭露") return null;
+    var dm=t.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+    if(dm) return {n:new Date(+dm[1],+dm[2]-1,+dm[3]).getTime()};
+    var num=t.replace(/,/g,"").replace(/%$/,"").replace(/\s*pp$/,"").replace(/^\+/,"");
+    if(/^-?\d+(\.\d+)?$/.test(num)) return {n:parseFloat(num)};
+    return {s:t};
+  }
+  function decorate(){
+    document.querySelectorAll("table tr:first-child th").forEach(function(th){
+      if(!th.classList.contains("sortable")){
+        th.classList.add("sortable");
+        th.title="點選排序";
+        if(!th.dataset.label) th.dataset.label=th.textContent.trim();
+      }
+    });
+  }
+  document.addEventListener("click",function(ev){
+    var th=ev.target.closest?ev.target.closest("th.sortable"):null;
+    if(!th) return;
+    var table=th.closest("table"); if(!table) return;
+    var idx=Array.prototype.indexOf.call(th.parentNode.children,th);
+    var rows=Array.prototype.slice.call(table.querySelectorAll("tr")).slice(1)
+      .filter(function(r){return r.children.length>1 && !r.querySelector("td[colspan]");});
+    if(rows.length<2) return;
+    var vals=rows.map(function(r){return cellVal(r.children[idx]);});
+    var numeric=vals.some(function(v){return v&&v.n!==undefined;});
+    var cur=th.dataset.dir;
+    var dir=cur?(cur==="desc"?"asc":"desc"):(numeric?"desc":"asc");
+    table.querySelectorAll("th").forEach(function(h){
+      delete h.dataset.dir;
+      h.innerHTML=h.dataset.label?h.dataset.label.replace(/&/g,"&amp;").replace(/</g,"&lt;"):h.innerHTML;
+    });
+    th.dataset.dir=dir;
+    th.innerHTML=th.dataset.label.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'<span class="sort-ind">'+(dir==="desc"?"▼":"▲")+"</span>";
+    var decorated=rows.map(function(r,i){return {r:r,v:vals[i],i:i};});
+    decorated.sort(function(a,b){
+      if(!a.v&&!b.v) return a.i-b.i;
+      if(!a.v) return 1;
+      if(!b.v) return -1;
+      var c;
+      if(a.v.n!==undefined&&b.v.n!==undefined) c=a.v.n-b.v.n;
+      else c=String(a.v.s||a.v.n).localeCompare(String(b.v.s||b.v.n),"zh-TW",{numeric:true});
+      if(c===0) return a.i-b.i;
+      return dir==="desc"?-c:c;
+    });
+    var parent=rows[0].parentNode;decorated.forEach(function(d){parent.appendChild(d.r);});
+  });
+  decorate();
+  var tries=0;
+  var timer=setInterval(function(){decorate();if(++tries>20)clearInterval(timer);},500);
+})();
+</script>
+</body>
 </html>
