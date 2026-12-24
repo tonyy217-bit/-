@@ -312,7 +312,7 @@
     }
   ],
   "institutional": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "unit": "張",
     "source": "證交所三大法人買賣超日報（T86）",
     "rows": [
@@ -320,271 +320,271 @@
         "code": "2881",
         "name": "富邦金",
         "group": "金控",
-        "foreign_lots": 5571.6,
-        "trust_lots": -7319.1,
-        "dealer_lots": 243.2,
-        "total_lots": -1504.4
+        "foreign_lots": 8530.5,
+        "trust_lots": -12480.0,
+        "dealer_lots": 644.8,
+        "total_lots": -3304.7
       },
       {
         "code": "2882",
         "name": "國泰金",
         "group": "金控",
-        "foreign_lots": -10553.5,
-        "trust_lots": 9003.8,
-        "dealer_lots": 55.3,
-        "total_lots": -1494.4
+        "foreign_lots": -6710.3,
+        "trust_lots": 8024.8,
+        "dealer_lots": 32.4,
+        "total_lots": 1346.9
       },
       {
         "code": "2891",
         "name": "中信金",
         "group": "金控",
-        "foreign_lots": 110097.5,
-        "trust_lots": -133073.5,
-        "dealer_lots": 1397.5,
-        "total_lots": -21578.4
+        "foreign_lots": 120088.9,
+        "trust_lots": -138133.0,
+        "dealer_lots": 789.9,
+        "total_lots": -17254.3
       },
       {
         "code": "2886",
         "name": "兆豐金",
         "group": "金控",
-        "foreign_lots": 95045.8,
-        "trust_lots": -104637.8,
-        "dealer_lots": 593.9,
-        "total_lots": -8998.0
+        "foreign_lots": 89043.6,
+        "trust_lots": -91745.0,
+        "dealer_lots": -354.3,
+        "total_lots": -3055.6
       },
       {
         "code": "2884",
         "name": "玉山金",
         "group": "金控",
-        "foreign_lots": 4990.9,
-        "trust_lots": -12901.6,
-        "dealer_lots": 730.8,
-        "total_lots": -7179.9
+        "foreign_lots": 2521.3,
+        "trust_lots": -11334.2,
+        "dealer_lots": 805.1,
+        "total_lots": -8007.8
       },
       {
         "code": "2885",
         "name": "元大金",
         "group": "金控",
-        "foreign_lots": -2689.4,
-        "trust_lots": 1148.0,
-        "dealer_lots": 934.9,
-        "total_lots": -606.5
+        "foreign_lots": -534.7,
+        "trust_lots": 179.4,
+        "dealer_lots": 234.5,
+        "total_lots": -120.8
       },
       {
         "code": "2892",
         "name": "第一金",
         "group": "金控",
-        "foreign_lots": -1721.8,
-        "trust_lots": -84.1,
-        "dealer_lots": -6.2,
-        "total_lots": -1812.2
+        "foreign_lots": -3944.4,
+        "trust_lots": -2075.1,
+        "dealer_lots": 160.5,
+        "total_lots": -5859.0
       },
       {
         "code": "2880",
         "name": "華南金",
         "group": "金控",
-        "foreign_lots": 139801.9,
-        "trust_lots": -139943.9,
-        "dealer_lots": 415.3,
-        "total_lots": 273.3
+        "foreign_lots": 127255.7,
+        "trust_lots": -121671.7,
+        "dealer_lots": -2414.3,
+        "total_lots": 3169.7
       },
       {
         "code": "5880",
         "name": "合庫金",
         "group": "金控",
-        "foreign_lots": -4007.8,
-        "trust_lots": 67.4,
-        "dealer_lots": 219.4,
-        "total_lots": -3721.0
+        "foreign_lots": -1915.1,
+        "trust_lots": 20.0,
+        "dealer_lots": 39.7,
+        "total_lots": -1855.4
       },
       {
         "code": "2887",
         "name": "台新新光金",
         "group": "金控",
-        "foreign_lots": -2013.3,
-        "trust_lots": 3850.1,
-        "dealer_lots": 946.7,
-        "total_lots": 2783.6
+        "foreign_lots": -6858.8,
+        "trust_lots": 11878.7,
+        "dealer_lots": -987.9,
+        "total_lots": 4032.0
       },
       {
         "code": "2890",
         "name": "永豐金",
         "group": "金控",
-        "foreign_lots": 28154.6,
-        "trust_lots": -38012.6,
-        "dealer_lots": 1198.1,
-        "total_lots": -8659.9
+        "foreign_lots": 14352.1,
+        "trust_lots": -19019.7,
+        "dealer_lots": 122.4,
+        "total_lots": -4545.2
       },
       {
         "code": "2883",
         "name": "凱基金",
         "group": "金控",
-        "foreign_lots": 7763.7,
-        "trust_lots": -7198.1,
-        "dealer_lots": 796.4,
-        "total_lots": 1362.0
+        "foreign_lots": 12691.9,
+        "trust_lots": -11746.6,
+        "dealer_lots": 317.6,
+        "total_lots": 1262.9
       },
       {
         "code": "2889",
         "name": "國票金",
         "group": "金控",
-        "foreign_lots": -1385.0,
-        "trust_lots": 12.0,
-        "dealer_lots": -102.4,
-        "total_lots": -1475.4
+        "foreign_lots": -322.8,
+        "trust_lots": 0.0,
+        "dealer_lots": 5.5,
+        "total_lots": -317.3
       },
       {
         "code": "5876",
         "name": "上海商銀",
         "group": "銀行",
-        "foreign_lots": 2590.0,
-        "trust_lots": -2689.0,
-        "dealer_lots": 315.0,
-        "total_lots": 216.0
+        "foreign_lots": 2290.1,
+        "trust_lots": -2902.0,
+        "dealer_lots": 123.7,
+        "total_lots": -488.2
       },
       {
         "code": "2801",
         "name": "彰銀",
         "group": "銀行",
-        "foreign_lots": -5582.9,
-        "trust_lots": -26.5,
-        "dealer_lots": -285.4,
-        "total_lots": -5894.9
+        "foreign_lots": -6313.1,
+        "trust_lots": 0.0,
+        "dealer_lots": 86.6,
+        "total_lots": -6226.4
       },
       {
         "code": "2812",
         "name": "台中銀",
         "group": "銀行",
-        "foreign_lots": -665.8,
-        "trust_lots": -22.4,
-        "dealer_lots": -15.0,
-        "total_lots": -703.2
+        "foreign_lots": 609.0,
+        "trust_lots": 0.0,
+        "dealer_lots": 0.0,
+        "total_lots": 609.0
       },
       {
         "code": "2834",
         "name": "臺企銀",
         "group": "銀行",
-        "foreign_lots": -3781.5,
-        "trust_lots": -11.2,
-        "dealer_lots": -86.6,
-        "total_lots": -3879.3
+        "foreign_lots": -1511.6,
+        "trust_lots": 0.0,
+        "dealer_lots": 49.0,
+        "total_lots": -1462.6
       },
       {
         "code": "2836",
         "name": "高雄銀",
         "group": "銀行",
-        "foreign_lots": -192.0,
+        "foreign_lots": -118.0,
         "trust_lots": 0.0,
-        "dealer_lots": -19.4,
-        "total_lots": -211.4
+        "dealer_lots": 0.1,
+        "total_lots": -117.9
       },
       {
         "code": "2838",
         "name": "聯邦銀",
         "group": "銀行",
-        "foreign_lots": -398.5,
+        "foreign_lots": 27.2,
         "trust_lots": 0.0,
-        "dealer_lots": -53.4,
-        "total_lots": -451.9
+        "dealer_lots": 4.0,
+        "total_lots": 31.2
       },
       {
         "code": "2845",
         "name": "遠東銀",
         "group": "銀行",
-        "foreign_lots": 4682.5,
-        "trust_lots": -10722.0,
-        "dealer_lots": -65.0,
-        "total_lots": -6104.5
+        "foreign_lots": 4529.3,
+        "trust_lots": -9020.0,
+        "dealer_lots": 13.0,
+        "total_lots": -4477.7
       },
       {
         "code": "2849",
         "name": "安泰銀",
         "group": "銀行",
-        "foreign_lots": 89.0,
+        "foreign_lots": 56.0,
         "trust_lots": 0.0,
         "dealer_lots": 0.0,
-        "total_lots": 89.0
+        "total_lots": 56.0
       },
       {
         "code": "2897",
         "name": "王道銀行",
         "group": "銀行",
-        "foreign_lots": -1570.2,
-        "trust_lots": 6.0,
-        "dealer_lots": -45.8,
-        "total_lots": -1610.1
+        "foreign_lots": -839.7,
+        "trust_lots": 0.0,
+        "dealer_lots": 40.0,
+        "total_lots": -799.7
       },
       {
         "code": "2816",
         "name": "旺旺保",
         "group": "保險",
-        "foreign_lots": -17.0,
+        "foreign_lots": 6.0,
         "trust_lots": 0.0,
-        "dealer_lots": -2.0,
-        "total_lots": -19.0
+        "dealer_lots": 8.0,
+        "total_lots": 14.0
       },
       {
         "code": "2832",
         "name": "台產",
         "group": "保險",
-        "foreign_lots": -21.0,
+        "foreign_lots": 7.6,
         "trust_lots": 0.0,
-        "dealer_lots": 0.2,
-        "total_lots": -20.8
+        "dealer_lots": 7.0,
+        "total_lots": 14.6
       },
       {
         "code": "2850",
         "name": "新產",
         "group": "保險",
-        "foreign_lots": 453.6,
-        "trust_lots": -582.0,
-        "dealer_lots": -1.0,
-        "total_lots": -129.4
+        "foreign_lots": 475.4,
+        "trust_lots": -577.0,
+        "dealer_lots": 5.0,
+        "total_lots": -96.5
       },
       {
         "code": "2851",
         "name": "中再保",
         "group": "保險",
-        "foreign_lots": -3529.2,
-        "trust_lots": 5723.0,
-        "dealer_lots": -7.3,
-        "total_lots": 2186.5
+        "foreign_lots": -1970.0,
+        "trust_lots": 5660.0,
+        "dealer_lots": 17.9,
+        "total_lots": 3707.9
       },
       {
         "code": "2852",
         "name": "第一保",
         "group": "保險",
-        "foreign_lots": 22.8,
+        "foreign_lots": -44.8,
         "trust_lots": 0.0,
         "dealer_lots": 0.0,
-        "total_lots": 22.8
+        "total_lots": -44.8
       },
       {
         "code": "2855",
         "name": "統一證",
         "group": "證券期貨",
-        "foreign_lots": -476.8,
-        "trust_lots": 258.0,
+        "foreign_lots": 656.3,
+        "trust_lots": -15.1,
         "dealer_lots": 0.0,
-        "total_lots": -218.8
+        "total_lots": 641.2
       },
       {
         "code": "6005",
         "name": "群益證",
         "group": "證券期貨",
-        "foreign_lots": -723.6,
-        "trust_lots": -9.8,
+        "foreign_lots": -161.0,
+        "trust_lots": 0.0,
         "dealer_lots": 0.0,
-        "total_lots": -733.5
+        "total_lots": -161.0
       },
       {
         "code": "6024",
         "name": "群益期",
         "group": "證券期貨",
-        "foreign_lots": -39.0,
+        "foreign_lots": -13.0,
         "trust_lots": 0.0,
         "dealer_lots": 0.0,
-        "total_lots": -39.0
+        "total_lots": -13.0
       }
     ]
   },
@@ -1055,7 +1055,7 @@
       "method": "預估EPS＝累計EPS×4÷季別（年化推估，非法人共識）"
     }
   ],
-  "updated_at": "2026-12-24T14:38:28+08:00",
+  "updated_at": "2026-12-24T19:41:23+08:00",
   "notes": [
     "預估EPS為累計EPS年化推估（累計EPS×4÷季別），非法人共識；保險/證券獲利季節性與投資損益波動大，年化僅供比較。",
     "本益比（近四季）/股價淨值比/殖利率：證交所 BWIBBU（上市股）；上櫃股無此欄。",
