@@ -1,928 +1,928 @@
 {
- "updated_at": "2026-12-24T13:38:08.233719+08:00",
+ "updated_at": "2026-12-24T14:57:59.378202+08:00",
  "underlying": "TXO",
- "spot": 38265.0,
+ "spot": 38306.0,
  "expiry": "2027-01-20",
- "atm_iv_pct": 35.8,
+ "atm_iv_pct": 35.43,
  "rows": [
   {
    "strike": 35300.0,
    "type": "Put",
    "price": 775.0,
-   "moneyness_pct": 7.75,
-   "iv_pct": 48.15
+   "moneyness_pct": 7.85,
+   "iv_pct": 48.45
   },
   {
    "strike": 35400.0,
    "type": "Put",
    "price": 730.0,
-   "moneyness_pct": 7.49,
-   "iv_pct": 45.89
+   "moneyness_pct": 7.59,
+   "iv_pct": 46.2
   },
   {
    "strike": 35500.0,
    "type": "Put",
-   "price": 610.0,
-   "moneyness_pct": 7.23,
-   "iv_pct": 41.3
+   "price": 600.0,
+   "moneyness_pct": 7.33,
+   "iv_pct": 41.28
   },
   {
    "strike": 35600.0,
    "type": "Put",
    "price": 625.0,
-   "moneyness_pct": 6.96,
-   "iv_pct": 40.93
+   "moneyness_pct": 7.06,
+   "iv_pct": 41.23
   },
   {
    "strike": 35700.0,
    "type": "Put",
    "price": 463.0,
-   "moneyness_pct": 6.7,
-   "iv_pct": 34.92
+   "moneyness_pct": 6.8,
+   "iv_pct": 35.21
   },
   {
    "strike": 35800.0,
    "type": "Put",
-   "price": 670.0,
-   "moneyness_pct": 6.44,
+   "price": 660.0,
+   "moneyness_pct": 6.54,
    "iv_pct": 40.6
   },
   {
    "strike": 35900.0,
    "type": "Put",
    "price": 685.0,
-   "moneyness_pct": 6.18,
-   "iv_pct": 40.18
+   "moneyness_pct": 6.28,
+   "iv_pct": 40.49
   },
   {
    "strike": 36000.0,
    "type": "Put",
-   "price": 720.0,
-   "moneyness_pct": 5.92,
-   "iv_pct": 40.33
+   "price": 705.0,
+   "moneyness_pct": 6.02,
+   "iv_pct": 40.21
   },
   {
    "strike": 36100.0,
    "type": "Put",
    "price": 1010.0,
-   "moneyness_pct": 5.66,
-   "iv_pct": 47.64
+   "moneyness_pct": 5.76,
+   "iv_pct": 47.98
   },
   {
    "strike": 36200.0,
    "type": "Put",
    "price": 815.0,
-   "moneyness_pct": 5.4,
-   "iv_pct": 41.26
+   "moneyness_pct": 5.5,
+   "iv_pct": 41.59
   },
   {
    "strike": 36300.0,
    "type": "Put",
    "price": 775.0,
-   "moneyness_pct": 5.14,
-   "iv_pct": 39.21
+   "moneyness_pct": 5.24,
+   "iv_pct": 39.54
   },
   {
    "strike": 36400.0,
    "type": "Put",
    "price": 1020.0,
-   "moneyness_pct": 4.87,
-   "iv_pct": 45.02
+   "moneyness_pct": 4.98,
+   "iv_pct": 45.37
   },
   {
    "strike": 36500.0,
    "type": "Put",
    "price": 845.0,
-   "moneyness_pct": 4.61,
-   "iv_pct": 39.3
+   "moneyness_pct": 4.71,
+   "iv_pct": 39.64
   },
   {
    "strike": 36600.0,
    "type": "Put",
-   "price": 1130.0,
-   "moneyness_pct": 4.35,
-   "iv_pct": 45.99
+   "price": 855.0,
+   "moneyness_pct": 4.45,
+   "iv_pct": 38.98
   },
   {
    "strike": 36700.0,
    "type": "Put",
-   "price": 1150.0,
-   "moneyness_pct": 4.09,
-   "iv_pct": 45.5
+   "price": 900.0,
+   "moneyness_pct": 4.19,
+   "iv_pct": 39.24
   },
   {
    "strike": 36800.0,
    "type": "Put",
-   "price": 945.0,
-   "moneyness_pct": 3.83,
-   "iv_pct": 39.11
+   "price": 935.0,
+   "moneyness_pct": 3.93,
+   "iv_pct": 39.2
   },
   {
    "strike": 36900.0,
    "type": "Put",
    "price": 1190.0,
-   "moneyness_pct": 3.57,
-   "iv_pct": 44.5
+   "moneyness_pct": 3.67,
+   "iv_pct": 44.87
   },
   {
    "strike": 37000.0,
    "type": "Put",
-   "price": 1000.0,
-   "moneyness_pct": 3.31,
-   "iv_pct": 38.56
+   "price": 995.0,
+   "moneyness_pct": 3.41,
+   "iv_pct": 38.8
   },
   {
    "strike": 37100.0,
    "type": "Put",
    "price": 1290.0,
-   "moneyness_pct": 3.04,
-   "iv_pct": 44.96
+   "moneyness_pct": 3.15,
+   "iv_pct": 45.35
   },
   {
    "strike": 37200.0,
    "type": "Put",
    "price": 1080.0,
-   "moneyness_pct": 2.78,
-   "iv_pct": 38.57
+   "moneyness_pct": 2.89,
+   "iv_pct": 38.95
   },
   {
    "strike": 37300.0,
    "type": "Put",
    "price": 1090.0,
-   "moneyness_pct": 2.52,
-   "iv_pct": 37.78
+   "moneyness_pct": 2.63,
+   "iv_pct": 38.17
   },
   {
    "strike": 37400.0,
    "type": "Put",
    "price": 1130.0,
-   "moneyness_pct": 2.26,
-   "iv_pct": 37.73
+   "moneyness_pct": 2.37,
+   "iv_pct": 38.12
   },
   {
    "strike": 37500.0,
    "type": "Put",
    "price": 1150.0,
-   "moneyness_pct": 2.0,
-   "iv_pct": 37.15
+   "moneyness_pct": 2.1,
+   "iv_pct": 37.55
   },
   {
    "strike": 37600.0,
    "type": "Put",
    "price": 1250.0,
-   "moneyness_pct": 1.74,
-   "iv_pct": 38.54
+   "moneyness_pct": 1.84,
+   "iv_pct": 38.95
   },
   {
    "strike": 37700.0,
    "type": "Put",
-   "price": 1230.0,
-   "moneyness_pct": 1.48,
-   "iv_pct": 36.93
+   "price": 1240.0,
+   "moneyness_pct": 1.58,
+   "iv_pct": 37.6
   },
   {
    "strike": 37800.0,
    "type": "Put",
    "price": 1220.0,
-   "moneyness_pct": 1.22,
-   "iv_pct": 35.56
+   "moneyness_pct": 1.32,
+   "iv_pct": 35.98
   },
   {
    "strike": 37900.0,
    "type": "Put",
    "price": 1340.0,
-   "moneyness_pct": 0.95,
-   "iv_pct": 37.35
+   "moneyness_pct": 1.06,
+   "iv_pct": 37.78
   },
   {
    "strike": 38000.0,
    "type": "Put",
-   "price": 1350.0,
-   "moneyness_pct": 0.69,
-   "iv_pct": 36.42
+   "price": 1360.0,
+   "moneyness_pct": 0.8,
+   "iv_pct": 37.11
   },
   {
    "strike": 38100.0,
    "type": "Put",
    "price": 1470.0,
-   "moneyness_pct": 0.43,
-   "iv_pct": 38.14
+   "moneyness_pct": 0.54,
+   "iv_pct": 38.59
   },
   {
    "strike": 38200.0,
    "type": "Put",
    "price": 1480.0,
-   "moneyness_pct": 0.17,
-   "iv_pct": 37.17
+   "moneyness_pct": 0.28,
+   "iv_pct": 37.63
   },
   {
    "strike": 38300.0,
-   "type": "Call",
-   "price": 1420.0,
-   "moneyness_pct": 0.09,
-   "iv_pct": 33.96
+   "type": "Put",
+   "price": 1500.0,
+   "moneyness_pct": 0.02,
+   "iv_pct": 36.88
   },
   {
    "strike": 38400.0,
    "type": "Call",
    "price": 1370.0,
-   "moneyness_pct": 0.35,
-   "iv_pct": 33.91
+   "moneyness_pct": 0.25,
+   "iv_pct": 33.4
   },
   {
    "strike": 38500.0,
    "type": "Call",
    "price": 1340.0,
-   "moneyness_pct": 0.61,
-   "iv_pct": 34.31
+   "moneyness_pct": 0.51,
+   "iv_pct": 33.81
   },
   {
    "strike": 38600.0,
    "type": "Call",
    "price": 1240.0,
-   "moneyness_pct": 0.88,
-   "iv_pct": 33.0
+   "moneyness_pct": 0.77,
+   "iv_pct": 32.52
   },
   {
    "strike": 38700.0,
    "type": "Call",
    "price": 1210.0,
-   "moneyness_pct": 1.14,
-   "iv_pct": 33.34
+   "moneyness_pct": 1.03,
+   "iv_pct": 32.87
   },
   {
    "strike": 38800.0,
    "type": "Call",
-   "price": 1170.0,
-   "moneyness_pct": 1.4,
-   "iv_pct": 33.42
+   "price": 1220.0,
+   "moneyness_pct": 1.29,
+   "iv_pct": 34.17
   },
   {
    "strike": 38900.0,
    "type": "Call",
    "price": 1100.0,
-   "moneyness_pct": 1.66,
-   "iv_pct": 32.75
+   "moneyness_pct": 1.55,
+   "iv_pct": 32.3
   },
   {
    "strike": 39000.0,
    "type": "Call",
-   "price": 1110.0,
-   "moneyness_pct": 1.92,
-   "iv_pct": 33.99
+   "price": 1130.0,
+   "moneyness_pct": 1.81,
+   "iv_pct": 34.03
   },
   {
    "strike": 39100.0,
    "type": "Call",
    "price": 1030.0,
-   "moneyness_pct": 2.18,
-   "iv_pct": 33.01
+   "moneyness_pct": 2.07,
+   "iv_pct": 32.58
   },
   {
    "strike": 39200.0,
    "type": "Call",
    "price": 985.0,
-   "moneyness_pct": 2.44,
-   "iv_pct": 32.86
+   "moneyness_pct": 2.33,
+   "iv_pct": 32.44
   },
   {
    "strike": 39300.0,
    "type": "Call",
    "price": 960.0,
-   "moneyness_pct": 2.7,
-   "iv_pct": 33.17
+   "moneyness_pct": 2.59,
+   "iv_pct": 32.76
   },
   {
    "strike": 39400.0,
    "type": "Call",
    "price": 940.0,
-   "moneyness_pct": 2.97,
-   "iv_pct": 33.59
+   "moneyness_pct": 2.86,
+   "iv_pct": 33.18
   },
   {
    "strike": 39500.0,
    "type": "Call",
    "price": 900.0,
-   "moneyness_pct": 3.23,
-   "iv_pct": 33.48
+   "moneyness_pct": 3.12,
+   "iv_pct": 33.08
   },
   {
    "strike": 39600.0,
    "type": "Call",
    "price": 735.0,
-   "moneyness_pct": 3.49,
-   "iv_pct": 30.16
+   "moneyness_pct": 3.38,
+   "iv_pct": 29.78
   },
   {
    "strike": 39700.0,
    "type": "Call",
    "price": 775.0,
-   "moneyness_pct": 3.75,
-   "iv_pct": 32.03
+   "moneyness_pct": 3.64,
+   "iv_pct": 31.65
   },
   {
    "strike": 39800.0,
    "type": "Call",
    "price": 765.0,
-   "moneyness_pct": 4.01,
-   "iv_pct": 32.61
+   "moneyness_pct": 3.9,
+   "iv_pct": 32.23
   },
   {
    "strike": 39900.0,
    "type": "Call",
    "price": 575.0,
-   "moneyness_pct": 4.27,
-   "iv_pct": 28.38
+   "moneyness_pct": 4.16,
+   "iv_pct": 28.03
   },
   {
    "strike": 40000.0,
    "type": "Call",
    "price": 730.0,
-   "moneyness_pct": 4.53,
-   "iv_pct": 33.31
+   "moneyness_pct": 4.42,
+   "iv_pct": 32.95
   },
   {
    "strike": 40100.0,
    "type": "Call",
-   "price": 670.0,
-   "moneyness_pct": 4.8,
-   "iv_pct": 32.5
+   "price": 695.0,
+   "moneyness_pct": 4.68,
+   "iv_pct": 32.81
   },
   {
    "strike": 40200.0,
    "type": "Call",
    "price": 665.0,
-   "moneyness_pct": 5.06,
-   "iv_pct": 33.13
+   "moneyness_pct": 4.94,
+   "iv_pct": 32.78
   },
   {
    "strike": 40300.0,
    "type": "Call",
    "price": 580.0,
-   "moneyness_pct": 5.32,
-   "iv_pct": 31.55
+   "moneyness_pct": 5.21,
+   "iv_pct": 31.21
   },
   {
    "strike": 40400.0,
    "type": "Call",
    "price": 600.0,
-   "moneyness_pct": 5.58,
-   "iv_pct": 32.84
+   "moneyness_pct": 5.47,
+   "iv_pct": 32.5
   },
   {
    "strike": 40500.0,
    "type": "Call",
-   "price": 570.0,
-   "moneyness_pct": 5.84,
-   "iv_pct": 32.72
+   "price": 580.0,
+   "moneyness_pct": 5.73,
+   "iv_pct": 32.67
   },
   {
    "strike": 40600.0,
    "type": "Call",
    "price": 615.0,
-   "moneyness_pct": 6.1,
-   "iv_pct": 34.71
+   "moneyness_pct": 5.99,
+   "iv_pct": 34.38
   },
   {
    "strike": 40700.0,
    "type": "Call",
    "price": 510.0,
-   "moneyness_pct": 6.36,
-   "iv_pct": 32.39
+   "moneyness_pct": 6.25,
+   "iv_pct": 32.07
   },
   {
    "strike": 40800.0,
    "type": "Call",
    "price": 500.0,
-   "moneyness_pct": 6.62,
-   "iv_pct": 32.77
+   "moneyness_pct": 6.51,
+   "iv_pct": 32.46
   },
   {
    "strike": 40900.0,
    "type": "Call",
    "price": 478.0,
-   "moneyness_pct": 6.89,
-   "iv_pct": 32.78
+   "moneyness_pct": 6.77,
+   "iv_pct": 32.47
   },
   {
    "strike": 41000.0,
    "type": "Call",
-   "price": 440.0,
-   "moneyness_pct": 7.15,
-   "iv_pct": 32.27
+   "price": 443.0,
+   "moneyness_pct": 7.03,
+   "iv_pct": 32.06
   },
   {
    "strike": 41100.0,
    "type": "Call",
    "price": 428.0,
-   "moneyness_pct": 7.41,
-   "iv_pct": 32.53
+   "moneyness_pct": 7.29,
+   "iv_pct": 32.24
   },
   {
    "strike": 41200.0,
    "type": "Call",
    "price": 435.0,
-   "moneyness_pct": 7.67,
-   "iv_pct": 33.4
+   "moneyness_pct": 7.55,
+   "iv_pct": 33.1
   },
   {
    "strike": 41300.0,
    "type": "Call",
    "price": 405.0,
-   "moneyness_pct": 7.93,
-   "iv_pct": 33.06
+   "moneyness_pct": 7.82,
+   "iv_pct": 32.77
   }
  ],
  "contracts": {
   "TXO": {
    "underlying": "TXO",
-   "spot": 38265.0,
+   "spot": 38306.0,
    "expiry": "2027-01-20",
-   "atm_iv_pct": 35.8,
+   "atm_iv_pct": 35.43,
    "rows": [
     {
      "strike": 35300.0,
      "type": "Put",
      "price": 775.0,
-     "moneyness_pct": 7.75,
-     "iv_pct": 48.15
+     "moneyness_pct": 7.85,
+     "iv_pct": 48.45
     },
     {
      "strike": 35400.0,
      "type": "Put",
      "price": 730.0,
-     "moneyness_pct": 7.49,
-     "iv_pct": 45.89
+     "moneyness_pct": 7.59,
+     "iv_pct": 46.2
     },
     {
      "strike": 35500.0,
      "type": "Put",
-     "price": 610.0,
-     "moneyness_pct": 7.23,
-     "iv_pct": 41.3
+     "price": 600.0,
+     "moneyness_pct": 7.33,
+     "iv_pct": 41.28
     },
     {
      "strike": 35600.0,
      "type": "Put",
      "price": 625.0,
-     "moneyness_pct": 6.96,
-     "iv_pct": 40.93
+     "moneyness_pct": 7.06,
+     "iv_pct": 41.23
     },
     {
      "strike": 35700.0,
      "type": "Put",
      "price": 463.0,
-     "moneyness_pct": 6.7,
-     "iv_pct": 34.92
+     "moneyness_pct": 6.8,
+     "iv_pct": 35.21
     },
     {
      "strike": 35800.0,
      "type": "Put",
-     "price": 670.0,
-     "moneyness_pct": 6.44,
+     "price": 660.0,
+     "moneyness_pct": 6.54,
      "iv_pct": 40.6
     },
     {
      "strike": 35900.0,
      "type": "Put",
      "price": 685.0,
-     "moneyness_pct": 6.18,
-     "iv_pct": 40.18
+     "moneyness_pct": 6.28,
+     "iv_pct": 40.49
     },
     {
      "strike": 36000.0,
      "type": "Put",
-     "price": 720.0,
-     "moneyness_pct": 5.92,
-     "iv_pct": 40.33
+     "price": 705.0,
+     "moneyness_pct": 6.02,
+     "iv_pct": 40.21
     },
     {
      "strike": 36100.0,
      "type": "Put",
      "price": 1010.0,
-     "moneyness_pct": 5.66,
-     "iv_pct": 47.64
+     "moneyness_pct": 5.76,
+     "iv_pct": 47.98
     },
     {
      "strike": 36200.0,
      "type": "Put",
      "price": 815.0,
-     "moneyness_pct": 5.4,
-     "iv_pct": 41.26
+     "moneyness_pct": 5.5,
+     "iv_pct": 41.59
     },
     {
      "strike": 36300.0,
      "type": "Put",
      "price": 775.0,
-     "moneyness_pct": 5.14,
-     "iv_pct": 39.21
+     "moneyness_pct": 5.24,
+     "iv_pct": 39.54
     },
     {
      "strike": 36400.0,
      "type": "Put",
      "price": 1020.0,
-     "moneyness_pct": 4.87,
-     "iv_pct": 45.02
+     "moneyness_pct": 4.98,
+     "iv_pct": 45.37
     },
     {
      "strike": 36500.0,
      "type": "Put",
      "price": 845.0,
-     "moneyness_pct": 4.61,
-     "iv_pct": 39.3
+     "moneyness_pct": 4.71,
+     "iv_pct": 39.64
     },
     {
      "strike": 36600.0,
      "type": "Put",
-     "price": 1130.0,
-     "moneyness_pct": 4.35,
-     "iv_pct": 45.99
+     "price": 855.0,
+     "moneyness_pct": 4.45,
+     "iv_pct": 38.98
     },
     {
      "strike": 36700.0,
      "type": "Put",
-     "price": 1150.0,
-     "moneyness_pct": 4.09,
-     "iv_pct": 45.5
+     "price": 900.0,
+     "moneyness_pct": 4.19,
+     "iv_pct": 39.24
     },
     {
      "strike": 36800.0,
      "type": "Put",
-     "price": 945.0,
-     "moneyness_pct": 3.83,
-     "iv_pct": 39.11
+     "price": 935.0,
+     "moneyness_pct": 3.93,
+     "iv_pct": 39.2
     },
     {
      "strike": 36900.0,
      "type": "Put",
      "price": 1190.0,
-     "moneyness_pct": 3.57,
-     "iv_pct": 44.5
+     "moneyness_pct": 3.67,
+     "iv_pct": 44.87
     },
     {
      "strike": 37000.0,
      "type": "Put",
-     "price": 1000.0,
-     "moneyness_pct": 3.31,
-     "iv_pct": 38.56
+     "price": 995.0,
+     "moneyness_pct": 3.41,
+     "iv_pct": 38.8
     },
     {
      "strike": 37100.0,
      "type": "Put",
      "price": 1290.0,
-     "moneyness_pct": 3.04,
-     "iv_pct": 44.96
+     "moneyness_pct": 3.15,
+     "iv_pct": 45.35
     },
     {
      "strike": 37200.0,
      "type": "Put",
      "price": 1080.0,
-     "moneyness_pct": 2.78,
-     "iv_pct": 38.57
+     "moneyness_pct": 2.89,
+     "iv_pct": 38.95
     },
     {
      "strike": 37300.0,
      "type": "Put",
      "price": 1090.0,
-     "moneyness_pct": 2.52,
-     "iv_pct": 37.78
+     "moneyness_pct": 2.63,
+     "iv_pct": 38.17
     },
     {
      "strike": 37400.0,
      "type": "Put",
      "price": 1130.0,
-     "moneyness_pct": 2.26,
-     "iv_pct": 37.73
+     "moneyness_pct": 2.37,
+     "iv_pct": 38.12
     },
     {
      "strike": 37500.0,
      "type": "Put",
      "price": 1150.0,
-     "moneyness_pct": 2.0,
-     "iv_pct": 37.15
+     "moneyness_pct": 2.1,
+     "iv_pct": 37.55
     },
     {
      "strike": 37600.0,
      "type": "Put",
      "price": 1250.0,
-     "moneyness_pct": 1.74,
-     "iv_pct": 38.54
+     "moneyness_pct": 1.84,
+     "iv_pct": 38.95
     },
     {
      "strike": 37700.0,
      "type": "Put",
-     "price": 1230.0,
-     "moneyness_pct": 1.48,
-     "iv_pct": 36.93
+     "price": 1240.0,
+     "moneyness_pct": 1.58,
+     "iv_pct": 37.6
     },
     {
      "strike": 37800.0,
      "type": "Put",
      "price": 1220.0,
-     "moneyness_pct": 1.22,
-     "iv_pct": 35.56
+     "moneyness_pct": 1.32,
+     "iv_pct": 35.98
     },
     {
      "strike": 37900.0,
      "type": "Put",
      "price": 1340.0,
-     "moneyness_pct": 0.95,
-     "iv_pct": 37.35
+     "moneyness_pct": 1.06,
+     "iv_pct": 37.78
     },
     {
      "strike": 38000.0,
      "type": "Put",
-     "price": 1350.0,
-     "moneyness_pct": 0.69,
-     "iv_pct": 36.42
+     "price": 1360.0,
+     "moneyness_pct": 0.8,
+     "iv_pct": 37.11
     },
     {
      "strike": 38100.0,
      "type": "Put",
      "price": 1470.0,
-     "moneyness_pct": 0.43,
-     "iv_pct": 38.14
+     "moneyness_pct": 0.54,
+     "iv_pct": 38.59
     },
     {
      "strike": 38200.0,
      "type": "Put",
      "price": 1480.0,
-     "moneyness_pct": 0.17,
-     "iv_pct": 37.17
+     "moneyness_pct": 0.28,
+     "iv_pct": 37.63
     },
     {
      "strike": 38300.0,
-     "type": "Call",
-     "price": 1420.0,
-     "moneyness_pct": 0.09,
-     "iv_pct": 33.96
+     "type": "Put",
+     "price": 1500.0,
+     "moneyness_pct": 0.02,
+     "iv_pct": 36.88
     },
     {
      "strike": 38400.0,
      "type": "Call",
      "price": 1370.0,
-     "moneyness_pct": 0.35,
-     "iv_pct": 33.91
+     "moneyness_pct": 0.25,
+     "iv_pct": 33.4
     },
     {
      "strike": 38500.0,
      "type": "Call",
      "price": 1340.0,
-     "moneyness_pct": 0.61,
-     "iv_pct": 34.31
+     "moneyness_pct": 0.51,
+     "iv_pct": 33.81
     },
     {
      "strike": 38600.0,
      "type": "Call",
      "price": 1240.0,
-     "moneyness_pct": 0.88,
-     "iv_pct": 33.0
+     "moneyness_pct": 0.77,
+     "iv_pct": 32.52
     },
     {
      "strike": 38700.0,
      "type": "Call",
      "price": 1210.0,
-     "moneyness_pct": 1.14,
-     "iv_pct": 33.34
+     "moneyness_pct": 1.03,
+     "iv_pct": 32.87
     },
     {
      "strike": 38800.0,
      "type": "Call",
-     "price": 1170.0,
-     "moneyness_pct": 1.4,
-     "iv_pct": 33.42
+     "price": 1220.0,
+     "moneyness_pct": 1.29,
+     "iv_pct": 34.17
     },
     {
      "strike": 38900.0,
      "type": "Call",
      "price": 1100.0,
-     "moneyness_pct": 1.66,
-     "iv_pct": 32.75
+     "moneyness_pct": 1.55,
+     "iv_pct": 32.3
     },
     {
      "strike": 39000.0,
      "type": "Call",
-     "price": 1110.0,
-     "moneyness_pct": 1.92,
-     "iv_pct": 33.99
+     "price": 1130.0,
+     "moneyness_pct": 1.81,
+     "iv_pct": 34.03
     },
     {
      "strike": 39100.0,
      "type": "Call",
      "price": 1030.0,
-     "moneyness_pct": 2.18,
-     "iv_pct": 33.01
+     "moneyness_pct": 2.07,
+     "iv_pct": 32.58
     },
     {
      "strike": 39200.0,
      "type": "Call",
      "price": 985.0,
-     "moneyness_pct": 2.44,
-     "iv_pct": 32.86
+     "moneyness_pct": 2.33,
+     "iv_pct": 32.44
     },
     {
      "strike": 39300.0,
      "type": "Call",
      "price": 960.0,
-     "moneyness_pct": 2.7,
-     "iv_pct": 33.17
+     "moneyness_pct": 2.59,
+     "iv_pct": 32.76
     },
     {
      "strike": 39400.0,
      "type": "Call",
      "price": 940.0,
-     "moneyness_pct": 2.97,
-     "iv_pct": 33.59
+     "moneyness_pct": 2.86,
+     "iv_pct": 33.18
     },
     {
      "strike": 39500.0,
      "type": "Call",
      "price": 900.0,
-     "moneyness_pct": 3.23,
-     "iv_pct": 33.48
+     "moneyness_pct": 3.12,
+     "iv_pct": 33.08
     },
     {
      "strike": 39600.0,
      "type": "Call",
      "price": 735.0,
-     "moneyness_pct": 3.49,
-     "iv_pct": 30.16
+     "moneyness_pct": 3.38,
+     "iv_pct": 29.78
     },
     {
      "strike": 39700.0,
      "type": "Call",
      "price": 775.0,
-     "moneyness_pct": 3.75,
-     "iv_pct": 32.03
+     "moneyness_pct": 3.64,
+     "iv_pct": 31.65
     },
     {
      "strike": 39800.0,
      "type": "Call",
      "price": 765.0,
-     "moneyness_pct": 4.01,
-     "iv_pct": 32.61
+     "moneyness_pct": 3.9,
+     "iv_pct": 32.23
     },
     {
      "strike": 39900.0,
      "type": "Call",
      "price": 575.0,
-     "moneyness_pct": 4.27,
-     "iv_pct": 28.38
+     "moneyness_pct": 4.16,
+     "iv_pct": 28.03
     },
     {
      "strike": 40000.0,
      "type": "Call",
      "price": 730.0,
-     "moneyness_pct": 4.53,
-     "iv_pct": 33.31
+     "moneyness_pct": 4.42,
+     "iv_pct": 32.95
     },
     {
      "strike": 40100.0,
      "type": "Call",
-     "price": 670.0,
-     "moneyness_pct": 4.8,
-     "iv_pct": 32.5
+     "price": 695.0,
+     "moneyness_pct": 4.68,
+     "iv_pct": 32.81
     },
     {
      "strike": 40200.0,
      "type": "Call",
      "price": 665.0,
-     "moneyness_pct": 5.06,
-     "iv_pct": 33.13
+     "moneyness_pct": 4.94,
+     "iv_pct": 32.78
     },
     {
      "strike": 40300.0,
      "type": "Call",
      "price": 580.0,
-     "moneyness_pct": 5.32,
-     "iv_pct": 31.55
+     "moneyness_pct": 5.21,
+     "iv_pct": 31.21
     },
     {
      "strike": 40400.0,
      "type": "Call",
      "price": 600.0,
-     "moneyness_pct": 5.58,
-     "iv_pct": 32.84
+     "moneyness_pct": 5.47,
+     "iv_pct": 32.5
     },
     {
      "strike": 40500.0,
      "type": "Call",
-     "price": 570.0,
-     "moneyness_pct": 5.84,
-     "iv_pct": 32.72
+     "price": 580.0,
+     "moneyness_pct": 5.73,
+     "iv_pct": 32.67
     },
     {
      "strike": 40600.0,
      "type": "Call",
      "price": 615.0,
-     "moneyness_pct": 6.1,
-     "iv_pct": 34.71
+     "moneyness_pct": 5.99,
+     "iv_pct": 34.38
     },
     {
      "strike": 40700.0,
      "type": "Call",
      "price": 510.0,
-     "moneyness_pct": 6.36,
-     "iv_pct": 32.39
+     "moneyness_pct": 6.25,
+     "iv_pct": 32.07
     },
     {
      "strike": 40800.0,
      "type": "Call",
      "price": 500.0,
-     "moneyness_pct": 6.62,
-     "iv_pct": 32.77
+     "moneyness_pct": 6.51,
+     "iv_pct": 32.46
     },
     {
      "strike": 40900.0,
      "type": "Call",
      "price": 478.0,
-     "moneyness_pct": 6.89,
-     "iv_pct": 32.78
+     "moneyness_pct": 6.77,
+     "iv_pct": 32.47
     },
     {
      "strike": 41000.0,
      "type": "Call",
-     "price": 440.0,
-     "moneyness_pct": 7.15,
-     "iv_pct": 32.27
+     "price": 443.0,
+     "moneyness_pct": 7.03,
+     "iv_pct": 32.06
     },
     {
      "strike": 41100.0,
      "type": "Call",
      "price": 428.0,
-     "moneyness_pct": 7.41,
-     "iv_pct": 32.53
+     "moneyness_pct": 7.29,
+     "iv_pct": 32.24
     },
     {
      "strike": 41200.0,
      "type": "Call",
      "price": 435.0,
-     "moneyness_pct": 7.67,
-     "iv_pct": 33.4
+     "moneyness_pct": 7.55,
+     "iv_pct": 33.1
     },
     {
      "strike": 41300.0,
      "type": "Call",
      "price": 405.0,
-     "moneyness_pct": 7.93,
-     "iv_pct": 33.06
+     "moneyness_pct": 7.82,
+     "iv_pct": 32.77
     }
    ]
   },
   "CDO": {
    "underlying": "CDO",
-   "spot": 2132.0,
+   "spot": 2131.0,
    "expiry": "2026-12-30",
-   "atm_iv_pct": 38.42,
+   "atm_iv_pct": 38.61,
    "rows": [
     {
      "strike": 1980.0,
      "type": "Put",
      "price": 1.5,
-     "moneyness_pct": 7.13,
-     "iv_pct": 33.5
+     "moneyness_pct": 7.09,
+     "iv_pct": 33.33
     },
     {
      "strike": 2000.0,
      "type": "Put",
      "price": 3.53,
-     "moneyness_pct": 6.19,
-     "iv_pct": 35.93
+     "moneyness_pct": 6.15,
+     "iv_pct": 35.74
     },
     {
      "strike": 2150.0,
      "type": "Call",
      "price": 26.0,
-     "moneyness_pct": 0.84,
-     "iv_pct": 31.01
+     "moneyness_pct": 0.89,
+     "iv_pct": 31.4
     },
     {
      "strike": 2200.0,
      "type": "Call",
      "price": 30.0,
-     "moneyness_pct": 3.19,
-     "iv_pct": 51.91
+     "moneyness_pct": 3.24,
+     "iv_pct": 52.24
     },
     {
      "strike": 2250.0,
      "type": "Call",
      "price": 5.5,
-     "moneyness_pct": 5.53,
-     "iv_pct": 34.84
+     "moneyness_pct": 5.58,
+     "iv_pct": 35.05
     },
     {
      "strike": 2300.0,
      "type": "Call",
      "price": 2.18,
-     "moneyness_pct": 7.88,
-     "iv_pct": 36.0
+     "moneyness_pct": 7.93,
+     "iv_pct": 36.18
     },
     {
      "strike": 2350.0,
      "type": "Call",
      "price": 1.0,
-     "moneyness_pct": 10.23,
-     "iv_pct": 38.33
+     "moneyness_pct": 10.28,
+     "iv_pct": 38.49
     }
    ]
   },
@@ -1057,51 +1057,51 @@
   },
   "CZO": {
    "underlying": "CZO",
-   "spot": 257.5,
+   "spot": 257.0,
    "expiry": "2026-12-30",
-   "atm_iv_pct": 38.63,
+   "atm_iv_pct": 38.08,
    "rows": [
     {
      "strike": 245.0,
      "type": "Put",
      "price": 2.35,
-     "moneyness_pct": 4.85,
-     "iv_pct": 53.63
+     "moneyness_pct": 4.67,
+     "iv_pct": 52.5
     },
     {
      "strike": 250.0,
      "type": "Put",
      "price": 1.02,
-     "moneyness_pct": 2.91,
-     "iv_pct": 27.86
+     "moneyness_pct": 2.72,
+     "iv_pct": 26.77
     },
     {
      "strike": 255.0,
      "type": "Put",
      "price": 3.87,
-     "moneyness_pct": 0.97,
-     "iv_pct": 38.59
+     "moneyness_pct": 0.78,
+     "iv_pct": 36.98
     },
     {
      "strike": 260.0,
      "type": "Call",
      "price": 3.45,
-     "moneyness_pct": 0.97,
-     "iv_pct": 34.43
+     "moneyness_pct": 1.17,
+     "iv_pct": 36.06
     },
     {
      "strike": 270.0,
      "type": "Call",
      "price": 1.24,
-     "moneyness_pct": 4.85,
-     "iv_pct": 39.16
+     "moneyness_pct": 5.06,
+     "iv_pct": 40.2
     },
     {
      "strike": 280.0,
      "type": "Call",
      "price": 0.76,
-     "moneyness_pct": 8.74,
-     "iv_pct": 49.65
+     "moneyness_pct": 8.95,
+     "iv_pct": 50.51
     }
    ]
   },
@@ -1150,7 +1150,7 @@
   },
   "DVO": {
    "underlying": "DVO",
-   "spot": 3545.0,
+   "spot": 3540.0,
    "expiry": "2026-12-30",
    "atm_iv_pct": null,
    "rows": []
