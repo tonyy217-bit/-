@@ -1,55 +1,55 @@
 {
-  "updated_at": "2026-12-24T14:37:31+08:00",
+  "updated_at": "2026-12-24T19:29:06+08:00",
   "spot": [
     {
       "code": "DDR5_16Gb",
       "name": "DDR5 16Gb 4800/5600",
-      "value": 49.5,
-      "change_pct": -1.33,
-      "date": "2026-12-23",
+      "value": 49.167,
+      "change_pct": -0.67,
+      "date": "2026-12-24",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-23 18:10）"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-24 18:10）"
     },
     {
       "code": "DDR5_eTT",
       "name": "DDR5 16Gb eTT",
-      "value": 29.9,
-      "change_pct": -0.33,
-      "date": "2026-12-23",
+      "value": 29.75,
+      "change_pct": -0.5,
+      "date": "2026-12-24",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-23 18:10）"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-24 18:10）"
     },
     {
       "code": "DDR4_16Gb",
       "name": "DDR4 16Gb 3200",
-      "value": 65.5,
-      "change_pct": -0.76,
-      "date": "2026-12-23",
+      "value": 64.875,
+      "change_pct": -0.95,
+      "date": "2026-12-24",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-23 18:10）"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-24 18:10）"
     },
     {
       "code": "DDR4_8Gb",
       "name": "DDR4 8Gb 3200",
-      "value": 38.3,
-      "change_pct": -0.67,
-      "date": "2026-12-23",
+      "value": 38.1,
+      "change_pct": -0.52,
+      "date": "2026-12-24",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-23 18:10）"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-24 18:10）"
     },
     {
       "code": "DDR3_4Gb",
       "name": "DDR3 4Gb 1600/1866",
       "value": 13.849,
       "change_pct": 0.0,
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-23 18:10）"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-24 18:10）"
     },
     {
       "code": "NAND_512TLC",
@@ -101,10 +101,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 184600.0,
-      "change": 3800.0,
-      "change_pct": 2.1,
-      "time": "2026-12-24 14:17",
+      "price": 183700.0,
+      "change": 2900.0,
+      "change_pct": 1.6,
+      "time": "2026-12-24 14:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -113,10 +113,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 1182000.0,
-      "change": 5000.0,
-      "change_pct": 0.42,
-      "time": "2026-12-24 14:17",
+      "price": 1178000.0,
+      "change": 1000.0,
+      "change_pct": 0.08,
+      "time": "2026-12-24 14:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -125,10 +125,10 @@
       "group": "NAND",
       "market": "全球",
       "currency": "JPY",
-      "price": 8901.0,
-      "change": -289.0,
-      "change_pct": -3.14,
-      "time": "2026-12-24 14:22",
+      "price": 8920.0,
+      "change": -270.0,
+      "change_pct": -2.94,
+      "time": "2026-12-24 14:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -321,57 +321,57 @@
     }
   ],
   "institutional": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "unit": "張",
     "source": "證交所三大法人買賣超日報（T86）",
     "rows": [
       {
         "code": "2408",
         "name": "南亞科",
-        "foreign_lots": -10913.4,
-        "trust_lots": 7673.3,
-        "dealer_lots": -583.3,
-        "total_lots": -3823.4
+        "foreign_lots": -9940.9,
+        "trust_lots": 4439.4,
+        "dealer_lots": 445.6,
+        "total_lots": -5055.8
       },
       {
         "code": "2344",
         "name": "華邦電",
-        "foreign_lots": -3614.8,
-        "trust_lots": 181.7,
-        "dealer_lots": -750.1,
-        "total_lots": -4183.3
+        "foreign_lots": -1436.4,
+        "trust_lots": -2160.2,
+        "dealer_lots": -217.2,
+        "total_lots": -3813.8
       },
       {
         "code": "2337",
         "name": "旺宏",
-        "foreign_lots": -2763.8,
-        "trust_lots": -3.0,
-        "dealer_lots": -98.3,
-        "total_lots": -2865.1
+        "foreign_lots": -726.2,
+        "trust_lots": 0.0,
+        "dealer_lots": 262.2,
+        "total_lots": -464.0
       },
       {
         "code": "2451",
         "name": "創見",
-        "foreign_lots": -1311.9,
-        "trust_lots": 5120.0,
-        "dealer_lots": 52.0,
-        "total_lots": 3860.1
+        "foreign_lots": -417.7,
+        "trust_lots": 5147.1,
+        "dealer_lots": 0.3,
+        "total_lots": 4729.7
       },
       {
         "code": "4967",
         "name": "十銓",
-        "foreign_lots": 80.3,
-        "trust_lots": -81.0,
-        "dealer_lots": -13.5,
-        "total_lots": -14.2
+        "foreign_lots": -31.2,
+        "trust_lots": 0.0,
+        "dealer_lots": -0.3,
+        "total_lots": -31.4
       },
       {
         "code": "8271",
         "name": "宇瞻",
-        "foreign_lots": 105.8,
+        "foreign_lots": -47.4,
         "trust_lots": 0.0,
-        "dealer_lots": -12.5,
-        "total_lots": 93.3
+        "dealer_lots": -7.7,
+        "total_lots": -55.1
       }
     ]
   },
@@ -413,12 +413,6 @@
       "source": "數位時代"
     },
     {
-      "title": "紅色風暴來襲！長鑫存儲2770億IPO砸盤，SK海力士、台記憶體全翻黑－科技新報TechNews - 商業周刊",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1McGZKd3owcGJMMVBaMzkyZEs0VE9RNTdRdC1EbkxVN29veDlYU1UyTFZ4a2ZXdzhzN1pDRUY3M3p0dkp5M0ZZazBjNnVCUW41N3JVeUNkcHdPVndJUnVMUy1TbmlaZw?oc=5",
-      "time": "2026-07-17 15:00",
-      "source": "商業周刊"
-    },
-    {
       "title": "美光財報超預期！記憶體股卻走弱 專家示警「這變化」 - 經濟日報",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5qcUlsT1czSFZhdlNrc2RZWUplcU1iNnVmZzY1WmVpZFdtbWFUWW1tWHkyam5wMVVySTA2VUZ6UW0xWkxIdEhvQ1phMUVhRVR2aE1UcG96UUc2d9IBX0FVX3lxTE5jcWh0Tm94VEpNd1NBQzRXNjlWSTFWMmRQMXN2bUtUalNpTlRsM1MweFFnSDUxME5GbW4xYWcxdVgyaTk4VnM5Z2VCRjdFdXhVNjZMV216NHhFbXA2MGRB?oc=5",
       "time": "2026-10-01 15:00",
@@ -429,6 +423,12 @@
       "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE40N3VvMkxGVzl3ZjVyNEdWV3JSTUQwQ1pldjQ3dTVTRmZXRV90NHBVN0pScEY1eUlfdF9VUUhfbk50eUZHazhnaWduVQ?oc=5",
       "time": "2026-10-29 15:00",
       "source": "三立新聞"
+    },
+    {
+      "title": "紅色風暴來襲！長鑫存儲2770億IPO砸盤，SK海力士、台記憶體全翻黑－科技新報TechNews - 商業周刊",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1McGZKd3owcGJMMVBaMzkyZEs0VE9RNTdRdC1EbkxVN29veDlYU1UyTFZ4a2ZXdzhzN1pDRUY3M3p0dkp5M0ZZazBjNnVCUW41N3JVeUNkcHdPVndJUnVMUy1TbmlaZw?oc=5",
+      "time": "2026-07-17 15:00",
+      "source": "商業周刊"
     },
     {
       "title": "潘健成領息加碼自家股！群聯、威剛、南亞科11 月營收亮眼，記憶體景氣還能多久？｜股市話題｜豐雲學堂2026 年 12 月 - 永豐金證券",
