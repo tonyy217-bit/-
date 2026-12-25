@@ -111,8 +111,8 @@
       "value": 1960.81
     },
     {
-      "change": 191.0,
-      "change_pct": 5.33,
+      "change": null,
+      "change_pct": null,
       "code": "FBX",
       "date": "2026-12-24",
       "frequency": "每日",
@@ -348,7 +348,7 @@
       "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
     }
   ],
-  "updated_at": "2026-12-25T21:47:24+08:00",
+  "updated_at": "2026-12-26T00:06:41+08:00",
   "institutional": {
     "date": "2026-12-24",
     "unit": "張",
