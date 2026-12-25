@@ -2,50 +2,50 @@
   "ec_futures": [
     {
       "contract": "EC 主連",
-      "price": 2422.5,
-      "change": -116.0,
-      "change_pct": -4.57,
-      "date": "2026-12-24",
+      "price": 2400.0,
+      "change": -171.5,
+      "change_pct": -6.67,
+      "date": "2026-12-25",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2703",
-      "price": 2422.5,
-      "change": -116.0,
-      "change_pct": -4.57,
-      "date": "2026-12-24",
+      "price": 2400.0,
+      "change": -171.5,
+      "change_pct": -6.67,
+      "date": "2026-12-25",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2704",
-      "price": 2060.5,
-      "change": -82.0,
-      "change_pct": -3.83,
-      "date": "2026-12-24",
+      "price": 1975.5,
+      "change": -176.5,
+      "change_pct": -8.2,
+      "date": "2026-12-25",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2705",
-      "price": 2248.5,
-      "change": -85.0,
-      "change_pct": -3.64,
-      "date": "2026-12-24",
+      "price": 2200.5,
+      "change": -108.0,
+      "change_pct": -4.68,
+      "date": "2026-12-25",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2706",
-      "price": 2619.5,
-      "change": -120.0,
-      "change_pct": -4.38,
-      "date": "2026-12-24",
+      "price": 2600.0,
+      "change": -83.5,
+      "change_pct": -3.11,
+      "date": "2026-12-25",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2709",
-      "price": 2087.5,
-      "change": -39.0,
-      "change_pct": -1.83,
-      "date": "2026-12-24",
+      "price": 2044.5,
+      "change": -82.5,
+      "change_pct": -3.88,
+      "date": "2026-12-25",
       "source": "新浪財經 EC 期貨行情"
     }
   ],
@@ -348,7 +348,7 @@
       "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
     }
   ],
-  "updated_at": "2026-12-25T08:29:47+08:00",
+  "updated_at": "2026-12-25T14:41:18+08:00",
   "institutional": {
     "date": "2026-12-24",
     "unit": "張",
