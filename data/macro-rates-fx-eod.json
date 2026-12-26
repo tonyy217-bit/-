@@ -1,39 +1,381 @@
 {
-  "status": "SEED_TEMPLATE_RUN_FETCH_SCRIPT",
-  "updated_at": null,
+  "data_notes": [
+    "美債殖利率與匯率為前一美股交易日收盤（排程 18:45 台北時間）。",
+    "2Y 若標示 is_proxy，表示 2YY=F 無可用報價，以 3M 與 5Y 線性內插估計，非實際 2 年期殖利率。",
+    "台灣重貼現率 2.00% 為2026-12-26 硬編碼參考值，央行決議後需人工更新此常數。",
+    "避險成本為粗略代理（US 13W − 台灣基準），非壽險實際 CS/NDF 成本。"
+  ],
   "kpis": [
     {
       "label": "美債 10Y 殖利率",
-      "value": null,
+      "value": 5.028,
       "unit": "%",
-      "change_val": null
+      "decimals": 2,
+      "change_val": 0.0,
+      "change_label": "+0.000 pp"
     },
     {
-      "label": "10Y − 2Y 利差",
-      "value": null,
+      "label": "10Y − 2Y 利差（2Y 為內插代理）",
+      "value": 0.459,
       "unit": "pp",
-      "change_val": null
+      "decimals": 2,
+      "change_val": 0.459,
+      "change_label": "正斜率"
     },
     {
       "label": "USD/TWD",
-      "value": null,
+      "value": 33.054,
       "unit": "",
-      "change_val": null
+      "decimals": 3,
+      "change_val": -0.07
     },
     {
-      "label": "避險成本代理 (US3M-TW)",
-      "value": null,
+      "label": "避險成本粗略代理 (US3M-TW)",
+      "value": 2.33,
       "unit": "%",
-      "change_val": null
+      "decimals": 2,
+      "change_val": null,
+      "change_label": "年化理論利差（代理）"
     }
   ],
-  "yield_curve": [],
-  "us10y_history": [],
-  "fx_and_hedge": [],
-  "commodities": [],
-  "daily_summary": [
-    "尚未執行抓取腳本，請執行 scripts/fetch_macro_rates_fx.py。"
+  "yield_curve": [
+    {
+      "tenor": "3M",
+      "yield_pct": 4.33
+    },
+    {
+      "tenor": "2Y",
+      "yield_pct": 4.569,
+      "is_proxy": true
+    },
+    {
+      "tenor": "5Y",
+      "yield_pct": 4.862
+    },
+    {
+      "tenor": "10Y",
+      "yield_pct": 5.028
+    },
+    {
+      "tenor": "30Y",
+      "yield_pct": 5.432
+    }
   ],
-  "seed_date": "2026-12-26",
-  "seed_note": "初始化種子模板：數值全為 null、無假數據冒充即時；首次 workflow 成功後覆寫為真實盤後資料並標時間。"
+  "us10y_history": [
+    {
+      "date": "10-01",
+      "yield_pct": 5.237
+    },
+    {
+      "date": "10-02",
+      "yield_pct": 5.277
+    },
+    {
+      "date": "10-05",
+      "yield_pct": 5.311
+    },
+    {
+      "date": "10-06",
+      "yield_pct": 5.269
+    },
+    {
+      "date": "10-07",
+      "yield_pct": 5.277
+    },
+    {
+      "date": "10-08",
+      "yield_pct": 5.231
+    },
+    {
+      "date": "10-09",
+      "yield_pct": 5.244
+    },
+    {
+      "date": "10-12",
+      "yield_pct": 5.24
+    },
+    {
+      "date": "10-13",
+      "yield_pct": 5.217
+    },
+    {
+      "date": "10-14",
+      "yield_pct": 5.19
+    },
+    {
+      "date": "10-15",
+      "yield_pct": 5.089
+    },
+    {
+      "date": "10-16",
+      "yield_pct": 5.098
+    },
+    {
+      "date": "10-19",
+      "yield_pct": 5.136
+    },
+    {
+      "date": "10-20",
+      "yield_pct": 5.117
+    },
+    {
+      "date": "10-21",
+      "yield_pct": 5.146
+    },
+    {
+      "date": "10-22",
+      "yield_pct": 4.953
+    },
+    {
+      "date": "10-23",
+      "yield_pct": 4.988
+    },
+    {
+      "date": "10-26",
+      "yield_pct": 4.986
+    },
+    {
+      "date": "10-27",
+      "yield_pct": 4.993
+    },
+    {
+      "date": "10-28",
+      "yield_pct": 5.045
+    },
+    {
+      "date": "10-29",
+      "yield_pct": 4.989
+    },
+    {
+      "date": "10-30",
+      "yield_pct": 4.929
+    },
+    {
+      "date": "11-02",
+      "yield_pct": 4.894
+    },
+    {
+      "date": "11-03",
+      "yield_pct": 4.952
+    },
+    {
+      "date": "11-04",
+      "yield_pct": 4.894
+    },
+    {
+      "date": "11-05",
+      "yield_pct": 4.837
+    },
+    {
+      "date": "11-06",
+      "yield_pct": 4.859
+    },
+    {
+      "date": "11-09",
+      "yield_pct": 4.864
+    },
+    {
+      "date": "11-10",
+      "yield_pct": 4.983
+    },
+    {
+      "date": "11-11",
+      "yield_pct": 4.998
+    },
+    {
+      "date": "11-12",
+      "yield_pct": 5.103
+    },
+    {
+      "date": "11-13",
+      "yield_pct": 5.154
+    },
+    {
+      "date": "11-16",
+      "yield_pct": 5.121
+    },
+    {
+      "date": "11-17",
+      "yield_pct": 5.103
+    },
+    {
+      "date": "11-18",
+      "yield_pct": 5.066
+    },
+    {
+      "date": "11-19",
+      "yield_pct": 5.052
+    },
+    {
+      "date": "11-20",
+      "yield_pct": 4.912
+    },
+    {
+      "date": "11-23",
+      "yield_pct": 4.918
+    },
+    {
+      "date": "11-24",
+      "yield_pct": 4.904
+    },
+    {
+      "date": "11-25",
+      "yield_pct": 4.848
+    },
+    {
+      "date": "11-27",
+      "yield_pct": 4.936
+    },
+    {
+      "date": "11-30",
+      "yield_pct": 4.923
+    },
+    {
+      "date": "12-01",
+      "yield_pct": 5.054
+    },
+    {
+      "date": "12-02",
+      "yield_pct": 5.076
+    },
+    {
+      "date": "12-03",
+      "yield_pct": 5.076
+    },
+    {
+      "date": "12-04",
+      "yield_pct": 5.022
+    },
+    {
+      "date": "12-07",
+      "yield_pct": 5.004
+    },
+    {
+      "date": "12-08",
+      "yield_pct": 5.004
+    },
+    {
+      "date": "12-09",
+      "yield_pct": 4.937
+    },
+    {
+      "date": "12-10",
+      "yield_pct": 4.929
+    },
+    {
+      "date": "12-11",
+      "yield_pct": 4.883
+    },
+    {
+      "date": "12-14",
+      "yield_pct": 4.859
+    },
+    {
+      "date": "12-15",
+      "yield_pct": 4.839
+    },
+    {
+      "date": "12-16",
+      "yield_pct": 4.895
+    },
+    {
+      "date": "12-17",
+      "yield_pct": 4.971
+    },
+    {
+      "date": "12-18",
+      "yield_pct": 4.979
+    },
+    {
+      "date": "12-21",
+      "yield_pct": 5.01
+    },
+    {
+      "date": "12-22",
+      "yield_pct": 5.011
+    },
+    {
+      "date": "12-23",
+      "yield_pct": 5.028
+    },
+    {
+      "date": "12-24",
+      "yield_pct": 5.028
+    }
+  ],
+  "fx_and_hedge": [
+    {
+      "symbol": "TWD=X",
+      "name": "USD/TWD 美元兌台幣",
+      "value": 33.054,
+      "decimals": 3,
+      "change_pct": -0.07,
+      "pct_rank_60d": 86.7,
+      "note": "台幣貶值有利壽險未避險匯兌收益，升值則增匯損壓力"
+    },
+    {
+      "symbol": "JPY=X",
+      "name": "USD/JPY 美元兌日圓",
+      "value": 161.81,
+      "decimals": 2,
+      "change_pct": 0.12,
+      "pct_rank_60d": 98.3,
+      "note": "亞幣風險偏好與 Carry Trade 指標"
+    },
+    {
+      "symbol": "DX-Y.NYB",
+      "name": "DXY 美元指數",
+      "value": 106.06,
+      "decimals": 2,
+      "change_pct": -0.29,
+      "pct_rank_60d": 91.7,
+      "note": "強勢美元通常壓抑新興市場外資流入"
+    },
+    {
+      "symbol": "US3M-TW",
+      "name": "台美短率利差（避險成本粗略代理）",
+      "value": 2.33,
+      "decimals": 2,
+      "change_pct": null,
+      "change_text": "台灣基準 2.00%（2026-12-26 硬編碼參考值，央行決議後需人工更新此常數）",
+      "pct_rank_60d": null,
+      "note": "US 13週國庫券減台灣重貼現率的粗略代理，非實際 CS/NDF 避險成本"
+    }
+  ],
+  "commodities": [
+    {
+      "symbol": "GC=F",
+      "name": "COMEX 黃金",
+      "price": 3646.7,
+      "change_pct": 0.78,
+      "ret_20d_pct": 3.14
+    },
+    {
+      "symbol": "SI=F",
+      "name": "COMEX 白銀",
+      "price": 42.42,
+      "change_pct": 2.32,
+      "ret_20d_pct": 5.92
+    },
+    {
+      "symbol": "HG=F",
+      "name": "COMEX 銅",
+      "price": 5.45,
+      "change_pct": 0.81,
+      "ret_20d_pct": 2.3
+    },
+    {
+      "symbol": "CL=F",
+      "name": "WTI 原油",
+      "price": 80.93,
+      "change_pct": -0.44,
+      "ret_20d_pct": -3.29
+    }
+  ],
+  "daily_summary": [
+    "美債 10Y 殖利率收 5.028%，10Y-2Y 利差 0.459 pp（2Y 為內插代理）。",
+    "USD/TWD 收 33.054（日變動 -0.07%），台美短率利差粗略代理約 2.33%。"
+  ],
+  "updated_at": "2026/12/26 09:39:34 (Asia/Taipei)",
+  "status": "OK"
 }

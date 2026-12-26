@@ -1,27 +1,214 @@
 {
-  "status": "SEED_TEMPLATE_RUN_FETCH_SCRIPT",
-  "updated_at": null,
+  "data_notes": [
+    "EC/SCFI 基差比：由 shipping-data.json 既有欄位計算（唯讀）",
+    "ETF Z-Score 尚未接通（需先對齊 ETF 折溢價歷史資料格式），警示清單留空，不產生假訊號。",
+    "金融 PB 為代理指標：近5年股價除以目前每股淨值之位階，非歷史 PB。",
+    "HBM 判讀為 20 日報酬差代理，非 HBM 報價本身。"
+  ],
   "shipping": {
-    "ec_scfi_ratio": null,
-    "divergence_signal": "尚未執行腳本",
-    "bdry_price": null,
-    "bdry_chg_pct": null,
-    "tankers": []
+    "ec_scfi_ratio": 0.619,
+    "divergence_signal": "由 shipping-data.json 既有欄位計算（唯讀）",
+    "bdry_price": 14.86,
+    "bdry_chg_pct": 0.2,
+    "tankers": [
+      {
+        "symbol": "FRO",
+        "name": "Frontline (油輪 VLCC)",
+        "price": 51.32,
+        "change_pct": 1.3
+      },
+      {
+        "symbol": "STNG",
+        "name": "Scorpio Tankers (成品油輪)",
+        "price": 81.29,
+        "change_pct": 0.32
+      },
+      {
+        "symbol": "NAT",
+        "name": "Nordic American Tankers",
+        "price": 7.61,
+        "change_pct": -0.13
+      }
+    ]
   },
   "memory": {
-    "hynix_vs_samsung_20d_pp": null,
-    "mu_vs_sox_20d_pp": null,
-    "hbm_regime": "尚未執行腳本"
+    "hynix_vs_samsung_20d_pp": 6.8,
+    "mu_vs_sox_20d_pp": 15.39,
+    "hbm_regime": "HBM 領先強勢（20日報酬差代理）"
   },
   "ai_chain": {
-    "upstream_tw": []
+    "upstream_tw": [
+      {
+        "symbol": "3163",
+        "name": "波若威",
+        "subsector": "矽光子 CPO",
+        "price": null,
+        "change_pct": null,
+        "ret_20d_pct": null
+      },
+      {
+        "symbol": "3450",
+        "name": "聯鈞",
+        "subsector": "矽光子 CPO",
+        "price": 248.5,
+        "change_pct": 0.0,
+        "ret_20d_pct": -14.9
+      },
+      {
+        "symbol": "3363",
+        "name": "上詮",
+        "subsector": "矽光子 CPO",
+        "price": 218.0,
+        "change_pct": 1.16,
+        "ret_20d_pct": -19.11
+      },
+      {
+        "symbol": "6442",
+        "name": "光聖",
+        "subsector": "光通訊/CPO",
+        "price": 893.0,
+        "change_pct": 0.45,
+        "ret_20d_pct": -8.88
+      },
+      {
+        "symbol": "3131",
+        "name": "弘塑",
+        "subsector": "CoWoS 濕製程設備",
+        "price": 1100.0,
+        "change_pct": 1.38,
+        "ret_20d_pct": -26.91
+      },
+      {
+        "symbol": "3583",
+        "name": "辛耘",
+        "subsector": "CoWoS 濕製程設備",
+        "price": 343.0,
+        "change_pct": 1.48,
+        "ret_20d_pct": -16.24
+      },
+      {
+        "symbol": "6187",
+        "name": "萬潤",
+        "subsector": "先進封裝設備",
+        "price": 610.0,
+        "change_pct": -0.49,
+        "ret_20d_pct": -14.69
+      },
+      {
+        "symbol": "6515",
+        "name": "穎崴",
+        "subsector": "AI 測試座",
+        "price": 2640.0,
+        "change_pct": -0.94,
+        "ret_20d_pct": -20.36
+      },
+      {
+        "symbol": "6223",
+        "name": "旺矽",
+        "subsector": "探針卡",
+        "price": 2955.0,
+        "change_pct": -0.51,
+        "ret_20d_pct": -28.19
+      },
+      {
+        "symbol": "6510",
+        "name": "精測",
+        "subsector": "測試介面",
+        "price": 1675.0,
+        "change_pct": -2.33,
+        "ret_20d_pct": -30.93
+      }
+    ]
   },
   "finance": {
-    "pb_percentiles": []
+    "pb_percentiles": [
+      {
+        "symbol": "2881",
+        "name": "富邦金",
+        "current_pb": 1.32,
+        "pb_min_5y": 0.39,
+        "pb_max_5y": 1.71,
+        "pb_pct_rank": 90.7
+      },
+      {
+        "symbol": "2882",
+        "name": "國泰金",
+        "current_pb": 1.25,
+        "pb_min_5y": 0.41,
+        "pb_max_5y": 1.52,
+        "pb_pct_rank": 90.3
+      },
+      {
+        "symbol": "2891",
+        "name": "中信金",
+        "current_pb": 1.59,
+        "pb_min_5y": 0.46,
+        "pb_max_5y": 2.21,
+        "pb_pct_rank": 88.6
+      },
+      {
+        "symbol": "2886",
+        "name": "兆豐金",
+        "current_pb": 1.55,
+        "pb_min_5y": 0.88,
+        "pb_max_5y": 2.01,
+        "pb_pct_rank": 89.4
+      },
+      {
+        "symbol": "2884",
+        "name": "玉山金",
+        "current_pb": 1.86,
+        "pb_min_5y": 0.93,
+        "pb_max_5y": 2.53,
+        "pb_pct_rank": 91.6
+      },
+      {
+        "symbol": "2892",
+        "name": "第一金",
+        "current_pb": 1.51,
+        "pb_min_5y": 0.86,
+        "pb_max_5y": 2.07,
+        "pb_pct_rank": 90.8
+      },
+      {
+        "symbol": "2880",
+        "name": "華南金",
+        "current_pb": 2.04,
+        "pb_min_5y": 0.91,
+        "pb_max_5y": 2.9,
+        "pb_pct_rank": 90.4
+      },
+      {
+        "symbol": "2885",
+        "name": "元大金",
+        "current_pb": 1.97,
+        "pb_min_5y": 0.48,
+        "pb_max_5y": 2.49,
+        "pb_pct_rank": 89.0
+      },
+      {
+        "symbol": "2890",
+        "name": "永豐金",
+        "current_pb": 1.72,
+        "pb_min_5y": 0.6,
+        "pb_max_5y": 2.45,
+        "pb_pct_rank": 89.2
+      },
+      {
+        "symbol": "2887",
+        "name": "台新新光金",
+        "current_pb": 1.15,
+        "pb_min_5y": 0.36,
+        "pb_max_5y": 1.58,
+        "pb_pct_rank": 91.3
+      }
+    ],
+    "pb_method_note": "近5年股價／目前每股淨值之位階代理，非歷史 PB"
   },
   "etf_arbitrage": {
-    "checklist_note": "套利執行前必檢：|Z-Score| ≥ 2.0、單籃申贖門檻、除息前 3 日溢價失真、券源狀態。",
-    "zscore_alerts": []
+    "checklist_note": "套利執行前必檢：|Z-Score| ≥ 2.0、確認單籃申贖張數門檻、避開除息前 3 日溢價失真、確認融券/借券券源充足。（Z-Score 資料尚未接通）",
+    "zscore_alerts": [],
+    "zscore_status": "NOT_WIRED"
   },
   "txo_iv_regime": {
     "sample_days": 0,
@@ -30,6 +217,6 @@
     "iv_percentile": null,
     "skew_percentile": null
   },
-  "seed_date": "2026-12-26",
-  "seed_note": "初始化種子模板：數值全為 null、無假數據冒充即時；首次 workflow 成功後覆寫為真實盤後資料並標時間。"
+  "updated_at": "2026/12/26 09:39:51 (Asia/Taipei)",
+  "status": "OK"
 }
