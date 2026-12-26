@@ -60,3 +60,10 @@ a{color:#0369a1}
  table th,table td{overflow-wrap:break-word!important;word-break:normal!important;letter-spacing:-.2px}
  table td:first-child .sub{font-size:11px!important}
 }
+
+/* v5: numbers still broke after the decimal point; td nowrap + smaller bold, wrapper scrolls if a table is truly wider than the screen. */
+@media(max-width:640px){
+ table td{white-space:nowrap!important}
+ table td b{font-size:13px!important}
+ table th{white-space:normal!important}
+}
