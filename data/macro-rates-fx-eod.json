@@ -1,0 +1,39 @@
+{
+  "status": "SEED_TEMPLATE_RUN_FETCH_SCRIPT",
+  "updated_at": null,
+  "kpis": [
+    {
+      "label": "美債 10Y 殖利率",
+      "value": null,
+      "unit": "%",
+      "change_val": null
+    },
+    {
+      "label": "10Y − 2Y 利差",
+      "value": null,
+      "unit": "pp",
+      "change_val": null
+    },
+    {
+      "label": "USD/TWD",
+      "value": null,
+      "unit": "",
+      "change_val": null
+    },
+    {
+      "label": "避險成本代理 (US3M-TW)",
+      "value": null,
+      "unit": "%",
+      "change_val": null
+    }
+  ],
+  "yield_curve": [],
+  "us10y_history": [],
+  "fx_and_hedge": [],
+  "commodities": [],
+  "daily_summary": [
+    "尚未執行抓取腳本，請執行 scripts/fetch_macro_rates_fx.py。"
+  ],
+  "seed_date": "2026-12-26",
+  "seed_note": "初始化種子模板：數值全為 null、無假數據冒充即時；首次 workflow 成功後覆寫為真實盤後資料並標時間。"
+}

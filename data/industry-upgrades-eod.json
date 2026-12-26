@@ -1,0 +1,35 @@
+{
+  "status": "SEED_TEMPLATE_RUN_FETCH_SCRIPT",
+  "updated_at": null,
+  "shipping": {
+    "ec_scfi_ratio": null,
+    "divergence_signal": "尚未執行腳本",
+    "bdry_price": null,
+    "bdry_chg_pct": null,
+    "tankers": []
+  },
+  "memory": {
+    "hynix_vs_samsung_20d_pp": null,
+    "mu_vs_sox_20d_pp": null,
+    "hbm_regime": "尚未執行腳本"
+  },
+  "ai_chain": {
+    "upstream_tw": []
+  },
+  "finance": {
+    "pb_percentiles": []
+  },
+  "etf_arbitrage": {
+    "checklist_note": "套利執行前必檢：|Z-Score| ≥ 2.0、單籃申贖門檻、除息前 3 日溢價失真、券源狀態。",
+    "zscore_alerts": []
+  },
+  "txo_iv_regime": {
+    "sample_days": 0,
+    "latest_atm_iv": null,
+    "iv_rank": null,
+    "iv_percentile": null,
+    "skew_percentile": null
+  },
+  "seed_date": "2026-12-26",
+  "seed_note": "初始化種子模板：數值全為 null、無假數據冒充即時；首次 workflow 成功後覆寫為真實盤後資料並標時間。"
+}

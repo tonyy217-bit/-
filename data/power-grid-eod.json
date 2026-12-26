@@ -1,0 +1,38 @@
+{
+  "status": "SEED_TEMPLATE_RUN_FETCH_SCRIPT",
+  "updated_at": null,
+  "kpis": [
+    {
+      "label": "美股電力等權日漲跌",
+      "value": null,
+      "unit": "%",
+      "change_pct": null
+    },
+    {
+      "label": "台股重電等權日漲跌",
+      "value": null,
+      "unit": "%",
+      "change_pct": null
+    },
+    {
+      "label": "COMEX 銅期貨",
+      "value": null,
+      "unit": "USD/lb",
+      "change_pct": null
+    },
+    {
+      "label": "華城 (1519)",
+      "value": null,
+      "unit": "TWD",
+      "change_pct": null
+    }
+  ],
+  "us_power": [],
+  "tw_grid": [],
+  "commodities": [],
+  "daily_summary": [
+    "尚未執行抓取腳本，請執行 scripts/fetch_power_grid.py。"
+  ],
+  "seed_date": "2026-12-26",
+  "seed_note": "初始化種子模板：數值全為 null、無假數據冒充即時；首次 workflow 成功後覆寫為真實盤後資料並標時間。"
+}
