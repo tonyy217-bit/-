@@ -53,3 +53,10 @@ a{color:#0369a1}
  [id^="upgrade-"] .grid{grid-template-columns:1fr!important}
  [id^="upgrade-"] .flex{flex-wrap:wrap!important}
 }
+
+/* v4: overflow-wrap:anywhere split numbers (256.0/0); keep numbers intact, wrap only at normal break points. */
+@media(max-width:640px){
+ .card{padding:12px 8px!important}
+ table th,table td{overflow-wrap:break-word!important;word-break:normal!important;letter-spacing:-.2px}
+ table td:first-child .sub{font-size:11px!important}
+}
