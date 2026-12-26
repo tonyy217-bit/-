@@ -67,3 +67,8 @@ a{color:#0369a1}
  table td b{font-size:13px!important}
  table th{white-space:normal!important}
 }
+
+/* v6: long first-column names (memory page) overlapped the price column under td nowrap; let first column wrap, keep numeric columns nowrap. */
+@media(max-width:640px){
+ table td:first-child,table th:first-child{white-space:normal!important;overflow-wrap:break-word!important;max-width:112px}
+}
