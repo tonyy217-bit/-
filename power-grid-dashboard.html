@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>AI 電力・重電與能源基建觀察儀表板</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- 部署前必做：將下行整行替換為 Tony-private 既有頁面中 Chart.js 4.4.1 含 integrity="sha384-..." 的 SRI 標籤（原套件為無 SRI 的 4.4.7，與站上釘版不一致）。未替換前圖表仍可運作但不符合站上 SRI 規範。 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-size: 16px; background: #f1f5f9; color: #1e293b; font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; }
+    .tab-btn.active { background: #f59e0b; color: #ffffff; font-weight: 700; }
+    .card { background: #ffffff; box-shadow: 0 1px 3px rgba(15,23,42,.08); border: 1px solid #cbd5e1; border-radius: 14px; }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html#industry" onclick="if(history.length>1){history.back();return false;}" class="text-sm font-bold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 transition">← 回上一頁</a>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold text-slate-900">AI 電力・重電與能源基建儀表板</h1>
+          <p class="text-xs text-slate-600">核電・資料中心配電・台股重電儲能・銅與天然氣原物料</p>
+        </div>
+      </div>
+      <div class="text-right">
+        <span id="updated-at" class="text-xs text-amber-700 font-mono">載入中...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 mt-6 space-y-6">
+    <div id="status-banner" class="hidden rounded-xl border border-amber-400 bg-amber-50 p-4 text-sm text-amber-800"></div>
+
+    <!-- Tabs -->
+    <nav class="flex flex-wrap gap-2">
+      <button class="tab-btn active px-4 py-2 rounded-lg text-sm bg-slate-100 text-slate-800" data-tab="overview">總覽</button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-sm bg-slate-100 text-slate-800" data-tab="us-power">美股電力/核電</button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-sm bg-slate-100 text-slate-800" data-tab="tw-grid">台股重電與儲能</button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-sm bg-slate-100 text-slate-800" data-tab="commodities">銅與能源原物料</button>
+      <button class="tab-btn px-4 py-2 rounded-lg text-sm bg-slate-100 text-slate-800" data-tab="summary">每日摘要</button>
+    </nav>
+
+    <!-- Tab: Overview -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <div id="kpi-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card p-5">
+          <h2 class="text-sm font-semibold text-slate-700 mb-3">美股電力領漲指標 vs. 台股重電代表（近 20 日報酬 %）</h2>
+          <div class="h-64"><canvas id="chart-rel-perf"></canvas></div>
+        </div>
+        <div class="card p-5">
+          <h2 class="text-sm font-semibold text-slate-700 mb-3">關鍵原物料（銅 / 天然氣 / 鈾礦）日變動</h2>
+          <div class="h-64"><canvas id="chart-commodities"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: US Power -->
+    <section id="tab-us-power" class="tab-panel hidden">
+      <div class="card p-5 overflow-x-auto">
+        <h2 class="text-base font-bold text-slate-900 mb-3">美股 AI 電力、核電與資料中心設備</h2>
+        <table class="w-full text-sm text-left">
+          <thead class="text-xs uppercase text-slate-600 border-b border-slate-200">
+            <tr>
+              <th class="py-2.5 px-3">代號</th>
+              <th class="py-2.5 px-3">公司 / 定位</th>
+              <th class="py-2.5 px-3">次族群</th>
+              <th class="py-2.5 px-3 text-right">收盤價 (USD)</th>
+              <th class="py-2.5 px-3 text-right">日漲跌</th>
+              <th class="py-2.5 px-3 text-right">20日漲跌</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-us-power" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab: TW Grid -->
+    <section id="tab-tw-grid" class="tab-panel hidden">
+      <div class="card p-5 overflow-x-auto">
+        <h2 class="text-base font-bold text-slate-900 mb-3">台股重電、線纜、電源與儲能供應鏈</h2>
+        <table class="w-full text-sm text-left">
+          <thead class="text-xs uppercase text-slate-600 border-b border-slate-200">
+            <tr>
+              <th class="py-2.5 px-3">代號</th>
+              <th class="py-2.5 px-3">名稱</th>
+              <th class="py-2.5 px-3">次族群</th>
+              <th class="py-2.5 px-3 text-right">收盤價 (TWD)</th>
+              <th class="py-2.5 px-3 text-right">日漲跌</th>
+              <th class="py-2.5 px-3 text-right">20日漲跌</th>
+              <th class="py-2.5 px-3 text-right">三大法人 (張)</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-tw-grid" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab: Commodities -->
+    <section id="tab-commodities" class="tab-panel hidden">
+      <div class="card p-5 overflow-x-auto">
+        <h2 class="text-base font-bold text-slate-900 mb-3">電網與發電關鍵原物料</h2>
+        <table class="w-full text-sm text-left">
+          <thead class="text-xs uppercase text-slate-600 border-b border-slate-200">
+            <tr>
+              <th class="py-2.5 px-3">代號</th>
+              <th class="py-2.5 px-3">商品</th>
+              <th class="py-2.5 px-3">關聯環節</th>
+              <th class="py-2.5 px-3 text-right">最新價</th>
+              <th class="py-2.5 px-3 text-right">日漲跌</th>
+              <th class="py-2.5 px-3 text-right">20日漲跌</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-commodities" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab: Summary -->
+    <section id="tab-summary" class="tab-panel hidden">
+      <div class="card p-5 space-y-3">
+        <h2 class="text-base font-bold text-slate-900">每日重點觀察摘要</h2>
+        <ul id="summary-list" class="list-disc pl-5 space-y-2 text-sm text-slate-700"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+const a0_0x3c1f68=a0_0x2292;(function(_0x2184de,_0x1baecf){const _0x25e808=a0_0x2292,_0xd2bb67=_0x2184de();while(!![]){try{const _0x2ba9c7=-parseInt(_0x25e808(0x10b))/0x1+parseInt(_0x25e808(0xd1))/0x2*(-parseInt(_0x25e808(0x105))/0x3)+parseInt(_0x25e808(0xb4))/0x4+parseInt(_0x25e808(0xed))/0x5*(parseInt(_0x25e808(0xd4))/0x6)+-parseInt(_0x25e808(0xe2))/0x7*(-parseInt(_0x25e808(0x10c))/0x8)+parseInt(_0x25e808(0xbc))/0x9*(-parseInt(_0x25e808(0xee))/0xa)+-parseInt(_0x25e808(0xc0))/0xb*(-parseInt(_0x25e808(0xbb))/0xc);if(_0x2ba9c7===_0x1baecf)break;else _0xd2bb67['push'](_0xd2bb67['shift']());}catch(_0x18514f){_0xd2bb67['push'](_0xd2bb67['shift']());}}}(a0_0x57d0,0xda24d));const fmtNum=(_0x186a33,_0x452c39=0x2)=>_0x186a33===null||_0x186a33===undefined||Number[a0_0x3c1f68(0x111)](Number(_0x186a33))?'—':Number(_0x186a33)[a0_0x3c1f68(0xd5)](a0_0x3c1f68(0xe9),{'minimumFractionDigits':_0x452c39,'maximumFractionDigits':_0x452c39}),fmtPct=_0x16526e=>{const _0xdfd15d=a0_0x3c1f68;if(_0x16526e===null||_0x16526e===undefined||Number['isNaN'](Number(_0x16526e)))return'—';const _0xf765e7=Number(_0x16526e);return''[_0xdfd15d(0x100)](_0xf765e7>=0x0?'+':'')[_0xdfd15d(0x100)](_0xf765e7[_0xdfd15d(0xcc)](0x2),'%');},pctClass=_0x153d8b=>_0x153d8b===null||_0x153d8b===undefined?a0_0x3c1f68(0xc5):Number(_0x153d8b)>=0x0?a0_0x3c1f68(0xdf):'text-emerald-700';function a0_0x2292(_0x1e55ca,_0x38b4be){_0x1e55ca=_0x1e55ca-0xb4;const _0x57d0a6=a0_0x57d0();let _0x22927d=_0x57d0a6[_0x1e55ca];return _0x22927d;}function setElText(_0x53b298,_0x15c6bb){const _0x385693=a0_0x3c1f68;_0x53b298[_0x385693(0xef)]=_0x15c6bb??'—';}function buildRow(_0x1ba6e7){const _0x5e0592=a0_0x3c1f68,_0xdc455a=document[_0x5e0592(0xf9)]('tr');return _0xdc455a['className']=_0x5e0592(0xcb),_0x1ba6e7[_0x5e0592(0xdc)](_0xdb9695=>{const _0x3eb924=_0x5e0592,_0x51cb43=document[_0x3eb924(0xf9)]('td');_0x51cb43[_0x3eb924(0x102)]=_0x3eb924(0x107)[_0x3eb924(0x100)](_0xdb9695[_0x3eb924(0xb6)]||''),_0x51cb43[_0x3eb924(0xef)]=_0xdb9695[_0x3eb924(0xda)]??'—',_0xdc455a['appendChild'](_0x51cb43);}),_0xdc455a;}document[a0_0x3c1f68(0xf5)](a0_0x3c1f68(0xcf))[a0_0x3c1f68(0xdc)](_0x2f3ca2=>{const _0x1ce49f=a0_0x3c1f68;_0x2f3ca2[_0x1ce49f(0xff)](_0x1ce49f(0xbe),()=>{const _0x2026c2=_0x1ce49f;document['querySelectorAll'](_0x2026c2(0xcf))[_0x2026c2(0xdc)](_0x52b2bb=>_0x52b2bb[_0x2026c2(0xfc)][_0x2026c2(0xf3)]('active')),_0x2f3ca2[_0x2026c2(0xfc)]['add'](_0x2026c2(0xf2));const _0x3f8147=_0x2f3ca2['dataset']['tab'];document['querySelectorAll'](_0x2026c2(0xe8))[_0x2026c2(0xdc)](_0x5f1442=>_0x5f1442[_0x2026c2(0xfc)][_0x2026c2(0xdb)](_0x2026c2(0xbf),_0x5f1442['id']!==_0x2026c2(0xf4)[_0x2026c2(0x100)](_0x3f8147)));});});function a0_0x57d0(){const _0x117a6e=['text-right\x20font-mono','label','us_power','24JHJZAj','7604505MxsJSf','data/power-grid-eod.json','click','hidden','10981806uZTVOm','text-right\x20font-mono\x20','subsector','updated-at','tbl-commodities','text-slate-600','decimals','目前為初始化種子模板（無假數據），請於\x20GitHub\x20Actions\x20手動觸發\x20Update\x20Industry\x20Upgrades\x20Data\x20載入真實盤後數據。','20日報酬\x20(%)','尚未執行腳本','tbl-us-power','hover:bg-slate-50','toFixed','div','HTTP\x20','.tab-btn','#475569','4ZUIJJx','unit','Chart','13068hUpQai','toLocaleString','no-store','slice','getElementById','json','text','toggle','forEach','bar','value','text-rose-600','status-banner','card\x20p-4','8246ZXELMH','SEED_TEMPLATE_RUN_FETCH_SCRIPT','kpi-grid','link','tw_grid','tbl-tw-grid','.tab-panel','en-US','kpis','ret_20d_pct','appendChild','730HfUPsX','10CJHHNr','textContent','text-slate-800','font-mono\x20font-semibold\x20text-emerald-700','active','remove','tab-','querySelectorAll','filter','symbol','length','createElement','font-mono\x20font-semibold\x20text-cyan-700','#1e293b','classList','append','status','addEventListener','concat','chart-rel-perf','className','尚未產生摘要，請先執行抓取腳本。','rgba(245,158,11,0.75)','2638185joNBBH','commodities','py-2.5\x20px-3\x20','inst_net_lots','日變動\x20(%)','daily_summary','395658GIDBhI','1832bDqvGg','待更新','name','price','change_pct','isNaN','map','text-xs\x20text-slate-600','等待資料初始化','5233872RenxlM','chart-commodities','cls','mt-1\x20text-xs\x20font-mono\x20'];a0_0x57d0=function(){return _0x117a6e;};return a0_0x57d0();}async function init(){const _0x883acb=a0_0x3c1f68;let _0x27833b;try{const _0x3eb3d4=await fetch(_0x883acb(0xbd),{'cache':_0x883acb(0xd6)});if(!_0x3eb3d4['ok'])throw new Error(_0x883acb(0xce)[_0x883acb(0x100)](_0x3eb3d4[_0x883acb(0xfe)]));_0x27833b=await _0x3eb3d4[_0x883acb(0xd9)]();}catch(_0x195a38){const _0x189cd7=document[_0x883acb(0xd8)]('status-banner');_0x189cd7[_0x883acb(0xfc)][_0x883acb(0xf3)](_0x883acb(0xbf)),_0x189cd7[_0x883acb(0xef)]='尚未讀取到\x20data/power-grid-eod.json，請先執行\x20scripts/fetch_power_grid.py\x20或手動觸發\x20GitHub\x20Actions。',setElText(document[_0x883acb(0xd8)]('updated-at'),_0x883acb(0x114));return;}setElText(document[_0x883acb(0xd8)](_0x883acb(0xc3)),'更新：'['concat'](_0x27833b['updated_at']||_0x883acb(0xc9)));if(_0x27833b[_0x883acb(0xfe)]===_0x883acb(0xe3)){const _0x458018=document[_0x883acb(0xd8)](_0x883acb(0xe0));_0x458018[_0x883acb(0xfc)][_0x883acb(0xf3)](_0x883acb(0xbf)),_0x458018['textContent']=_0x883acb(0xc7);}const _0x1d37f7=document[_0x883acb(0xd8)](_0x883acb(0xe4)),_0x576d7f=_0x27833b[_0x883acb(0xea)]||[];_0x576d7f['forEach'](_0x1320d=>{const _0x227d27=_0x883acb,_0x39c1fa=document[_0x227d27(0xf9)](_0x227d27(0xcd));_0x39c1fa[_0x227d27(0x102)]=_0x227d27(0xe1);const _0x2be4a1=document[_0x227d27(0xf9)](_0x227d27(0xcd));_0x2be4a1[_0x227d27(0x102)]=_0x227d27(0x113),_0x2be4a1[_0x227d27(0xef)]=_0x1320d[_0x227d27(0xb9)];const _0x14b212=document[_0x227d27(0xf9)](_0x227d27(0xcd));_0x14b212[_0x227d27(0x102)]='mt-1\x20text-xl\x20font-bold\x20text-slate-900\x20font-mono',_0x14b212['textContent']=_0x1320d['value']!==null&&_0x1320d[_0x227d27(0xde)]!==undefined?''['concat'](fmtNum(_0x1320d[_0x227d27(0xde)],_0x1320d[_0x227d27(0xc6)]??0x2),'\x20')['concat'](_0x1320d[_0x227d27(0xd2)]||'')['trim']():_0x227d27(0x10d);const _0x40e824=document['createElement'](_0x227d27(0xcd));_0x40e824[_0x227d27(0x102)]=_0x227d27(0xb7)['concat'](pctClass(_0x1320d[_0x227d27(0x110)])),_0x40e824[_0x227d27(0xef)]=fmtPct(_0x1320d['change_pct']),_0x39c1fa[_0x227d27(0xfd)](_0x2be4a1,_0x14b212,_0x40e824),_0x1d37f7[_0x227d27(0xec)](_0x39c1fa);});const _0x1d06ae=document[_0x883acb(0xd8)](_0x883acb(0xca));(_0x27833b[_0x883acb(0xba)]||[])[_0x883acb(0xdc)](_0x387314=>{const _0x51a01d=_0x883acb;_0x1d06ae[_0x51a01d(0xec)](buildRow([{'text':_0x387314['symbol'],'cls':'font-mono\x20font-semibold\x20text-amber-700'},{'text':_0x387314[_0x51a01d(0x10e)],'cls':_0x51a01d(0xf0)},{'text':_0x387314[_0x51a01d(0xc2)],'cls':_0x51a01d(0xc5)},{'text':fmtNum(_0x387314[_0x51a01d(0x10f)]),'cls':_0x51a01d(0xb8)},{'text':fmtPct(_0x387314[_0x51a01d(0x110)]),'cls':_0x51a01d(0xc1)[_0x51a01d(0x100)](pctClass(_0x387314[_0x51a01d(0x110)]))},{'text':fmtPct(_0x387314[_0x51a01d(0xeb)]),'cls':_0x51a01d(0xc1)[_0x51a01d(0x100)](pctClass(_0x387314[_0x51a01d(0xeb)]))}]));});const _0x4ad74d=document['getElementById'](_0x883acb(0xe7));(_0x27833b[_0x883acb(0xe6)]||[])[_0x883acb(0xdc)](_0xb4e5d9=>{const _0x35ef=_0x883acb;_0x4ad74d['appendChild'](buildRow([{'text':_0xb4e5d9[_0x35ef(0xf7)],'cls':_0x35ef(0xfa)},{'text':_0xb4e5d9[_0x35ef(0x10e)],'cls':_0x35ef(0xf0)},{'text':_0xb4e5d9[_0x35ef(0xc2)],'cls':_0x35ef(0xc5)},{'text':fmtNum(_0xb4e5d9['price']),'cls':'text-right\x20font-mono'},{'text':fmtPct(_0xb4e5d9[_0x35ef(0x110)]),'cls':_0x35ef(0xc1)[_0x35ef(0x100)](pctClass(_0xb4e5d9[_0x35ef(0x110)]))},{'text':fmtPct(_0xb4e5d9[_0x35ef(0xeb)]),'cls':_0x35ef(0xc1)['concat'](pctClass(_0xb4e5d9['ret_20d_pct']))},{'text':_0xb4e5d9[_0x35ef(0x108)]!==null&&_0xb4e5d9['inst_net_lots']!==undefined?fmtNum(_0xb4e5d9[_0x35ef(0x108)],0x0):'—','cls':'text-right\x20font-mono\x20'[_0x35ef(0x100)](pctClass(_0xb4e5d9[_0x35ef(0x108)]))}]));});const _0x5ac613=document['getElementById'](_0x883acb(0xc4));(_0x27833b[_0x883acb(0x106)]||[])['forEach'](_0x508211=>{const _0xabb281=_0x883acb;_0x5ac613[_0xabb281(0xec)](buildRow([{'text':_0x508211['symbol'],'cls':_0xabb281(0xf1)},{'text':_0x508211[_0xabb281(0x10e)],'cls':_0xabb281(0xf0)},{'text':_0x508211[_0xabb281(0xe5)],'cls':_0xabb281(0xc5)},{'text':fmtNum(_0x508211[_0xabb281(0x10f)]),'cls':_0xabb281(0xb8)},{'text':fmtPct(_0x508211['change_pct']),'cls':_0xabb281(0xc1)[_0xabb281(0x100)](pctClass(_0x508211[_0xabb281(0x110)]))},{'text':fmtPct(_0x508211[_0xabb281(0xeb)]),'cls':_0xabb281(0xc1)[_0xabb281(0x100)](pctClass(_0x508211[_0xabb281(0xeb)]))}]));});const _0x4682ae=document[_0x883acb(0xd8)]('summary-list');(_0x27833b[_0x883acb(0x10a)]||[_0x883acb(0x103)])['forEach'](_0x11950c=>{const _0xf9a1df=_0x883acb,_0xf7e161=document['createElement']('li');_0xf7e161[_0xf9a1df(0xef)]=_0x11950c,_0x4682ae[_0xf9a1df(0xec)](_0xf7e161);});if(window[_0x883acb(0xd3)]){const _0x228bf5=[...(_0x27833b[_0x883acb(0xba)]||[])[_0x883acb(0xd7)](0x0,0x4),...(_0x27833b[_0x883acb(0xe6)]||[])[_0x883acb(0xd7)](0x0,0x4)][_0x883acb(0xf6)](_0x4136cf=>_0x4136cf[_0x883acb(0xeb)]!==null&&_0x4136cf['ret_20d_pct']!==undefined);_0x228bf5[_0x883acb(0xf8)]>0x0&&new Chart(document[_0x883acb(0xd8)](_0x883acb(0x101)),{'type':'bar','data':{'labels':_0x228bf5[_0x883acb(0x112)](_0x3ff35b=>_0x3ff35b[_0x883acb(0x10e)]||_0x3ff35b[_0x883acb(0xf7)]),'datasets':[{'label':_0x883acb(0xc8),'data':_0x228bf5[_0x883acb(0x112)](_0x594b32=>_0x594b32[_0x883acb(0xeb)]),'backgroundColor':_0x228bf5['map'](_0x5291a4=>_0x5291a4[_0x883acb(0xeb)]>=0x0?'rgba(244,63,94,0.75)':'rgba(16,185,129,0.75)'),'borderRadius':0x6}]},'options':{'responsive':!![],'maintainAspectRatio':![],'plugins':{'legend':{'display':![]}},'scales':{'x':{'ticks':{'color':'#475569'}},'y':{'ticks':{'color':_0x883acb(0xd0)},'grid':{'color':_0x883acb(0xfb)}}}}});const _0x4977e6=(_0x27833b[_0x883acb(0x106)]||[])[_0x883acb(0xf6)](_0x2f599d=>_0x2f599d['change_pct']!==null&&_0x2f599d[_0x883acb(0x110)]!==undefined);_0x4977e6[_0x883acb(0xf8)]>0x0&&new Chart(document[_0x883acb(0xd8)](_0x883acb(0xb5)),{'type':_0x883acb(0xdd),'data':{'labels':_0x4977e6[_0x883acb(0x112)](_0x48be67=>_0x48be67[_0x883acb(0x10e)]),'datasets':[{'label':_0x883acb(0x109),'data':_0x4977e6[_0x883acb(0x112)](_0x15fc4b=>_0x15fc4b[_0x883acb(0x110)]),'backgroundColor':_0x883acb(0x104),'borderRadius':0x6}]},'options':{'responsive':!![],'maintainAspectRatio':![],'plugins':{'legend':{'display':![]}},'scales':{'x':{'ticks':{'color':'#475569'}},'y':{'ticks':{'color':_0x883acb(0xd0)},'grid':{'color':_0x883acb(0xfb)}}}}});}}init();
+</script>
+  <footer class="max-w-7xl mx-auto px-4 mt-10 text-sm text-slate-600 space-y-1">
+    <p>美股與原物料為前一美股交易日收盤；台股與三大法人為最近交易日。資料來源：Yahoo Finance、TWSE T86，平日約 18:45（Asia/Taipei）更新，抓取失敗時保留上次成功資料與原始時間。</p>
+    <p>※ 本頁為產業觀察與資料整理，非投資建議，投資請自行評估風險。</p>
+  </footer>
+</body>
+</html>
