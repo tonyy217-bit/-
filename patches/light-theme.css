@@ -36,3 +36,20 @@ a{color:#0369a1}
   *:has(>table){overflow-x:auto!important;-webkit-overflow-scrolling:touch;max-width:100%}
   table{display:table!important;width:max-content!important;min-width:100%;max-width:none!important;overflow-x:visible}
 }
+
+/* v3 (2026-12-26): v2 width:max-content + nowrap on every cell made the table far wider than 390px and pushed price/change columns off-screen with no visible scroll cue. Fit table to container, wrap non-first columns, wrap card headings, single-column upgrade widgets. */
+@media(max-width:640px){
+ html,body{overflow-x:hidden!important;max-width:100%!important}
+ .wrap,.card{max-width:100%!important;box-sizing:border-box!important}
+ .card{padding:12px 10px!important}
+ h2{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;gap:2px 10px!important}
+ h2 .r{float:none!important;margin-left:auto!important;white-space:normal!important;text-align:right!important}
+ .scroll,*:has(>table){overflow-x:auto!important;max-width:100%!important;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+ table{display:table!important;width:100%!important;min-width:0!important;max-width:100%!important;table-layout:auto!important;font-size:12px!important}
+ table th,table td{white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;padding:5px 6px!important;font-size:12px!important;max-width:92px}
+ table th:first-child,table td:first-child{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;max-width:96px}
+ [id^="upgrade-"]{max-width:100%!important;box-sizing:border-box!important;overflow-x:hidden!important}
+ [id^="upgrade-"] *{max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow-wrap:anywhere!important;white-space:normal!important}
+ [id^="upgrade-"] .grid{grid-template-columns:1fr!important}
+ [id^="upgrade-"] .flex{flex-wrap:wrap!important}
+}
