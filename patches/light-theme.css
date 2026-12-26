@@ -1,0 +1,26 @@
+/* Industry light theme override (2026-12-26, Yang: 產業觀察淺色)
+   For shipping/memory/AI/finance dashboards whose readable source is only in
+   Tony-private. Inject AFTER Tailwind + page <style>:
+   <link rel="stylesheet" href="patches/light-theme.css">
+   Overrides common dark Tailwind slate classes + base elements.
+   Verify visually per page; page-specific inline hex colors may need
+   source-level fixes in Tony-private (see DEPLOY.md). */
+body{background:#f1f5f9!important;color:#1e293b!important}
+.bg-slate-950,.bg-slate-900,.bg-slate-800,.bg-gray-900,.bg-gray-800{background-color:#fff!important}
+.bg-slate-700,.bg-gray-700{background-color:#e2e8f0!important}
+[class*="bg-slate-9"],[class*="bg-slate-8"]{background-color:#fff!important}
+[class*="bg-slate-7"]{background-color:#e2e8f0!important}
+.text-white,.text-slate-100,.text-slate-200{color:#0f172a!important}
+.text-slate-300{color:#334155!important}
+.text-slate-400,.text-slate-500{color:#475569!important}
+.border-slate-700,.border-slate-800,.border-gray-700,.border-gray-800{border-color:#cbd5e1!important}
+[class*="border-slate-7"],[class*="border-slate-8"]{border-color:#cbd5e1!important}
+.text-amber-200,.text-amber-300{color:#b45309!important}
+.text-cyan-200,.text-cyan-300{color:#0e7490!important}
+.text-emerald-300,.text-emerald-400{color:#047857!important}
+.text-rose-400{color:#e11d48!important}
+table th{background:#e8eef5!important;color:#0f172a!important}
+table td,table th{border-color:#cbd5e1!important}
+input,select{background:#fff!important;color:#0f172a!important;border-color:#94a3b8!important}
+a{color:#0369a1}
+.card,section,article{box-shadow:0 1px 3px rgba(15,23,42,.08)}
