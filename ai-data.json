@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T19:25:29+08:00",
+  "updated_at": "2026-12-26T08:45:46+08:00",
   "stocks": [
     {
       "code": "NVDA",
@@ -713,6 +713,12 @@
   },
   "news": [
     {
+      "title": "[產業族群] AI 伺服器供應鏈 : 從晶片到整機櫃｜每天都想蛙財 - 方格子 - vocus.cc",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5fLTFCTGRrN3FObzVQYlktZnE1ZWhHaUVfbDJpdm1WUDR5bE9tS1NhdVpEV2JJcDliWUFMRkVzcmFMTjNsYlN6M1dvTkN0N0dNZXZzd2drQjNId1djMEHSAWNBVV95cUxPLVVfaGxQRThVTXZ5dzNsZ3pTWkI2V1haUTlJQnZnVElwRnVSN1JXRUR5ZG9rUzJldllaM0dWVmlqMFJTOWxiam1VYUhGeElTRXNyR3I4VEo4M1J0M1NPbXQzMU0?oc=5",
+      "time": "2026-12-21 10:31",
+      "source": "vocus.cc"
+    },
+    {
       "title": "2026年AI概念股有哪些公司？還值得投資嗎？4圖表帶你看懂上中下游產業趨勢！｜豐雲學堂2026 年 12 月 - 永豐金證券",
       "link": "https://news.google.com/rss/articles/CBMi5gNBVV95cUxOcUthX1kzUlFCQzNwS1dQX09Ba2k0UThscXdtb1pUTDhMNml1ZTlhQzdMS202dS04S1g2VGNmd0hOcmdIWmcwYXBZWGdHQ0pOc2F0YzhPb1dUYjAtR1BfQ3Y4X2phMVUxelBCaW5oVFZOLWhmb2ZIY19yUy0xMGRKM21QQ2lrVjJXN2I1ZnJxM2xXcUFDWGZUWVQtNUVEVl83ZzdjekdkYkFBdF9qR1hKRFZkYnk1b2NtNnl6WFFHdXpUT0ExbDk0a1BDY2dDNl9mTVdydUgyUUUzM2VyM0pPenNMQW5sNVJscTVoR3Y1OExINjBmVjlwTE9ZclpCazZOMlh0N25rOW8xVVRKWldUejl6eEQ4TEJXckZjYjZaRVh6WFdRNF93cUl4ZV8tZUJhSXIyMHNBYjZROUdiRXA5dVdZclZ2MngzbjVpSWlNZzF6TEV6UUF6VXhGaHg5WlJGdTRWWTRuSXM2LWlJcG9oMlNWTUFKelNlYy11TTdvTFlDQUcwSlBHWVpNNERHOURibkUzM0NUTUlnS1VmVk1xdWhhVDdyTGJGb19MeFh0U1YxOHplWFhVVjRmbHBOVWRKdERXTXJqcnRwSEpBamRIakdQa0JhazJwYWhuaTZhY1JadzNHbVE?oc=5",
       "time": "2026-10-02 19:38",
@@ -723,6 +729,12 @@
       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaGxiM0U2cGdxdzEyMUVQd2RKdzNMd3ZxWjRuMXZqRXhCX0hicndCLTdGN2pnRzVoNld1NWR3TG5oNFJqRjV6M0xRNDFTanJobHFXVjBJRk03eTRfSk0xRW16MzRKelFZYTE5ei1YV1J6dElDWmsyVjl3SlEwSWZYSEVBMmJhNVJZRTdJVDNQb09Db213em1tdnBBWDE?oc=5",
       "time": "2026-11-17 16:00",
       "source": "電子工程專輯"
+    },
+    {
+      "title": "輝達AI伺服器喊漲15%！台廠供應鏈吃補　6檔成焦點 - ETtoday財經雲",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9UTTMyN2tLOXozSzNWMWp3dy11SWRNb2VKRnRCVXBuZ0h2VVQ3andReFJPdkJSZzFORTM1aHE0UUZBbDVnSDExTjFfRWJGdVdFTkHSAVBBVV95cUxOdGhiZjZvM0hpekZFbk5ucko2Ml93TUVDWEQ0YzEwZjJiWFJCMGhaVFF5N0JwQXlPOF9ZcTM0bElfTllnRzJKN1EzVGN1aUdWZg?oc=5",
+      "time": "2026-08-23 15:00",
+      "source": "ETtoday財經雲"
     },
     {
       "title": "NVIDIA管理層大地震！研調揭AI供應鏈六大觀察 ASIC競爭升溫 - 鉅亨網",
@@ -737,10 +749,10 @@
       "source": "自由財經"
     },
     {
-      "title": "輝達AI伺服器喊漲15%！台廠供應鏈吃補　6檔成焦點 - ETtoday財經雲",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9UTTMyN2tLOXozSzNWMWp3dy11SWRNb2VKRnRCVXBuZ0h2VVQ3andReFJPdkJSZzFORTM1aHE0UUZBbDVnSDExTjFfRWJGdVdFTkHSAVBBVV95cUxOdGhiZjZvM0hpekZFbk5ucko2Ml93TUVDWEQ0YzEwZjJiWFJCMGhaVFF5N0JwQXlPOF9ZcTM0bElfTllnRzJKN1EzVGN1aUdWZg?oc=5",
-      "time": "2026-08-23 15:00",
-      "source": "ETtoday財經雲"
+      "title": "九大雲端業者資本支出近9000億美元 AI供應鏈迎商機 - 台灣好新聞",
+      "link": "https://news.google.com/rss/articles/CBMiygJBVV95cUxNVkV4M0p6QmJNZHJxTVJpdFh0ZzVST05hSWoySTI1Um11dGpzb1hfd0NzRXRKTEljTzN3X2MtTnlqblpYNzF3YWQ1aWVzNm9HdUhMNlVybVgzRjBBazFJOFZJSkFhNU9IdVRUMUJjRVJKMUdGRENqRjdqNWE3SFExVjVibmNPdUlfZkxrMGhRSEhkVU9RYTZIQ2h3Y20yQjVYOGd5a1MxLWhrelBTQnloOFFsdGpkMTRWanFSVElQUG8wOWIyMUNuaVlYbndpZFh3ZGxuRURfY21RUlRMSmUxN19kRXM2Q0tMMGQ0T2xlbktwMkpDN3ZwTlMtSjZOVkF6Rl9SWkJMcldpSlhpTlhpdkJCTnI1cWpobEFlZTJySGFHYVBaeFE4bkQzclJwS2g4a2hteF9yeWtCRkI4eXpJWnZsSGc1UXpTUUE?oc=5",
+      "time": "2026-08-04 15:00",
+      "source": "台灣好新聞"
     },
     {
       "title": "張瀞文專欄：一個近乎完美的商業模式─黃仁勳如何用別人的資產負債表，打造輝達AI帝國 | 張瀞文 | 評論 - 風傳媒",
@@ -749,22 +761,10 @@
       "source": "風傳媒"
     },
     {
-      "title": "九大雲端業者資本支出近9000億美元 AI供應鏈迎商機 - 台灣好新聞",
-      "link": "https://news.google.com/rss/articles/CBMiygJBVV95cUxNVkV4M0p6QmJNZHJxTVJpdFh0ZzVST05hSWoySTI1Um11dGpzb1hfd0NzRXRKTEljTzN3X2MtTnlqblpYNzF3YWQ1aWVzNm9HdUhMNlVybVgzRjBBazFJOFZJSkFhNU9IdVRUMUJjRVJKMUdGRENqRjdqNWE3SFExVjVibmNPdUlfZkxrMGhRSEhkVU9RYTZIQ2h3Y20yQjVYOGd5a1MxLWhrelBTQnloOFFsdGpkMTRWanFSVElQUG8wOWIyMUNuaVlYbndpZFh3ZGxuRURfY21RUlRMSmUxN19kRXM2Q0tMMGQ0T2xlbktwMkpDN3ZwTlMtSjZOVkF6Rl9SWkJMcldpSlhpTlhpdkJCTnI1cWpobEFlZTJySGFHYVBaeFE4bkQzclJwS2g4a2hteF9yeWtCRkI4eXpJWnZsSGc1UXpTUUE?oc=5",
-      "time": "2026-08-04 15:00",
-      "source": "台灣好新聞"
-    },
-    {
-      "title": "2026 AI 概念股完整解析｜散熱、ASIC、ABF、HBM 龍頭清單整理 - Grenade 手榴彈",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE10d3dSbDRuVkN3VlNQZ1MtLWMwZmR3NHdhRGk2bWdwYzlPSXY2cmFkYlVUYmJPSlNoSHRLcUJBV2Jzb0xXR3M4YmprVGE3VWt0eWRpNGpwejZVRjA?oc=5",
-      "time": "2026-05-06 15:00",
-      "source": "Grenade 手榴彈"
-    },
-    {
-      "title": "微軟單季砸410億美元瘋搶算力！Q1 CapEx直衝500億：Azure缺貨掀台廠暴賺狂潮，台積電、廣達等受惠天花板名單全公開 - 台灣好新聞",
-      "link": "https://news.google.com/rss/articles/CBMi-gRBVV95cUxOdDFrUWJZWjU0bW5xeWJWMnVLX19sZHNoalFGV0NsZFA4VWRrMlQ4bUliNVE0enB2TWg1VXBnYlNkOVpqekk5cE1RaHB5VUxoMGJhSnVZeGVjVnRIZTNJNTU5YVZTcFlTcm44Q1F4blgxZnREaXVDdzZmaFYzS2EwM2FoVzhINU5RRkJsSDFCREFqUnkyUVhvOGJZcVZNb1NEQVBkeXlMR3dmR295RTBCRHM3NXZRUV83S2lKMGZZTjBMU0NKMkMwYTRucE5KSW1JcV95LU1yc1poeHFlVkVoRUZlZDJGVk8yQ2dmMkhURlFsbG9vVzBQU2FfdXJNdWRhNVRHbGIxME1DM0h2LWRwSnFGd3BhQlFnOEdyQTNadW5ZMTF4VUhwNmptSmtIbHZtdmNpQklxTTFmY1dxVWgwZmp0M3BkY1prclFkT0FzODJreDBQbDNRell4bWdteWRnTUJsRjRxYzFDdDF0MzJRci03ZTEtM3NIU2dzdEdWcjJlMmNiRlZUOERRVVozVW1ZcGxNNjcxOGI3WWxPQXFhRTFnc3hNS0YwN1JhRjBONENmX1pIRWNfbV9JenlHQ1hJei1ybEZ1S3pIVV9RUG5ra1QzcXBQTFJmcU9MWktCUVEtemJ1RFQ5bUJTVjJDNWpaYXBuLW5oUGVicDBkTnZycW93OThnV3l3M3VaYkI0cEhMQ2hkdzFMNlNwc2ZVcjBabEFTNC0xSzZvcXpHWWp5elU1bVVNX09vQk5VYzJsQ3RxTk1YaXJFVTI3OElremtMU3RLWkxpakNkdUw4SXVGZFhJMmVhU2FjcVlQejJhMHh1UGlOZ2VaVlVB?oc=5",
-      "time": "2026-07-30 15:00",
-      "source": "台灣好新聞"
+      "title": "輝達宣示擴大供應鏈合作！台積電、鴻海等6家台廠入列，AI軍備競賽從晶片延伸到整條供應鏈｜粉色花海女孩 - 方格子 - vocus.cc",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9MMlEtZ1pBcE9oSkM5eGU2VGV1Rzl2NTV6SFFoYzFLWHJQSHU0NHFPRmZOUDBuR3NIYUVoM0lTUlV6b1V5cjluN3c3YTZ6aXlIQ1RkVVQ2clV5aXpXYXfSAWNBVV95cUxNeV9KNzVOQjlQOFNrOXJNeEtteUJkVlFiR2EwYmdLamtSaEhVck0xSWxfOVlWdXFwbFJLOHQyc2VyOHdac0FMTWt0QzNxNHk4RE5nRXRZbDg1VjFWdXRtTUxpMWM?oc=5",
+      "time": "2026-11-18 16:00",
+      "source": "vocus.cc"
     },
     {
       "title": "Counterpoint 指出未來五年 AI 伺服器晶片逾1.3億顆 營收近2兆美元 - 經濟日報",
@@ -779,40 +779,22 @@
       "source": "理財周刊"
     },
     {
-      "title": "【美股巨頭】GPU搶到見底，輝達卻在跌？市場在算另一筆帳 - CMoney投資網誌",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOYXUtX3RPNGZxVnJhM3VXUG95NWRXazN3aXlmVVBzb3NGNzBXcEFBbmxEa01RRDhrdWJPUF9BNTktelFQZEs1S0kxUzNpdTJzcGgxLXp0ZldVbzZCbDlWamJYU01kTEV6VlBaRkZRQjAwSHo2LWotenI1QXg5RU1yZ2dGeFdXdjNwVHBZOXNB?oc=5",
-      "time": "2026-08-04 15:00",
-      "source": "CMoney投資網誌"
-    },
-    {
-      "title": "NVIDIA Vera Rubin 台／美／韓供應鏈分析｜領趨投資觀點 - 方格子 - vocus.cc",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9UZjZMT1JGTUt3MERJay1JdnJ5REJtNTJqdGxxNS10UjBta0owYmt6M1Uxd1MxbWlqcU1Wb0tmTU5aNzhJS0k5c3hlX2NKUC10ZW9sYUpVUzRWN3NpdUHSAWNBVV95cUxQZElwcFRNVktxYmdhdldXeWp3YU8wX1RaSkVJLUN6eHphMGRlbDVJR3VfNmdwTFpIM2JMU2NWT2JCMDN5bGFJTFNNNDRHdGdVSnl6SXJycDlfcGY5ZGFLWllCRmM?oc=5",
-      "time": "2026-06-07 15:00",
-      "source": "vocus.cc"
-    },
-    {
       "title": "黃仁勳下台，台積電會失去什麼？台灣AI供應鏈最怕的不是訂單消失！ | 張瀞文 | 新聞 - 風傳媒",
       "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSamxHeTRLcnRiYWxCdHVkbTB0T25XaHFyQ3JFRHg2eTJyUHRLbjhaQjNWa0FEdm1RTDdFc1JxVURPMC0wT04wTjZGXzJEZw?oc=5",
       "time": "2026-11-13 16:00",
       "source": "風傳媒"
     },
     {
-      "title": "ABF 載板結構性供需失衡將擴大 法人調升三雄目標價 - 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1MVmk5YjVqa2NremYtUFpZRHpTTDIyTV93OWtvb3BMUWNSdjFMT256ZUNWaHFlM0R5M053U0tsWkF4UllFQ1RzbHkzSW80bF9kdHZDUW5wR1NiQdIBX0FVX3lxTE1ObkJhU1p0NHdUd0JoQ0NKTGEyVEM5WXZHeWZfM2wtUlZTSnp0ek4zaGpMczV1aksxREpXZEJqeGlBNGt4ZFRIeGl3QlFySHduSFlGRmU1bUFiSlVIVG1B?oc=5",
-      "time": "2026-07-25 14:01",
-      "source": "經濟日報"
-    },
-    {
-      "title": "NVIDIA Level-10 水冷板供應商名單！解析 VR200 液冷伺服器技術趨勢、ODM 策略與市場影響，掌握 2026 年 AI 供應鏈關鍵機會｜產業熱話 - 永豐金證券",
-      "link": "https://news.google.com/rss/articles/CBMikwVBVV95cUxNYnQweUE4TlpsSVRObEJzOENJQVV5el8wN0I0bmxJTFNtb2o4VFV6a2hxa1AzNDZueDd5M0ZRTWZmN3VSMVV3RUNlVUhNUlA2MUlVMWJMMkRET0dhY2N2VEt4dEVpbHU1VnBBaFllZXJES0JTeG15YUxyMjh1cm93RzBuam1TMkJ0VUhHX0JBV0k0SnhCa214QnhmSWI3ajNDaHpieWlfajJCR25meUlWSFFPOTVsWmljbkZnWEgwMFhYR2RKVzlVbjlOY3ZFaktwUUQ3ODZKTk1ZX3B2TW5vdXE3LUZwN0tneU83bk5CcTVwVmplUkJvUDBzT3h6VzF2U1BUcmRPVElmOUFRUjR6dmFDdG9hYkFTUkJvdzNlaWotVDVwNlRUVmRoa1NxN3ZHRlZ2d2xmX2p3WG1mbmQ4Z2c0QlJ4LUlYbjh4bnJlQ3BpOWZ5Z3Vxb2dsVk81b3RmeGRSdTVyWHpVZC14WW1SbVJzcFRaZ1JJUzJHRUtvN1FIQ1NXZ09aQ2VPUW1LX1JfU0FlR0txVEZhbWhJTWZTWXJoY09fbkVvdWV0TzU0S0U5QWJNNjRFaFdybUdDdkxPcnRjWVJpUndmdW84X0dLSzJnazNWaEJYc3hNcEFEaHNHeGZ6Z0dzMkp0ekhIbFpKRndwUFUtbm5JNnJrTk9mT0Yyb3Q0OERKYWpuWlNra1VMU3lHNVZGWllYU29GU3VqbnVLcEpsRjlaSlR0d0tKZ0dKM0Zwa1BqOEljVEtZZElBajZWel84RVBtT3lhSHlNMDZhWVZ0YUY0NXR4RnpFMDhVTUI1V2FFN3lHOHhya3Ytb0ZVVGc1UTZkaDVOSVh4VjNZOGNGRTRWbEdaWlhkV2Zlaw?oc=5",
-      "time": "2025-11-19 16:00",
-      "source": "永豐金證券"
-    },
-    {
-      "title": "【飆漲2962點創紀錄】微軟AI變現狂洗疑慮！台積電帶頭暴衝、00406A秒填息與年化19%真相大解密 - 台灣好新聞",
-      "link": "https://news.google.com/rss/articles/CBMilwRBVV95cUxQd21MSzduTGFfejRiVzNuZ2ZESlJNX05VR2xqcEZFQzZDRWszVkV5NmJPU2I3TWxOUC1UQ2xxUTFhSWRBZzhhTUFVR2xBaTVLREFFVFo2aHRzNmNXOFQwSzVXNlFCd2tjcHd6WTFYZVFDVDJNdERIeV9jMWQ1M09GYzh6NHh3NHBrQ0l6LUE4MGlIVXNnczdHUGNrekstbENNY3daSzRmaW83UWRYdVlfam0zT3dMcFlkdllXOWhVVUszdXl4N1AtSThicFNwbUFQQW8xTUZlem1rNHpNZ3ZRYjNhMlNSRFNDM3Vab1RIQWVoZVZycHdUN0hNZ0dLT1VzSUZYcGtyRkhRT1lXX3MwdE5qYldOc25EaXA5aXp6Z1NIbzlJSlN0M0pjLTJ2dUtuYjlxX1JFODByNW51bXRtaER0dTJmMVBVbmdCUC05YVlZYlgweTBwc1did3BhOTdqN3diT0JoUktzcHVnS2dscWFsUndLWm1rT3FlZjZLR2NxVXAzR2d5NkM0NURCQTN0ZDhDWUt5VndJNkZEV19qUGJMazVlOWZ6NGZHNjQ1NDdlZzdBRHFDaGJfWXJObWNGSmVhVzA0cnVnVjVyc3hIMUlfenRsSlQzanBJUlZFbEw0OVRKRUY2V0ZjNXpzX2VkbE5jdzVGY3E0RExfWXJIOVhWYnFMYWprYTQySGhDb2lHX2hYZ0s4?oc=5",
-      "time": "2026-07-31 15:00",
+      "title": "微軟單季砸410億美元瘋搶算力！Q1 CapEx直衝500億：Azure缺貨掀台廠暴賺狂潮，台積電、廣達等受惠天花板名單全公開 - 台灣好新聞",
+      "link": "https://news.google.com/rss/articles/CBMi-gRBVV95cUxOdDFrUWJZWjU0bW5xeWJWMnVLX19sZHNoalFGV0NsZFA4VWRrMlQ4bUliNVE0enB2TWg1VXBnYlNkOVpqekk5cE1RaHB5VUxoMGJhSnVZeGVjVnRIZTNJNTU5YVZTcFlTcm44Q1F4blgxZnREaXVDdzZmaFYzS2EwM2FoVzhINU5RRkJsSDFCREFqUnkyUVhvOGJZcVZNb1NEQVBkeXlMR3dmR295RTBCRHM3NXZRUV83S2lKMGZZTjBMU0NKMkMwYTRucE5KSW1JcV95LU1yc1poeHFlVkVoRUZlZDJGVk8yQ2dmMkhURlFsbG9vVzBQU2FfdXJNdWRhNVRHbGIxME1DM0h2LWRwSnFGd3BhQlFnOEdyQTNadW5ZMTF4VUhwNmptSmtIbHZtdmNpQklxTTFmY1dxVWgwZmp0M3BkY1prclFkT0FzODJreDBQbDNRell4bWdteWRnTUJsRjRxYzFDdDF0MzJRci03ZTEtM3NIU2dzdEdWcjJlMmNiRlZUOERRVVozVW1ZcGxNNjcxOGI3WWxPQXFhRTFnc3hNS0YwN1JhRjBONENmX1pIRWNfbV9JenlHQ1hJei1ybEZ1S3pIVV9RUG5ra1QzcXBQTFJmcU9MWktCUVEtemJ1RFQ5bUJTVjJDNWpaYXBuLW5oUGVicDBkTnZycW93OThnV3l3M3VaYkI0cEhMQ2hkdzFMNlNwc2ZVcjBabEFTNC0xSzZvcXpHWWp5elU1bVVNX09vQk5VYzJsQ3RxTk1YaXJFVTI3OElremtMU3RLWkxpakNkdUw4SXVGZFhJMmVhU2FjcVlQejJhMHh1UGlOZ2VaVlVB?oc=5",
+      "time": "2026-07-30 15:00",
       "source": "台灣好新聞"
+    },
+    {
+      "title": "本周 Clasia 投資策略與精選清單：政策、電力與矽的歷史性分歧｜劉小天 - 方格子 - vocus.cc",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1GVncwRmx2X2JmMldEWFBaUzNMTmRJeXpSaVlsdXJoUGdmYXN6YkJYM1dNUS0zWnRKdWZONnZBdkI0b3ZTZVlyTGQ4WXVFaXRINVVpTExDSkZfbzhhQ2fSAWNBVV95cUxOMTIxMmxxNmFvQUNkTUktbHFzZE05ZUlQdkN3enJwWkVFelVFdVFwaTNjQzV2RTNPV2UwMW1FNnZBd0JJQUtIVlY4MmdheWRHaFFZa1V2eE9rSVA5eTZEeFJSYTQ?oc=5",
+      "time": "2026-01-18 16:00",
+      "source": "vocus.cc"
     },
     {
       "title": "把握拉回甜甜價、鴻海、強茂⊕、華邦電、千如、茂達 - 鉅亨網",
@@ -821,16 +803,34 @@
       "source": "鉅亨網"
     },
     {
-      "title": "ASIC晶片產業趨勢與觀點剖析｜領趨投資觀點 - 方格子 - vocus.cc",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1wUFhWa1BOYktmNW8tQmE3cHpFYlRWbTBzdzBObmFuTkxOSnk5WHdpM0NSNFk0RXN6UzliVmlYN0RjalM2ek1PTHUwVlZ1a0VMdG5UY1NhQWw1eXdIZFHSAWNBVV95cUxOUVhoZEFuMDF6elRQaC1hZXpRNEdJQVY1M3hISFh3NkxMdkpqUW10Umt1SUF1ZUs1ZklyVU5TQXM5MFZsVDJYRTJ2SVVSTGJsNTRPa05tM3ZSQ2NzMmpZMUZiLTg?oc=5",
-      "time": "2025-07-05 15:00",
+      "title": "【飆漲2962點創紀錄】微軟AI變現狂洗疑慮！台積電帶頭暴衝、00406A秒填息與年化19%真相大解密 - 台灣好新聞",
+      "link": "https://news.google.com/rss/articles/CBMilwRBVV95cUxQd21MSzduTGFfejRiVzNuZ2ZESlJNX05VR2xqcEZFQzZDRWszVkV5NmJPU2I3TWxOUC1UQ2xxUTFhSWRBZzhhTUFVR2xBaTVLREFFVFo2aHRzNmNXOFQwSzVXNlFCd2tjcHd6WTFYZVFDVDJNdERIeV9jMWQ1M09GYzh6NHh3NHBrQ0l6LUE4MGlIVXNnczdHUGNrekstbENNY3daSzRmaW83UWRYdVlfam0zT3dMcFlkdllXOWhVVUszdXl4N1AtSThicFNwbUFQQW8xTUZlem1rNHpNZ3ZRYjNhMlNSRFNDM3Vab1RIQWVoZVZycHdUN0hNZ0dLT1VzSUZYcGtyRkhRT1lXX3MwdE5qYldOc25EaXA5aXp6Z1NIbzlJSlN0M0pjLTJ2dUtuYjlxX1JFODByNW51bXRtaER0dTJmMVBVbmdCUC05YVlZYlgweTBwc1did3BhOTdqN3diT0JoUktzcHVnS2dscWFsUndLWm1rT3FlZjZLR2NxVXAzR2d5NkM0NURCQTN0ZDhDWUt5VndJNkZEV19qUGJMazVlOWZ6NGZHNjQ1NDdlZzdBRHFDaGJfWXJObWNGSmVhVzA0cnVnVjVyc3hIMUlfenRsSlQzanBJUlZFbEw0OVRKRUY2V0ZjNXpzX2VkbE5jdzVGY3E0RExfWXJIOVhWYnFMYWprYTQySGhDb2lHX2hYZ0s4?oc=5",
+      "time": "2026-07-31 15:00",
+      "source": "台灣好新聞"
+    },
+    {
+      "title": "NVIDIA Vera Rubin 台／美／韓供應鏈分析｜領趨投資觀點 - 方格子 - vocus.cc",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9UZjZMT1JGTUt3MERJay1JdnJ5REJtNTJqdGxxNS10UjBta0owYmt6M1Uxd1MxbWlqcU1Wb0tmTU5aNzhJS0k5c3hlX2NKUC10ZW9sYUpVUzRWN3NpdUHSAWNBVV95cUxQZElwcFRNVktxYmdhdldXeWp3YU8wX1RaSkVJLUN6eHphMGRlbDVJR3VfNmdwTFpIM2JMU2NWT2JCMDN5bGFJTFNNNDRHdGdVSnl6SXJycDlfcGY5ZGFLWllCRmM?oc=5",
+      "time": "2026-06-07 15:00",
       "source": "vocus.cc"
+    },
+    {
+      "title": "2025 HPC概念股有哪些？高效運算：投資商機、用途應用，台廠供應鏈最大受惠股 - 股股學院",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1wWFpwaTBzcUR4ZzYtb2xaSkZYVmRNQlpVZU0tUFlKeWxoOGRHRjZJdXZjUUhOMEN4YkUyM1dGZXdwTTBVaWV5TFp6ZkxvaGN4eXVmdDNBRGw2X1c3NVpqdEctVXVEdw?oc=5",
+      "time": "2025-07-30 15:00",
+      "source": "股股學院"
     },
     {
       "title": "AI主升段後場台灣機會? 台積電 1.5倍成長盛宴夯 - 報新聞 Mega News",
       "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1RR1cwT2RlcVFSZThpTVFScHFpQVJNeEdSNW52ZkhvYnNJWkZ0Z2NjYWtrRnl2azBOdGZLVlhXREhHaEgtZHRFd3BsVV85LXRqT0RyX1hQRDdiRWp3cHU1Q0Nsa19TZFNu?oc=5",
       "time": "2026-06-05 15:00",
       "source": "報新聞 Mega News"
+    },
+    {
+      "title": "ASIC晶片產業趨勢與觀點剖析｜領趨投資觀點 - 方格子 - vocus.cc",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1wUFhWa1BOYktmNW8tQmE3cHpFYlRWbTBzdzBObmFuTkxOSnk5WHdpM0NSNFk0RXN6UzliVmlYN0RjalM2ek1PTHUwVlZ1a0VMdG5UY1NhQWw1eXdIZFHSAWNBVV95cUxOUVhoZEFuMDF6elRQaC1hZXpRNEdJQVY1M3hISFh3NkxMdkpqUW10Umt1SUF1ZUs1ZklyVU5TQXM5MFZsVDJYRTJ2SVVSTGJsNTRPa05tM3ZSQ2NzMmpZMUZiLTg?oc=5",
+      "time": "2025-07-05 15:00",
+      "source": "vocus.cc"
     },
     {
       "title": "The Memory War - by Nick Nemeth and Liam Dalton Jr. - Mispriced Assets | Nick Nemeth",
