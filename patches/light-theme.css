@@ -24,3 +24,10 @@ table td,table th{border-color:#cbd5e1!important}
 input,select{background:#fff!important;color:#0f172a!important;border-color:#94a3b8!important}
 a{color:#0369a1}
 .card,section,article{box-shadow:0 1px 3px rgba(15,23,42,.08)}
+
+/* Mobile tables (Yang 2026-12-26): keep company names on one line, allow horizontal scroll instead of overflowing */
+@media (max-width:640px){
+  html,body{overflow-x:clip}
+  table{display:block;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:13px}
+  table th,table td{white-space:nowrap!important;padding:6px 8px!important;font-size:13px}
+}
