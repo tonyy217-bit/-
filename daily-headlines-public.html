@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>今日頭條新聞｜政治・經濟・產業與台股影響判讀</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e1420;color:#eef2f8;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:19px;line-height:1.65}
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 60px}
+a.back{color:#6ee7c8;font-weight:700;text-decoration:none;font-size:20px}
+h1{font-size:34px;margin:14px 0 4px;color:#6ee7c8;letter-spacing:1px}
+.sub{color:#b9c4d6;margin:0 0 8px}
+.badge{display:inline-block;background:#12352c;border:1px solid #2a7a63;color:#6ee7c8;border-radius:999px;padding:2px 14px;font-size:16px;font-weight:700;margin:4px 6px 4px 0}
+.tabs{position:sticky;top:0;background:#0e1420;padding:10px 0;z-index:5;display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{flex:1 1 110px;font-size:19px;font-weight:800;padding:13px 4px;border-radius:14px;border:2px solid #33415e;background:#182238;color:#eef2f8;cursor:pointer}
+.tabs button.on{background:#6ee7c8;color:#06231b;border-color:#6ee7c8}
+.card{background:#182238;border:1px solid #2c3a5c;border-radius:18px;padding:20px;margin:16px 0}
+.card h2{color:#fff;margin:0 0 8px;font-size:25px;line-height:1.4}
+.cat{display:inline-block;border-radius:8px;padding:1px 10px;font-size:15px;font-weight:800;margin-right:8px}
+.politics{background:#4a2b12;color:#ffb86b}.economy{background:#12352c;color:#6ee7c8}.industry{background:#26365e;color:#8ecbff}
+.src{font-size:15px;color:#8fa2bf}
+.judge{background:#0f2b24;border:2px solid #2a7a63;border-radius:16px;padding:14px 18px;margin:12px 0 4px}
+.judge b{color:#6ee7c8}
+.tag{display:inline-block;border:1px solid #2a7a63;border-radius:999px;padding:1px 12px;font-size:15px;font-weight:800;margin:2px 4px 2px 0;color:#6ee7c8}
+.tag.bad{border-color:#a34a4a;color:#ff9d9d}.tag.neu{border-color:#8a6d2f;color:#ffd76a}
+.disclaimer{background:#2a2113;border:1px solid #8a6d2f;border-radius:14px;padding:14px 18px;margin:20px 0;font-size:17px}
+a{color:#8ecbff}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="#" onclick="if(history.length>1){history.back()}else{location.href='index.html'};return false;">← 回上一頁</a>
+<h1>📰 今日頭條新聞</h1>
+<p class="sub">世界重要新聞：政治・經濟・產業，外文翻成中文，並寫對台股大盤／個股的影響（短期或長期）</p>
+<span class="badge">最後更新：<span id="last-updated">2026-12-26</span>（Asia/Taipei）</span>
+<span class="badge">每日約 07:30 更新</span>
+<span class="badge">產業觀察，非投資建議</span>
+
+<div class="judge"><b>今日總判讀（2026-12-26）：</b>中長期 view 不變——中性偏多、估值合理偏低估。晶片法案維持「觀察中」：川普表態將簽、北京口頭警告，但截至今晨尚未正式簽署，稀土等實質反制未落地，取消第一批的雙條件（正式簽署＋實質反制同時落地）未觸發。短線壓力在費半與台指期夜盤（失守 38,000），長線支撐在台灣外銷訂單與 HBM 售罄；利率（核心 PCE 3.4%、10 年美債約 5.0%）是評價天花板，未破 5.3% 警訊。</div>
+
+<div class="tabs">
+<button class="on" onclick="filterNews('all',this)">全部</button>
+<button onclick="filterNews('politics',this)">政治</button>
+<button onclick="filterNews('economy',this)">經濟</button>
+<button onclick="filterNews('industry',this)">產業</button>
+</div>
+
+<div id="news-list">
+
+<article class="card" data-cat="politics">
+<h2><span class="cat politics">政治</span>川普表態將簽晶片管制法案，北京警告「堅決反制」、傳考慮稀土限制</h2>
+<p class="src">來源：Reuters／NBC，2026-12-24 至 12-25（外文翻譯）</p>
+<p>川普 12/24 表示將簽署國會兩院一致通過的《出口管制現代化法案》，收緊中國取得先進 AI 晶片與設備的管道，要求晶片追蹤防走私、盟友設備出口對齊。中國商務部 12/25 警告若簽署將採取堅決反制；Reuters 12/23 報導北京考慮大規模稀土出口限制、甚至全面禁止。截至 12/26 晨，法案尚未正式簽署。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag bad">短期利空</span><span class="tag neu">長期中性觀察</span><br>影響台股大盤與 AI 供應鏈（台積電、聯發科、台達電、設備商）。短線情緒與合規成本受壓，費半已先反應；長線中國先進產能受阻反而延續台灣稀缺性。判定「觀察中」未升級：正式簽署＋稀土實質反制同時落地，才取消日報第一批並下修部位。</div>
+</article>
+
+<article class="card" data-cat="politics">
+<h2><span class="cat politics">政治</span>美中貿易休戰延長六個月，但不涵蓋出口管制</h2>
+<p class="src">來源：Reuters，2026-12-24（外文翻譯）</p>
+<p>美中同意把貿易休戰延長六個月，中國商務部 12/24 確認。美方官員明說延長範圍狹窄、不涵蓋出口管制；原協議中美方延後擴大實體清單、北京暫停新增稀土管制。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag">短期利多</span><span class="tag neu">長期中性</span><br>關稅戰暫不升級，對台股大盤與傳產出口是短線緩衝；但晶片管制被排除在外，科技戰主軸不變，不能把休戰當成 AI 供應鏈解套。</div>
+</article>
+
+<article class="card" data-cat="politics">
+<h2><span class="cat politics">政治</span>俄烏聖誕停火結束，基輔再傳爆炸聲；和平談判仍僵局</h2>
+<p class="src">來源：AFP 經 Straits Times，2026-12-26（外文翻譯）</p>
+<p>48 小時聖誕停火 12/25 晚結束後，基輔午夜前後傳出至少兩次爆炸。俄羅斯拒絕延長停火，克里姆林宮稱未收到具體延長提案；美方主導的永久和平談判仍無進展，普丁維持領土與政治讓步的強硬要求。後續還有跨年與東正教聖誕兩次 48 小時停火安排。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag neu">短期中性觀察</span><span class="tag neu">長期中性</span><br>對台股直接影響小，主要經能源價格與歐洲需求傳導。停火未延長不意外，不改變中長期 view；若攻擊能源設施導致油氣跳漲，才升級為經濟面警訊。</div>
+</article>
+
+<article class="card" data-cat="politics">
+<h2><span class="cat politics">政治</span>荷姆茲／阿曼灣油輪再遭攻擊，布蘭特原油守在約 90.8 美元</h2>
+<p class="src">來源：Reuters 等市場報導，2026-12-24 至 12-25（外文翻譯）</p>
+<p>本週油輪攻擊一度推升布蘭特至 94 美元上方，川普表示暫無立即對伊朗軍事行動後回落，12/24 收約 90.80 美元、週漲約 0.9%，今年累計漲幅近五成。阿曼外海仍有油輪遇襲與水雷報導，封鎖與航運風險未解。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag bad">短期利空</span><span class="tag bad">長期利空（成本面）</span><br>油價高檔對台股是通膨與運費壓力，航運股（長榮等）運價受惠但燃油成本上升、需求受抑，兩面看。油價若站穩 95 美元以上，會推升全球通膨、壓縮降息空間，屬中長期 view 的警訊來源之一。</div>
+</article>
+
+<article class="card" data-cat="economy">
+<h2><span class="cat economy">經濟</span>美國核心 PCE 年增 3.4% 創 2023 年底以來高點，10 年美債守 5% 上方</h2>
+<p class="src">來源：BEA 數據經市場報導，2026-12-23 公布、12-25 整理（外文翻譯）</p>
+<p>11 月核心 PCE 年增 3.4%，高於預期 3.3%，為 2023 年底以來最高；整體 PCE 年增 3.8%。10 年期美債殖利率週收約 5.02–5.03%，市場定價 2027-01-27 Fed 再升息一碼機率約 85%，年中前兩次升息幾乎完全定價。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag bad">短期利空</span><span class="tag bad">長期利空（評價面）</span><br>折現率地板不降，台股本益比擴張空間有限，報酬須靠 EPS 兌現——與中長期 view 一致。警訊門檻是 10 年美債站穩 5.3% 以上，目前未觸發，不翻轉判斷；金融股淨利差受惠、成長股評價受壓。</div>
+</article>
+
+<article class="card" data-cat="economy">
+<h2><span class="cat economy">經濟</span>道瓊站上 50,000 點，但費半週跌 4.4%、台指期夜盤失守 38,000</h2>
+<p class="src">來源：市場報導，2026-12-24 收盤（外文翻譯）</p>
+<p>耶誕假期縮短週：道瓊週漲約 1.8–2.0%、標普約 1.7–1.8%，道瓊收 50,539 點。半導體逆勢走弱，費半 12/24 跌 0.9%、單週跌 4.4%，台積電 ADR 跌 0.5% 至 348.11 美元；台指期夜盤跌 299 點收 37,988。台股 12/24 大漲 768.89 點收 38,040.02，但整週仍跌 1.03%、量縮至 5,732 億元。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag bad">短期利空</span><span class="tag neu">長期中性</span><br>美股廣度與半導體背離，12/28 台股先看 38,000 能否站回、量能是否放大；站不回又量縮，12/24 大漲只能當反彈、非翻多確認。與日報「不追高、只買拉回」一致。</div>
+</article>
+
+<article class="card" data-cat="economy">
+<h2><span class="cat economy">經濟</span>全球同步緊縮：日本升息至 1.50%（31 年高點）、歐洲央行存款利率 2.75%</h2>
+<p class="src">來源：BOJ／ECB 官方聲明，2026-12-17 至 12-18（外文翻譯）</p>
+<p>ECB 12/17 升息一碼，存款利率 2.75%，預估 2026、2027 通膨均 3.1%。BOJ 12/18 升息至約 1.50%，為 31 年高點，明言將繼續升息；但美日利差仍有 2.50–2.75 個百分點，日圓仍在 161 附近，套息交易未平倉。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag neu">短期中性觀察</span><span class="tag bad">長期利空（資金面）</span><br>全球資金成本同步上升是中長期 view 的既有前提，不是新利空；風險在 BOJ 意外加速＋日圓急升引發套息平倉，放大台股波動。目前未發生，列事件觀察。</div>
+</article>
+
+<article class="card" data-cat="economy">
+<h2><span class="cat economy">經濟</span>台灣 11 月外銷訂單 1,309.8 億美元、年增 79.4% 創新高；今年 GDP 上看 13.54%</h2>
+<p class="src">來源：經濟部統計、聯合新聞網，2026-12-25</p>
+<p>11 月外銷訂單年增 79.4%、連六個月創單月紀錄，電子產品年增 104.9%、資通訊年增 85.1%，合計占逾八成；前 11 月訂單首破 1 兆美元。經濟部長龔明鑫表示今年 GDP 成長率可能達 13.54%，部分高科技業者訂單已看到 2029 年。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag">短期利多</span><span class="tag">長期利多</span><br>訂單是硬數據，支撐台股獲利上修與中性偏多 view，台積電、廣達、台達電等 AI 供應鏈能見度延伸。反面是集中度更高：訂單八成靠電子與資通訊，AI 資本支出一旦下修，台灣受傷也最重。</div>
+</article>
+
+<article class="card" data-cat="industry">
+<h2><span class="cat industry">產業</span>美光：2027 年 HBM 已售罄，營收創紀錄但下修上半年資本支出、股價跌約 6%</h2>
+<p class="src">來源：美光財報經市場整理，2026-12-17 至 12-22（外文翻譯）</p>
+<p>美光公布創紀錄營收約 636 億美元，表示 2027 年 HBM 已售罄、2027 會計年度約八成量已承諾；同時把上半年資本支出降至約 240 億美元，股價跌約 6%。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag neu">短期中性</span><span class="tag">長期利多</span><br>HBM 售罄證明記憶體瓶頸與定價權，利多台廠記憶體與封測鏈的長線能見度；資本支出下修與股價反應提醒市場在檢驗 AI 回本。警訊是 HBM 合約價下修或長約重談，目前未出現。</div>
+</article>
+
+<article class="card" data-cat="industry">
+<h2><span class="cat industry">產業</span>AI 資金面轉緊：輝達給客戶長付款期、雲端巨頭資本支出靠舉債</h2>
+<p class="src">來源：Financial Times 等報導，2026-12-16 至 12-22（外文翻譯）</p>
+<p>FT 報導輝達給 Amazon 長達 364 天付款期、Meta 90 天；Oracle 重申 FY27 資本支出 900–950 億美元並靠客戶預付款與供應商融資遞延支出。四大雲端巨頭 2026 資本支出指引合計約 7,200–7,400 億美元，本週無人下修。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag bad">短期利空</span><span class="tag neu">長期中性觀察</span><br>需求沒下修、融資方式變創意，是「回本未證明」的證據累積，不是需求崩塌。對台股 AI 供應鏈短線是估值壓力；翻轉訊號看巨頭下修指引逾 10% 或 OpenAI 融資失敗，目前皆未發生。</div>
+</article>
+
+<article class="card" data-cat="industry">
+<h2><span class="cat industry">產業</span>台積電確認德州 2 奈米廠投資 226 億美元；標普降輝達評等至 AA-、展望負向</h2>
+<p class="src">來源：市場整理，2026-12-17 至 12-23（外文翻譯）</p>
+<p>台積電 12/17 確認在德州建 2 奈米廠、投資約 226 億美元。同一週標普將輝達長期信用評等由 AA 降至 AA-、展望負向，晶片股承壓。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag neu">短期中性</span><span class="tag">長期利多（台積電）</span><br>美國擴產是政治保險與客戶綁定，長線鞏固台積電先進製程地位，短線資本支出與海外成本壓力需看 1 月法說。輝達降評反映槓桿與客戶融資風險，不是訂單消失；台積電法說若下修資本支出逾 10%，才是 AI 週期見頂訊號。</div>
+</article>
+
+</div>
+
+<div class="disclaimer">※ 本頁為新聞整理與奶茶判讀，外文新聞經翻譯摘要、可能有誤，來源與日期標於每則。影響判斷對照中長期 view（中性偏多、估值合理偏低估），非投資建議、非投顧建議，投資請自行評估風險。舊聞不冒充今日：每則標原始日期，最後更新日期見頁首。</div>
+</div>
+<script>function a0_0x57ad(){var _0x18ed6f=['538751itdOvA','length','classList','getAttribute','#news-list\x20.card','10BzCkwC','all','3yFNxxD','.tabs\x20button','hidden','add','remove','2bsLGYw','5922876iizoCv','1931607VxwHmg','data-cat','8189093yNQZEB','1582355hTkrzP','94700FBdUKS','querySelectorAll','2570939oWwply','16knsoyZ','6NlggYv'];a0_0x57ad=function(){return _0x18ed6f;};return a0_0x57ad();}(function(_0x1443f4,_0x1c52e5){var _0x7e580f=a0_0x3b72,_0x37c1d1=_0x1443f4();while(!![]){try{var _0x37634f=parseInt(_0x7e580f(0x1c0))/0x1*(-parseInt(_0x7e580f(0x1b5))/0x2)+parseInt(_0x7e580f(0x1c7))/0x3*(parseInt(_0x7e580f(0x1bb))/0x4)+parseInt(_0x7e580f(0x1ba))/0x5*(parseInt(_0x7e580f(0x1bf))/0x6)+parseInt(_0x7e580f(0x1bd))/0x7*(parseInt(_0x7e580f(0x1be))/0x8)+-parseInt(_0x7e580f(0x1b7))/0x9+parseInt(_0x7e580f(0x1c5))/0xa*(parseInt(_0x7e580f(0x1b9))/0xb)+-parseInt(_0x7e580f(0x1b6))/0xc;if(_0x37634f===_0x1c52e5)break;else _0x37c1d1['push'](_0x37c1d1['shift']());}catch(_0x4f6f44){_0x37c1d1['push'](_0x37c1d1['shift']());}}}(a0_0x57ad,0x8bb38));function a0_0x3b72(_0x2cd695,_0x47e56b){_0x2cd695=_0x2cd695-0x1b1;var _0x57ad72=a0_0x57ad();var _0x3b7243=_0x57ad72[_0x2cd695];return _0x3b7243;}function filterNews(_0x5f3c6e,_0x1168d3){var _0x5f4555=a0_0x3b72,_0x247194=document[_0x5f4555(0x1bc)](_0x5f4555(0x1b1));for(var _0x22c2b8=0x0;_0x22c2b8<_0x247194[_0x5f4555(0x1c1)];_0x22c2b8++){_0x247194[_0x22c2b8][_0x5f4555(0x1c2)][_0x5f4555(0x1b4)]('on');}_0x1168d3[_0x5f4555(0x1c2)]['add']('on');var _0x2eb3f2=document[_0x5f4555(0x1bc)](_0x5f4555(0x1c4));for(var _0x56b12b=0x0;_0x56b12b<_0x2eb3f2[_0x5f4555(0x1c1)];_0x56b12b++){_0x5f3c6e===_0x5f4555(0x1c6)||_0x2eb3f2[_0x56b12b][_0x5f4555(0x1c3)](_0x5f4555(0x1b8))===_0x5f3c6e?_0x2eb3f2[_0x56b12b]['classList'][_0x5f4555(0x1b4)](_0x5f4555(0x1b2)):_0x2eb3f2[_0x56b12b]['classList'][_0x5f4555(0x1b3)]('hidden');}}</script>
+</body>
+</html>
