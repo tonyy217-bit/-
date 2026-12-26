@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>AI 人形機器人產業分析｜具身智慧・量產進度・供應鏈</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e1420;color:#eef2f8;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:19px;line-height:1.65}
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 60px}
+a.back{color:#6ee7c8;font-weight:700;text-decoration:none;font-size:20px}
+h1{font-size:34px;margin:14px 0 4px;color:#6ee7c8;letter-spacing:1px}
+.sub{color:#b9c4d6;margin:0 0 8px}
+.badge{display:inline-block;background:#12352c;border:1px solid #2a7a63;color:#6ee7c8;border-radius:999px;padding:2px 14px;font-size:16px;font-weight:700;margin:4px 6px 4px 0}
+.tabs{position:sticky;top:0;background:#0e1420;padding:10px 0;z-index:5;display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{flex:1 1 120px;font-size:19px;font-weight:800;padding:13px 4px;border-radius:14px;border:2px solid #33415e;background:#182238;color:#eef2f8;cursor:pointer}
+.tabs button.on{background:#6ee7c8;color:#06231b;border-color:#6ee7c8}
+section{display:none}section.on{display:block}
+.card{background:#182238;border:1px solid #2c3a5c;border-radius:18px;padding:20px;margin:16px 0}
+.card h2{color:#6ee7c8;margin:0 0 10px;font-size:26px}
+.card h3{color:#ffd76a;margin:18px 0 6px;font-size:21px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:17px}
+th,td{border:1px solid #2c3a5c;padding:9px 8px;text-align:left;vertical-align:top}
+th{background:#222f4d;color:#6ee7c8}
+td.num,th.num{text-align:right;white-space:nowrap}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:17px}
+.bar .lab{flex:0 0 150px;text-align:right}
+.bar .track{flex:1;height:22px;background:#0a0f1a;border-radius:10px;overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,#2a7a63,#6ee7c8)}
+.bar .val{flex:0 0 110px;font-weight:800;color:#6ee7c8}
+.note{color:#9fb0c9;font-size:16px}
+.warn{color:#ffb86b;font-weight:700}
+.judge{background:#0f2b24;border:2px solid #2a7a63;border-radius:16px;padding:16px 20px;margin:16px 0}
+.judge b{color:#6ee7c8}
+ul{padding-left:24px}li{margin:8px 0}
+.disclaimer{background:#2a2113;border:1px solid #8a6d2f;border-radius:14px;padding:14px 18px;margin:20px 0;font-size:17px}
+.src{font-size:15px;color:#8fa2bf}
+a{color:#8ecbff}
+@media(max-width:640px){.bar .lab{flex-basis:96px}.bar .val{flex-basis:84px}table{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="#" onclick="if(history.length>1){history.back()}else{location.href='index.html'};return false;">← 回上一頁</a>
+<h1>🤖 AI 人形機器人產業分析</h1>
+<p class="sub">有 AI 的人形機器人（具身智慧 Embodied AI）：量產進度、廠商梯隊、成本、場景與台灣供應鏈</p>
+<span class="badge">資料日期：2026-12-26 整理</span><span class="badge">手動整理頁，非即時自動更新</span><span class="badge">產業觀察，非投資建議</span>
+
+<div class="tabs" id="tabs">
+<button class="on" onclick="showTab(0,this)">總覽判斷</button>
+<button onclick="showTab(1,this)">量產進度</button>
+<button onclick="showTab(2,this)">廠商梯隊</button>
+<button onclick="showTab(3,this)">成本與價格</button>
+<button onclick="showTab(4,this)">應用場景</button>
+<button onclick="showTab(5,this)">台灣供應鏈</button>
+<button onclick="showTab(6,this)">風險與指標</button>
+</div>
+
+<section class="on">
+<div class="judge"><b>奶茶判斷（2026-12-26）：</b>會量產，而且已經開始——但「量產」不等於「好用」，更不等於「進家庭」。2026 年是出貨從展示品變成工業品的第一年；工廠與倉儲先行，2027–2028 工廠場景規模化，2028 年後零組件標準化、成本壓下來，家庭才有機會。現在買的是「出貨量故事」，還不是「生產力故事」。</div>
+<div class="card"><h2>三個關鍵數字</h2>
+<div class="bar"><span class="lab">2026H1 全球出貨</span><div class="track"><div class="fill" style="width:38%"></div></div><span class="val">約 1.9–2.2 萬台</span></div>
+<div class="bar"><span class="lab">中國廠市占</span><div class="track"><div class="fill" style="width:97%"></div></div><span class="val">&gt;97%（SAG）</span></div>
+<div class="bar"><span class="lab">真生產力用途占比</span><div class="track"><div class="fill" style="width:18%"></div></div><span class="val">不足兩成</span></div>
+<p class="note">出貨口徑兩家機構不同：Smart Analytics Global（SAG）估 2026H1 約 19,100 台、中國廠 &gt;97%（2026-08 報導）；Counterpoint 估逾 22,000 台、前五大全為中國廠合計 86%（2026-08）。差距來自「人形」定義與是否含輪式/非全尺寸，引用時要標口徑。Counterpoint 另估 2026H1 用途：文娛商演＋科研數據採集 60.6%、服務引導 19%、智能製造 13%、倉儲物流 5%——真正在產線與倉庫幹活的不到兩成，這是判斷「量產≠生產力」的核心證據。</p>
+<h3>為什麼工廠先、家庭後</h3>
+<ul>
+<li><b>環境結構化：</b>工廠工站固定、動作可工程化；家庭是非結構化環境，AI 泛化還沒過關。</li>
+<li><b>付費邏輯清楚：</b>工廠算投資回收期（缺工、夜班、危險工站）；家庭要等單價降到消費電子等級。</li>
+<li><b>安全與責任：</b>工廠可圍籬、可停機；家庭有老人小孩，認證與責任歸屬未解。</li>
+</ul>
+<h3>瓶頸排序（奶茶排序）</h3>
+<ul>
+<li><b>1. AI 泛化與數據：</b>換場景就要重新適配，具身數據遠少於語言數據。</li>
+<li><b>2. 手部精細操作：</b>靈巧手自由度、觸覺感測、手工組裝良率是 2026 年真瓶頸。</li>
+<li><b>3. 耐久與合格率：</b>產線一次合格率、平均故障間隔，多數廠商未公開。</li>
+<li><b>4. 成本：</b>感測器與關節致動占成本大頭（見「成本與價格」）。</li>
+</ul>
+</div>
+</section>
+
+<section>
+<div class="card"><h2>量產進度：四種「量產」不要混為一談</h2>
+<table>
+<tr><th>廠商</th><th>已驗證事實（標日期）</th><th>奶茶解讀</th></tr>
+<tr><td>智元 Agibot（中）</td><td>2026H1 出貨約 8,400 台（SAG）至 9,700 台（Counterpoint），市占約 43–44% 全球第一；2026-03 第 10,000 台下線，2026-09-24 累計生產約 2 萬台（含輪式）</td><td>出貨量冠軍，但含非全尺寸機型；用途多在文娛/科研/數據採集</td></tr>
+<tr><td>宇樹 Unitree（中）</td><td>2026H1 出貨約 5,900 台（SAG）至逾 7,000 台（Counterpoint），市占約 31%；2025 年出貨逾 5,500 台；G1 售價約人民幣 8.5–9.9 萬</td><td>少數真的在「賣商品」的廠；低價打科研與開發者市場</td></tr>
+<tr><td>Tesla Optimus（美）</td><td>2026 Q3 更新：Fremont 產線開始生產、Early Ramp，未公布台數；產線設計年產能 100 萬台為目標值；外部交付據報導約 2027 年底後</td><td>產能目標≠產量；零外部付費客戶，內部訓練/數據採集為主</td></tr>
+<tr><td>Figure（美）</td><td>Figure 02 在 BMW Spartanburg 約 11 個月、搬運逾 9 萬件零件、參與逾 3 萬台 X3 生產（BMW 確認，2026-06）；Figure 03 接手物流排序；BotQ 產能由 1 台/天升至 1 台/小時，年產能設計 1.2 萬台</td><td>最扎實的工廠實證，但仍是單一工站共同工程化的試點</td></tr>
+<tr><td>Agility Digit（美）</td><td>GXO 倉儲 RaaS 合約自 2024-06，搬運逾 10 萬個 tote（2026-10 口徑）</td><td>少數付費服務模式跑滿兩年以上；規模仍小</td></tr>
+</table>
+<p class="src">來源：SAG／Counterpoint 2026-08 報導（經濟日報、鉅亨）；Tesla 2026 Q1–Q3 更新；BMW／Figure 2026-06 公告；GXO／Agility 公開資料。公司自報數字未經獨立審計。</p>
+<div class="judge"><b>判斷：</b>中國贏在「身體」量產與成本，美國贏在「大腦」模型與工廠實證深度。兩邊的數字不能直接比：中國比出貨台數，美國比工站工時。真正的分水嶺是誰先拿到「付費客戶＋可複製工站」。</div>
+</div>
+</section>
+
+<section>
+<div class="card"><h2>廠商梯隊（2026H1 出貨口徑）</h2>
+<div class="bar"><span class="lab">智元</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">約 8,400–9,700 台</span></div>
+<div class="bar"><span class="lab">宇樹</span><div class="track"><div class="fill" style="width:72%"></div></div><span class="val">約 5,900–7,000+ 台</span></div>
+<div class="bar"><span class="lab">銀河通用</span><div class="track"><div class="fill" style="width:12%"></div></div><span class="val">約 1,100 台</span></div>
+<div class="bar"><span class="lab">優必選</span><div class="track"><div class="fill" style="width:10%"></div></div><span class="val">約 1,000 台級</span></div>
+<div class="bar"><span class="lab">樂聚</span><div class="track"><div class="fill" style="width:7%"></div></div><span class="val">約 650 台</span></div>
+<p class="note">前五大全為中國廠（Counterpoint 2026-08）；Tesla、Figure、Agility 出貨在百台級。第三季 Counterpoint 口徑：全球出貨逾 1.6 萬台，智元 28.8%、宇樹 26.1%、優必選 19.8%——市占開始分散，優必選追上來。</p>
+<h3>梯隊怎麼看</h3>
+<ul>
+<li><b>量產梯隊（中國）：</b>智元、宇樹、優必選、銀河通用、樂聚——拚成本與交付，政策與供應鏈在地化是優勢。</li>
+<li><b>模型梯隊（美國）：</b>Figure、Tesla、1X、Apptronik——拚具身模型與工廠數據，出貨慢但單價與估值高。</li>
+<li><b>平台梯隊：</b>NVIDIA Isaac GR00T 開放參考設計（2026-06 與宇樹合作發表）——把開發門檻打下來，台廠切入窗口在此。</li>
+</ul>
+<p class="warn">地緣風險：美國 FCC 2026-07-28 將外國製人形/四足機器人列入受控清單，新款中國製機器人原則上無法取得設備授權——中國廠出貨量再大，美國市場被切開，兩套供應鏈成形中。</p>
+</div>
+</section>
+
+<section>
+<div class="card"><h2>成本結構與價格帶</h2>
+<h3>硬體成本結構（MIC 2026-09 推估，非官方 BOM）</h3>
+<div class="bar"><span class="lab">感測器</span><div class="track"><div class="fill" style="width:37%"></div></div><span class="val">37.0%</span></div>
+<div class="bar"><span class="lab">馬達</span><div class="track"><div class="fill" style="width:20%"></div></div><span class="val">20.3%</span></div>
+<div class="bar"><span class="lab">螺桿</span><div class="track"><div class="fill" style="width:20%"></div></div><span class="val">20.2%</span></div>
+<div class="bar"><span class="lab">減速器</span><div class="track"><div class="fill" style="width:13%"></div></div><span class="val">12.6%</span></div>
+<div class="bar"><span class="lab">編碼器等</span><div class="track"><div class="fill" style="width:10%"></div></div><span class="val">約 9.9%</span></div>
+<p class="note">關節致動（馬達＋螺桿＋減速器）合計過半，感測器單項最大。降本路徑就是這四項標準化＋國產替代；上游核心零組件占整機成本約 60–70%（浦銀國際 2026-04）。</p>
+<h3>價格帶（公開售價/目標價，標口徑）</h3>
+<table>
+<tr><th>機型</th><th class="num">價格</th><th>口徑</th></tr>
+<tr><td>宇樹 G1</td><td class="num">人民幣 8.5–9.9 萬</td><td>公開售價，科研/開發者市場</td></tr>
+<tr><td>高性能人形（一般）</td><td class="num">人民幣 30–60 萬</td><td>硬體成本估計（浦銀國際 2026-04）</td></tr>
+<tr><td>Tesla Optimus</td><td class="num">目標 2–3 萬美元</td><td>量產目標價，非現售價；BOM 推估約 4 萬美元（MIC）</td></tr>
+<tr><td>Figure 03</td><td class="num">企業合約價（未公開）</td><td>BOM 推估約 5 萬美元（MIC）；Figure 稱製造成本較 02 降 90%</td></tr>
+</table>
+<div class="judge"><b>判斷：</b>家庭門檻約在 1 萬美元以下且要「買來就能幹活」。以成本年降兩到三成推估，2028 年後才摸得到；在此之前，低價機賣的是科研與展示，不是家務勞動力。市場預估分歧大：SAG 估 2026 年全球約 6 萬台、2030 年 50 萬台；Omdia 估 2025 年 1.3 萬台→2035 年 260 萬台（CNA 2026-10-05）——預估不是事實，引用標來源。</div>
+</div>
+</section>
+
+<section>
+<div class="card"><h2>應用場景：落地順序</h2>
+<table>
+<tr><th>順序</th><th>場景</th><th>現況證據</th><th>奶茶判斷</th></tr>
+<tr><td>現在</td><td>文娛商演、科研、數據採集</td><td>2026H1 出貨用途約 60.6%（Counterpoint）</td><td>撐出貨量，不撐估值；數據採集有長期價值</td></tr>
+<tr><td>2026–2028</td><td>倉儲物流、汽車工廠、製造</td><td>Figure×BMW、Digit×GXO 付費實證；富邦估 2027 出貨倉儲 33%＋汽車 24%＋製造 15%</td><td>規模化主戰場，看可複製工站數</td></tr>
+<tr><td>2028 後</td><td>商業服務、零售接待</td><td>服務引導已占 19%，多為展示型</td><td>要等泛化與安全認證</td></tr>
+<tr><td>最後</td><td>家庭家務、健康照護</td><td>無規模化案例</td><td>成本＋安全＋責任三關，2030 前難成主流</td></tr>
+</table>
+<p class="note">人形外型的價值在「人類環境不用改」：樓梯、門把、貨架都是為人設計的。但固定工站用專用自動化更便宜——人形要贏的是「多工站彈性調度」，不是單一動作速度。這是評估每個案子先問的問題。</p>
+</div>
+</section>
+
+<section>
+<div class="card"><h2>台灣供應鏈：證據等級要分清楚</h2>
+<p class="warn">先講結論：台廠目前多為「現在有營收、但來自半導體/工業設備；人形貢獻接近零，是 2027 年後的選擇權」。以下分三級，不編造訂單。</p>
+<h3>A 級：公司公開揭露/法說自述（仍非第三方出貨金額）</h3>
+<table>
+<tr><th>廠商</th><th>環節</th><th>公開資料</th></tr>
+<tr><td>上銀 2049</td><td>滾珠螺桿、線性滑軌、諧波減速機、行星滾柱螺桿</td><td>2026-07 營收 26.82 億元年增 33.9% 創 48 月新高（工具機與自動化回溫為主）；機器人占比含晶圓移載/工業</td></tr>
+<tr><td>直得 1597</td><td>微型線性滑軌、微型螺桿</td><td>2026 前 5 月營收年增 44.1%</td></tr>
+<tr><td>和大 1536／盟英</td><td>行星齒輪減速機、諧波減速機</td><td>公司揭露切入人形減速機供應、送樣；2026Q1 仍虧損，機器人貢獻未反映獲利</td></tr>
+<tr><td>盟立 2464</td><td>系統整合、關節模組、整機合資</td><td>2026-04 與精確實業合資布局整機，規劃小量量產；在手訂單以半導體設備為主</td></tr>
+<tr><td>鴻海 2317</td><td>整機 ODM、NVIDIA Isaac 平台</td><td>2026 Computex 展出輪式人形與協作機器人；機器人營收未單獨揭露</td></tr>
+<tr><td>東元 1504／大銀 4576／台達電 2308</td><td>無框力矩馬達、伺服驅動、關節模組</td><td>馬達與驅動為既有產品線，人形專用出貨未單獨揭露</td></tr>
+<tr><td>全球傳動 4540／鈞興 4571／宇隆 2233／台灣精銳 4583</td><td>行星滾柱螺桿、少齒差/諧波減速機、行星減速機</td><td>樣品/驗證階段為主，公司自述口徑</td></tr>
+</table>
+<h3>B 級：供應鏈傳聞/媒體口徑（未經公司證實金額）</h3>
+<ul>
+<li>「供應 Tesla Optimus 減速機」等說法多為媒體與概念股整理，Tesla 首批訂單媒體口徑主要給中國廠（拓普、三花、均勝），台廠不在首批名單的說法亦存在——兩邊都未經 Tesla 證實。</li>
+<li>台廠作為「非中國第二來源」的窗口被指向 2027 年 Tesla Texas 第二條線與 FCC 禁令後的美國市場——這是推論，不是訂單。</li>
+</ul>
+<h3>C 級：缺席環節（台灣弱項）</h3>
+<ul>
+<li>力/力矩感測、觸覺皮膚、空心杯馬達、編碼器：定價權在日/瑞/中廠，台廠缺席或追趕。</li>
+<li>AI 晶片製造是台廠強項（多數實體 AI SoC 由台積電製造，Omdia 2026-10），但這是半導體既有優勢，不是人形專屬訂單。</li>
+</ul>
+<div class="judge"><b>判斷：</b>台廠卡位在傳動件（螺桿、滑軌、減速機）與整合，邏輯成立但營收兌現看 2027 年後。看台廠不要看題材新聞，看三件事：人形相關營收是否單獨揭露、毛利率是否被低價訂單拉下、客戶驗證是否轉正式量產訂單。</div>
+<p class="src">來源：公司營收公告與法說整理（2026-08 供應鏈解析）、中信投顧 2026-11-19、MIC 2026-09 推估、Omdia 2026-10。概念股整理文的供應關係宣稱未逐一經公司證實，已降級標示。</p>
+</div>
+</section>
+
+<section>
+<div class="card"><h2>風險與觀察指標</h2>
+<h3>主要風險</h3>
+<ul>
+<li><b>出貨灌水：</b>含輪式/非全尺寸/文娛機的台數被當生產力證據。</li>
+<li><b>估值先行：</b>零付費客戶的廠商估值已反映多年後產能目標。</li>
+<li><b>地緣切割：</b>FCC 受控清單（2026-07-28）＋稀土/磁材管制，兩套供應鏈成本上升。</li>
+<li><b>安全事故：</b>一次重大工安/家庭事故可能讓法規急凍。</li>
+<li><b>專用自動化反撲：</b>固定工站 AMR＋機械手臂更便宜，人形彈性價值若證明不了，訂單回流專用設備。</li>
+</ul>
+<h3>翻轉/警訊指標（奶茶盯的數字）</h3>
+<table>
+<tr><th>指標</th><th>看什麼</th><th>警訊/翻轉門檻（主觀設定）</th></tr>
+<tr><td>週產量（Tesla）</td><td>Fremont 實際週產而非產能目標</td><td>2027 年底前週產未達 1,000 台＝爬坡不及預期</td></tr>
+<tr><td>付費客戶數</td><td>外部付費部署（非試點、非關係企業）</td><td>任一廠突破 50 個付費場域＝商業化翻轉訊號</td></tr>
+<tr><td>用途結構</td><td>製造＋倉儲占比（Counterpoint 口徑）</td><td>連續兩季 &gt;40%＝生產力故事成立</td></tr>
+<tr><td>單價</td><td>全尺寸機型成交價</td><td>跌破 1 萬美元且可幹活＝家庭市場開啟</td></tr>
+<tr><td>合格率/耐久</td><td>產線一次合格率、故障間隔公開數據</td><td>廠商開始公開且 &gt;95%＝製造成熟</td></tr>
+<tr><td>台廠兌現</td><td>人形營收單獨揭露、正式量產訂單</td><td>2027 年仍無揭露＝題材退潮</td></tr>
+</table>
+<p class="note">本頁為 2026-12-26 手動整理，數據標來源日期；機構預估（SAG、Counterpoint、Omdia、MIC）口徑互異，引用請回原來源。產業變化快，重大事件（付費大單、週產量揭露、法規變動）時再更新本頁，不假裝即時。</p>
+</div>
+</section>
+
+<div class="disclaimer">※ 本頁為產業觀察與奶茶個人判斷整理，數據來自公開來源並標日期，可能有誤或過時；非投資建議，不推薦任何個股，投資請自行評估風險。</div>
+<p class="src">主要來源：SAG／Counterpoint 2026H1 出貨（2026-08，經濟日報/鉅亨轉述）、Omdia（CNA 2026-10-05）、MIC 成本推估（2026-09）、浦銀國際（2026-04）、中信投顧（2026-11-19）、Tesla 2026 Q1–Q3 更新、BMW/Figure（2026-06）、FCC（2026-07-28）。整理日期 2026-12-26。</p>
+</div>
+<script>function a0_0x2005(_0x2d0f5a,_0x27417d){_0x2d0f5a=_0x2d0f5a-0x173;var _0x276c09=a0_0x276c();var _0x2005d=_0x276c09[_0x2d0f5a];return _0x2005d;}(function(_0x1a510a,_0x2f1e16){var _0x441945=a0_0x2005,_0x107d5e=_0x1a510a();while(!![]){try{var _0x3ba44c=-parseInt(_0x441945(0x17e))/0x1+-parseInt(_0x441945(0x178))/0x2+parseInt(_0x441945(0x173))/0x3+-parseInt(_0x441945(0x17d))/0x4+parseInt(_0x441945(0x17c))/0x5*(parseInt(_0x441945(0x17a))/0x6)+-parseInt(_0x441945(0x177))/0x7+parseInt(_0x441945(0x175))/0x8;if(_0x3ba44c===_0x2f1e16)break;else _0x107d5e['push'](_0x107d5e['shift']());}catch(_0x337119){_0x107d5e['push'](_0x107d5e['shift']());}}}(a0_0x276c,0xea061));function showTab(_0x5cf4bc,_0x3abee7){var _0x2c6428=a0_0x2005,_0x593643=document[_0x2c6428(0x179)]('section');for(var _0x487213=0x0;_0x487213<_0x593643[_0x2c6428(0x17b)];_0x487213++){_0x593643[_0x487213][_0x2c6428(0x17f)][_0x2c6428(0x180)]('on',_0x487213===_0x5cf4bc);}var _0x59098a=document[_0x2c6428(0x179)](_0x2c6428(0x176));for(var _0x49dceb=0x0;_0x49dceb<_0x59098a[_0x2c6428(0x17b)];_0x49dceb++){_0x59098a[_0x49dceb][_0x2c6428(0x17f)][_0x2c6428(0x180)]('on',_0x49dceb===_0x5cf4bc);}window[_0x2c6428(0x174)](0x0,0x0);}function a0_0x276c(){var _0x313e1f=['length','19055JRnWSe','1543720KtXILZ','1795974XeOcPW','classList','toggle','316350dzeodJ','scrollTo','43444768MvxTnJ','#tabs\x20button','5595009TUmhAl','3314540dUdEcC','querySelectorAll','96vcBXOS'];a0_0x276c=function(){return _0x313e1f;};return a0_0x276c();}</script>
+</body>
+</html>
