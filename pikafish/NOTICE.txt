@@ -1,0 +1,4 @@
+提示引擎：Pikafish（開源中國象棋引擎，Stockfish 分支，NNUE），GPL-3.0 授權。
+WASM 版來源：https://github.com/dffge552/xiangqi-pwa-offline （pikafish.js / pikafish.wasm / pikafish.data）
+Pikafish 官方原始碼：https://github.com/official-pikafish/Pikafish
+授權全文見 LICENSE-GPL-3.0.txt。
