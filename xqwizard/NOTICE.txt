@@ -1,0 +1,2 @@
+提示引擎：象棋小巫師 XQWizard（JavaScript 版，含置換表/空著剪枝/開局庫），來源 https://github.com/xqbase/xqwlight/tree/master/JavaScript ，授權見 LICENSE.txt。
+Pikafish（GPL-3.0）在跨源隔離可用時優先使用，見 pikafish/NOTICE.txt。
