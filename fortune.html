@@ -631,7 +631,7 @@
   select{color:#ffffff}
   option{color:#ffffff;background-color:#141830}
   optgroup{color:#ffd76a;background-color:#141830}
-  body[data-theme="astro"] select{background-color:#071026;color:#ffffff}
+  body[data-theme="astro"] select{background-color:#071026;color:#ffffff}/* 6) select 本身與箭頭：各主題 input,select{background:...} 簡寫洗掉 background-size/position/repeat，astro/cezi 只重設 background-image 導致漸層撐滿欄位（淺底白字＋巨大三角）。完整重設深底白字＋小箭頭，cezi 維持淺底深字。 */body select,body[data-theme] select{appearance:none;-webkit-appearance:none;background-color:#071026;background-image:linear-gradient(45deg,transparent 50%,#cfe0ff 50%),linear-gradient(135deg,#cfe0ff 50%,transparent 50%);background-position:calc(100% - 26px) 55%,calc(100% - 17px) 55%;background-size:9px 9px,9px 9px;background-repeat:no-repeat;color:#ffffff;-webkit-text-fill-color:#ffffff;padding-right:48px;color-scheme:dark}body[data-theme="cezi"] select{background-color:#fffdf6;background-image:linear-gradient(45deg,transparent 50%,#b33524 50%),linear-gradient(135deg,#b33524 50%,transparent 50%);color:#33261a;-webkit-text-fill-color:#33261a;color-scheme:light}body select option,body select optgroup{background-color:#0d183e;color:#ffffff}body[data-theme="cezi"] select option,body[data-theme="cezi"] select optgroup{background-color:#fffdf6;color:#33261a}body select option:checked{background-color:#2a4a9a;color:#ffffff}body[data-theme="cezi"] select option:checked{background-color:#e8dcc0;color:#33261a}
   body[data-theme="astro"] option{color:#ffffff;background-color:#0d183e}
   body[data-theme="astro"] optgroup{color:#a9c2ff;background-color:#0d183e}
   body[data-theme="cezi"] select{background-color:#fffdf6;color:#33261a}
