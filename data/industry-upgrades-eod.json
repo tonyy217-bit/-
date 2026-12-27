@@ -1,13 +1,13 @@
 {
   "data_notes": [
-    "EC/SCFI 基差比：由 shipping-data.json 既有欄位計算（唯讀）",
+    "EC/SCFI 基差比：待接通：既有航運 JSON 未找到可對齊的 EC/SCFI 欄位，需人工對齊欄位名稱後啟用",
     "ETF Z-Score 尚未接通（需先對齊 ETF 折溢價歷史資料格式），警示清單留空，不產生假訊號。",
     "金融 PB 為代理指標：近5年股價除以目前每股淨值之位階，非歷史 PB。",
     "HBM 判讀為 20 日報酬差代理，非 HBM 報價本身。"
   ],
   "shipping": {
-    "ec_scfi_ratio": 0.619,
-    "divergence_signal": "由 shipping-data.json 既有欄位計算（唯讀）",
+    "ec_scfi_ratio": null,
+    "divergence_signal": "待接通：既有航運 JSON 未找到可對齊的 EC/SCFI 欄位，需人工對齊欄位名稱後啟用",
     "bdry_price": 14.86,
     "bdry_chg_pct": 0.2,
     "tankers": [
@@ -44,7 +44,8 @@
         "subsector": "矽光子 CPO",
         "price": null,
         "change_pct": null,
-        "ret_20d_pct": null
+        "ret_20d_pct": null,
+        "date": null
       },
       {
         "symbol": "3450",
@@ -52,7 +53,8 @@
         "subsector": "矽光子 CPO",
         "price": 248.5,
         "change_pct": 0.0,
-        "ret_20d_pct": -14.9
+        "ret_20d_pct": -14.9,
+        "date": "2026-12-24"
       },
       {
         "symbol": "3363",
@@ -60,7 +62,8 @@
         "subsector": "矽光子 CPO",
         "price": 218.0,
         "change_pct": 1.16,
-        "ret_20d_pct": -19.11
+        "ret_20d_pct": -19.11,
+        "date": "2026-12-24"
       },
       {
         "symbol": "6442",
@@ -68,7 +71,8 @@
         "subsector": "光通訊/CPO",
         "price": 893.0,
         "change_pct": 0.45,
-        "ret_20d_pct": -8.88
+        "ret_20d_pct": -8.88,
+        "date": "2026-12-24"
       },
       {
         "symbol": "3131",
@@ -76,7 +80,8 @@
         "subsector": "CoWoS 濕製程設備",
         "price": 1100.0,
         "change_pct": 1.38,
-        "ret_20d_pct": -26.91
+        "ret_20d_pct": -26.91,
+        "date": "2026-12-24"
       },
       {
         "symbol": "3583",
@@ -84,7 +89,8 @@
         "subsector": "CoWoS 濕製程設備",
         "price": 343.0,
         "change_pct": 1.48,
-        "ret_20d_pct": -16.24
+        "ret_20d_pct": -16.24,
+        "date": "2026-12-24"
       },
       {
         "symbol": "6187",
@@ -92,7 +98,8 @@
         "subsector": "先進封裝設備",
         "price": 610.0,
         "change_pct": -0.49,
-        "ret_20d_pct": -14.69
+        "ret_20d_pct": -14.69,
+        "date": "2026-12-24"
       },
       {
         "symbol": "6515",
@@ -100,7 +107,8 @@
         "subsector": "AI 測試座",
         "price": 2640.0,
         "change_pct": -0.94,
-        "ret_20d_pct": -20.36
+        "ret_20d_pct": -20.36,
+        "date": "2026-12-24"
       },
       {
         "symbol": "6223",
@@ -108,7 +116,8 @@
         "subsector": "探針卡",
         "price": 2955.0,
         "change_pct": -0.51,
-        "ret_20d_pct": -28.19
+        "ret_20d_pct": -28.19,
+        "date": "2026-12-24"
       },
       {
         "symbol": "6510",
@@ -116,7 +125,8 @@
         "subsector": "測試介面",
         "price": 1675.0,
         "change_pct": -2.33,
-        "ret_20d_pct": -30.93
+        "ret_20d_pct": -30.93,
+        "date": "2026-12-24"
       }
     ]
   },
@@ -217,6 +227,6 @@
     "iv_percentile": null,
     "skew_percentile": null
   },
-  "updated_at": "2026/12/26 09:39:51 (Asia/Taipei)",
+  "updated_at": "2026/12/27 19:38:48 (Asia/Taipei)",
   "status": "OK"
 }

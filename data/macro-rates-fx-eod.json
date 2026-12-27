@@ -1,4 +1,10 @@
 {
+  "data_date": "2026-12-24",
+  "us10y": {
+    "value": 5.028,
+    "date": "2026-12-24",
+    "change_val": 0.0
+  },
   "data_notes": [
     "美債殖利率與匯率為前一美股交易日收盤（排程 18:45 台北時間）。",
     "2Y 若標示 is_proxy，表示 2YY=F 無可用報價，以 3M 與 5Y 線性內插估計，非實際 2 年期殖利率。",
@@ -24,10 +30,10 @@
     },
     {
       "label": "USD/TWD",
-      "value": 33.054,
+      "value": 32.983,
       "unit": "",
       "decimals": 3,
-      "change_val": -0.07
+      "change_val": -0.21
     },
     {
       "label": "避險成本粗略代理 (US3M-TW)",
@@ -63,243 +69,243 @@
   ],
   "us10y_history": [
     {
-      "date": "10-01",
+      "date": "2026-10-01",
       "yield_pct": 5.237
     },
     {
-      "date": "10-02",
+      "date": "2026-10-02",
       "yield_pct": 5.277
     },
     {
-      "date": "10-05",
+      "date": "2026-10-05",
       "yield_pct": 5.311
     },
     {
-      "date": "10-06",
+      "date": "2026-10-06",
       "yield_pct": 5.269
     },
     {
-      "date": "10-07",
+      "date": "2026-10-07",
       "yield_pct": 5.277
     },
     {
-      "date": "10-08",
+      "date": "2026-10-08",
       "yield_pct": 5.231
     },
     {
-      "date": "10-09",
+      "date": "2026-10-09",
       "yield_pct": 5.244
     },
     {
-      "date": "10-12",
+      "date": "2026-10-12",
       "yield_pct": 5.24
     },
     {
-      "date": "10-13",
+      "date": "2026-10-13",
       "yield_pct": 5.217
     },
     {
-      "date": "10-14",
+      "date": "2026-10-14",
       "yield_pct": 5.19
     },
     {
-      "date": "10-15",
+      "date": "2026-10-15",
       "yield_pct": 5.089
     },
     {
-      "date": "10-16",
+      "date": "2026-10-16",
       "yield_pct": 5.098
     },
     {
-      "date": "10-19",
+      "date": "2026-10-19",
       "yield_pct": 5.136
     },
     {
-      "date": "10-20",
+      "date": "2026-10-20",
       "yield_pct": 5.117
     },
     {
-      "date": "10-21",
+      "date": "2026-10-21",
       "yield_pct": 5.146
     },
     {
-      "date": "10-22",
+      "date": "2026-10-22",
       "yield_pct": 4.953
     },
     {
-      "date": "10-23",
+      "date": "2026-10-23",
       "yield_pct": 4.988
     },
     {
-      "date": "10-26",
+      "date": "2026-10-26",
       "yield_pct": 4.986
     },
     {
-      "date": "10-27",
+      "date": "2026-10-27",
       "yield_pct": 4.993
     },
     {
-      "date": "10-28",
+      "date": "2026-10-28",
       "yield_pct": 5.045
     },
     {
-      "date": "10-29",
+      "date": "2026-10-29",
       "yield_pct": 4.989
     },
     {
-      "date": "10-30",
+      "date": "2026-10-30",
       "yield_pct": 4.929
     },
     {
-      "date": "11-02",
+      "date": "2026-11-02",
       "yield_pct": 4.894
     },
     {
-      "date": "11-03",
+      "date": "2026-11-03",
       "yield_pct": 4.952
     },
     {
-      "date": "11-04",
+      "date": "2026-11-04",
       "yield_pct": 4.894
     },
     {
-      "date": "11-05",
+      "date": "2026-11-05",
       "yield_pct": 4.837
     },
     {
-      "date": "11-06",
+      "date": "2026-11-06",
       "yield_pct": 4.859
     },
     {
-      "date": "11-09",
+      "date": "2026-11-09",
       "yield_pct": 4.864
     },
     {
-      "date": "11-10",
+      "date": "2026-11-10",
       "yield_pct": 4.983
     },
     {
-      "date": "11-11",
+      "date": "2026-11-11",
       "yield_pct": 4.998
     },
     {
-      "date": "11-12",
+      "date": "2026-11-12",
       "yield_pct": 5.103
     },
     {
-      "date": "11-13",
+      "date": "2026-11-13",
       "yield_pct": 5.154
     },
     {
-      "date": "11-16",
+      "date": "2026-11-16",
       "yield_pct": 5.121
     },
     {
-      "date": "11-17",
+      "date": "2026-11-17",
       "yield_pct": 5.103
     },
     {
-      "date": "11-18",
+      "date": "2026-11-18",
       "yield_pct": 5.066
     },
     {
-      "date": "11-19",
+      "date": "2026-11-19",
       "yield_pct": 5.052
     },
     {
-      "date": "11-20",
+      "date": "2026-11-20",
       "yield_pct": 4.912
     },
     {
-      "date": "11-23",
+      "date": "2026-11-23",
       "yield_pct": 4.918
     },
     {
-      "date": "11-24",
+      "date": "2026-11-24",
       "yield_pct": 4.904
     },
     {
-      "date": "11-25",
+      "date": "2026-11-25",
       "yield_pct": 4.848
     },
     {
-      "date": "11-27",
+      "date": "2026-11-27",
       "yield_pct": 4.936
     },
     {
-      "date": "11-30",
+      "date": "2026-11-30",
       "yield_pct": 4.923
     },
     {
-      "date": "12-01",
+      "date": "2026-12-01",
       "yield_pct": 5.054
     },
     {
-      "date": "12-02",
+      "date": "2026-12-02",
       "yield_pct": 5.076
     },
     {
-      "date": "12-03",
+      "date": "2026-12-03",
       "yield_pct": 5.076
     },
     {
-      "date": "12-04",
+      "date": "2026-12-04",
       "yield_pct": 5.022
     },
     {
-      "date": "12-07",
+      "date": "2026-12-07",
       "yield_pct": 5.004
     },
     {
-      "date": "12-08",
+      "date": "2026-12-08",
       "yield_pct": 5.004
     },
     {
-      "date": "12-09",
+      "date": "2026-12-09",
       "yield_pct": 4.937
     },
     {
-      "date": "12-10",
+      "date": "2026-12-10",
       "yield_pct": 4.929
     },
     {
-      "date": "12-11",
+      "date": "2026-12-11",
       "yield_pct": 4.883
     },
     {
-      "date": "12-14",
+      "date": "2026-12-14",
       "yield_pct": 4.859
     },
     {
-      "date": "12-15",
+      "date": "2026-12-15",
       "yield_pct": 4.839
     },
     {
-      "date": "12-16",
+      "date": "2026-12-16",
       "yield_pct": 4.895
     },
     {
-      "date": "12-17",
+      "date": "2026-12-17",
       "yield_pct": 4.971
     },
     {
-      "date": "12-18",
+      "date": "2026-12-18",
       "yield_pct": 4.979
     },
     {
-      "date": "12-21",
+      "date": "2026-12-21",
       "yield_pct": 5.01
     },
     {
-      "date": "12-22",
+      "date": "2026-12-22",
       "yield_pct": 5.011
     },
     {
-      "date": "12-23",
+      "date": "2026-12-23",
       "yield_pct": 5.028
     },
     {
-      "date": "12-24",
+      "date": "2026-12-24",
       "yield_pct": 5.028
     }
   ],
@@ -307,10 +313,10 @@
     {
       "symbol": "TWD=X",
       "name": "USD/TWD 美元兌台幣",
-      "value": 33.054,
+      "value": 32.983,
       "decimals": 3,
-      "change_pct": -0.07,
-      "pct_rank_60d": 86.7,
+      "change_pct": -0.21,
+      "pct_rank_60d": 73.3,
       "note": "台幣貶值有利壽險未避險匯兌收益，升值則增匯損壓力"
     },
     {
@@ -346,36 +352,36 @@
     {
       "symbol": "GC=F",
       "name": "COMEX 黃金",
-      "price": 3646.7,
-      "change_pct": 0.78,
-      "ret_20d_pct": 3.14
+      "price": 3651.5,
+      "change_pct": 0.91,
+      "ret_20d_pct": 3.27
     },
     {
       "symbol": "SI=F",
       "name": "COMEX 白銀",
-      "price": 42.42,
-      "change_pct": 2.32,
-      "ret_20d_pct": 5.92
+      "price": 42.81,
+      "change_pct": 3.25,
+      "ret_20d_pct": 6.89
     },
     {
       "symbol": "HG=F",
       "name": "COMEX 銅",
-      "price": 5.45,
-      "change_pct": 0.81,
-      "ret_20d_pct": 2.3
+      "price": 5.51,
+      "change_pct": 1.88,
+      "ret_20d_pct": 3.38
     },
     {
       "symbol": "CL=F",
       "name": "WTI 原油",
-      "price": 80.93,
-      "change_pct": -0.44,
-      "ret_20d_pct": -3.29
+      "price": 80.63,
+      "change_pct": -0.81,
+      "ret_20d_pct": -3.64
     }
   ],
   "daily_summary": [
     "美債 10Y 殖利率收 5.028%，10Y-2Y 利差 0.459 pp（2Y 為內插代理）。",
-    "USD/TWD 收 33.054（日變動 -0.07%），台美短率利差粗略代理約 2.33%。"
+    "USD/TWD 收 32.983（日變動 -0.21%），台美短率利差粗略代理約 2.33%。"
   ],
-  "updated_at": "2026/12/26 09:39:34 (Asia/Taipei)",
+  "updated_at": "2026/12/27 19:38:26 (Asia/Taipei)",
   "status": "OK"
 }

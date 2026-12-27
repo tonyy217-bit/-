@@ -1,4 +1,5 @@
 {
+  "data_date": "2026-12-24",
   "data_notes": [
     "美股與原物料為前一美股交易日收盤（排程 18:45 台北時間、美股未開盤）。",
     "三大法人買賣超日期：2026-12-24（TWSE T86，單位：張）。",
@@ -20,9 +21,9 @@
     },
     {
       "label": "COMEX 銅期貨",
-      "value": 5.45,
+      "value": 5.51,
       "unit": "USD/lb",
-      "change_pct": 0.81
+      "change_pct": 1.88
     },
     {
       "label": "華城 (1519)",
@@ -203,25 +204,25 @@
       "symbol": "HG=F",
       "name": "COMEX 銅期貨",
       "link": "電網/變壓器/線纜核心金屬",
-      "price": 5.45,
-      "change_pct": 0.81,
-      "ret_20d_pct": 2.3
+      "price": 5.51,
+      "change_pct": 1.88,
+      "ret_20d_pct": 3.38
     },
     {
       "symbol": "NG=F",
       "name": "Henry Hub 天然氣",
       "link": "燃氣發電燃料成本",
-      "price": 3.44,
-      "change_pct": -2.79,
-      "ret_20d_pct": 5.35
+      "price": 3.13,
+      "change_pct": -11.77,
+      "ret_20d_pct": -4.37
     },
     {
       "symbol": "CL=F",
       "name": "WTI 原油",
       "link": "能源基準",
-      "price": 80.93,
-      "change_pct": -0.44,
-      "ret_20d_pct": -3.29
+      "price": 80.63,
+      "change_pct": -0.81,
+      "ret_20d_pct": -3.64
     },
     {
       "symbol": "URA",
@@ -235,8 +236,8 @@
   "daily_summary": [
     "美股 AI 電力／核電族群（前一美股交易日）等權平均日漲跌 0.75%，CEG 收 280.65 USD（-0.36%）。",
     "台股重電／線纜／儲能等權平均日漲跌 2.03%，華城 (1519) 收 611.0 TWD（3.56%）。",
-    "COMEX 銅收 5.45（日變動 0.81%，20日 2.3%）。"
+    "COMEX 銅收 5.51（日變動 1.88%，20日 3.38%）。"
   ],
-  "updated_at": "2026/12/26 09:39:28 (Asia/Taipei)",
+  "updated_at": "2026/12/27 19:38:18 (Asia/Taipei)",
   "status": "PARTIAL"
 }
