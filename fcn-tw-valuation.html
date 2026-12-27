@@ -730,16 +730,16 @@ async function lookup(i){
   if(!code){data[i]=null;out.textContent='';return null}
   out.textContent='查詢中…';
   var urls=['https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id='+encodeURIComponent(code)+'&start_date='+new Date(Date.now()-12096e5).toISOString().slice(0,10),
-            'https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInfo&data_id='+encodeURIComponent(code)];
+            'https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInfo&data_id='+encodeURIComponent(code),'https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPER&data_id='+encodeURIComponent(code)+'&start_date='+new Date(Date.now()-12096e5).toISOString().slice(0,10)];
   try{
     var r=await fetch(urls[0]); var j=await r.json(); var rows=(j&&j.data)||[];
     var last=rows.length?rows[rows.length-1]:null;
     var price=last?parseFloat(last.close):NaN;
     var name='',suffix='.TW';
     try{var r2=await fetch(urls[1]);var j2=await r2.json();if(j2&&j2.data&&j2.data.length)name=j2.data[0].stock_name||'';suffix=(j2.data[0].type==='tpex'?'.TWO':'.TW')}catch(e){}
-    if(!isFinite(price))throw new Error('no price');
-    data[i]={code:code,name:name||code,price:price,suffix:suffix};
-    out.textContent=(name?name+' ':'')+code+'　現價 '+price;
+    var dy=null;try{var r3=await fetch(urls[2]);var j3=await r3.json();if(j3&&j3.data&&j3.data.length){var y=parseFloat(j3.data[j3.data.length-1].dividend_yield);if(isFinite(y))dy=y}}catch(e){}if(!isFinite(price))throw new Error('no price');
+    data[i]={code:code,name:name||code,price:price,suffix:suffix,dy:dy};
+    out.textContent=(name?name+' ':'')+code+'　現價 '+price+'　股利率 '+(dy==null?'查無（帶入 0%）':dy+'%');
     return data[i];
   }catch(e){data[i]=null;out.textContent='查無此代碼或暫無報價，請確認後再試';return null}
 }
@@ -772,9 +772,9 @@ el('top-stock-apply').addEventListener('click',async function(){
     function cards(){return document.querySelectorAll('#assets-container input:not([type=checkbox])').length/6}var guard=0;while(cards()<valid.length&&guard++<6){var b=[].slice.call(document.querySelectorAll('button')).filter(function(x){return x.textContent.indexOf('新增標的')>=0})[0];if(!b)break;b.click()}guard=0;while(cards()>valid.length&&guard++<6){var rb=[].slice.call(document.querySelectorAll('button')).filter(function(x){return x.textContent.indexOf('移除標的')>=0});if(!rb.length)break;rb[rb.length-1].click()}var ac=document.querySelectorAll('#assets-container input:not([type=checkbox])');var per=6;valid.forEach(function(d,i){
       setEl(ac[i*per],d.code+(d.suffix||'.TW'));setEl(ac[i*per+1],d.name);
       setEl(byIds(['u-init-','init-','u-initial-','initial-','u-start-'],i)||ac[i*per+2]||byLabel('初始價格',i),d.price);
-      setEl(byIds(['u-spot-','spot-','u-current-','current-','u-price-'],i)||ac[i*per+3]||byLabel('目前價格',i),d.price);
+      setEl(byIds(['u-spot-','spot-','u-current-','current-','u-price-'],i)||ac[i*per+3]||byLabel('目前價格',i),d.price);setEl(ac[i*per+5],d.dy==null?0:d.dy);
     });
-    setMsg('已帶入 '+valid.length+' 檔：'+valid.map(function(d){return d.name+' '+d.price}).join('、'));
+    setMsg('已帶入 '+valid.length+' 檔：'+valid.map(function(d){return d.name+' '+d.price+' 股利率'+(d.dy==null?'查無→0%':d.dy+'%')}).join('、'));
     var t=el('n-underlyings'); if(t)t.scrollIntoView({behavior:'smooth',block:'center'});
   },350);
 });
