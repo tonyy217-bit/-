@@ -42,10 +42,10 @@
         "symbol": "3163",
         "name": "波若威",
         "subsector": "矽光子 CPO",
-        "price": null,
-        "change_pct": null,
-        "ret_20d_pct": null,
-        "date": null
+        "price": 337.5,
+        "change_pct": 0.0,
+        "ret_20d_pct": -8.54,
+        "date": "2026-12-24"
       },
       {
         "symbol": "3450",
@@ -227,6 +227,6 @@
     "iv_percentile": null,
     "skew_percentile": null
   },
-  "updated_at": "2026/12/27 19:38:48 (Asia/Taipei)",
+  "updated_at": "2026/12/27 20:27:37 (Asia/Taipei)",
   "status": "OK"
 }
