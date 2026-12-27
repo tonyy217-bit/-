@@ -161,6 +161,15 @@
     }
   </style>
   <!-- SITE-THEME-SYSTEM-HEAD-END -->
+<style id="site-fix-20261227-justmake">
+/* 副標對比：深色底用 emerald-100，淺色主題 header 內用深綠 */
+#roundBadge{color:#d1fae5!important;font-weight:600}
+html.theme-light header #roundBadge,
+html.theme-light header .text-emerald-300,
+html.theme-light header .text-emerald-100{color:#065f46!important}
+#trickSubNote{color:#d1fae5!important}
+html.theme-light #trickSubNote{color:#065f46!important}
+</style>
 </head>
 <body class="bg-emerald-950 text-slate-100 min-h-screen flex flex-col items-center p-2 sm:p-4">
 
@@ -172,7 +181,7 @@
         <h1 class="text-base sm:text-xl font-black tracking-tight text-white flex items-center gap-1.5">
           <span>🎯</span><span>Just Make 個人橋牌</span>
         </h1><p class="text-[10px] text-emerald-200/70 font-bold">版本 2026-12-27｜累計分數跨五回合保留</p>
-        <p class="text-[11px] text-emerald-300/90" id="roundBadge">第 1 / 5 回合｜王牌：♠ 黑桃</p>
+        <p class="text-[11px] text-emerald-100 font-semibold" id="roundBadge">第 1 / 5 回合｜王牌：♠ 黑桃</p>
       </div>
     </div>
     <div class="flex flex-wrap items-center gap-1.5 text-xs">
@@ -265,7 +274,7 @@
           <div id="slotSelf" class="col-start-2 row-start-3 flex flex-col items-center gap-0.5 min-h-[82px] justify-center"></div>
         </div>
 
-        <div class="text-center text-[11px] text-emerald-200/80" id="trickSubNote">Just Make 剛好得分：基礎分以 2.5 墩為中心對稱（叫 0/5 得 10、叫 1/4 得 8、叫 2/3 得 6，叫 6 以上照距離加）；每多吃或少吃 1 墩扣 −(基礎分 × 差額)</div>
+        <div class="text-center text-[11px] text-emerald-100" id="trickSubNote">Just Make 剛好得分：基礎分以 2.5 墩為中心對稱（叫 0/5 得 10、叫 1/4 得 8、叫 2/3 得 6，叫 6 以上照距離加）；每多吃或少吃 1 墩扣 −(基礎分 × 差額)</div>
       </section>
     </div>
 

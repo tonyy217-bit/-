@@ -126,6 +126,23 @@
 
   </style>
   <!-- SITE-THEME-SYSTEM-HEAD-END -->
+<style id="site-fix-20261227-home">
+/* 2026-12-27 首頁修復：sticky 遮擋 / 徽章換行 / 卡片等高（patch 冪等標記，勿刪） */
+html{scroll-padding-top:132px}
+section[id]{scroll-margin-top:132px}
+@media(max-width:820px){
+  html{scroll-padding-top:228px}
+  section[id]{scroll-margin-top:228px}
+}
+header nav{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
+#view-home .grid{align-items:stretch}
+#view-home .grid>*{height:100%}
+#view-home .grid .w-11{flex:none}
+#view-home .grid .rounded-full{white-space:nowrap;flex:0 1 auto}
+@media(max-width:420px){
+  #view-home .grid .rounded-full{font-size:11px;padding-left:8px;padding-right:8px}
+}
+</style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
   <header class="border-b border-slate-800 bg-slate-900/75 backdrop-blur sticky top-0 z-20">
@@ -146,7 +163,7 @@
         </h1>
       </div>
 
-      <!-- 頂部四大區塊快速切換 -->
+      <!-- 頂部六大區塊快速切換 -->
       <nav class="flex items-center gap-2 text-xs sm:text-sm">
         <button onclick="navigateTo('home')" id="nav-home" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-white font-medium transition">
           首頁總覽
@@ -160,7 +177,7 @@
         <button onclick="navigateTo('derivatives')" id="nav-derivatives" class="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-emerald-500/50 transition">
           衍商評價
         </button>
-        <button onclick="navigateTo('games')" id="nav-games" class="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-amber-500/50 transition">網頁遊戲</button><button type="button" id="navThemeToggle" data-site-theme-btn="1" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-amber-300 hover:border-amber-400 font-semibold transition">
+        <button onclick="navigateTo('games')" id="nav-games" class="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-amber-500/50 transition">網頁遊戲</button><a href="fortune.html" id="nav-fortune" class="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-violet-500/50 transition">算命專區</a><a href="derivatives-course.html" id="nav-course" class="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white hover:border-amber-500/50 transition">課程</a><button type="button" id="navThemeToggle" data-site-theme-btn="1" class="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 text-amber-300 hover:border-amber-400 font-semibold transition">
           ☀️ 切換淺色
         </button>
       </nav>
@@ -168,11 +185,11 @@
   </header>
 
   <main class="max-w-5xl w-full mx-auto px-6 py-10 flex-1">
-    <!-- ==================== 1. 首頁：四大主區塊 ==================== -->
+    <!-- ==================== 1. 首頁：六大主區塊 ==================== -->
     <section id="view-home" class="space-y-8">
       <div class="space-y-2">
         <h2 class="text-xl sm:text-2xl font-bold text-white">請選擇要進入的專區</h2>
-        <p class="text-sm text-slate-400">依照「研究報告」、「產業觀察」、「衍商評價」、「網頁遊戲」四大主軸分類，點選卡片即可進入對應子分類與完整清單。</p>
+        <p class="text-sm text-slate-400">依照「研究報告」、「產業觀察」、「交易觀察」、「衍商評價」、「網頁遊戲」、「算命專區」六大主軸分類，點選卡片即可進入對應子分類與完整清單。</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
@@ -181,7 +198,7 @@
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-2xl">📊</span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">5 大分類（日報＋週報）</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">5 大分類</span>
             </div>
             <h3 class="text-xl font-bold text-white group-hover:text-sky-300 transition">研究報告</h3>
             <p class="mt-2 text-sm text-slate-400 leading-relaxed">
@@ -194,7 +211,7 @@
           </div>
         </button>
 
-        <!-- 入口二：產業觀察 --><button onclick="navigateTo('industry')" class="group order-2 text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:border-cyan-500/70 hover:shadow-lg hover:shadow-cyan-500/10 transition flex flex-col justify-between"><div><div class="flex items-center justify-between mb-4"><span class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-2xl">🔭</span><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">今日頭條＋7 個儀表板</span></div><h3 class="text-xl font-bold text-white group-hover:text-cyan-300 transition">產業觀察</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">航運、記憶體、AI 產業鏈、金融類股與台指選擇權波動率，今日頭條＋7 個儀表板集中一處，點選進入查看。</p></div><div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400"><span>航運・記憶體・AI・金融・TXO</span><span class="text-cyan-400 font-semibold group-hover:translate-x-0.5 transition">進入分類 →</span></div></button><button onclick="navigateTo('microstructure')" class="group order-3 text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:border-cyan-500/70 hover:shadow-lg hover:shadow-cyan-500/10 transition flex flex-col justify-between"><div class="flex items-center justify-between gap-4"><p class="text-sm font-bold" style="color:#7dd3fc">📈 交易觀察</p><span class="text-sm font-bold" style="color:#7dd3fc">進入 →</span></div><h3 class="mt-4 text-2xl font-black" style="color:#ffffff">TXO、ETF、台指與小日經</h3><p class="mt-3 text-sm leading-6" style="color:#b9c7dd">TXO、ETF、台指與小日經交易模型觀察。</p><p class="mt-4 text-sm font-bold" style="color:#7dd3fc">4 個儀表板</p></button><!-- 入口四：網頁遊戲 -->
+        <!-- 入口二：產業觀察 --><button onclick="navigateTo('industry')" class="group order-2 text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:border-cyan-500/70 hover:shadow-lg hover:shadow-cyan-500/10 transition flex flex-col justify-between"><div><div class="flex items-center justify-between mb-4"><span class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-2xl">🔭</span><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">頭條＋7 儀表板</span></div><h3 class="text-xl font-bold text-white group-hover:text-cyan-300 transition">產業觀察</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">航運、記憶體、AI 產業鏈、金融類股，頭條＋7 儀表板集中一處，點選進入查看。</p></div><div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400"><span>航運・記憶體・AI・金融</span><span class="text-cyan-400 font-semibold group-hover:translate-x-0.5 transition">進入分類 →</span></div></button><button onclick="navigateTo('microstructure')" class="group order-3 text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:border-cyan-500/70 hover:shadow-lg hover:shadow-cyan-500/10 transition flex flex-col justify-between h-full"><div class="flex items-center justify-between gap-4"><div class="flex items-center justify-between gap-2 mb-4"><span class="w-11 h-11 shrink-0 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-2xl">⚡</span><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 whitespace-nowrap">4 個觀察工具</span></div><p class="text-sm font-bold" style="color:#7dd3fc">📈 交易觀察</p><span class="text-sm font-bold" style="color:#7dd3fc">進入 →</span></div><h3 class="mt-4 text-2xl font-black" style="color:#ffffff">TXO、ETF、台指與小日經</h3><p class="mt-3 text-sm leading-6" style="color:#b9c7dd">TXO、ETF、台指與小日經交易模型觀察。</p><p class="mt-4 text-sm font-bold" style="color:#7dd3fc">4 個儀表板</p><div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400"><span>選擇權・ETF・台指模型・小日經×小S&amp;P</span><span class="text-rose-400 font-semibold group-hover:translate-x-0.5 transition">進入分類 →</span></div></button><!-- 入口四：網頁遊戲 -->
         <button onclick="navigateTo('games')" class="group order-4 text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:border-amber-500/70 hover:shadow-lg hover:shadow-amber-500/10 transition flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
@@ -217,7 +234,7 @@
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl">📈</span>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">6 套量化工具</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">5 頁評價工具</span>
             </div>
             <h3 class="text-xl font-bold text-white group-hover:text-emerald-300 transition">衍商評價</h3>
             <p class="mt-2 text-sm text-slate-400 leading-relaxed">
@@ -229,13 +246,9 @@
             <span class="text-emerald-400 font-semibold group-hover:translate-x-0.5 transition">進入分類 →</span>
           </div>
         </button>
-      </div>
-      <a href="fortune.html" class="group order-5 mt-6 block text-left rounded-2xl border border-violet-300/20 bg-slate-900/80 p-6 shadow-xl shadow-black/20 transition duration-200 hover:-translate-y-1 hover:border-violet-300/50 hover:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-400/60"><div class="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-violet-400/15 text-xl">🔮</div><h2 class="text-xl font-bold text-white">🔮 算命專區</h2><p class="mt-2 text-sm leading-6 text-slate-300">八字流年・紫微斗數・塔羅牌・測字・星相星座，傳統文化娛樂參考。</p><span class="mt-5 inline-flex text-sm font-semibold text-violet-300 transition group-hover:translate-x-1">進入算命專區 →</span></a>         <a href="derivatives-course.html" style="display:block;background:#10294d;border:1px solid #c9a227;border-radius:14px;padding:18px 20px;margin:14px 0;text-decoration:none;color:#e8eef7;font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;">
-        <div style="color:#f5c542;font-size:20px;font-weight:700;margin-bottom:6px;">🎓 衍生性金融商品課程</div>
-        <div style="color:#b9c7dd;font-size:15px;line-height:1.6;">從最基本到最困難，36 集教學影片、每集約 20 分鐘，附講義。期貨、選擇權、Swap、FCN、TRF 一次講清楚。先看約 3 分鐘試看片，完整 36 集即將上架。</div>
-        <div style="color:#f5c542;font-size:15px;font-weight:700;margin-top:10px;">進入課程專區 →</div>
-      </a>
-      </section><!-- ==================== 產業觀察 ==================== -->       <section id="view-industry" class="hidden rounded-3xl p-5 sm:p-8" style="background:#f8fafc;color:#0f172a"><div class="flex flex-wrap items-start justify-between gap-4"><div><p class="text-sm font-bold" style="color:#0284c7">Industry Watch</p><h2 class="mt-1 text-3xl font-black" style="color:#0f172a">產業觀察</h2><p class="mt-2" style="color:#475569">今日頭條＋7 個儀表板</p></div><button onclick="navigateTo('home')" class="rounded-full border px-4 py-2 text-sm font-bold" style="border-color:#cbd5e1;color:#334155;background:#ffffff">← 回首頁</button></div><div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3"><a href="daily-headlines.html" style="display:block;background:#ffffff;border:1px solid #ca8a04;border-radius:14px;padding:18px 20px;margin:0;text-decoration:none;color:#e8eef7;font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;"><div style="color:#ca8a04;font-size:20px;font-weight:700;margin-bottom:6px;">📰 今日頭條新聞</div><div style="color:#475569;font-size:15px;line-height:1.6;">政治・經濟・產業重要新聞，外文翻譯＋對台股大盤／個股影響判讀，每日約 07:30 更新</div><div style="color:#ca8a04;font-size:15px;font-weight:700;margin-top:10px;">查看今日頭條新聞 →</div></a><a href="shipping-dashboard.html" style="display:block;background:#ffffff;border:1px solid #55c7e8;border-radius:14px;padding:18px 20px;margin:0;text-decoration:none;color:#e8eef7;font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;">
+      <a href="fortune.html" class="group text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:shadow-lg transition flex flex-col justify-between h-full order-6 hover:border-violet-500/70"><div><div class="flex items-center justify-between gap-2 mb-4"><span class="w-11 h-11 shrink-0 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-2xl">🔮</span><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/30 whitespace-nowrap">7 種命理</span></div><h3 class="text-xl font-bold text-white group-hover:text-violet-300 transition">算命專區</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">八字流年・紫微斗數・塔羅牌・測字・星相星座，傳統文化娛樂參考。</p></div><div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400"><span>八字・紫微・塔羅・易經</span><span class="text-violet-400 font-semibold group-hover:translate-x-0.5 transition">進入專區 →</span></div></a><a href="derivatives-course.html" class="group text-left rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/95 to-slate-900/60 p-6 hover:shadow-lg transition flex flex-col justify-between h-full order-7 hover:border-amber-500/70"><div><div class="flex items-center justify-between gap-2 mb-4"><span class="w-11 h-11 shrink-0 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-2xl">🎓</span><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 whitespace-nowrap">36 集</span></div><h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition">衍生性金融商品課程</h3><p class="mt-2 text-sm text-slate-400 leading-relaxed">從最基本到最困難，36 集教學影片、每集約 20 分鐘，附講義。期貨、選擇權、Swap、FCN、TRF 一次講清楚。先看約 3 分鐘試看片，完整 36 集即將上架。</p></div><div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400"><span>期貨・選擇權・Swap・FCN</span><span class="text-amber-400 font-semibold group-hover:translate-x-0.5 transition">進入課程 →</span></div></a></div>
+               
+      </section><!-- ==================== 產業觀察 ==================== -->       <section id="view-industry" class="hidden rounded-3xl p-5 sm:p-8" style="background:#f8fafc;color:#0f172a"><div class="flex flex-wrap items-start justify-between gap-4"><div><p class="text-sm font-bold" style="color:#0284c7">Industry Watch</p><h2 class="mt-1 text-3xl font-black" style="color:#0f172a">產業觀察</h2><p class="mt-2" style="color:#475569">頭條＋7 儀表板</p></div><button onclick="navigateTo('home')" class="rounded-full border px-4 py-2 text-sm font-bold" style="border-color:#cbd5e1;color:#334155;background:#ffffff">← 回首頁</button></div><div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3"><a href="daily-headlines.html" style="display:block;background:#ffffff;border:1px solid #ca8a04;border-radius:14px;padding:18px 20px;margin:0;text-decoration:none;color:#e8eef7;font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;"><div style="color:#ca8a04;font-size:20px;font-weight:700;margin-bottom:6px;">📰 今日頭條新聞</div><div style="color:#475569;font-size:15px;line-height:1.6;">政治・經濟・產業重要新聞，外文翻譯＋對台股大盤／個股影響判讀，每日約 07:30 更新</div><div style="color:#ca8a04;font-size:15px;font-weight:700;margin-top:10px;">查看今日頭條新聞 →</div></a><a href="shipping-dashboard.html" style="display:block;background:#ffffff;border:1px solid #55c7e8;border-radius:14px;padding:18px 20px;margin:0;text-decoration:none;color:#e8eef7;font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;">
         <div style="color:#55c7e8;font-size:20px;font-weight:700;margin-bottom:6px;">🚢 大航運儀表板</div>
         <div style="color:#475569;font-size:15px;line-height:1.6;">SCFI／CCFI、BDI／BCI／BPI／BSI、歐線集運 EC 期貨、ISM 新訂單與客戶存貨、台灣航運股與月營收，依各資料發布頻率自動更新。</div>
         <div style="color:#55c7e8;font-size:15px;font-weight:700;margin-top:10px;">查看航運儀表板 →</div>
@@ -272,7 +285,7 @@
     <section id="view-reports" class="hidden space-y-8">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <button onclick="navigateTo('home')" class="text-xs font-medium text-sky-400 hover:text-sky-300 transition">← 返回四大主區</button>
+          <button onclick="navigateTo('home')" class="text-xs font-medium text-sky-400 hover:text-sky-300 transition">← 返回六大主區</button>
           <h2 class="mt-1.5 text-2xl font-bold text-white flex items-center gap-2.5">
             <span>📊</span> 市場研究報告（日報 &amp; 週報）
           </h2>
@@ -425,7 +438,7 @@
     <section id="view-games" class="hidden space-y-8">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <button onclick="navigateTo('home')" class="text-xs font-medium text-amber-400 hover:text-amber-300 transition">← 返回四大主區</button>
+          <button onclick="navigateTo('home')" class="text-xs font-medium text-amber-400 hover:text-amber-300 transition">← 返回六大主區</button>
           <h2 class="mt-1.5 text-2xl font-bold text-white flex items-center gap-2.5">
             <span>🎮</span> 經典網頁遊戲
           </h2>
@@ -578,7 +591,7 @@
     <section id="view-derivatives" class="hidden space-y-8">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <button onclick="navigateTo('home')" class="text-xs font-medium text-emerald-400 hover:text-emerald-300 transition">← 返回四大主區</button>
+          <button onclick="navigateTo('home')" class="text-xs font-medium text-emerald-400 hover:text-emerald-300 transition">← 返回六大主區</button>
           <h2 class="mt-1.5 text-2xl font-bold text-white flex items-center gap-2.5">
             <span>📈</span> 結構型商品評價與避險模型
           </h2>

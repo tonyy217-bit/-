@@ -158,6 +158,277 @@
   <!-- SITE-THEME-SYSTEM-HEAD-END -->
 </head>
 <body class="min-h-screen antialiased pb-20">
+<!--naicha-trading-fix-20261227--><script>window.__TRADING_FIX_PAGE__='nikkei';</script><script>/* 奶茶交易觀察誠實標示修復 snippet（2026-12-27）
+ * 用途：注入 private 可讀版頁面（txo / etf / nikkei / taifex），由既有 publish workflow obfuscate 後發布。
+ * 只改「顯示」：日期/即時標示、剩餘天數顯示、ATM 高亮、ISO 時間格式、預設頁籤、
+ * 小日經種子遮蔽、說明數字與卡片同步、0 口部位建議。絕不排序選擇權鏈、不改定價計算。
+ * 頁面種類由注入前的 window.__TRADING_FIX_PAGE__ 指定："txo"|"etf"|"nikkei"|"taifex"。
+ */
+(function () {
+  "use strict";
+  var PAGE = (typeof window !== "undefined" && window.__TRADING_FIX_PAGE__) || "generic";
+  /* 台股休市日（僅列已確認者；主要防線是「資料日期 != 今天」判斷，假日表不完整也不會誤標即時） */
+  var TW_HOLIDAYS = { "2026-12-25": 1, "2027-01-01": 1 };
+
+  /* ---------- 純函式（可單元測試） ---------- */
+  function taipeiParts(d) {
+    var f = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false, weekday: "short" });
+    var o = {}; f.formatToParts(d || new Date()).forEach(function (p) { o[p.type] = p.value; });
+    return { date: o.year + "-" + o.month + "-" + o.day, hh: +o.hour % 24, mm: +o.minute, weekday: o.weekday };
+  }
+  function daysBetween(fromISODate, toISODate) { /* to - from，曆日 */
+    var a = fromISODate.split("-"), b = toISODate.split("-");
+    return Math.round((Date.UTC(+b[0], +b[1] - 1, +b[2]) - Date.UTC(+a[0], +a[1] - 1, +a[2])) / 86400000);
+  }
+  function isTwTradingNow(now) { /* IV/ETF 更新窗：平日 08:00–14:00 台北；假日/週末否 */
+    var p = taipeiParts(now);
+    if (p.weekday === "Sat" || p.weekday === "Sun" || TW_HOLIDAYS[p.date]) return false;
+    var mins = p.hh * 60 + p.mm;
+    return mins >= 8 * 60 && mins <= 14 * 60;
+  }
+  function fmtTaipei(iso) {
+    var d = new Date(iso); if (isNaN(d)) return null;
+    var p = taipeiParts(d);
+    return p.date.replace(/-/g, "/") + " " + String(p.hh).padStart(2, "0") + ":" + String(p.mm).padStart(2, "0") + "（台北）";
+  }
+  function nearestStrike(F, strikes) {
+    var best = null;
+    strikes.forEach(function (k) { if (isFinite(k) && (best === null || Math.abs(k - F) < Math.abs(best - F))) best = k; });
+    return best;
+  }
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { taipeiParts: taipeiParts, daysBetween: daysBetween, isTwTradingNow: isTwTradingNow, fmtTaipei: fmtTaipei, nearestStrike: nearestStrike };
+    return;
+  }
+  if (typeof document === "undefined") return;
+
+  var applying = false, userClickedTab = false, tabDefaultDone = false;
+  var seedInitialDate = null, seedDeadline = Date.now() + 12000;
+
+  function textNodes(root) {
+    var out = [], w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) { if (n.parentNode && !/SCRIPT|STYLE/.test(n.parentNode.nodeName)) out.push(n); }
+    return out;
+  }
+  function pageDataDate() { /* 讀頁面上標示的資料日期欄位，不用今天冒充 */
+    var t = document.body ? document.body.innerText || "" : "";
+    var m = t.match(/(?:資料日期|數據日期|資料基準|基準日|最後更新|更新時間|更新)[^0-9]{0,8}(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+    if (m) return m[1] + "-" + String(m[2]).padStart(2, "0") + "-" + String(m[3]).padStart(2, "0");
+    m = t.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+    return m ? m[1] + "-" + String(m[2]).padStart(2, "0") + "-" + String(m[3]).padStart(2, "0") : null;
+  }
+
+  /* (5) ISO 原始字串 → 台北時間可讀格式 */
+  function fixIsoTimes() {
+    textNodes().forEach(function (n) {
+      if (/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(n.nodeValue)) {
+        n.nodeValue = n.nodeValue.replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?/g,
+          function (s) { return fmtTaipei(s) || s; });
+      }
+    });
+  }
+
+  /* (1) 非交易時段 / 資料非今日：不得標「即時」 */
+  function fixRealtimeLabels(dataDate) {
+    var today = taipeiParts().date;
+    var live = isTwTradingNow() && dataDate === today;
+    if (live) return;
+    var label = "最後更新：" + (dataDate ? dataDate.replace(/-/g, "/") : "日期未標示") +
+      (dataDate && dataDate !== today ? "（資料非今日，非即時）" : "（非交易時段）");
+    textNodes().forEach(function (n) {
+      var t = n.nodeValue;
+      if (t.length <= 60 && /即時更新|即時行情|即時資料|即時報價/.test(t) && !/反算|計算器/.test(t)) {
+        n.nodeValue = t.replace(/即時更新|即時行情|即時資料|即時報價/g, label);
+      }
+    });
+  }
+
+  /* (2) 剩餘天數顯示：到期日 − 今天（台北），動態計算；不動定價用的 DTE */
+  function fixDteDisplay() {
+    var today = taipeiParts().date;
+    textNodes().forEach(function (n) {
+      if (!/剩餘|DTE/.test(n.nodeValue)) return;
+      var ctx = (n.parentNode && n.parentNode.parentNode ? n.parentNode.parentNode.innerText : "") || n.nodeValue;
+      var m = ctx.match(/到期[^0-9]{0,6}(\d{4})[-/](\d{1,2})[-/](\d{1,2})/) ||
+              ctx.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})[^0-9]{0,10}(?:到期|剩餘)/);
+      if (!m) return;
+      var exp = m[1] + "-" + String(m[2]).padStart(2, "0") + "-" + String(m[3]).padStart(2, "0");
+      var d = daysBetween(today, exp);
+      n.nodeValue = n.nodeValue
+        .replace(/(剩餘\s*)\d+(\s*(?:日曆天|天|日))/, "$1" + d + "$2")
+        .replace(/(DTE\s*[:：]?\s*)\d+/, "$1" + d);
+    });
+  }
+
+  /* (4) ATM 高亮：最接近期貨價 F 的履約價（不排序、只改高亮） */
+  function fixAtmHighlight() {
+    var t = document.body.innerText || "";
+    var m = t.match(/(?:^|[^A-Za-z])F\s*=\s*([\d,]+(?:\.\d+)?)/) || t.match(/期貨價[^0-9]{0,8}([\d,]{4,})/);
+    if (!m) return;
+    var F = parseFloat(m[1].replace(/,/g, ""));
+    if (!isFinite(F) || F <= 0) return;
+    var bestRow = null, bestK = null;
+    document.querySelectorAll("table tr").forEach(function (tr) {
+      var cells = tr.querySelectorAll("td"); if (cells.length < 5) return;
+      cells.forEach(function (td) {
+        var v = parseFloat((td.textContent || "").replace(/,/g, "").trim());
+        if (isFinite(v) && v > F * 0.85 && v < F * 1.15 && v % 50 === 0) {
+          if (bestK === null || Math.abs(v - F) < Math.abs(bestK - F)) { bestK = v; bestRow = tr; }
+        }
+      });
+    });
+    if (!bestRow) return;
+    document.querySelectorAll("[data-naicha-atm]").forEach(function (el) {
+      el.removeAttribute("data-naicha-atm"); el.style.outline = ""; el.style.backgroundColor = "";
+    });
+    bestRow.setAttribute("data-naicha-atm", String(bestK));
+    bestRow.style.outline = "2px solid #d29922";
+    bestRow.style.backgroundColor = "rgba(210,153,34,.15)";
+    bestRow.title = "ATM：最接近期貨價 F=" + F + " 的履約價 " + bestK;
+  }
+
+  /* (3) 預設頁籤：微笑曲線（僅載入時一次；使用者點過任何頁籤就不再干預） */
+  function defaultSmileTab() {
+    if (tabDefaultDone || userClickedTab || location.hash) return;
+    var btns = document.querySelectorAll("button,[role=tab],a");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (/微笑/.test(b.textContent || "") && !/模式|select/i.test(b.className || "")) {
+        tabDefaultDone = true;
+        if (!b.classList.contains("active") && b.getAttribute("aria-selected") !== "true") b.click();
+        return;
+      }
+    }
+  }
+
+  /* (6) 小日經種子遮蔽：資料日期過舊（>4 天）且尚未換新前，不渲染 LONG/SHORT 訊號 */
+  function seedGuard() {
+    if (PAGE !== "nikkei") return;
+    var d = pageDataDate(), today = taipeiParts().date;
+    if (seedInitialDate === null) seedInitialDate = d;
+    var stale = d && daysBetween(d, today) > 4;
+    var fresh = d && !stale;
+    var changed = d && seedInitialDate && d !== seedInitialDate;
+    document.querySelectorAll("div,section,article").forEach(function (el) {
+      var tx = (el.innerText || "").trim();
+      if (/^(LONG|SHORT)\b/.test(tx) || (tx.length < 200 && /\b(LONG|SHORT)\b/.test(tx) && /訊號|signal/i.test(tx))) {
+        if (stale && !changed && Date.now() < seedDeadline) {
+          el.style.visibility = "hidden"; el.setAttribute("data-naicha-seed-hidden", "1");
+          if (!document.getElementById("naicha-seed-loading")) {
+            var p = document.createElement("div"); p.id = "naicha-seed-loading";
+            p.textContent = "資料載入中…（舊資料 " + d.replace(/-/g, "/") + " 不顯示，避免誤讀）";
+            el.parentNode && el.parentNode.insertBefore(p, el);
+          }
+        } else {
+          el.style.visibility = ""; el.removeAttribute("data-naicha-seed-hidden");
+          var lp = document.getElementById("naicha-seed-loading"); lp && lp.remove();
+          if (stale && !document.getElementById("naicha-stale-warn")) {
+            var w = document.createElement("div"); w.id = "naicha-stale-warn";
+            w.textContent = "⚠ 以下為 " + d.replace(/-/g, "/") + " 舊資料（新資料載入逾時），訊號僅供參考、非即時。";
+            el.parentNode && el.parentNode.insertBefore(w, el);
+          }
+        }
+      }
+    });
+    return fresh || changed;
+  }
+
+  /* (7) 小日經說明數字與卡片同步：卡片值為準，說明段落的 x.xx/y.yy 改讀卡片值。
+         僅在「恰好兩組不同數值、且一組在卡片區、一組在說明段落」時動作，否則不猜。 */
+  function syncExplanationNumbers() {
+    if (PAGE !== "nikkei") return;
+    var pairRe = /(\d+\.\d{2})\s*\/\s*(\d+\.\d{2})/g, cards = [], notes = [];
+    textNodes().forEach(function (n) {
+      var m; pairRe.lastIndex = 0;
+      while ((m = pairRe.exec(n.nodeValue))) {
+        var el = n.parentNode, inCard = false, hops = 0;
+        while (el && hops++ < 5) { if (/card|kpi|stat|metric/i.test(el.className || "")) { inCard = true; break; } el = el.parentNode; }
+        if (inCard) { var key = m[1] + "/" + m[2]; if (cards.indexOf(key) < 0) cards.push(key); }
+        else if (/^(P|LI)$/.test(n.parentNode.nodeName)) notes.push(n);
+      }
+    });
+    /* 卡片與說明各有 N 組（文件順序對應）才同步；組數對不上就不猜 */
+    var notePairs = [];
+    notes.forEach(function (n) { var m; pairRe.lastIndex = 0;
+      while ((m = pairRe.exec(n.nodeValue))) { var k = m[1] + "/" + m[2]; if (notePairs.indexOf(k) < 0) notePairs.push(k); } });
+    var differing = notePairs.filter(function (k) { return cards.indexOf(k) < 0; });
+    if (!cards.length || differing.length !== cards.length) {
+      if (differing.length) console.warn("[trading-fix] 卡片/說明數值組數對不上，不同步", cards, notePairs);
+      return;
+    }
+    var map = {}; differing.forEach(function (k, i) { map[k] = cards[i]; });
+    notes.forEach(function (n) {
+      n.nodeValue = n.nodeValue.replace(/(\d+\.\d{2})\s*\/\s*(\d+\.\d{2})/g, function (s, a, b) {
+        var rep = map[a + "/" + b]; return rep ? rep.replace("/", " / ") : s;
+      });
+    });
+  }
+
+  /* (8) 部位不足 1 口：不得同時建議槓桿 */
+  function fixZeroPosition() {
+    var t = document.body.innerText || "";
+    if (!/(?:放空|做多|買進|賣出|部位)[^0-9]{0,6}0\s*口/.test(t)) return;
+    textNodes().forEach(function (n) {
+      if (/槓桿/.test(n.nodeValue) && /建議|倍/.test(n.nodeValue)) {
+        n.nodeValue = n.nodeValue.replace(/建議[^。；\n]{0,24}槓桿[^。；\n]{0,12}/g,
+          "不足1口，建議不進場（或以 ETF 替代），不建議使用槓桿");
+      }
+    });
+  }
+
+  /* ETF：日期改讀 etf-data.json 實際欄位；Z-Score 未接通誠實標示（不造假） */
+  function etfDataFix() {
+    if (PAGE !== "etf" || !window.fetch) return;
+    fetch("etf-data.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+      var meta = document.getElementById("meta");
+      var nonTrading = !isTwTradingNow() || d.date !== taipeiParts().date;
+      if (meta && d.date) {
+        meta.textContent = "資料日期 " + d.date + "｜最後更新 " + (fmtTaipei(d.updated_at) || d.updated_at || "—") +
+          (nonTrading ? "（非交易時段）" : "") +
+          (d.etfs ? "｜熱門 ETF " + d.etfs.length + " 檔" : "") +
+          (d.active_etfs ? "｜主動式 ETF " + d.active_etfs.length + " 檔" : "");
+      }
+      var hasZ = d && (d.zscore || d.z_score || (d.etfs && d.etfs.some(function (e) { return e.zscore != null || e.z_score != null; })));
+      if (!hasZ) {
+        document.querySelectorAll("div,section,article,td,th").forEach(function (el) {
+          var tx = el.innerText || "";
+          if (/Z-?Score/i.test(tx) && tx.length < 300 && !/未接通/.test(tx)) {
+            el.innerHTML = el.innerHTML.replace(/-?\d+\.\d{2,}/g, "—");
+            el.insertAdjacentHTML("beforeend", '<div style="opacity:.75">Z-Score：未接通（尚無資料來源，不顯示估計值）</div>');
+          }
+        });
+      }
+    }).catch(function () { /* 抓不到資料檔就不改 meta，保留原標示並由 fixRealtimeLabels 守即時字樣 */ });
+  }
+
+  function run() {
+    if (applying || !document.body) return;
+    applying = true;
+    try {
+      fixIsoTimes();
+      fixRealtimeLabels(pageDataDate());
+      if (PAGE === "txo") { fixDteDisplay(); fixAtmHighlight(); }
+      if (PAGE === "nikkei") { seedGuard(); syncExplanationNumbers(); fixZeroPosition(); }
+    } finally { applying = false; }
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("button,[role=tab]")) userClickedTab = true;
+  }, true);
+
+  function init() {
+    run(); etfDataFix();
+    if (PAGE === "txo") setTimeout(defaultSmileTab, 700);
+    if (PAGE === "nikkei") { var iv = setInterval(function () { run(); if (Date.now() > seedDeadline + 2000) clearInterval(iv); }, 600); }
+    var timer = null;
+    new MutationObserver(function () {
+      if (applying) return;
+      clearTimeout(timer); timer = setTimeout(run, 800);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script><!--/naicha-trading-fix-20261227-->
 
   <!-- Top Navigation -->
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
