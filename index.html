@@ -817,5 +817,27 @@ function fix(){
 fix(); document.addEventListener('DOMContentLoaded',fix);
 var n=0; var iv=setInterval(function(){fix(); if(++n>15) clearInterval(iv)},400);
 })();
+</script><style>/*HOME-V2-20261227*/.uni-title{color:#17212b!important}.uni-desc{color:#526173!important}.uni-kicker{color:#b7791f!important}.uni-open{color:#64748b!important}</style>
+<script>/*HOME-V2-20261227*/
+(function(){
+var K=[['記憶體','MEMORY / HBM'],['AI 產業','AI SUPPLY CHAIN'],['航運','SHIPPING / FREIGHT'],['金融','FINANCE'],['人形','AI ROBOTICS'],['電力','POWER / GRID'],['總經','MACRO / FX'],['TXO','TXO OPTIONS'],['ETF','ETF ARBITRAGE'],['台指期','TAIEX FUTURES'],['日經','MICRO NIKKEI']];
+function fix(){
+ document.querySelectorAll('main button,main a').forEach(function(el){
+  var tx=(el.textContent||'').replace(/\s+/g,' ');
+  if(el.dataset.homeV2) return;
+  if(/交易觀察/.test(tx)&&/進入/.test(tx)&&/4 個儀表板/.test(tx)&&!/進入交易觀察/.test(tx)){
+   el.dataset.homeV2='1'; el.classList.add('card');
+   el.innerHTML='<div class="card-top"><span class="card-kicker">📈 交易觀察</span><span class="card-badge">4 個儀表板</span></div><h2>交易觀察</h2><p>TXO、ETF、台指與小日經交易模型觀察。</p><div class="card-foot"><span>進入交易觀察</span><span>→</span></div>';
+  }
+ });
+ document.querySelectorAll('.uni-kicker').forEach(function(k){
+  var card=k.closest('a,button'); if(!card) return;
+  var t=(card.querySelector('.uni-title')||{}).textContent||'';
+  for(var i=0;i<K.length;i++){ if(t.indexOf(K[i][0])>=0){ k.textContent=K[i][1]; break; } }
+ });
+}
+fix(); document.addEventListener('DOMContentLoaded',fix);
+var n=0; var iv=setInterval(function(){fix(); if(++n>15) clearInterval(iv)},400);
+})();
 </script></body>
 </html>
