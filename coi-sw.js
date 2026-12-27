@@ -1,19 +1,4 @@
-// Cross-origin isolation + Pikafish cache.
+// KILL SWITCH 2026-12-27: former COOP/COEP service worker broke site-wide CDN styles because its scope covered the whole site. This version adds NO headers, clears all caches and unregisters itself. Chess hints use xqwizard, which needs no isolation.
 self.addEventListener('install',function(e){self.skipWaiting();});
-self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim());});
-function withHeaders(resp){if(resp.status===0)return resp;var h=new Headers(resp.headers);
- h.set('Cross-Origin-Opener-Policy','same-origin');
- h.set('Cross-Origin-Embedder-Policy','require-corp');
- h.set('Cross-Origin-Resource-Policy','cross-origin');
- return new Response(resp.body,{status:resp.status,statusText:resp.statusText,headers:h});}
-self.addEventListener('fetch',function(e){var url=new URL(e.request.url);
- if(e.request.method!=='GET'||url.origin!==self.location.origin)return;
- if(e.request.cache==='only-if-cached'&&e.request.mode!=='same-origin')return;
- if(url.pathname.indexOf('/pikafish/')>=0){
-  e.respondWith(caches.open('pikafish-v1').then(function(cache){
-   return cache.match(e.request).then(function(hit){
-    if(hit)return withHeaders(hit);
-    return fetch(e.request).then(function(resp){cache.put(e.request,resp.clone());return withHeaders(resp);});});}));
- }else{
-  e.respondWith(fetch(e.request).then(withHeaders));
- }});
+self.addEventListener('activate',function(e){e.waitUntil((async function(){try{var keys=await caches.keys();await Promise.all(keys.map(function(k){return caches.delete(k);}));}catch(err){}try{await self.clients.claim();}catch(err){}try{await self.registration.unregister();}catch(err){}})());});
+// No fetch handler: requests pass through untouched, no COOP/COEP/CORP headers.
