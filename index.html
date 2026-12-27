@@ -839,5 +839,21 @@ function fix(){
 fix(); document.addEventListener('DOMContentLoaded',fix);
 var n=0; var iv=setInterval(function(){fix(); if(++n>15) clearInterval(iv)},400);
 })();
+</script><style>/*HOME-V3-20261227*/.ht-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.ht-icon{width:44px;height:44px;border-radius:12px;background:rgba(56,189,248,.16);display:flex;align-items:center;justify-content:center;font-size:22px}.ht-badge{background:rgba(56,189,248,.16);color:#38bdf8;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}.ht-title{font-size:28px;line-height:1.25;margin:0 0 10px;color:#38bdf8;text-align:left}.ht-desc{color:#aebdd0;line-height:1.7;margin:0 0 22px;text-align:left}.ht-foot{display:flex;justify-content:space-between;color:#38bdf8;font-weight:700}html.theme-light .ht-desc{color:#526173}html.theme-light .ht-title,html.theme-light .ht-foot{color:#0284c7}</style>
+<script>/*HOME-V3-20261227*/
+(function(){
+function fix(){
+ document.querySelectorAll('main button,main a').forEach(function(el){
+  var tx=(el.textContent||'').replace(/\s+/g,' ');
+  if(el.dataset.homeV3) return;
+  if(/交易觀察/.test(tx)&&/4 個儀表板/.test(tx)&&/TXO、ETF/.test(tx)){
+   el.dataset.homeV3='1'; el.classList.add('card'); el.style.textAlign='left';
+   el.innerHTML='<div class="ht-top"><span class="ht-icon">📈</span><span class="ht-badge">4 個儀表板</span></div><h2 class="ht-title">交易觀察</h2><p class="ht-desc">TXO、ETF、台指與小日經交易模型觀察。</p><div class="ht-foot"><span>進入交易觀察</span><span>→</span></div>';
+  }
+ });
+}
+fix(); document.addEventListener('DOMContentLoaded',fix);
+var n=0; var iv=setInterval(function(){fix(); if(++n>15) clearInterval(iv)},400);
+})();
 </script></body>
 </html>
