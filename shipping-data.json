@@ -2,49 +2,49 @@
   "ec_futures": [
     {
       "contract": "EC 主連",
-      "price": 2382.5,
-      "change": -60.0,
-      "change_pct": -2.46,
+      "price": 2387.0,
+      "change": -55.5,
+      "change_pct": -2.27,
       "date": "2026-12-28",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2703",
-      "price": 2382.5,
-      "change": -60.0,
-      "change_pct": -2.46,
+      "price": 2387.0,
+      "change": -55.5,
+      "change_pct": -2.27,
       "date": "2026-12-28",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2704",
-      "price": 1957.5,
-      "change": -62.0,
-      "change_pct": -3.07,
+      "price": 1953.0,
+      "change": -66.5,
+      "change_pct": -3.29,
       "date": "2026-12-28",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2705",
-      "price": 2135.5,
-      "change": -98.5,
-      "change_pct": -4.41,
+      "price": 2156.5,
+      "change": -77.5,
+      "change_pct": -3.47,
       "date": "2026-12-28",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2706",
-      "price": 2533.0,
-      "change": -95.5,
-      "change_pct": -3.63,
+      "price": 2529.5,
+      "change": -99.0,
+      "change_pct": -3.77,
       "date": "2026-12-28",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2709",
-      "price": 1983.0,
-      "change": -69.0,
-      "change_pct": -3.36,
+      "price": 1980.5,
+      "change": -71.5,
+      "change_pct": -3.48,
       "date": "2026-12-28",
       "source": "新浪財經 EC 期貨行情"
     }
@@ -348,107 +348,107 @@
       "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
     }
   ],
-  "updated_at": "2026-12-28T14:48:05+08:00",
+  "updated_at": "2026-12-28T19:14:38+08:00",
   "institutional": {
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "unit": "張",
     "source": "證交所三大法人買賣超日報（T86）",
     "rows": [
       {
         "code": "2603",
         "name": "長榮",
-        "foreign_lots": -1362.7,
-        "trust_lots": 926.2,
-        "dealer_lots": 133.5,
-        "total_lots": -303.0,
-        "foreign_shares": -1362671,
-        "trust_shares": 926227,
-        "dealer_shares": 133469,
-        "total_shares": -302975
+        "foreign_lots": -2167.8,
+        "trust_lots": 1378.0,
+        "dealer_lots": 106.8,
+        "total_lots": -683.0,
+        "foreign_shares": -2167848,
+        "trust_shares": 1378040,
+        "dealer_shares": 106815,
+        "total_shares": -682993
       },
       {
         "code": "2609",
         "name": "陽明",
-        "foreign_lots": -704.7,
-        "trust_lots": 2718.0,
-        "dealer_lots": 155.9,
-        "total_lots": 2169.2,
-        "foreign_shares": -704695,
-        "trust_shares": 2718000,
-        "dealer_shares": 155880,
-        "total_shares": 2169185
+        "foreign_lots": -2921.6,
+        "trust_lots": 3459.0,
+        "dealer_lots": -92.6,
+        "total_lots": 444.8,
+        "foreign_shares": -2921606,
+        "trust_shares": 3459000,
+        "dealer_shares": -92558,
+        "total_shares": 444836
       },
       {
         "code": "2615",
         "name": "萬海",
-        "foreign_lots": 820.0,
-        "trust_lots": 0.0,
-        "dealer_lots": 24.6,
-        "total_lots": 844.6,
-        "foreign_shares": 819958,
-        "trust_shares": 0,
-        "dealer_shares": 24633,
-        "total_shares": 844591
+        "foreign_lots": 258.9,
+        "trust_lots": -6.2,
+        "dealer_lots": 8.9,
+        "total_lots": 261.6,
+        "foreign_shares": 258891,
+        "trust_shares": -6162,
+        "dealer_shares": 8912,
+        "total_shares": 261641
       },
       {
         "code": "2637",
         "name": "慧洋",
-        "foreign_lots": -333.4,
+        "foreign_lots": -521.5,
         "trust_lots": 400.0,
-        "dealer_lots": 4.2,
-        "total_lots": 70.8,
-        "foreign_shares": -333374,
+        "dealer_lots": -37.2,
+        "total_lots": -158.7,
+        "foreign_shares": -521514,
         "trust_shares": 400000,
-        "dealer_shares": 4192,
-        "total_shares": 70818
+        "dealer_shares": -37205,
+        "total_shares": -158719
       },
       {
         "code": "2606",
         "name": "裕民",
-        "foreign_lots": -1416.0,
-        "trust_lots": 728.0,
-        "dealer_lots": -0.2,
-        "total_lots": -688.2,
-        "foreign_shares": -1416000,
-        "trust_shares": 728000,
-        "dealer_shares": -174,
-        "total_shares": -688174
+        "foreign_lots": -1853.0,
+        "trust_lots": 1677.0,
+        "dealer_lots": -88.6,
+        "total_lots": -264.6,
+        "foreign_shares": -1853000,
+        "trust_shares": 1677000,
+        "dealer_shares": -88637,
+        "total_shares": -264637
       },
       {
         "code": "2617",
         "name": "台航",
-        "foreign_lots": -92.0,
+        "foreign_lots": 71.2,
         "trust_lots": 0.0,
-        "dealer_lots": 17.0,
-        "total_lots": -75.0,
-        "foreign_shares": -91997,
+        "dealer_lots": 3.0,
+        "total_lots": 74.2,
+        "foreign_shares": 71200,
         "trust_shares": 0,
-        "dealer_shares": 17000,
-        "total_shares": -74997
+        "dealer_shares": 3000,
+        "total_shares": 74200
       },
       {
         "code": "2612",
         "name": "中航",
-        "foreign_lots": 32.1,
+        "foreign_lots": -71.0,
         "trust_lots": 0.0,
-        "dealer_lots": 0.0,
-        "total_lots": 32.1,
-        "foreign_shares": 32090,
+        "dealer_lots": 10.0,
+        "total_lots": -61.0,
+        "foreign_shares": -71000,
         "trust_shares": 0,
-        "dealer_shares": 25,
-        "total_shares": 32115
+        "dealer_shares": 9999,
+        "total_shares": -61001
       },
       {
         "code": "2605",
         "name": "新興",
-        "foreign_lots": -512.0,
+        "foreign_lots": -1426.0,
         "trust_lots": 0.0,
-        "dealer_lots": 56.5,
-        "total_lots": -455.5,
-        "foreign_shares": -512000,
+        "dealer_lots": -30.5,
+        "total_lots": -1456.5,
+        "foreign_shares": -1426000,
         "trust_shares": 0,
-        "dealer_shares": 56539,
-        "total_shares": -455461
+        "dealer_shares": -30456,
+        "total_shares": -1456456
       }
     ]
   },
