@@ -32,7 +32,7 @@
     ]
   },
   "memory": {
-    "hynix_vs_samsung_20d_pp": 6.8,
+    "hynix_vs_samsung_20d_pp": 2.38,
     "mu_vs_sox_20d_pp": 15.39,
     "hbm_regime": "HBM 領先強勢（20日報酬差代理）"
   },
@@ -42,10 +42,10 @@
         "symbol": "3163",
         "name": "波若威",
         "subsector": "矽光子 CPO",
-        "price": 337.5,
-        "change_pct": 0.0,
-        "ret_20d_pct": -8.54,
-        "date": "2026-12-24"
+        "price": 323.0,
+        "change_pct": -4.3,
+        "ret_20d_pct": -9.14,
+        "date": "2026-12-28"
       },
       {
         "symbol": "3450",
@@ -53,80 +53,80 @@
         "subsector": "矽光子 CPO",
         "price": 248.5,
         "change_pct": 0.0,
-        "ret_20d_pct": -14.9,
-        "date": "2026-12-24"
+        "ret_20d_pct": -11.25,
+        "date": "2026-12-28"
       },
       {
         "symbol": "3363",
         "name": "上詮",
         "subsector": "矽光子 CPO",
-        "price": 218.0,
-        "change_pct": 1.16,
-        "ret_20d_pct": -19.11,
-        "date": "2026-12-24"
+        "price": 222.0,
+        "change_pct": 1.83,
+        "ret_20d_pct": -14.78,
+        "date": "2026-12-28"
       },
       {
         "symbol": "6442",
         "name": "光聖",
         "subsector": "光通訊/CPO",
-        "price": 893.0,
-        "change_pct": 0.45,
-        "ret_20d_pct": -8.88,
-        "date": "2026-12-24"
+        "price": 924.0,
+        "change_pct": 3.47,
+        "ret_20d_pct": -2.33,
+        "date": "2026-12-28"
       },
       {
         "symbol": "3131",
         "name": "弘塑",
         "subsector": "CoWoS 濕製程設備",
-        "price": 1100.0,
-        "change_pct": 1.38,
-        "ret_20d_pct": -26.91,
-        "date": "2026-12-24"
+        "price": 1085.0,
+        "change_pct": -1.36,
+        "ret_20d_pct": -25.68,
+        "date": "2026-12-28"
       },
       {
         "symbol": "3583",
         "name": "辛耘",
         "subsector": "CoWoS 濕製程設備",
-        "price": 343.0,
-        "change_pct": 1.48,
-        "ret_20d_pct": -16.24,
-        "date": "2026-12-24"
+        "price": 339.0,
+        "change_pct": -1.17,
+        "ret_20d_pct": -16.19,
+        "date": "2026-12-28"
       },
       {
         "symbol": "6187",
         "name": "萬潤",
         "subsector": "先進封裝設備",
-        "price": 610.0,
-        "change_pct": -0.49,
-        "ret_20d_pct": -14.69,
-        "date": "2026-12-24"
+        "price": 598.0,
+        "change_pct": -1.97,
+        "ret_20d_pct": -13.71,
+        "date": "2026-12-28"
       },
       {
         "symbol": "6515",
         "name": "穎崴",
         "subsector": "AI 測試座",
-        "price": 2640.0,
-        "change_pct": -0.94,
-        "ret_20d_pct": -20.36,
-        "date": "2026-12-24"
+        "price": 2650.0,
+        "change_pct": 0.38,
+        "ret_20d_pct": -19.45,
+        "date": "2026-12-28"
       },
       {
         "symbol": "6223",
         "name": "旺矽",
         "subsector": "探針卡",
-        "price": 2955.0,
-        "change_pct": -0.51,
-        "ret_20d_pct": -28.19,
-        "date": "2026-12-24"
+        "price": 2950.0,
+        "change_pct": -0.17,
+        "ret_20d_pct": -24.94,
+        "date": "2026-12-28"
       },
       {
         "symbol": "6510",
         "name": "精測",
         "subsector": "測試介面",
         "price": 1675.0,
-        "change_pct": -2.33,
-        "ret_20d_pct": -30.93,
-        "date": "2026-12-24"
+        "change_pct": 0.0,
+        "ret_20d_pct": -29.32,
+        "date": "2026-12-28"
       }
     ]
   },
@@ -135,82 +135,82 @@
       {
         "symbol": "2881",
         "name": "富邦金",
-        "current_pb": 1.32,
+        "current_pb": 1.3,
         "pb_min_5y": 0.39,
         "pb_max_5y": 1.71,
-        "pb_pct_rank": 90.7
+        "pb_pct_rank": 89.7
       },
       {
         "symbol": "2882",
         "name": "國泰金",
-        "current_pb": 1.25,
+        "current_pb": 1.21,
         "pb_min_5y": 0.41,
         "pb_max_5y": 1.52,
-        "pb_pct_rank": 90.3
+        "pb_pct_rank": 88.8
       },
       {
         "symbol": "2891",
         "name": "中信金",
-        "current_pb": 1.59,
+        "current_pb": 1.57,
         "pb_min_5y": 0.46,
         "pb_max_5y": 2.21,
-        "pb_pct_rank": 88.6
+        "pb_pct_rank": 88.4
       },
       {
         "symbol": "2886",
         "name": "兆豐金",
-        "current_pb": 1.55,
+        "current_pb": 1.54,
         "pb_min_5y": 0.88,
         "pb_max_5y": 2.01,
-        "pb_pct_rank": 89.4
+        "pb_pct_rank": 89.1
       },
       {
         "symbol": "2884",
         "name": "玉山金",
-        "current_pb": 1.86,
+        "current_pb": 1.84,
         "pb_min_5y": 0.93,
         "pb_max_5y": 2.53,
-        "pb_pct_rank": 91.6
+        "pb_pct_rank": 91.2
       },
       {
         "symbol": "2892",
         "name": "第一金",
-        "current_pb": 1.51,
+        "current_pb": 1.5,
         "pb_min_5y": 0.86,
         "pb_max_5y": 2.07,
-        "pb_pct_rank": 90.8
+        "pb_pct_rank": 90.4
       },
       {
         "symbol": "2880",
         "name": "華南金",
-        "current_pb": 2.04,
-        "pb_min_5y": 0.91,
+        "current_pb": 2.0,
+        "pb_min_5y": 0.92,
         "pb_max_5y": 2.9,
-        "pb_pct_rank": 90.4
+        "pb_pct_rank": 89.5
       },
       {
         "symbol": "2885",
         "name": "元大金",
-        "current_pb": 1.97,
+        "current_pb": 1.95,
         "pb_min_5y": 0.48,
         "pb_max_5y": 2.49,
-        "pb_pct_rank": 89.0
+        "pb_pct_rank": 88.6
       },
       {
         "symbol": "2890",
         "name": "永豐金",
-        "current_pb": 1.72,
+        "current_pb": 1.7,
         "pb_min_5y": 0.6,
         "pb_max_5y": 2.45,
-        "pb_pct_rank": 89.2
+        "pb_pct_rank": 88.9
       },
       {
         "symbol": "2887",
         "name": "台新新光金",
-        "current_pb": 1.15,
+        "current_pb": 1.12,
         "pb_min_5y": 0.36,
         "pb_max_5y": 1.58,
-        "pb_pct_rank": 91.3
+        "pb_pct_rank": 90.3
       }
     ],
     "pb_method_note": "近5年股價／目前每股淨值之位階代理，非歷史 PB"
@@ -227,6 +227,6 @@
     "iv_percentile": null,
     "skew_percentile": null
   },
-  "updated_at": "2026/12/27 20:27:37 (Asia/Taipei)",
+  "updated_at": "2026/12/28 19:29:07 (Asia/Taipei)",
   "status": "OK"
 }
