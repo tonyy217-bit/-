@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T08:45:14+08:00",
+  "updated_at": "2026-12-28T14:46:33+08:00",
   "spot": [
     {
       "code": "DDR5_16Gb",
@@ -101,10 +101,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 183700.0,
-      "change": 2900.0,
-      "change_pct": 1.6,
-      "time": "2026-12-24 14:30",
+      "price": 179200.0,
+      "change": -4500.0,
+      "change_pct": -2.45,
+      "time": "2026-12-28 14:19",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -113,10 +113,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 1178000.0,
-      "change": 1000.0,
-      "change_pct": 0.08,
-      "time": "2026-12-24 14:30",
+      "price": 1133000.0,
+      "change": -45000.0,
+      "change_pct": -3.82,
+      "time": "2026-12-28 14:19",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -125,10 +125,10 @@
       "group": "NAND",
       "market": "全球",
       "currency": "JPY",
-      "price": 8847.0,
-      "change": -73.0,
-      "change_pct": -0.82,
-      "time": "2026-12-25 14:30",
+      "price": 8560.0,
+      "change": -287.0,
+      "change_pct": -3.24,
+      "time": "2026-12-28 14:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -162,9 +162,9 @@
       "market": "台股",
       "currency": "TWD",
       "price": 270.0,
-      "change": -6.5,
-      "change_pct": -2.35,
-      "time": "2026-12-24 13:30",
+      "change": 0.0,
+      "change_pct": 0.0,
+      "time": "2026-12-28 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -173,10 +173,10 @@
       "group": "DRAM/NOR",
       "market": "台股",
       "currency": "TWD",
-      "price": 98.1,
-      "change": -1.9,
-      "change_pct": -1.9,
-      "time": "2026-12-24 13:30",
+      "price": 96.5,
+      "change": -1.6,
+      "change_pct": -1.63,
+      "time": "2026-12-28 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -185,10 +185,10 @@
       "group": "NOR/NAND",
       "market": "台股",
       "currency": "TWD",
-      "price": 59.4,
-      "change": -0.1,
-      "change_pct": -0.17,
-      "time": "2026-12-24 13:30",
+      "price": 58.2,
+      "change": -1.2,
+      "change_pct": -2.02,
+      "time": "2026-12-28 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -197,10 +197,10 @@
       "group": "NAND 控制/模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 1610.0,
-      "change": 50.0,
-      "change_pct": 3.21,
-      "time": "2026-12-24 13:30",
+      "price": 1650.0,
+      "change": 40.0,
+      "change_pct": 2.48,
+      "time": "2026-12-28 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -209,10 +209,10 @@
       "group": "模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 338.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "time": "2026-12-24 13:30",
+      "price": 328.0,
+      "change": -10.0,
+      "change_pct": -2.96,
+      "time": "2026-12-28 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -221,10 +221,10 @@
       "group": "模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 297.5,
-      "change": 6.0,
-      "change_pct": 2.06,
-      "time": "2026-12-24 13:30",
+      "price": 298.0,
+      "change": 0.5,
+      "change_pct": 0.17,
+      "time": "2026-12-28 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -233,10 +233,10 @@
       "group": "模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 210.5,
-      "change": 1.5,
-      "change_pct": 0.72,
-      "time": "2026-12-24 13:30",
+      "price": 207.0,
+      "change": -3.5,
+      "change_pct": -1.66,
+      "time": "2026-12-28 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -245,10 +245,10 @@
       "group": "模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 146.5,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "time": "2026-12-24 13:30",
+      "price": 141.5,
+      "change": -5.0,
+      "change_pct": -3.41,
+      "time": "2026-12-28 13:30",
       "source": "Yahoo Finance（可能延遲）"
     }
   ],
@@ -401,12 +401,6 @@
       "source": "風傳媒"
     },
     {
-      "title": "記憶體族群強攻！南亞科漲停 華邦電、旺宏、群聯等多檔強漲 - TVBS新聞",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE53YXFVVzhzMzZvQW83MUVmTG45VTh4MlZKRmt1bFV2MUQ2NkR5TmNRcmdaWndvM1AzaUFqN3E5d0RWQXJNdlExN0YyS2cxeGc?oc=5",
-      "time": "2026-12-01 16:00",
-      "source": "TVBS新聞"
-    },
-    {
       "title": "中國記憶體加速出海 台股誰受惠、誰受傷？南亞科短多長空 群聯成關鍵橋樑 - 理財周刊",
       "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5PN0hLdURTMVpzbG5wVHk0Z0o2MXJRVThxbHdqZnJkaXcyV3pOYXRsTndabHZHMGF5X1pjTE5jYzhvWDcxRWh5ZGZqWVdrbVFvR1dtSUdCOTNmeGdCU2w1Vmt6QnhabHkwSFdqTzB0SQ?oc=5",
       "time": "2026-08-26 15:00",
@@ -419,16 +413,34 @@
       "source": "數位時代"
     },
     {
+      "title": "2026 記憶體大變局：美光 HBM 供不應求帶動規格升級！南亞科、群聯獲利邏輯深度拆解 - 口袋證券",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9mSm8zZUtQNjMyWG1FQ3VOYUV6NUU2WDlkWXNISDRfZ3JKbE1FTmVlcjRyenlobTRkc3ZmTnBicHVKV3Q1bHRuU3o5NHoxb2NTOHNPd21R?oc=5",
+      "time": "2026-04-22 15:00",
+      "source": "口袋證券"
+    },
+    {
+      "title": "記憶體族群強攻！南亞科漲停 華邦電、旺宏、群聯等多檔強漲 - TVBS新聞",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE53YXFVVzhzMzZvQW83MUVmTG45VTh4MlZKRmt1bFV2MUQ2NkR5TmNRcmdaWndvM1AzaUFqN3E5d0RWQXJNdlExN0YyS2cxeGc?oc=5",
+      "time": "2026-12-01 16:00",
+      "source": "TVBS新聞"
+    },
+    {
+      "title": "記憶體漲價神話鬆動！南亞科、華邦電營收創高 NAND卻先吹寒風 - 聚財網",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBvQ3JQd3BuR0FFVWZPVTA0QU9sc0Y2VzN6aUFZTlNlNXlUUkg2TmdTeFYzLXdlZnA4LUtOZmJoZ0kwUHQtYUJyZGlHODA?oc=5",
+      "time": "2026-12-10 17:22",
+      "source": "聚財網"
+    },
+    {
       "title": "記憶體缺貨潮燒到2027年！官股投顧喊買「這4檔」：南亞科目標價800元 - 三立新聞",
       "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE40N3VvMkxGVzl3ZjVyNEdWV3JSTUQwQ1pldjQ3dTVTRmZXRV90NHBVN0pScEY1eUlfdF9VUUhfbk50eUZHazhnaWduVQ?oc=5",
       "time": "2026-10-29 15:00",
       "source": "三立新聞"
     },
     {
-      "title": "紅色風暴來襲！長鑫存儲2770億IPO砸盤，SK海力士、台記憶體全翻黑－科技新報TechNews - 商業周刊",
+      "title": "紅色風暴來襲！長鑫存儲2770億IPO砸盤，SK海力士、台記憶體全翻黑－科技新報TechNews - 商周",
       "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1McGZKd3owcGJMMVBaMzkyZEs0VE9RNTdRdC1EbkxVN29veDlYU1UyTFZ4a2ZXdzhzN1pDRUY3M3p0dkp5M0ZZazBjNnVCUW41N3JVeUNkcHdPVndJUnVMUy1TbmlaZw?oc=5",
       "time": "2026-07-17 15:00",
-      "source": "商業周刊"
+      "source": "商周"
     },
     {
       "title": "記憶體集體大暴走！華邦電南亞科等12檔一字鎖漲停 分析師：非一日行情 - Yahoo股市",
@@ -443,21 +455,15 @@
       "source": "永豐金證券"
     },
     {
-      "title": "南亞科EPS挑戰百元還能追？市場更看好2檔記憶體黑馬「它EPS衝69.9元」 目標價喊上218元 - FTNN 新聞網",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE95U1BpWE9sdTFfdW1kUExEUFdJLWpqNGlaQldLaFA0VTNyT0lPaUJCRTcweHBGbkFGNHFYOUUzdUkyai1NT1hXQ0V3NA?oc=5",
-      "time": "2026-10-11 15:00",
-      "source": "FTNN 新聞網"
-    },
-    {
       "title": "記憶體多頭變天？南亞科高點崩落46％「華邦電、群聯也猛跌」專家示警1大變數：短線別碰、跌深適合存股- 上市櫃 - 旺得富理財網",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBiRVBQTGQyVFBPOFdGY0pZb0NTUFpocGhiTUJxeXRVUnFnb1RHUFNvZ2ZGQ3NzM29kWjc5c0U0b0l1YUlZN3lyVHR3RWNkaVQ3THpxVmRiQl9MZGY4M2o4cWdGX1o4XzhTS3c?oc=5",
       "time": "2026-11-19 16:00",
       "source": "旺得富理財網"
     },
     {
-      "title": "美光財報超預期！記憶體股卻走弱 專家示警「這變化」 - 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5qcUlsT1czSFZhdlNrc2RZWUplcU1iNnVmZzY1WmVpZFdtbWFUWW1tWHkyam5wMVVySTA2VUZ6UW0xWkxIdEhvQ1phMUVhRVR2aE1UcG96UUc2d9IBX0FVX3lxTE5jcWh0Tm94VEpNd1NBQzRXNjlWSTFWMmRQMXN2bUtUalNpTlRsM1MweFFnSDUxME5GbW4xYWcxdVgyaTk4VnM5Z2VCRjdFdXhVNjZMV216NHhFbXA2MGRB?oc=5",
-      "time": "2026-10-01 15:00",
+      "title": "AI 需求旺 vs. 中國猛追趕！記憶體股強勢回神 後續緊盯「這些重點」 - 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE53VXEwX0YyM3pYbk94QUMwREhKZDJEbXVrMXlJYXdFNnJmMmRobDZka1hVR0RsWW9QdEZQYk1nc084eU51bWJjZmVWZGpXLTZuTGhJOHBNU2J2QdIBX0FVX3lxTE5RaF9oTEFIRlRVMDdGRTBGNjZPbGRMLV83ODZFNzVxTkk3LUxSMmlmYzBuQmFQYk1NeE8tUnZnMGFSRjBuamFWbE1sRl8zUTdJMlozd196VldOd2c2Vktz?oc=5",
+      "time": "2026-10-16 15:00",
       "source": "經濟日報"
     },
     {
@@ -473,9 +479,9 @@
       "source": "旺得富理財網"
     },
     {
-      "title": "AI 需求旺 vs. 中國猛追趕！記憶體股強勢回神 後續緊盯「這些重點」 - 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE53VXEwX0YyM3pYbk94QUMwREhKZDJEbXVrMXlJYXdFNnJmMmRobDZka1hVR0RsWW9QdEZQYk1nc084eU51bWJjZmVWZGpXLTZuTGhJOHBNU2J2QdIBX0FVX3lxTE5RaF9oTEFIRlRVMDdGRTBGNjZPbGRMLV83ODZFNzVxTkk3LUxSMmlmYzBuQmFQYk1NeE8tUnZnMGFSRjBuamFWbE1sRl8zUTdJMlozd196VldOd2c2Vktz?oc=5",
-      "time": "2026-10-16 15:00",
+      "title": "美光財報超預期！記憶體股卻走弱 專家示警「這變化」 - 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5qcUlsT1czSFZhdlNrc2RZWUplcU1iNnVmZzY1WmVpZFdtbWFUWW1tWHkyam5wMVVySTA2VUZ6UW0xWkxIdEhvQ1phMUVhRVR2aE1UcG96UUc2d9IBX0FVX3lxTE5jcWh0Tm94VEpNd1NBQzRXNjlWSTFWMmRQMXN2bUtUalNpTlRsM1MweFFnSDUxME5GbW4xYWcxdVgyaTk4VnM5Z2VCRjdFdXhVNjZMV216NHhFbXA2MGRB?oc=5",
+      "time": "2026-10-01 15:00",
       "source": "經濟日報"
     },
     {
@@ -491,16 +497,10 @@
       "source": "旺得富理財網"
     },
     {
-      "title": "南韓大投資 目標 DRAM 產能五年翻倍 全球記憶體業壓力測試 - 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5QcUc4OXRJRXg0dEhVNThfeG9QWnBxclRXOFdXQUpTTmpJV0ZuLWZLS3dEb2JqLW5RUVA2Y29NZXo1VGxHWGtiZ0o4YlktWGQ1Vms0RGdhZlh1QdIBX0FVX3lxTE43M0xCYXJ5SndLMXo0WEUyWTA5SzJIcm1BLUMyWjZ1TW4wOWlqOXlYaWQ4eGIwcjN3Wmk5ZW5rM09rQVlUU2pFUmlwbEc0aXhQcjk0UkRuNDFCaXZyNHN3?oc=5",
-      "time": "2026-06-30 15:00",
-      "source": "經濟日報"
-    },
-    {
-      "title": "DRAM Price-Fixing Lawsuit Survives: 697% Claim, 3 Chipmakers - shattered.io",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOLUYxc1kxUTZDRVVXQjZPNmNOdjZ3bmwxT1YzX3dPNnFUVlFFMVl0d0Y5cTFVdFR5aFRsXzQ4UTJ0TnJCWEd5ZVFNMllIQ2JzdmtHTG1VWkItNzlObE56OWw3Mk1hem1LZ0JJSFBySW5FWHV2U0FrRUVfaVhVREZDNHVETl90QjRKQzNsY3cwYnNhUXRfcUVj?oc=5",
-      "time": "2026-12-23 16:00",
-      "source": "shattered.io"
+      "title": "Samsung, SK Hynix, Micron Shed $960B as NAND Prices Fall - AI Weekly",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOLTZ4OUR2SXhVdk5yb0hiLVRMeE9aODJYWnlfZm00X2l1TFZGZ01wVnJfNDVHbHA5M3JzYWV1RnhCUjZlZXk3RnZoalVZSVlWQUY1R2gwZ2FCRlNLYW5PYnB1Y0xMS0oycEV0cjV1NHNNQ1RfSnAzQXRfTnEzcF9seWlQTVpnX1k?oc=5",
+      "time": "2026-12-09 16:00",
+      "source": "AI Weekly"
     }
   ],
   "notes": [
