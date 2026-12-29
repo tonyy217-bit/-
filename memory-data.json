@@ -1,55 +1,55 @@
 {
-  "updated_at": "2026-12-29T14:57:38+08:00",
+  "updated_at": "2026-12-29T19:30:20+08:00",
   "spot": [
     {
       "code": "DDR5_16Gb",
       "name": "DDR5 16Gb 4800/5600",
-      "value": 49.167,
-      "change_pct": 0.0,
-      "date": "2026-12-28",
+      "value": 49.141,
+      "change_pct": -0.05,
+      "date": "2026-12-29",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-28 18:10）"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-29 18:10）"
     },
     {
       "code": "DDR5_eTT",
       "name": "DDR5 16Gb eTT",
       "value": 29.65,
-      "change_pct": -0.34,
-      "date": "2026-12-28",
+      "change_pct": 0.0,
+      "date": "2026-12-29",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-28 18:10）"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-29 18:10）"
     },
     {
       "code": "DDR4_16Gb",
       "name": "DDR4 16Gb 3200",
-      "value": 64.5,
-      "change_pct": -0.58,
-      "date": "2026-12-28",
+      "value": 63.625,
+      "change_pct": -1.36,
+      "date": "2026-12-29",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-28 18:10）"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-29 18:10）"
     },
     {
       "code": "DDR4_8Gb",
       "name": "DDR4 8Gb 3200",
-      "value": 38.1,
-      "change_pct": 0.0,
-      "date": "2026-12-28",
+      "value": 37.9,
+      "change_pct": -0.53,
+      "date": "2026-12-29",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-28 18:10）"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-29 18:10）"
     },
     {
       "code": "DDR3_4Gb",
       "name": "DDR3 4Gb 1600/1866",
       "value": 13.849,
       "change_pct": 0.0,
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "frequency": "每日",
       "unit": "USD/顆",
-      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-28 18:10）"
+      "source": "TrendForce 公開價格頁（盤平均，Last Update 2026-12-29 18:10）"
     },
     {
       "code": "NAND_512TLC",
@@ -321,57 +321,57 @@
     }
   ],
   "institutional": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "unit": "張",
     "source": "證交所三大法人買賣超日報（T86）",
     "rows": [
       {
         "code": "2408",
         "name": "南亞科",
-        "foreign_lots": 1107.0,
-        "trust_lots": -63.7,
-        "dealer_lots": 81.8,
-        "total_lots": 1125.1
+        "foreign_lots": 6345.3,
+        "trust_lots": 97.4,
+        "dealer_lots": 1101.9,
+        "total_lots": 7544.6
       },
       {
         "code": "2344",
         "name": "華邦電",
-        "foreign_lots": 1683.4,
-        "trust_lots": 25.6,
-        "dealer_lots": 1173.7,
-        "total_lots": 2882.6
+        "foreign_lots": 9708.0,
+        "trust_lots": -1461.9,
+        "dealer_lots": 2811.0,
+        "total_lots": 11057.1
       },
       {
         "code": "2337",
         "name": "旺宏",
-        "foreign_lots": -249.8,
-        "trust_lots": 1.0,
-        "dealer_lots": 87.2,
-        "total_lots": -161.6
+        "foreign_lots": 3908.5,
+        "trust_lots": 2.0,
+        "dealer_lots": 1021.8,
+        "total_lots": 4932.3
       },
       {
         "code": "2451",
         "name": "創見",
-        "foreign_lots": -811.9,
-        "trust_lots": 6207.0,
-        "dealer_lots": 10.9,
-        "total_lots": 5406.0
+        "foreign_lots": 548.0,
+        "trust_lots": 1682.9,
+        "dealer_lots": 18.0,
+        "total_lots": 2248.9
       },
       {
         "code": "4967",
         "name": "十銓",
-        "foreign_lots": -88.3,
-        "trust_lots": -6.0,
-        "dealer_lots": -8.1,
-        "total_lots": -102.4
+        "foreign_lots": 125.9,
+        "trust_lots": 0.0,
+        "dealer_lots": 8.4,
+        "total_lots": 134.3
       },
       {
         "code": "8271",
         "name": "宇瞻",
-        "foreign_lots": -103.6,
-        "trust_lots": -4.0,
-        "dealer_lots": -1.5,
-        "total_lots": -109.1
+        "foreign_lots": 366.6,
+        "trust_lots": 0.0,
+        "dealer_lots": 13.3,
+        "total_lots": 379.8
       }
     ]
   },
@@ -413,6 +413,12 @@
       "source": "理財周刊"
     },
     {
+      "title": "崩跌59％震撼彈！快閃記憶體打回原形「一文看懂南亞科、威剛、群聯誰抗跌」專家點名這時間點恐爆更大拋售潮- 上市櫃 - 旺得富理財網",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5QMnNhbmRuLU5FdjdXLW9LbFkxNExhU0pLVWN5VzZvek5tQWxWcVROczB0VUZybGduamRiRGUtZEd5T2FiZVZXN3hXak4wRW1INlAxWk1CTHlRa0pXT0E4bk0yR0IyQUpXQkE?oc=5",
+      "time": "2026-12-28 06:02",
+      "source": "旺得富理財網"
+    },
+    {
       "title": "記憶體概念股有哪些？記憶體原廠、控制IC、模組、封測四層台股一次看 - 數位時代",
       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNNjN3R2hLa2xDaE9aUEhtRnl1R2hqUTFfdi1XeXBDTGNWbmFoOW1yTHIycWN1SVBKN21XVWNiam50RllYN0tISE5aQTBwZGR5dWtEZlAwYUlfb21jYXgtM2hPWlZjcGliMC1aczdVOEFubkFIUXFjZzNTTXB1M3ViYjI2MEt0dzZidkE?oc=5",
       "time": "2026-11-24 16:00",
@@ -449,28 +455,16 @@
       "source": "永豐金證券"
     },
     {
-      "title": "1表看》DRAM太貴手機賣不動？伺服器撐起需求記憶體缺貨潮燒到2027年！官股投顧喊買4檔南亞科、群聯…最新EPS、目標價全說了- 上市櫃 - 旺得富理財網",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA4eWRFSmVVZTFrajRNVS1lX2JmcVpxTkpJNFgtQXJCeHNGM2hMZmYzakp0S2J5Um5QcUlYRzRZTUU5WHVIeVdwZV9sTFc4Vy0tSGJUME1VSFM0eTNCOHRwSGJUcU1mYXh4TEE?oc=5",
-      "time": "2026-10-28 15:00",
-      "source": "旺得富理財網"
-    },
-    {
       "title": "AI 需求旺 vs. 中國猛追趕！記憶體股強勢回神 後續緊盯「這些重點」 - 經濟日報",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE53VXEwX0YyM3pYbk94QUMwREhKZDJEbXVrMXlJYXdFNnJmMmRobDZka1hVR0RsWW9QdEZQYk1nc084eU51bWJjZmVWZGpXLTZuTGhJOHBNU2J2QdIBX0FVX3lxTE5RaF9oTEFIRlRVMDdGRTBGNjZPbGRMLV83ODZFNzVxTkk3LUxSMmlmYzBuQmFQYk1NeE8tUnZnMGFSRjBuamFWbE1sRl8zUTdJMlozd196VldOd2c2Vktz?oc=5",
       "time": "2026-10-16 15:00",
       "source": "經濟日報"
     },
     {
-      "title": "記憶體多頭變天？南亞科高點崩落46％「華邦電、群聯也猛跌」專家示警1大變數：短線別碰、跌深適合存股- 上市櫃 - 旺得富理財網",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBiRVBQTGQyVFBPOFdGY0pZb0NTUFpocGhiTUJxeXRVUnFnb1RHUFNvZ2ZGQ3NzM29kWjc5c0U0b0l1YUlZN3lyVHR3RWNkaVQ3THpxVmRiQl9MZGY4M2o4cWdGX1o4XzhTS3c?oc=5",
-      "time": "2026-11-19 16:00",
+      "title": "1表看》DRAM太貴手機賣不動？伺服器撐起需求記憶體缺貨潮燒到2027年！官股投顧喊買4檔南亞科、群聯…最新EPS、目標價全說了- 上市櫃 - 旺得富理財網",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA4eWRFSmVVZTFrajRNVS1lX2JmcVpxTkpJNFgtQXJCeHNGM2hMZmYzakp0S2J5Um5QcUlYRzRZTUU5WHVIeVdwZV9sTFc4Vy0tSGJUME1VSFM0eTNCOHRwSGJUcU1mYXh4TEE?oc=5",
+      "time": "2026-10-28 15:00",
       "source": "旺得富理財網"
-    },
-    {
-      "title": "鎧俠喊「記憶體漲夠了」牽動全球市場，專訪重點、美光財報倒數、韓美股同步觀察｜股市話題｜豐雲學堂2026 年 12 月 - 永豐金證券",
-      "link": "https://news.google.com/rss/articles/CBMitARBVV95cUxQRGZOTnpQQ3NuVkVUMEtUcmJRRGJIUmt0eGpsc3dCNW9sT1gxcHIzalJ4bmo5bkpOQjNfSkcyclBDS1dKNko0U0REd3plWGE5THhkOS1OZm92WF9TV1lqUU50b3Z0MGluOU5rbmJzOUFoQUg3OEx5ckhGdENrOHpHR0k5eGhXZ1Qza3VNWkJWQW13ZjdNa2FnVEFYV3pTX1NkanVEc0N0bVk1OHdtcGhfNVpJb2s5eXY4ZkFHNHo2MUtpSVAyR1NGRUFEelhkMDJhMThKdFQ3TFdaczJ2Qk1sWFJRQ1NaUnVkYmtPdWxVeEI4WUNqMXVXWERsZDdwZG42eDF1MXRCdEkzaGx6cHNYanVpc1A4VHU5NjFFQ3hlSTJIRm1rblYwQllwVTZuOU1fOWtSVTFkeG5CeDk4MEN1bGZYVFVEbE1BdkRJcTBvNkR3Q3drVVE4cUs4TWJkUHVmdThsd01PT25zVV9qb0NUWlVvS2Y2VUoyMjNMcmhFYXRIM3drWmVDN2FjSVZHUW9wbEVJemg2c3pzNWp4b2VmN1JWSUlnNDVyT1Nfay1VcW5NVHVLMUhVSVRtd01oWkY4bV9pREpJams4SWVtMUIyQ2pVSU1DTXFPaEJNM0J3WXJPRzZ1eEszZURGVHpkSkJxVFpJQXBMYmJaVHdtVWlicDEwTng0Z1RGaWpJVTFJbzcwbTJWNEh3cUxDWnB6Tmxpd2hpZnlFNEFWV3pNcUdzb2NqLVQ?oc=5",
-      "time": "2026-09-10 15:00",
-      "source": "永豐金證券"
     },
     {
       "title": "美光財報超預期！記憶體股卻走弱 專家示警「這變化」 - 經濟日報",
@@ -479,16 +473,22 @@
       "source": "經濟日報"
     },
     {
-      "title": "南亞科法說前被喊上8字頭..外資單日血拼2萬張「另有2檔低基期黑馬衝勁更恐怖」 - 上市櫃 - 旺得富理財網",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9SYzFjdmhuX1hHaXR6NC1tZFJlaVV4TlpQUTBEaDhKYktvSGJkTnlfT0N3QjZPNWdNcVVHenMyWFU4dzZFRXdDSFZDNTQ2c0lSaktkN0pjVGFRSDVheXFkRkwyU2pXTmwtUHc?oc=5",
-      "time": "2026-10-11 15:00",
-      "source": "旺得富理財網"
-    },
-    {
       "title": "記憶體股集體創高—從美股財報爆發到台股南亞科、華邦電的超級循環驗證，哪些ETF有布局？｜股市話題 - 永豐金證券",
       "link": "https://news.google.com/rss/articles/CBMi8gRBVV95cUxNYVFHaDJRaEpWV1pHRHhVNjhNX1JrYmFud3hSQVZZMjBEMHdHaUhHR0VseFQ2TUE5NWRiZktPREljZ0VFelBYSkR0V0dmd3Jsa0plY0VreEw4VTNlTnh0R2FZOTZXRmgteXJZS0ZPNERldXByMXBJd3lOWWk0OGNwVU41ZlBtSzB2aHJrTy1raTFYN3U2ZVY1Q2QzY0h4cEFqNElYRy1IX3F0ZG1sWVZWcG9wcEpIVm4zdEItaERIcTZrS25qUUowQU81eHlFOGR1eDVKRFlJZ2QwNGNRNWlGdGJSNnd2TzVPc25WQzBQMW5BazJ0S2pjQl9ad0JjZ2VlY2RJcHBLeVNIdmZUODROWVNVTGdRTU11ZUdYYVhtQXJQeURQNDg2SFo2OWV1TjFWblp1MUFHd1RKOTZ1Sk43a05abk9zX2g4UWtPcVdEWnhPMTlZVzQ4ajdkZDRTTnktZ1dzVV9JOHBKd3Nwd1BqcERqVEE0MU8zSjg4TmF4eFBkZ0prMjBFQUwzVm94VWJDc2J3OUk4MjJWNEFWVzBacUtMTDg2ZmEySnZfUVVvSG9TM1NfTm1nVEtFQjVvX0pXbldfUEpDblQtbXRmZzdkRFd6VVhGNzhyaWp1bUFJeXlQcVBkTU9uMmpyS2pRUnZtMkN5YW1fX2tVMW1lbExmODdtbEYzREwySHF2X2JPQ01qR2tvZlZRNEFxaW4ybV9iQTZjaHVMQVNpZ2o0QnVlM0FIeUNKUHZiMlF3N2Q1Nk5WVlRWZ2U2eFpoTzhGWThtVklicE4wVUpKTlNybTBkWVVDaTc2d2NEeGRqN2RQR2tpUQ?oc=5",
       "time": "2026-05-05 15:00",
       "source": "永豐金證券"
+    },
+    {
+      "title": "記憶體多頭變天？南亞科高點崩落46％「華邦電、群聯也猛跌」專家示警1大變數：短線別碰、跌深適合存股- 上市櫃 - 旺得富理財網",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBiRVBQTGQyVFBPOFdGY0pZb0NTUFpocGhiTUJxeXRVUnFnb1RHUFNvZ2ZGQ3NzM29kWjc5c0U0b0l1YUlZN3lyVHR3RWNkaVQ3THpxVmRiQl9MZGY4M2o4cWdGX1o4XzhTS3c?oc=5",
+      "time": "2026-11-19 16:00",
+      "source": "旺得富理財網"
+    },
+    {
+      "title": "南亞科法說前被喊上8字頭..外資單日血拼2萬張「另有2檔低基期黑馬衝勁更恐怖」 - 上市櫃 - 旺得富理財網",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9SYzFjdmhuX1hHaXR6NC1tZFJlaVV4TlpQUTBEaDhKYktvSGJkTnlfT0N3QjZPNWdNcVVHenMyWFU4dzZFRXdDSFZDNTQ2c0lSaktkN0pjVGFRSDVheXFkRkwyU2pXTmwtUHc?oc=5",
+      "time": "2026-10-11 15:00",
+      "source": "旺得富理財網"
     },
     {
       "title": "別被三星、SK海力士800兆韓元大擴產嚇到了！大咖法人精算 衝擊幅度曝光：點名「這3家」彎腰撿 - 旺得富理財網",
