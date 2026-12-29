@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T09:12:18+08:00",
+  "updated_at": "2026-12-29T14:57:38+08:00",
   "spot": [
     {
       "code": "DDR5_16Gb",
@@ -101,10 +101,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 180900.0,
-      "change": 2200.0,
-      "change_pct": 1.23,
-      "time": "2026-12-29 08:52",
+      "price": 181100.0,
+      "change": 2400.0,
+      "change_pct": 1.34,
+      "time": "2026-12-29 14:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -113,10 +113,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 1173000.0,
-      "change": 39000.0,
-      "change_pct": 3.44,
-      "time": "2026-12-29 08:52",
+      "price": 1157000.0,
+      "change": 23000.0,
+      "change_pct": 2.03,
+      "time": "2026-12-29 14:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -125,10 +125,10 @@
       "group": "NAND",
       "market": "全球",
       "currency": "JPY",
-      "price": 8568.0,
-      "change": 8.0,
-      "change_pct": 0.09,
-      "time": "2026-12-29 08:57",
+      "price": 8724.0,
+      "change": 164.0,
+      "change_pct": 1.92,
+      "time": "2026-12-29 14:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -161,10 +161,10 @@
       "group": "DRAM",
       "market": "台股",
       "currency": "TWD",
-      "price": 270.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "time": "2026-12-28 13:30",
+      "price": 287.5,
+      "change": 17.5,
+      "change_pct": 6.48,
+      "time": "2026-12-29 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -173,10 +173,10 @@
       "group": "DRAM/NOR",
       "market": "台股",
       "currency": "TWD",
-      "price": 96.5,
-      "change": -1.6,
-      "change_pct": -1.63,
-      "time": "2026-12-28 13:30",
+      "price": 101.5,
+      "change": 5.0,
+      "change_pct": 5.18,
+      "time": "2026-12-29 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -185,10 +185,10 @@
       "group": "NOR/NAND",
       "market": "台股",
       "currency": "TWD",
-      "price": 58.2,
-      "change": -1.2,
-      "change_pct": -2.02,
-      "time": "2026-12-28 13:30",
+      "price": 60.6,
+      "change": 2.4,
+      "change_pct": 4.12,
+      "time": "2026-12-29 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -197,10 +197,10 @@
       "group": "NAND 控制/模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 1650.0,
-      "change": 40.0,
-      "change_pct": 2.48,
-      "time": "2026-12-28 13:30",
+      "price": 1785.0,
+      "change": 135.0,
+      "change_pct": 8.18,
+      "time": "2026-12-29 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -209,10 +209,10 @@
       "group": "模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 328.0,
-      "change": -10.0,
-      "change_pct": -2.96,
-      "time": "2026-12-28 13:30",
+      "price": 313.0,
+      "change": -15.0,
+      "change_pct": -4.57,
+      "time": "2026-12-29 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -221,10 +221,10 @@
       "group": "模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 298.0,
-      "change": 0.5,
-      "change_pct": 0.17,
-      "time": "2026-12-28 13:30",
+      "price": 301.5,
+      "change": 3.5,
+      "change_pct": 1.17,
+      "time": "2026-12-29 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -233,10 +233,10 @@
       "group": "模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 207.0,
-      "change": -3.5,
-      "change_pct": -1.66,
-      "time": "2026-12-28 13:30",
+      "price": 210.5,
+      "change": 3.5,
+      "change_pct": 1.69,
+      "time": "2026-12-29 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -245,10 +245,10 @@
       "group": "模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 141.5,
-      "change": -5.0,
-      "change_pct": -3.41,
-      "time": "2026-12-28 13:30",
+      "price": 147.0,
+      "change": 5.5,
+      "change_pct": 3.89,
+      "time": "2026-12-29 13:30",
       "source": "Yahoo Finance（可能延遲）"
     }
   ],
@@ -377,124 +377,130 @@
   },
   "news": [
     {
+      "title": "美光跌不停、南亞科華邦電卻飆漲！中國DRAM巨頭獲美國「除名」 記憶體戰局生變？ - 旺得富理財網",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5SMVlZd2MxNjlwcEJVUkRVbzZiT3l6WlNLNEdEVHpISzVsRXdOaXRWVDBld2hNR0RuQWlwZU4zOGdnT2k0RlJkRzZONEJJZ2p0LWN3S2o3MWJFOXNFaVhTOEstdlhFb0M3T2c?oc=5",
+      "time": "2026-12-29 14:40",
+      "source": "旺得富理財網"
+    },
+    {
+      "title": "記憶體搶貨熱戰 三星、SK海力士、美光都有動作 台廠受惠 - 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBrVXdaUWpOd0dwck01b1VOWGdiTmRZWTRYWkhuZThZNEowNVRZcGNRUV9UZktKZjE4QnRNeTF0ZEJ6aFZHR0paWmFORVFUM2xOcF84MndjNnRxUdIBX0FVX3lxTFBURE1aQ3lZU0R6R1RmU2NnT2pFdWZFc0ZabWtULXQwOVFwb3NsT29PLWJkVFJLejJ0LVU2LUE2cUFIdy1kajIxQ3B6UmRQTlNncl9iOXJoZGtqZnBnTDhV?oc=5",
+      "time": "2026-12-25 03:39",
+      "source": "經濟日報"
+    },
+    {
+      "title": "記憶體循環見頂了嗎？美光毛利率卡在87%，南亞科、華邦電2027 關鍵時程一次看｜產業熱話｜豐雲學堂2026 年 12 月 - 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMimwRBVV95cUxOOUp2ODVRZ3lWd2RfbnktZmk2dFk2R210ejh2OXg5STRNYWs5VXFfazlsSjRaTktXamU3VTZKM3FTUnVZTC1scXg4dDF2STBCRG9HZXFMRVlfcTd2cEkyZFV5dk5zTG5VSTlNS040Z1NBczh6cDh5WFRiSnhRNVVRZG9fZTlqUUw1NC1vcUpkc05tMEd3WENkZUozalMtM0hfeUV5ZGw2eHdiRzFKWVRxQjBZUzE3RDlKVHpfUmVvQUdzakItRmdkeDZmRnk1VlJ5TlR6My15WUZUaXpJZjVPbERpN3JRcXY4NlVLaDdFOFJ1eEJzejY4OGUxYXAtVU9Ob19NOXZ0UkVIUFZSQmFobGZnRDJtUFZZZENhT2JNRWF0SFVTQ3JMT1ZuM1lPcDJ0b1Y0ZmRlSkl5WnpEOWRTZ0dQYmhzOFAxSGxDM09aNjc4ZXl0ZFBvV3J1cm41Ql92cVBIVHQ2RzliN2xLbDBXc0JLU1NjRVV4V0JQeTdBNjQzbGgwY2hnLTdUUFVMYVYtc3FlcTA5czJsNnV5ZDNiclBza0RxdGlOQUU0S0g4ZzN5NzhDQldMd0pWS3gzTnNoVkplMnhjNUgySUFJREkyU1g1alZWVW1HRWlXUl8tVG1OakJ1eFFlYVpjNHFvX2RGS2dNcWNMOF9ORWRsNWkwWm1VRXEwM0NlZFEzV19rVHVGbEh6bDJpNW4xbw?oc=5",
+      "time": "2026-12-23 10:37",
+      "source": "永豐金證券"
+    },
+    {
+      "title": "2026 記憶體大變局：美光 HBM 供不應求帶動規格升級！南亞科、群聯獲利邏輯深度拆解 - 口袋證券",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9mSm8zZUtQNjMyWG1FQ3VOYUV6NUU2WDlkWXNISDRfZ3JKbE1FTmVlcjRyenlobTRkc3ZmTnBicHVKV3Q1bHRuU3o5NHoxb2NTOHNPd21R?oc=5",
+      "time": "2026-04-22 15:00",
+      "source": "口袋證券"
+    },
+    {
+      "title": "記憶體族群全面重挫！南亞科跌破500元、華邦電跌逾8%，中國長鑫存儲新技術為何引發市場恐慌？ - 風傳媒",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBoVWMxbGxRZVV5eU5TNk45NGRrVTFkVWVLTU1ackEzQzlacG92ZmxqdmIxbUl6eGdzUDJ0OGx6U0piaHB3Z3pSRjQ2czFaZw?oc=5",
+      "time": "2026-10-13 15:00",
+      "source": "風傳媒"
+    },
+    {
+      "title": "中國記憶體加速出海 台股誰受惠、誰受傷？南亞科短多長空 群聯成關鍵橋樑 - 理財周刊",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5PN0hLdURTMVpzbG5wVHk0Z0o2MXJRVThxbHdqZnJkaXcyV3pOYXRsTndabHZHMGF5X1pjTE5jYzhvWDcxRWh5ZGZqWVdrbVFvR1dtSUdCOTNmeGdCU2w1Vmt6QnhabHkwSFdqTzB0SQ?oc=5",
+      "time": "2026-08-26 15:00",
+      "source": "理財周刊"
+    },
+    {
+      "title": "記憶體概念股有哪些？記憶體原廠、控制IC、模組、封測四層台股一次看 - 數位時代",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNNjN3R2hLa2xDaE9aUEhtRnl1R2hqUTFfdi1XeXBDTGNWbmFoOW1yTHIycWN1SVBKN21XVWNiam50RllYN0tISE5aQTBwZGR5dWtEZlAwYUlfb21jYXgtM2hPWlZjcGliMC1aczdVOEFubkFIUXFjZzNTTXB1M3ViYjI2MEt0dzZidkE?oc=5",
+      "time": "2026-11-24 16:00",
+      "source": "數位時代"
+    },
+    {
+      "title": "記憶體族群強攻！南亞科漲停 華邦電、旺宏、群聯等多檔強漲 - TVBS新聞",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE53YXFVVzhzMzZvQW83MUVmTG45VTh4MlZKRmt1bFV2MUQ2NkR5TmNRcmdaWndvM1AzaUFqN3E5d0RWQXJNdlExN0YyS2cxeGc?oc=5",
+      "time": "2026-12-01 16:00",
+      "source": "TVBS新聞"
+    },
+    {
+      "title": "記憶體缺貨潮燒到2027年！官股投顧喊買「這4檔」：南亞科目標價800元 - 三立新聞",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE40N3VvMkxGVzl3ZjVyNEdWV3JSTUQwQ1pldjQ3dTVTRmZXRV90NHBVN0pScEY1eUlfdF9VUUhfbk50eUZHazhnaWduVQ?oc=5",
+      "time": "2026-10-29 15:00",
+      "source": "三立新聞"
+    },
+    {
+      "title": "紅色風暴來襲！長鑫存儲2770億IPO砸盤，SK海力士、台記憶體全翻黑－科技新報TechNews - 商周",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1McGZKd3owcGJMMVBaMzkyZEs0VE9RNTdRdC1EbkxVN29veDlYU1UyTFZ4a2ZXdzhzN1pDRUY3M3p0dkp5M0ZZazBjNnVCUW41N3JVeUNkcHdPVndJUnVMUy1TbmlaZw?oc=5",
+      "time": "2026-07-17 15:00",
+      "source": "商周"
+    },
+    {
+      "title": "記憶體價格天險到，散戶成群聯、威剛接盤俠！為何低本益比卻不漲 - 玩股網",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1lQXJ0TmRSekNGRGhzSlpOUE1FSzFUYTRSZExxYzBHLU96aXdwX2pIMjFETGdzVUhySnR2UlpHYmJEM3FON3M0VHk1TFBJd2gtM3ZhWlZsSQ?oc=5",
+      "time": "2026-09-10 15:00",
+      "source": "玩股網"
+    },
+    {
+      "title": "潘健成領息加碼自家股！群聯、威剛、南亞科11 月營收亮眼，記憶體景氣還能多久？｜股市話題｜豐雲學堂2026 年 12 月 - 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMirgRBVV95cUxOV0Y0MzBnSVpkMGNZWTB2SWs5LXdhSHEzcEw2aHRhV040S1Y5dzI0QmhZTmc5N2ZSdHZGQjNwYllKUjBXWVMwSzRCZEoya05YaTdzbHgwa2dVY3BsR0J2VWhKWWdUTWNQYm1STnJ5VDQ2YjZENHI2OHBNa05TOVBtUnpCZHZXdjN1TllDbXFDTXlhUVlUNHFEYzVnYWU0YTdTdEotT1QxdGZDa3dDVTc2QkQ4Zkl6U0hRMEh0RWxNQ2p5TzNxdXdwX3VxR1hhV0g4bE5DOFJuaFJGYUhPMVctS0VnaTR0aUZGdl9iU1VUXzFSbW55MjI1STNxYkRCdGZ4d0Z5MW9Udmo1bEowTmdHOWxxV3B4Ymo1Z0Y5RHBZMm5admFwRmxJN0M5V2NhZDNncHF3MkltVktVWjVuOFdNVnJzX2swcEYxeks2UUFqMlpwSVlHcEwteDU5NlgyUkpDLUJDZjd6WkhCMVBTd3g3dDV1WUNHbk9NR3ZkMm5VbnVmTVdlQmMxZVpLaW1xM3d6RDlubEg1NDl2bEE4NTFCbENpN0QyTThQRk5TQ3dtV2ppdHJvZFBiQWRXaTUzZDhsM0JRRTRUQzdUWXh2eTRSN3dlVUhZa0FpZmJiZVhCeWZsLWVTMDlqbkhHUmtfLWxnODBYckRVRVZMdGNUR0M1Z000cUFWLTFTa1huR1JQSk9HeFgyNjhxeFprTW9zNUVURE5KaDZiVWJrV1NiVWc?oc=5",
+      "time": "2026-12-08 16:00",
+      "source": "永豐金證券"
+    },
+    {
+      "title": "1表看》DRAM太貴手機賣不動？伺服器撐起需求記憶體缺貨潮燒到2027年！官股投顧喊買4檔南亞科、群聯…最新EPS、目標價全說了- 上市櫃 - 旺得富理財網",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA4eWRFSmVVZTFrajRNVS1lX2JmcVpxTkpJNFgtQXJCeHNGM2hMZmYzakp0S2J5Um5QcUlYRzRZTUU5WHVIeVdwZV9sTFc4Vy0tSGJUME1VSFM0eTNCOHRwSGJUcU1mYXh4TEE?oc=5",
+      "time": "2026-10-28 15:00",
+      "source": "旺得富理財網"
+    },
+    {
+      "title": "AI 需求旺 vs. 中國猛追趕！記憶體股強勢回神 後續緊盯「這些重點」 - 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE53VXEwX0YyM3pYbk94QUMwREhKZDJEbXVrMXlJYXdFNnJmMmRobDZka1hVR0RsWW9QdEZQYk1nc084eU51bWJjZmVWZGpXLTZuTGhJOHBNU2J2QdIBX0FVX3lxTE5RaF9oTEFIRlRVMDdGRTBGNjZPbGRMLV83ODZFNzVxTkk3LUxSMmlmYzBuQmFQYk1NeE8tUnZnMGFSRjBuamFWbE1sRl8zUTdJMlozd196VldOd2c2Vktz?oc=5",
+      "time": "2026-10-16 15:00",
+      "source": "經濟日報"
+    },
+    {
+      "title": "記憶體多頭變天？南亞科高點崩落46％「華邦電、群聯也猛跌」專家示警1大變數：短線別碰、跌深適合存股- 上市櫃 - 旺得富理財網",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBiRVBQTGQyVFBPOFdGY0pZb0NTUFpocGhiTUJxeXRVUnFnb1RHUFNvZ2ZGQ3NzM29kWjc5c0U0b0l1YUlZN3lyVHR3RWNkaVQ3THpxVmRiQl9MZGY4M2o4cWdGX1o4XzhTS3c?oc=5",
+      "time": "2026-11-19 16:00",
+      "source": "旺得富理財網"
+    },
+    {
+      "title": "鎧俠喊「記憶體漲夠了」牽動全球市場，專訪重點、美光財報倒數、韓美股同步觀察｜股市話題｜豐雲學堂2026 年 12 月 - 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMitARBVV95cUxQRGZOTnpQQ3NuVkVUMEtUcmJRRGJIUmt0eGpsc3dCNW9sT1gxcHIzalJ4bmo5bkpOQjNfSkcyclBDS1dKNko0U0REd3plWGE5THhkOS1OZm92WF9TV1lqUU50b3Z0MGluOU5rbmJzOUFoQUg3OEx5ckhGdENrOHpHR0k5eGhXZ1Qza3VNWkJWQW13ZjdNa2FnVEFYV3pTX1NkanVEc0N0bVk1OHdtcGhfNVpJb2s5eXY4ZkFHNHo2MUtpSVAyR1NGRUFEelhkMDJhMThKdFQ3TFdaczJ2Qk1sWFJRQ1NaUnVkYmtPdWxVeEI4WUNqMXVXWERsZDdwZG42eDF1MXRCdEkzaGx6cHNYanVpc1A4VHU5NjFFQ3hlSTJIRm1rblYwQllwVTZuOU1fOWtSVTFkeG5CeDk4MEN1bGZYVFVEbE1BdkRJcTBvNkR3Q3drVVE4cUs4TWJkUHVmdThsd01PT25zVV9qb0NUWlVvS2Y2VUoyMjNMcmhFYXRIM3drWmVDN2FjSVZHUW9wbEVJemg2c3pzNWp4b2VmN1JWSUlnNDVyT1Nfay1VcW5NVHVLMUhVSVRtd01oWkY4bV9pREpJams4SWVtMUIyQ2pVSU1DTXFPaEJNM0J3WXJPRzZ1eEszZURGVHpkSkJxVFpJQXBMYmJaVHdtVWlicDEwTng0Z1RGaWpJVTFJbzcwbTJWNEh3cUxDWnB6Tmxpd2hpZnlFNEFWV3pNcUdzb2NqLVQ?oc=5",
+      "time": "2026-09-10 15:00",
+      "source": "永豐金證券"
+    },
+    {
+      "title": "美光財報超預期！記憶體股卻走弱 專家示警「這變化」 - 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5qcUlsT1czSFZhdlNrc2RZWUplcU1iNnVmZzY1WmVpZFdtbWFUWW1tWHkyam5wMVVySTA2VUZ6UW0xWkxIdEhvQ1phMUVhRVR2aE1UcG96UUc2d9IBX0FVX3lxTE5jcWh0Tm94VEpNd1NBQzRXNjlWSTFWMmRQMXN2bUtUalNpTlRsM1MweFFnSDUxME5GbW4xYWcxdVgyaTk4VnM5Z2VCRjdFdXhVNjZMV216NHhFbXA2MGRB?oc=5",
+      "time": "2026-10-01 15:00",
+      "source": "經濟日報"
+    },
+    {
+      "title": "南亞科法說前被喊上8字頭..外資單日血拼2萬張「另有2檔低基期黑馬衝勁更恐怖」 - 上市櫃 - 旺得富理財網",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9SYzFjdmhuX1hHaXR6NC1tZFJlaVV4TlpQUTBEaDhKYktvSGJkTnlfT0N3QjZPNWdNcVVHenMyWFU4dzZFRXdDSFZDNTQ2c0lSaktkN0pjVGFRSDVheXFkRkwyU2pXTmwtUHc?oc=5",
+      "time": "2026-10-11 15:00",
+      "source": "旺得富理財網"
+    },
+    {
+      "title": "記憶體股集體創高—從美股財報爆發到台股南亞科、華邦電的超級循環驗證，哪些ETF有布局？｜股市話題 - 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMi8gRBVV95cUxNYVFHaDJRaEpWV1pHRHhVNjhNX1JrYmFud3hSQVZZMjBEMHdHaUhHR0VseFQ2TUE5NWRiZktPREljZ0VFelBYSkR0V0dmd3Jsa0plY0VreEw4VTNlTnh0R2FZOTZXRmgteXJZS0ZPNERldXByMXBJd3lOWWk0OGNwVU41ZlBtSzB2aHJrTy1raTFYN3U2ZVY1Q2QzY0h4cEFqNElYRy1IX3F0ZG1sWVZWcG9wcEpIVm4zdEItaERIcTZrS25qUUowQU81eHlFOGR1eDVKRFlJZ2QwNGNRNWlGdGJSNnd2TzVPc25WQzBQMW5BazJ0S2pjQl9ad0JjZ2VlY2RJcHBLeVNIdmZUODROWVNVTGdRTU11ZUdYYVhtQXJQeURQNDg2SFo2OWV1TjFWblp1MUFHd1RKOTZ1Sk43a05abk9zX2g4UWtPcVdEWnhPMTlZVzQ4ajdkZDRTTnktZ1dzVV9JOHBKd3Nwd1BqcERqVEE0MU8zSjg4TmF4eFBkZ0prMjBFQUwzVm94VWJDc2J3OUk4MjJWNEFWVzBacUtMTDg2ZmEySnZfUVVvSG9TM1NfTm1nVEtFQjVvX0pXbldfUEpDblQtbXRmZzdkRFd6VVhGNzhyaWp1bUFJeXlQcVBkTU9uMmpyS2pRUnZtMkN5YW1fX2tVMW1lbExmODdtbEYzREwySHF2X2JPQ01qR2tvZlZRNEFxaW4ybV9iQTZjaHVMQVNpZ2o0QnVlM0FIeUNKUHZiMlF3N2Q1Nk5WVlRWZ2U2eFpoTzhGWThtVklicE4wVUpKTlNybTBkWVVDaTc2d2NEeGRqN2RQR2tpUQ?oc=5",
+      "time": "2026-05-05 15:00",
+      "source": "永豐金證券"
+    },
+    {
+      "title": "別被三星、SK海力士800兆韓元大擴產嚇到了！大咖法人精算 衝擊幅度曝光：點名「這3家」彎腰撿 - 旺得富理財網",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBQcjhxOG1SOHZ5R2hJM2ZwSGVxWTI1aHNWdFFia0hQVF83OVEzekhCeVZKbjV3NE14bmQzQkJiUUZYbk5BRFNRaXViSklmeGtqMEZ3Ylh0R2M3clpZNWZvQ1VBdUpPTmRXWXc?oc=5",
+      "time": "2026-06-30 15:00",
+      "source": "旺得富理財網"
+    },
+    {
       "title": "Samsung, SK Hynix, Micron Shed $960B as NAND Prices Fall - AI Weekly",
       "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOLTZ4OUR2SXhVdk5yb0hiLVRMeE9aODJYWnlfZm00X2l1TFZGZ01wVnJfNDVHbHA5M3JzYWV1RnhCUjZlZXk3RnZoalVZSVlWQUY1R2gwZ2FCRlNLYW5PYnB1Y0xMS0oycEV0cjV1NHNNQ1RfSnAzQXRfTnEzcF9seWlQTVpnX1k?oc=5",
       "time": "2026-12-09 16:00",
       "source": "AI Weekly"
-    },
-    {
-      "title": "Global DRAM and HBM Market Share: Quarterly - Counterpoint Research",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNYlIzVHpBVzJfYjhXUWxYSUg3VmFvTDF5Q3k3OWVzeXVpRHZVdU14OHFOZGVkRDNTTXhvMGN0OVllR3FNd19rVlRTTXp1U0NHSFd5RVFmc29UZk1vR2VmT2pINWZLcGxNTU8yYnBMWHZYUFZlTFI3R3o3T3RjMzQzN3FWNA?oc=5",
-      "time": "2026-12-09 16:00",
-      "source": "Counterpoint Research"
-    },
-    {
-      "title": "Have memory chips hit their peak? - 36Kr",
-      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9QS0lTTzlDMFdza1lmT0pzYm1HWWk5SFMwRW9FSkJ0eWw0YlhJTExPSE5kLXJtMlVLQnVnTnBmbzh5d2l2UVlmMlFkeURLVWhDdUow?oc=5",
-      "time": "2026-12-08 16:00",
-      "source": "36Kr"
-    },
-    {
-      "title": "Western Digital vs. Micron: Which Data Storage Stock Offers Better Upside? - TradingView",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSXROdjgxQy1Ycm1LclR3QjN1Y3lHb3RkNGZxN0NrWl95R0FfcTJraVFqRzJzNTMzYzFMQUJLRVFHVlpER3hWZFRWN1JDaGZBbnlUdUdNWkpKS2ZXb2RtLUxTdlk5RWxFbmpRV0Y2X0dXeTRmaWhOcW5mSHZaNnZaMFB5azNOakc3SG51TGdwRWxHajBpUGJKamplcGtOTDNCZ1NjVDlLd1RkWTEyMFRWS3NhM2VkNHJaYU5wM182TlRCV1lxR1E?oc=5",
-      "time": "2026-12-24 21:48",
-      "source": "TradingView"
-    },
-    {
-      "title": "Cracks Emerge in Memory Supercycle After Threats to AI Demand - Bloomberg.com",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRXhwaXV3QXYwa09hNHVvLTE1aEc3LUxub2hMSkw0U3ljN25URm0wNnVpN2RPUS1MdVN6aW9rWWk2Y3VPSVdDZzF6OGlSRjBHWXFOWUtaSWtrNEJBRmd0RVZZcjFfN05CWEdaNUJaaE9DRC1ZamJKZmdyWmNjTDJrSmpEN0NrMG1OWnl4aWtDMjVjbnZmckl2RG5kbU1QWWEwdUgzSzJSbHh5Wk1wSXRiaGNB?oc=5",
-      "time": "2026-12-09 16:00",
-      "source": "Bloomberg.com"
-    },
-    {
-      "title": "Micron pivots from 4F² to 3D DRAM, differing from rivals Samsung, SK Hynix: Wedbush - Seeking Alpha",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPemhOdXRhVTFZOGx1aWhTb2RSakFPVFAzaV8yOEZfcWl2eWR0d1luUW5vV0lrYjN3QUhzVGRqYUdqOE5DcXEwUTdpalotU0RQaThrNXlBTzhNSEtES1BHYzlKTHRLODNUUkt6dVZEM2ktQ2dNSlZNbURkcms0WFpjdklrVGUxUEdGbS1XSVhtMWY1aHJucXZoS3p2VEwyRE1CbmtPcmpZLU1lZzJlaGlwQ0RKSExxeUdV?oc=5",
-      "time": "2026-10-23 15:00",
-      "source": "Seeking Alpha"
-    },
-    {
-      "title": "Three companies make the vast majority of microchips used in everyday electronic devices. But recently those companies — Micron, Samsung, and SK Hynix — have all shifted at least some production capacity toward high-bandwidth memory, or HBM, chips - LinkedIn",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNb3pQRjY0Qkw2eEtiQk1ZM1hmWUhJM0Z0VDZGQmwwMHBPNDRqTU5XazdrbWp1aE8wODVZTnM5dDJOT1NFckZveGplS1ExV3BuanhaMW5FOS1GTHJIb3BLSTljeG9IaURFaDQ0VnlPcTdnX2FucmZZZ0huSlB6NzNRNG13OUc1cDhiM1BBYk1mZjBpQ2l6U1QyVUhDakJJbkI5emdiMGxjUk1YNHhoWUNwbVByOGxIc3hyc0ZJbU4tOA?oc=5",
-      "time": "2026-09-29 15:00",
-      "source": "LinkedIn"
-    },
-    {
-      "title": "Why Micron, SK Hynix, and Samsung Stock Has Been Trending Down - MarketWise",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNeHNyX3JCck5rQ1BRLVFqV0V6TmhGa2F4aHU3S2JxaFRwdmpyZmRaSzZKQkRXMXNnRjM5ZlJqaF9KQTNPMWFPVFNKZTVLckFQZmFFRW1CM0V4bEJFbk5BSUhueWh5dlFkb3lfcUVsQ3pVLWJMYnZ4YTlId0E4WFZjTkVSNWNRMy1TTDFnU1pwamQyc2dwWmpaVkFXanBzQUJvcUcyeg?oc=5",
-      "time": "2026-08-07 15:00",
-      "source": "MarketWise"
-    },
-    {
-      "title": "Samsung joins SK Hynix and Micron declaring AI memory sold out for years - Startup Fortune",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQMGEzcldmaERteGdyeExMQnFvMnhkNGdKNEZxV294N3VleTNheUpnZlc3em9SNVFHUlBqZ3IyS2djSGJMZUxwemtPLVBhV1NuS3pCbFZiYm1LTlRncVhSYkVibU1wWmpvWnNSaTlJNGlzVVk2TUIzaS1PR1VKNkxldkZiV1lQalZvX0JxbEFjR3J4WFlIdjlqNXc1VDAtNUpCWlE?oc=5",
-      "time": "2026-10-28 15:00",
-      "source": "Startup Fortune"
-    },
-    {
-      "title": "[News] U.S. Judge Rejects Samsung, SK hynix, Micron’s DRAM Price-Fixing Dismissal Bid, Citing Plausible Collusion - TrendForce",
-      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOdy1KM1ZISG9aaEJOMDdnZk5uaVRQbjlDNVlWdlp2VjFWeExRbnpxakJPU3VRTE44clZmQ0dHd0pTcVJPZlVwTHVSU0JYRjhERV9GRXoxaTAwa2dVMDM1RFlyVV9GaktqdjJ5ZmVLakJUelhiVlJBVjdjZUNYTFZUZGVkVUJnQ0JXVFVWSEtHclJYYS1UeThBWk5TM3hBYk9qbzh0NnFDeXRmODQ1TGRtd2lSa005ZnM3R21SSllyTGNseFUzUFhULXp3dVc0SEVwblZBcHh6OUl4NUo0N2prZzhVYWo?oc=5",
-      "time": "2026-11-16 16:00",
-      "source": "TrendForce"
-    },
-    {
-      "title": "Elon Musk calls out memory makers over 'extortionate' chip pricing, says Micron is playing smart for long-term loyalty — yet Micron is pulling in 90% margins on consumer RAM - Tom's Hardware",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZlh4UVVKLV80Mk9wZXZjS1hWdEpUblZXWkY5QnJNaDdQbGJvOTdQZkhJTUJ5bGdsRmxIekxneWI1RHR6VXZMbzBZOHBQb1hSSDZ4c1o5eGltU041Mjk1TkpEcjZwVjhOU3JzTlVWN0pkbU5ybGVkN3U4cEdnNW5FbmtYa2IxeF8ydGgzZWdTS0pXLUtaSHJYVlBoZE9nVEFiSmhOT21ndUhpdUxhZW9ZZGw5WQ?oc=5",
-      "time": "2026-10-15 15:00",
-      "source": "Tom's Hardware"
-    },
-    {
-      "title": "Micron, Samsung, SK Hynix Suffer Drop In DRAM Market Share As China’s CXMT Pulls Ahead - Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQUGt2OVJsb2NrNHZ3Y1FSUldUa1VhRlNrMWNCQ0NEcllXbkRweElsZkt2bmQyRE9qWWcwZ0YwX05kOThTMk1URVFVTGtGYlJIUUdRVWhRMVRPSlZNR1dfTmVxSlBPNTBqUUdwUHgwZ1VuRkpiczJ3Z0h6dTNpR0tvcmV6aXRzcUZtcUtkYV9zUzdTR2hydE1UWWdtUQ?oc=5",
-      "time": "2026-09-03 15:00",
-      "source": "Yahoo Finance"
-    },
-    {
-      "title": "Samsung’s $34 Billion HBM Bet Raises Memory Glut Risks - 24/7 Wall St.",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxORFNZMXJVZmhsTEVYZUlPR2h0Q3E3QXc1UmJ5ZGsxd1FudzlKTmlNVnAzY0hBLUo2bWZSX29oeWZXOWxCZlRFWUo0cm1IT0pMVk1NZ1NYV0hvcjRNTlpPYTlTZEV6RUVpSlRwYkc1RF9pajBnMzBWUGh5YzE1VUtjNkRoSmJaSnMxdHhSSktMVUw1TkkyVDBIcUh5N2Y?oc=5",
-      "time": "2026-11-14 16:00",
-      "source": "24/7 Wall St."
-    },
-    {
-      "title": "Micron Says Memory Supply to Tighten Further in 2027-2028 — Does DRAM Boom Thesis Hold Even as NAND Prices Slide? - BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1LNjI1WFBHc1k3bkhBMU9SeGVxRkNUdGpIdmZDbW92d0lyeFJaZzluY2c4UWlNQjdXMjh3WHlaMXFBbEpkTjhmdkkwX3F1MzMtejlyRTc0THU4Y2ZfbGEtcllTZEktbUpjeEQzd1kwR3RJaW0wRkE?oc=5",
-      "time": "2026-12-02 16:00",
-      "source": "BigGo Finance"
-    },
-    {
-      "title": "DRAM price surge lifts Samsung and Micron as SK Hynix loses share - digitimes",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOVHhqdWZjRmVuc1N1RzJwcUhiQzVzTVJCb2Z4QjdzdXE5OVBLTXhZaGg5OFQxR2Y2R2s2WnN5c0FiUGREamtIbnkyY3lmajMtWFR3WU50dXZ3cEFiZF9rR09xRmtvdWdVSDZLeFIxc3pDSjVCNm1JdWFJRjVPVkg3N3d1RHRkMFY5R1hRWHdn?oc=5",
-      "time": "2026-08-06 15:00",
-      "source": "digitimes"
-    },
-    {
-      "title": "Samsung's reported 20% DRAM price hike lands as Bernstein's Micron downgrade rattles memory stocks - Startup Fortune",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNaUZFU2hSNkdESVJabjhveG54eEFFbFk4Vnc2bS1FalV2YXF6ek80SnR1c2VxZnFzU2w2X19qYkxLNWI0XzFZR1hWTDFoX20tNXBYSFZwMTVkekwyZXV0emhTbTFEa0dTNUNpcm15ajd1RVY3M3dac0Rfc19oeC1CMkJObVJnMW0zTXdpV1V3NjBFUW5JR2NaRUVPNm84WXNEdHU1R1hRaVhoVy1xd0xVRjJvRHdtZ3ZwM3l0NDlrS0w?oc=5",
-      "time": "2026-12-08 16:00",
-      "source": "Startup Fortune"
-    },
-    {
-      "title": "Bernstein Downgrades Micron, Says DRAM and NAND Prices Near Peak; Memory Targets Cut Across the Board - BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBkeWZHNGptWmFUWDZaN19TalBrdllzd2hLUGg4bmxqYndFdmlhU1h3MmlQYzVxQ2tBWVVaeGUxQWxtRDZxNjBPQXJOOHBWZV94VzBTQmJTTDNzNzY2QnRzYmRMNGJiMkRwSUpoT2NmOWZ6YWlKVEE?oc=5",
-      "time": "2026-12-07 16:00",
-      "source": "BigGo Finance"
-    },
-    {
-      "title": "Forget Betting on Micron Alone: The $26B Memory ETF Owns MU, SK Hynix, and Samsung at a September Discount - 24/7 Wall St.",
-      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQcGpWZ1pubGV0dmxnTzdMMlY5YURVRDUzMC1JWHF6SWpWV1pkZUZsb2FRR1gtVjh1dE9pcUZ3bk5nempVa1pNZXJNSzEzT3hpdVFWUlc5XzA2TFBraV9oQ2h0ekZYMnFBaDQwbHI0bThpT1B5X0syMGNGaWdNZ0luOXR6Uk5FYng0Vk5HZ25ab3Z3bEQxYm9sN3FNbHFzVXNReXJMMlp2MDdyOWRYYUVvM2wzM09yUEkyUk16amxDLVl3cEVoZ0FORzRORDNXT2xtb1Q5MGJOYk5HV0JyZ25MQUtwYmY?oc=5",
-      "time": "2026-09-24 15:00",
-      "source": "24/7 Wall St."
-    },
-    {
-      "title": "SanDisk and Micron Fall 4% as GF Securities Cuts NAND Price Forecast and Warns of a Glut; SK Hynix Dips - 24/7 Wall St.",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNTjhxMWdCdlBPVzZFcllkOUFvaWtIeWpQSE4wQjdfOHhpMkN2bW5hUmZYcmc4SzhaNVdpQ2tmcEZ1eGp6SlcxZ29uVzRwaFlJNVZDTlVuMHp3dF9SSC15SldENkZLZmZnZnJkUks5Qk5oaGZLN21TSVlZX1B0WExiVlVEcEdVekljakpWUXBhMVhXVFBCQnRrVHRrYnk0QzVUZ3lNa1kzRUpzbGV3MkgzYktQOXliVWZSM05qQ2JIM2xKQV9oQXA4clJzTVBoRk56OTRvNWg4b2pRbkVudlE?oc=5",
-      "time": "2026-11-17 16:00",
-      "source": "24/7 Wall St."
-    },
-    {
-      "title": "The Memory Bottleneck Divide: SK Hynix Sells out to Tier-1s, Micron Absorbs the Spills - 24/7 Wall St.",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNRGQ3ZGk0YUlTcXhNWHBPMkJWbDJROVQzdUM4MnZCd080S3BDeC14NVp2YjhCdXI5NTdqY3d3VV9EaWFyeDdXYl90bjVBWWlDZGRPbWFEWl9YdjBYUEw4Q082aTN2Zk1pZWRGSGtnQ05wdW1ETnVpNmNQdjhxdzV3azk1UG5FdFhHdW5IZnY0NUxqam0wYzBCQUhKV2IyX1NOOU96WUUxeUZVVHBPajdmYVFrWVU4RndIckphekdDc0JFTFhHdjRj?oc=5",
-      "time": "2026-10-27 15:00",
-      "source": "24/7 Wall St."
     }
   ],
   "notes": [
