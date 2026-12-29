@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-28T19:31:41.957738+08:00",
- "date": "2026-12-28",
+ "updated_at": "2026-12-29T15:09:46.295838+08:00",
+ "date": "2026-12-29",
  "cost_model": {
   "round_trip_cost_pct": 0.321,
   "assumption": "手續費六折買賣各0.0855%＋證交稅0.1%＋滑價0.05%",
@@ -10,181 +10,103 @@
  },
  "etfs": [
   {
+   "code": "00991A",
+   "name": "主動復華未來50",
+   "category": "主動式",
+   "price": 11.47,
+   "change_pct": 6.4,
+   "volume_lots": 61212.0,
+   "bid": 11.46,
+   "ask": 11.47,
+   "spread_pct": 0.087,
+   "est_nav": 11.41,
+   "prev_nav": 10.81,
+   "premium_pct": 0.53,
+   "nav_date": "20261229",
+   "nav_time": "15:09:27",
+   "units_outstanding": 4563916000.0,
+   "unit_change": 0.0,
+   "aum_yi": 520.7,
+   "creation_unit_amount": 5705000,
+   "sbl_available_shares": 1552283.0,
+   "next_ex_date": null,
+   "next_cash_dividend": null,
+   "dividend_yield_pct": null,
+   "net_edge_pct": 0.209,
+   "signal": "留意"
+  },
+  {
+   "code": "00992A",
+   "name": "主動群益科技創新",
+   "category": "主動式",
+   "price": 11.66,
+   "change_pct": 5.81,
+   "volume_lots": 49448.0,
+   "bid": 11.65,
+   "ask": 11.66,
+   "spread_pct": 0.086,
+   "est_nav": 11.6,
+   "prev_nav": 11.02,
+   "premium_pct": 0.52,
+   "nav_date": "20261229",
+   "nav_time": "15:00:00",
+   "units_outstanding": 3240455000.0,
+   "unit_change": 0.0,
+   "aum_yi": 375.9,
+   "creation_unit_amount": 5800000,
+   "sbl_available_shares": 775751.0,
+   "next_ex_date": null,
+   "next_cash_dividend": null,
+   "dividend_yield_pct": null,
+   "net_edge_pct": 0.199,
+   "signal": "留意"
+  },
+  {
    "code": "00830",
    "name": "國泰費城半導體",
    "category": "海外科技",
-   "price": 70.0,
-   "change_pct": -2.44,
-   "volume_lots": 10357.0,
-   "bid": 70.0,
-   "ask": 70.05,
-   "spread_pct": 0.071,
-   "est_nav": 71.16,
-   "prev_nav": 71.22,
-   "premium_pct": -1.63,
-   "nav_date": "20261228",
-   "nav_time": "16:59:55",
-   "units_outstanding": 1035465000.0,
-   "unit_change": -500000.0,
-   "aum_yi": 736.8,
-   "creation_unit_amount": 35580000,
-   "sbl_available_shares": 124002.0,
+   "price": 72.05,
+   "change_pct": 2.93,
+   "volume_lots": 5573.0,
+   "bid": 72.0,
+   "ask": 72.05,
+   "spread_pct": 0.069,
+   "est_nav": 71.73,
+   "prev_nav": 71.75,
+   "premium_pct": 0.45,
+   "nav_date": "20261229",
+   "nav_time": "15:09:21",
+   "units_outstanding": 1033965000.0,
+   "unit_change": -1500000.0,
+   "aum_yi": 741.7,
+   "creation_unit_amount": 35865000,
+   "sbl_available_shares": 124501.0,
    "next_ex_date": null,
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
-   "net_edge_pct": 1.309,
-   "signal": "折價偏深"
-  },
-  {
-   "code": "00403A",
-   "name": "主動統一升級50",
-   "category": "主動式",
-   "price": 7.29,
-   "change_pct": -0.95,
-   "volume_lots": 70385.0,
-   "bid": 7.29,
-   "ask": 7.3,
-   "spread_pct": 0.137,
-   "est_nav": 7.33,
-   "prev_nav": 7.36,
-   "premium_pct": -0.55,
-   "nav_date": "20261228",
-   "nav_time": "16:59:53",
-   "units_outstanding": 14392019000.0,
-   "unit_change": -4500000.0,
-   "aum_yi": 1054.9,
-   "creation_unit_amount": 3665000,
-   "sbl_available_shares": 2138470.0,
-   "next_ex_date": null,
-   "next_cash_dividend": null,
-   "dividend_yield_pct": null,
-   "net_edge_pct": 0.229,
+   "net_edge_pct": 0.129,
    "signal": "留意"
   },
   {
-   "code": "00400A",
-   "name": "主動國泰動能高息",
-   "category": "主動式",
-   "price": 10.26,
-   "change_pct": -0.48,
-   "volume_lots": 19057.0,
-   "bid": 10.25,
-   "ask": 10.26,
-   "spread_pct": 0.097,
-   "est_nav": 10.31,
-   "prev_nav": 10.32,
-   "premium_pct": -0.48,
-   "nav_date": "20261228",
-   "nav_time": "16:59:55",
-   "units_outstanding": 2492140000.0,
-   "unit_change": -5000000.0,
-   "aum_yi": 256.9,
-   "creation_unit_amount": 5155000,
-   "sbl_available_shares": 452523.0,
-   "next_ex_date": "2027-01-07",
-   "next_cash_dividend": null,
-   "dividend_yield_pct": null,
-   "net_edge_pct": 0.159,
-   "signal": "留意"
-  },
-  {
-   "code": "00982A",
-   "name": "主動群益台灣強棒",
-   "category": "主動式",
-   "price": 15.2,
-   "change_pct": -1.17,
-   "volume_lots": 11822.0,
-   "bid": 15.19,
-   "ask": 15.2,
-   "spread_pct": 0.066,
-   "est_nav": 15.26,
-   "prev_nav": 15.34,
-   "premium_pct": -0.39,
-   "nav_date": "20261228",
-   "nav_time": "15:00:00",
-   "units_outstanding": 2471436000.0,
-   "unit_change": 0.0,
-   "aum_yi": 377.1,
-   "creation_unit_amount": 7630000,
-   "sbl_available_shares": 337264.0,
-   "next_ex_date": null,
-   "next_cash_dividend": null,
-   "dividend_yield_pct": null,
-   "net_edge_pct": 0.069,
-   "signal": "留意"
-  },
-  {
-   "code": "00981A",
-   "name": "主動統一台股增長",
-   "category": "主動式",
-   "price": 19.37,
-   "change_pct": -0.67,
-   "volume_lots": 129159.0,
-   "bid": 19.37,
-   "ask": 19.38,
-   "spread_pct": 0.052,
-   "est_nav": 19.44,
-   "prev_nav": 19.49,
-   "premium_pct": -0.36,
-   "nav_date": "20261228",
-   "nav_time": "16:59:57",
-   "units_outstanding": 12087209000.0,
-   "unit_change": -4000000.0,
-   "aum_yi": 2349.8,
-   "creation_unit_amount": 9720000,
-   "sbl_available_shares": 4281625.0,
-   "next_ex_date": null,
-   "next_cash_dividend": null,
-   "dividend_yield_pct": null,
-   "net_edge_pct": 0.039,
-   "signal": "留意"
-  },
-  {
-   "code": "00919",
-   "name": "群益台灣精選高息",
-   "category": "高股息",
-   "price": 25.97,
-   "change_pct": -0.73,
-   "volume_lots": 47763.0,
-   "bid": 25.96,
-   "ask": 25.97,
-   "spread_pct": 0.039,
-   "est_nav": 26.06,
-   "prev_nav": 26.27,
-   "premium_pct": -0.35,
-   "nav_date": "20261228",
-   "nav_time": "15:00:00",
-   "units_outstanding": 21689635000.0,
-   "unit_change": 0.0,
-   "aum_yi": 5652.3,
-   "creation_unit_amount": 13030000,
-   "sbl_available_shares": 1350395.0,
-   "next_ex_date": null,
-   "next_cash_dividend": null,
-   "dividend_yield_pct": null,
-   "net_edge_pct": 0.029,
-   "signal": "留意"
-  },
-  {
-   "code": "00980A",
-   "name": "主動野村臺灣優選",
-   "category": "主動式",
-   "price": 16.17,
-   "change_pct": -0.31,
-   "volume_lots": 4492.0,
-   "bid": 16.15,
-   "ask": 16.17,
-   "spread_pct": 0.124,
-   "est_nav": 16.22,
-   "prev_nav": 16.23,
+   "code": "00937B",
+   "name": "群益ESG投等債20+",
+   "category": "債券",
+   "price": 14.19,
+   "change_pct": -0.56,
+   "volume_lots": 40462.0,
+   "bid": 14.18,
+   "ask": 14.19,
+   "spread_pct": 0.07,
+   "est_nav": 14.2339,
+   "prev_nav": 14.2347,
    "premium_pct": -0.31,
-   "nav_date": "20261228",
-   "nav_time": "17:09:36",
-   "units_outstanding": 860730000.0,
+   "nav_date": "20261229",
+   "nav_time": "15:09:30",
+   "units_outstanding": 16015305000.0,
    "unit_change": 0.0,
-   "aum_yi": 139.6,
-   "creation_unit_amount": 8110000,
-   "sbl_available_shares": 118327.0,
+   "aum_yi": 2279.6,
+   "creation_unit_amount": 7116950,
+   "sbl_available_shares": 369759.0,
    "next_ex_date": null,
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
@@ -192,129 +114,181 @@
    "signal": "合理區間"
   },
   {
+   "code": "00919",
+   "name": "群益台灣精選高息",
+   "category": "高股息",
+   "price": 26.3,
+   "change_pct": 1.27,
+   "volume_lots": 42617.0,
+   "bid": 26.29,
+   "ask": 26.3,
+   "spread_pct": 0.038,
+   "est_nav": 26.38,
+   "prev_nav": 26.06,
+   "premium_pct": -0.3,
+   "nav_date": "20261229",
+   "nav_time": "15:00:00",
+   "units_outstanding": 21690135000.0,
+   "unit_change": 500000.0,
+   "aum_yi": 5721.9,
+   "creation_unit_amount": 13190000,
+   "sbl_available_shares": 1346032.0,
+   "next_ex_date": null,
+   "next_cash_dividend": null,
+   "dividend_yield_pct": null,
+   "net_edge_pct": -0.021,
+   "signal": "合理區間"
+  },
+  {
+   "code": "0052",
+   "name": "富邦科技",
+   "category": "科技",
+   "price": 53.25,
+   "change_pct": 2.5,
+   "volume_lots": 11917.0,
+   "bid": 53.2,
+   "ask": 53.25,
+   "spread_pct": 0.094,
+   "est_nav": 53.09,
+   "prev_nav": 51.99,
+   "premium_pct": 0.3,
+   "nav_date": "20261229",
+   "nav_time": "15:09:28",
+   "units_outstanding": 2675500000.0,
+   "unit_change": 0.0,
+   "aum_yi": 1420.4,
+   "creation_unit_amount": 26545000,
+   "sbl_available_shares": 256584.0,
+   "next_ex_date": null,
+   "next_cash_dividend": null,
+   "dividend_yield_pct": null,
+   "net_edge_pct": -0.021,
+   "signal": "合理區間"
+  },
+  {
+   "code": "00918",
+   "name": "大華優利高填息30",
+   "category": "高股息",
+   "price": 27.9,
+   "change_pct": 0.94,
+   "volume_lots": 14981.0,
+   "bid": 27.9,
+   "ask": 27.91,
+   "spread_pct": 0.036,
+   "est_nav": 27.98,
+   "prev_nav": 27.62,
+   "premium_pct": -0.29,
+   "nav_date": "20261229",
+   "nav_time": "15:09:23",
+   "units_outstanding": 5368264000.0,
+   "unit_change": 1000000.0,
+   "aum_yi": 1502.0,
+   "creation_unit_amount": 13990000,
+   "sbl_available_shares": 424667.0,
+   "next_ex_date": null,
+   "next_cash_dividend": null,
+   "dividend_yield_pct": null,
+   "net_edge_pct": -0.031,
+   "signal": "合理區間"
+  },
+  {
    "code": "00751B",
    "name": "元大AAA至A公司債",
    "category": "債券",
-   "price": 30.47,
-   "change_pct": 0.0,
-   "volume_lots": 1516.0,
-   "bid": 30.44,
-   "ask": 30.47,
-   "spread_pct": 0.098,
-   "est_nav": 30.3848,
-   "prev_nav": 30.3706,
-   "premium_pct": 0.28,
-   "nav_date": "20261228",
-   "nav_time": "17:00:00",
+   "price": 30.25,
+   "change_pct": -0.72,
+   "volume_lots": 2960.0,
+   "bid": 30.24,
+   "ask": 30.25,
+   "spread_pct": 0.033,
+   "est_nav": 30.338,
+   "prev_nav": 30.3582,
+   "premium_pct": -0.29,
+   "nav_date": "20261229",
+   "nav_time": "15:09:15",
    "units_outstanding": 5064103000.0,
-   "unit_change": 0.0,
-   "aum_yi": 1538.7,
-   "creation_unit_amount": 15192400,
-   "sbl_available_shares": 46995.0,
+   "unit_change": 1500000.0,
+   "aum_yi": 1536.3,
+   "creation_unit_amount": 15169000,
+   "sbl_available_shares": 46158.0,
    "next_ex_date": null,
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
-   "net_edge_pct": -0.041,
+   "net_edge_pct": -0.031,
    "signal": "合理區間"
   },
   {
-   "code": "00991A",
-   "name": "主動復華未來50",
+   "code": "00400A",
+   "name": "主動國泰動能高息",
    "category": "主動式",
-   "price": 10.78,
-   "change_pct": 0.0,
-   "volume_lots": 32855.0,
-   "bid": 10.77,
-   "ask": 10.78,
+   "price": 10.71,
+   "change_pct": 4.39,
+   "volume_lots": 14752.0,
+   "bid": 10.7,
+   "ask": 10.71,
    "spread_pct": 0.093,
-   "est_nav": 10.81,
-   "prev_nav": 10.75,
+   "est_nav": 10.74,
+   "prev_nav": 10.3,
    "premium_pct": -0.28,
-   "nav_date": "20261228",
-   "nav_time": "16:59:55",
-   "units_outstanding": 4563916000.0,
-   "unit_change": 0.0,
-   "aum_yi": 493.4,
-   "creation_unit_amount": 5405000,
-   "sbl_available_shares": 1570091.0,
-   "next_ex_date": null,
+   "nav_date": "20261229",
+   "nav_time": "15:09:21",
+   "units_outstanding": 2485140000.0,
+   "unit_change": -7000000.0,
+   "aum_yi": 266.9,
+   "creation_unit_amount": 5370000,
+   "sbl_available_shares": 443739.0,
+   "next_ex_date": "2027-01-07",
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
    "net_edge_pct": -0.041,
    "signal": "合理區間"
   },
   {
-   "code": "0056",
-   "name": "元大高股息",
-   "category": "高股息",
-   "price": 44.66,
-   "change_pct": -0.22,
-   "volume_lots": 29042.0,
-   "bid": 44.6,
-   "ask": 44.66,
-   "spread_pct": 0.134,
-   "est_nav": 44.55,
-   "prev_nav": 44.82,
-   "premium_pct": 0.25,
-   "nav_date": "20261228",
-   "nav_time": "13:31:00",
-   "units_outstanding": 16021534000.0,
-   "unit_change": 10000000.0,
-   "aum_yi": 7137.6,
-   "creation_unit_amount": 22275000,
-   "sbl_available_shares": 609894.0,
+   "code": "009816",
+   "name": "凱基台灣TOP50",
+   "category": "台股大盤",
+   "price": 13.3,
+   "change_pct": 2.62,
+   "volume_lots": 78650.0,
+   "bid": 13.29,
+   "ask": 13.3,
+   "spread_pct": 0.075,
+   "est_nav": 13.27,
+   "prev_nav": 12.96,
+   "premium_pct": 0.23,
+   "nav_date": "20261229",
+   "nav_time": "15:09:25",
+   "units_outstanding": 16415844000.0,
+   "unit_change": 0.0,
+   "aum_yi": 2178.4,
+   "creation_unit_amount": 6635000,
+   "sbl_available_shares": 1634418.0,
    "next_ex_date": null,
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
-   "net_edge_pct": -0.071,
+   "net_edge_pct": -0.091,
    "signal": "合理區間"
   },
   {
-   "code": "00929",
-   "name": "復華台灣科技優息",
-   "category": "高股息",
-   "price": 22.94,
-   "change_pct": -0.61,
-   "volume_lots": 28443.0,
-   "bid": 22.94,
-   "ask": 22.95,
-   "spread_pct": 0.044,
-   "est_nav": 22.99,
-   "prev_nav": 23.05,
+   "code": "00720B",
+   "name": "元大投資級公司債",
+   "category": "債券",
+   "price": 32.04,
+   "change_pct": -0.56,
+   "volume_lots": 2849.0,
+   "bid": 32.03,
+   "ask": 32.04,
+   "spread_pct": 0.031,
+   "est_nav": 32.1116,
+   "prev_nav": 32.1328,
    "premium_pct": -0.22,
-   "nav_date": "20261228",
-   "nav_time": "16:59:55",
-   "units_outstanding": 6511139000.0,
-   "unit_change": 4500000.0,
-   "aum_yi": 1496.9,
-   "creation_unit_amount": 11495000,
-   "sbl_available_shares": 419942.0,
-   "next_ex_date": null,
-   "next_cash_dividend": null,
-   "dividend_yield_pct": null,
-   "net_edge_pct": -0.101,
-   "signal": "合理區間"
-  },
-  {
-   "code": "00937B",
-   "name": "群益ESG投等債20+",
-   "category": "債券",
-   "price": 14.27,
-   "change_pct": 0.0,
-   "volume_lots": 15615.0,
-   "bid": 14.27,
-   "ask": 14.28,
-   "spread_pct": 0.07,
-   "est_nav": 14.2385,
-   "prev_nav": 14.2404,
-   "premium_pct": 0.22,
-   "nav_date": "20261228",
-   "nav_time": "17:00:00",
-   "units_outstanding": 16015305000.0,
+   "nav_date": "20261229",
+   "nav_time": "15:09:15",
+   "units_outstanding": 4028109000.0,
    "unit_change": 0.0,
-   "aum_yi": 2280.3,
-   "creation_unit_amount": 7119250,
-   "sbl_available_shares": 385209.0,
+   "aum_yi": 1293.5,
+   "creation_unit_amount": 16055800,
+   "sbl_available_shares": 45460.0,
    "next_ex_date": null,
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
@@ -322,25 +296,51 @@
    "signal": "合理區間"
   },
   {
-   "code": "00687B",
-   "name": "國泰20年美債",
+   "code": "00679B",
+   "name": "元大美債20年",
    "category": "債券",
-   "price": 27.23,
-   "change_pct": -0.15,
-   "volume_lots": 5213.0,
-   "bid": 27.23,
-   "ask": 27.24,
-   "spread_pct": 0.037,
-   "est_nav": 27.1752,
-   "prev_nav": 27.1844,
+   "price": 26.08,
+   "change_pct": -0.65,
+   "volume_lots": 10174.0,
+   "bid": 26.07,
+   "ask": 26.08,
+   "spread_pct": 0.038,
+   "est_nav": 26.0259,
+   "prev_nav": 26.1998,
+   "premium_pct": 0.21,
+   "nav_date": "20261229",
+   "nav_time": "15:09:15",
+   "units_outstanding": 5632192000.0,
+   "unit_change": 0.0,
+   "aum_yi": 1465.8,
+   "creation_unit_amount": 13012950,
+   "sbl_available_shares": 200707.0,
+   "next_ex_date": null,
+   "next_cash_dividend": null,
+   "dividend_yield_pct": null,
+   "net_edge_pct": -0.111,
+   "signal": "合理區間"
+  },
+  {
+   "code": "00981A",
+   "name": "主動統一台股增長",
+   "category": "主動式",
+   "price": 20.41,
+   "change_pct": 5.37,
+   "volume_lots": 160625.0,
+   "bid": 20.4,
+   "ask": 20.41,
+   "spread_pct": 0.049,
+   "est_nav": 20.37,
+   "prev_nav": 19.44,
    "premium_pct": 0.2,
-   "nav_date": "20261228",
-   "nav_time": "16:59:51",
-   "units_outstanding": 3757880380.0,
-   "unit_change": 0.0,
-   "aum_yi": 1021.2,
-   "creation_unit_amount": 13587600,
-   "sbl_available_shares": 144648.0,
+   "nav_date": "20261229",
+   "nav_time": "15:09:25",
+   "units_outstanding": 12083709000.0,
+   "unit_change": -3500000.0,
+   "aum_yi": 2461.5,
+   "creation_unit_amount": 10185000,
+   "sbl_available_shares": 4223790.0,
    "next_ex_date": null,
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
@@ -348,103 +348,103 @@
    "signal": "合理區間"
   },
   {
-   "code": "00631L",
-   "name": "元大台灣50正2",
-   "category": "槓桿",
-   "price": 23.16,
-   "change_pct": -1.28,
-   "volume_lots": 329104.0,
-   "bid": 23.15,
-   "ask": 23.16,
-   "spread_pct": 0.043,
-   "est_nav": 23.12,
-   "prev_nav": 23.49,
-   "premium_pct": 0.17,
-   "nav_date": "20261228",
-   "nav_time": "13:31:00",
-   "units_outstanding": 11467348000.0,
-   "unit_change": 59500000.0,
-   "aum_yi": 2651.3,
-   "creation_unit_amount": 11560000,
-   "sbl_available_shares": 5996150.0,
+   "code": "00687B",
+   "name": "國泰20年美債",
+   "category": "債券",
+   "price": 27.06,
+   "change_pct": -0.62,
+   "volume_lots": 8782.0,
+   "bid": 27.06,
+   "ask": 27.07,
+   "spread_pct": 0.037,
+   "est_nav": 27.0088,
+   "prev_nav": 27.1659,
+   "premium_pct": 0.19,
+   "nav_date": "20261229",
+   "nav_time": "15:09:29",
+   "units_outstanding": 3759380380.0,
+   "unit_change": 1500000.0,
+   "aum_yi": 1015.4,
+   "creation_unit_amount": 13504400,
+   "sbl_available_shares": 141758.0,
    "next_ex_date": null,
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
-   "net_edge_pct": -0.151,
+   "net_edge_pct": -0.131,
+   "signal": "合理區間"
+  },
+  {
+   "code": "00980A",
+   "name": "主動野村臺灣優選",
+   "category": "主動式",
+   "price": 16.96,
+   "change_pct": 4.89,
+   "volume_lots": 3677.0,
+   "bid": 16.95,
+   "ask": 16.96,
+   "spread_pct": 0.059,
+   "est_nav": 16.99,
+   "prev_nav": 16.22,
+   "premium_pct": -0.18,
+   "nav_date": "20261229",
+   "nav_time": "15:09:21",
+   "units_outstanding": 862230000.0,
+   "unit_change": 1500000.0,
+   "aum_yi": 146.5,
+   "creation_unit_amount": 8495000,
+   "sbl_available_shares": 116727.0,
+   "next_ex_date": null,
+   "next_cash_dividend": null,
+   "dividend_yield_pct": null,
+   "net_edge_pct": -0.141,
    "signal": "合理區間"
   },
   {
    "code": "00406A",
    "name": "主動中信台灣收益",
    "category": "主動式",
-   "price": 5.99,
-   "change_pct": -0.5,
-   "volume_lots": 683248.0,
-   "bid": 5.99,
-   "ask": 6.0,
-   "spread_pct": 0.167,
-   "est_nav": 5.98,
-   "prev_nav": 6.0,
-   "premium_pct": 0.17,
-   "nav_date": "20261228",
-   "nav_time": "13:34:45",
-   "units_outstanding": 32153062000.0,
-   "unit_change": 477000000.0,
-   "aum_yi": 1922.8,
-   "creation_unit_amount": 2990000,
-   "sbl_available_shares": 9868536.0,
-   "next_ex_date": "2027-01-04",
-   "next_cash_dividend": null,
-   "dividend_yield_pct": null,
-   "net_edge_pct": -0.151,
-   "signal": "合理區間"
-  },
-  {
-   "code": "00679B",
-   "name": "元大美債20年",
-   "category": "債券",
-   "price": 26.25,
-   "change_pct": -0.15,
-   "volume_lots": 7399.0,
-   "bid": 26.24,
-   "ask": 26.25,
-   "spread_pct": 0.038,
-   "est_nav": 26.2089,
-   "prev_nav": 26.1754,
+   "price": 6.26,
+   "change_pct": 4.51,
+   "volume_lots": 528992.0,
+   "bid": 6.25,
+   "ask": 6.26,
+   "spread_pct": 0.16,
+   "est_nav": 6.25,
+   "prev_nav": 5.98,
    "premium_pct": 0.16,
-   "nav_date": "20261228",
-   "nav_time": "17:00:00",
-   "units_outstanding": 5628692000.0,
-   "unit_change": 0.0,
-   "aum_yi": 1475.2,
-   "creation_unit_amount": 13104450,
-   "sbl_available_shares": 206497.0,
-   "next_ex_date": null,
+   "nav_date": "20261229",
+   "nav_time": "13:34:45",
+   "units_outstanding": 32316062000.0,
+   "unit_change": 163000000.0,
+   "aum_yi": 2019.8,
+   "creation_unit_amount": 3125000,
+   "sbl_available_shares": 9877104.0,
+   "next_ex_date": "2027-01-04",
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
    "net_edge_pct": -0.161,
    "signal": "合理區間"
   },
   {
-   "code": "00720B",
-   "name": "元大投資級公司債",
-   "category": "債券",
-   "price": 32.22,
-   "change_pct": -0.03,
-   "volume_lots": 3184.0,
-   "bid": 32.22,
-   "ask": 32.24,
-   "spread_pct": 0.062,
-   "est_nav": 32.1728,
-   "prev_nav": 32.1573,
-   "premium_pct": 0.15,
-   "nav_date": "20261228",
-   "nav_time": "17:00:00",
-   "units_outstanding": 4028109000.0,
-   "unit_change": 0.0,
-   "aum_yi": 1296.0,
-   "creation_unit_amount": 16086400,
-   "sbl_available_shares": 45853.0,
+   "code": "0056",
+   "name": "元大高股息",
+   "category": "高股息",
+   "price": 45.62,
+   "change_pct": 2.15,
+   "volume_lots": 21281.0,
+   "bid": 45.62,
+   "ask": 45.63,
+   "spread_pct": 0.022,
+   "est_nav": 45.69,
+   "prev_nav": 44.56,
+   "premium_pct": -0.15,
+   "nav_date": "20261229",
+   "nav_time": "13:30:30",
+   "units_outstanding": 16021534000.0,
+   "unit_change": 10000000.0,
+   "aum_yi": 7320.2,
+   "creation_unit_amount": 22845000,
+   "sbl_available_shares": 607165.0,
    "next_ex_date": null,
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
@@ -452,25 +452,103 @@
    "signal": "合理區間"
   },
   {
+   "code": "00881",
+   "name": "國泰台灣科技龍頭",
+   "category": "科技",
+   "price": 38.14,
+   "change_pct": 2.75,
+   "volume_lots": 7354.0,
+   "bid": 38.14,
+   "ask": 38.15,
+   "spread_pct": 0.026,
+   "est_nav": 38.19,
+   "prev_nav": 37.12,
+   "premium_pct": -0.13,
+   "nav_date": "20261229",
+   "nav_time": "15:09:21",
+   "units_outstanding": 3135903000.0,
+   "unit_change": 1000000.0,
+   "aum_yi": 1197.6,
+   "creation_unit_amount": 19095000,
+   "sbl_available_shares": 171866.0,
+   "next_ex_date": null,
+   "next_cash_dividend": null,
+   "dividend_yield_pct": null,
+   "net_edge_pct": -0.191,
+   "signal": "合理區間"
+  },
+  {
    "code": "00685L",
    "name": "群益臺灣加權正2",
    "category": "槓桿",
-   "price": 7.42,
-   "change_pct": -1.46,
-   "volume_lots": 332527.0,
-   "bid": 7.41,
-   "ask": 7.42,
-   "spread_pct": 0.135,
-   "est_nav": 7.43,
-   "prev_nav": 7.55,
+   "price": 7.85,
+   "change_pct": 5.8,
+   "volume_lots": 343258.0,
+   "bid": 7.84,
+   "ask": 7.85,
+   "spread_pct": 0.127,
+   "est_nav": 7.86,
+   "prev_nav": 7.43,
    "premium_pct": -0.13,
-   "nav_date": "20261228",
+   "nav_date": "20261229",
    "nav_time": "15:00:00",
-   "units_outstanding": 12040836000.0,
-   "unit_change": 2500000.0,
-   "aum_yi": 894.6,
-   "creation_unit_amount": 3715000,
-   "sbl_available_shares": 6202292.0,
+   "units_outstanding": 12073836000.0,
+   "unit_change": 33000000.0,
+   "aum_yi": 949.0,
+   "creation_unit_amount": 3930000,
+   "sbl_available_shares": 6175286.0,
+   "next_ex_date": null,
+   "next_cash_dividend": null,
+   "dividend_yield_pct": null,
+   "net_edge_pct": -0.191,
+   "signal": "合理區間"
+  },
+  {
+   "code": "00403A",
+   "name": "主動統一升級50",
+   "category": "主動式",
+   "price": 7.63,
+   "change_pct": 4.66,
+   "volume_lots": 63163.0,
+   "bid": 7.62,
+   "ask": 7.63,
+   "spread_pct": 0.131,
+   "est_nav": 7.62,
+   "prev_nav": 7.33,
+   "premium_pct": 0.13,
+   "nav_date": "20261229",
+   "nav_time": "15:09:22",
+   "units_outstanding": 14390019000.0,
+   "unit_change": -2000000.0,
+   "aum_yi": 1096.5,
+   "creation_unit_amount": 3810000,
+   "sbl_available_shares": 2087578.0,
+   "next_ex_date": null,
+   "next_cash_dividend": null,
+   "dividend_yield_pct": null,
+   "net_edge_pct": -0.191,
+   "signal": "合理區間"
+  },
+  {
+   "code": "00982A",
+   "name": "主動群益台灣強棒",
+   "category": "主動式",
+   "price": 15.9,
+   "change_pct": 4.61,
+   "volume_lots": 12909.0,
+   "bid": 15.89,
+   "ask": 15.9,
+   "spread_pct": 0.063,
+   "est_nav": 15.88,
+   "prev_nav": 15.26,
+   "premium_pct": 0.13,
+   "nav_date": "20261229",
+   "nav_time": "15:00:00",
+   "units_outstanding": 2471436000.0,
+   "unit_change": 0.0,
+   "aum_yi": 392.5,
+   "creation_unit_amount": 7940000,
+   "sbl_available_shares": 322195.0,
    "next_ex_date": null,
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
@@ -481,22 +559,22 @@
    "code": "00632R",
    "name": "元大台灣50反1",
    "category": "反向",
-   "price": 11.48,
-   "change_pct": 0.79,
-   "volume_lots": 317364.0,
-   "bid": 11.48,
-   "ask": 11.49,
-   "spread_pct": 0.087,
-   "est_nav": 11.49,
-   "prev_nav": 11.38,
+   "price": 11.12,
+   "change_pct": -3.14,
+   "volume_lots": 365453.0,
+   "bid": 11.12,
+   "ask": 11.13,
+   "spread_pct": 0.09,
+   "est_nav": 11.13,
+   "prev_nav": 11.47,
    "premium_pct": -0.09,
-   "nav_date": "20261228",
-   "nav_time": "13:31:00",
+   "nav_date": "20261229",
+   "nav_time": "13:30:30",
    "units_outstanding": 2296207730.0,
    "unit_change": 28500000.0,
-   "aum_yi": 263.8,
-   "creation_unit_amount": 5745000,
-   "sbl_available_shares": 3766358.0,
+   "aum_yi": 255.6,
+   "creation_unit_amount": 5565000,
+   "sbl_available_shares": 3754473.0,
    "next_ex_date": null,
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
@@ -504,25 +582,51 @@
    "signal": "合理區間"
   },
   {
-   "code": "0052",
-   "name": "富邦科技",
-   "category": "科技",
-   "price": 51.95,
-   "change_pct": -0.48,
-   "volume_lots": 9473.0,
-   "bid": 51.9,
-   "ask": 51.95,
-   "spread_pct": 0.096,
-   "est_nav": 51.99,
-   "prev_nav": 52.11,
-   "premium_pct": -0.08,
-   "nav_date": "20261228",
-   "nav_time": "17:05:00",
-   "units_outstanding": 2675500000.0,
-   "unit_change": 0.0,
-   "aum_yi": 1391.0,
-   "creation_unit_amount": 25995000,
-   "sbl_available_shares": 261190.0,
+   "code": "0050",
+   "name": "元大台灣50",
+   "category": "台股大盤",
+   "price": 90.8,
+   "change_pct": 2.19,
+   "volume_lots": 78363.0,
+   "bid": 90.75,
+   "ask": 90.8,
+   "spread_pct": 0.055,
+   "est_nav": 90.73,
+   "prev_nav": 88.81,
+   "premium_pct": 0.08,
+   "nav_date": "20261229",
+   "nav_time": "13:30:30",
+   "units_outstanding": 27163000000.0,
+   "unit_change": 5500000.0,
+   "aum_yi": 24645.0,
+   "creation_unit_amount": 45365000,
+   "sbl_available_shares": 2294899.0,
+   "next_ex_date": null,
+   "next_cash_dividend": null,
+   "dividend_yield_pct": null,
+   "net_edge_pct": -0.241,
+   "signal": "合理區間"
+  },
+  {
+   "code": "006208",
+   "name": "富邦台50",
+   "category": "台股大盤",
+   "price": 204.3,
+   "change_pct": 2.2,
+   "volume_lots": 2401.0,
+   "bid": 204.3,
+   "ask": 204.6,
+   "spread_pct": 0.147,
+   "est_nav": 204.14,
+   "prev_nav": 199.8,
+   "premium_pct": 0.08,
+   "nav_date": "20261229",
+   "nav_time": "15:09:28",
+   "units_outstanding": 1984540000.0,
+   "unit_change": 1000000.0,
+   "aum_yi": 4051.2,
+   "creation_unit_amount": 102070000,
+   "sbl_available_shares": 64285.0,
    "next_ex_date": null,
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
@@ -533,126 +637,74 @@
    "code": "00878",
    "name": "國泰永續高股息",
    "category": "高股息",
-   "price": 27.62,
-   "change_pct": -0.32,
-   "volume_lots": 35182.0,
-   "bid": 27.61,
-   "ask": 27.62,
-   "spread_pct": 0.036,
-   "est_nav": 27.6,
-   "prev_nav": 27.72,
+   "price": 28.27,
+   "change_pct": 2.35,
+   "volume_lots": 24821.0,
+   "bid": 28.26,
+   "ask": 28.27,
+   "spread_pct": 0.035,
+   "est_nav": 28.25,
+   "prev_nav": 27.6,
    "premium_pct": 0.07,
-   "nav_date": "20261228",
-   "nav_time": "16:59:55",
-   "units_outstanding": 20803290000.0,
-   "unit_change": 2500000.0,
-   "aum_yi": 5741.7,
-   "creation_unit_amount": 13800000,
-   "sbl_available_shares": 687577.0,
+   "nav_date": "20261229",
+   "nav_time": "15:09:21",
+   "units_outstanding": 20815290000.0,
+   "unit_change": 12000000.0,
+   "aum_yi": 5880.3,
+   "creation_unit_amount": 14125000,
+   "sbl_available_shares": 677650.0,
    "next_ex_date": null,
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
    "net_edge_pct": -0.251,
-   "signal": "合理區間"
-  },
-  {
-   "code": "00918",
-   "name": "大華優利高填息30",
-   "category": "高股息",
-   "price": 27.64,
-   "change_pct": -0.25,
-   "volume_lots": 14728.0,
-   "bid": 27.63,
-   "ask": 27.64,
-   "spread_pct": 0.036,
-   "est_nav": 27.62,
-   "prev_nav": 27.76,
-   "premium_pct": 0.07,
-   "nav_date": "20261228",
-   "nav_time": "16:59:50",
-   "units_outstanding": 5367264000.0,
-   "unit_change": 0.0,
-   "aum_yi": 1482.4,
-   "creation_unit_amount": 13810000,
-   "sbl_available_shares": 424503.0,
-   "next_ex_date": null,
-   "next_cash_dividend": null,
-   "dividend_yield_pct": null,
-   "net_edge_pct": -0.251,
-   "signal": "合理區間"
-  },
-  {
-   "code": "0050",
-   "name": "元大台灣50",
-   "category": "台股大盤",
-   "price": 88.85,
-   "change_pct": -0.45,
-   "volume_lots": 84731.0,
-   "bid": 88.85,
-   "ask": 88.9,
-   "spread_pct": 0.056,
-   "est_nav": 88.81,
-   "prev_nav": 89.08,
-   "premium_pct": 0.05,
-   "nav_date": "20261228",
-   "nav_time": "13:31:00",
-   "units_outstanding": 27163000000.0,
-   "unit_change": 5500000.0,
-   "aum_yi": 24123.5,
-   "creation_unit_amount": 44405000,
-   "sbl_available_shares": 2307618.0,
-   "next_ex_date": null,
-   "next_cash_dividend": null,
-   "dividend_yield_pct": null,
-   "net_edge_pct": -0.271,
-   "signal": "合理區間"
-  },
-  {
-   "code": "006208",
-   "name": "富邦台50",
-   "category": "台股大盤",
-   "price": 199.9,
-   "change_pct": -0.52,
-   "volume_lots": 3012.0,
-   "bid": 199.85,
-   "ask": 199.9,
-   "spread_pct": 0.025,
-   "est_nav": 199.81,
-   "prev_nav": 200.4,
-   "premium_pct": 0.05,
-   "nav_date": "20261228",
-   "nav_time": "17:05:00",
-   "units_outstanding": 1983540000.0,
-   "unit_change": 0.0,
-   "aum_yi": 3963.3,
-   "creation_unit_amount": 99905000,
-   "sbl_available_shares": 64912.0,
-   "next_ex_date": null,
-   "next_cash_dividend": null,
-   "dividend_yield_pct": null,
-   "net_edge_pct": -0.271,
    "signal": "合理區間"
   },
   {
    "code": "00662",
    "name": "富邦NASDAQ",
    "category": "海外科技",
-   "price": 23.6,
-   "change_pct": -0.34,
-   "volume_lots": 12765.0,
-   "bid": 23.59,
-   "ask": 23.6,
+   "price": 23.73,
+   "change_pct": 0.55,
+   "volume_lots": 9022.0,
+   "bid": 23.72,
+   "ask": 23.73,
    "spread_pct": 0.042,
-   "est_nav": 23.61,
-   "prev_nav": 23.74,
+   "est_nav": 23.74,
+   "prev_nav": 23.67,
    "premium_pct": -0.04,
-   "nav_date": "20261228",
-   "nav_time": "17:05:00",
+   "nav_date": "20261229",
+   "nav_time": "15:09:28",
    "units_outstanding": 5036145000.0,
    "unit_change": 0.0,
-   "aum_yi": 1189.0,
-   "creation_unit_amount": 11805000,
-   "sbl_available_shares": 212208.0,
+   "aum_yi": 1195.6,
+   "creation_unit_amount": 11870000,
+   "sbl_available_shares": 213473.0,
+   "next_ex_date": null,
+   "next_cash_dividend": null,
+   "dividend_yield_pct": null,
+   "net_edge_pct": -0.281,
+   "signal": "合理區間"
+  },
+  {
+   "code": "00631L",
+   "name": "元大台灣50正2",
+   "category": "槓桿",
+   "price": 24.34,
+   "change_pct": 5.09,
+   "volume_lots": 316040.0,
+   "bid": 24.33,
+   "ask": 24.34,
+   "spread_pct": 0.041,
+   "est_nav": 24.35,
+   "prev_nav": 23.2,
+   "premium_pct": -0.04,
+   "nav_date": "20261229",
+   "nav_time": "13:30:30",
+   "units_outstanding": 11467348000.0,
+   "unit_change": 59500000.0,
+   "aum_yi": 2792.3,
+   "creation_unit_amount": 12175000,
+   "sbl_available_shares": 5979980.0,
    "next_ex_date": null,
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
@@ -663,22 +715,22 @@
    "code": "00713",
    "name": "元大台灣高息低波",
    "category": "高股息",
-   "price": 57.45,
-   "change_pct": -0.61,
-   "volume_lots": 4649.0,
-   "bid": 57.45,
-   "ask": 57.55,
-   "spread_pct": 0.174,
-   "est_nav": 57.43,
-   "prev_nav": 57.8,
+   "price": 57.85,
+   "change_pct": 0.7,
+   "volume_lots": 2628.0,
+   "bid": 57.85,
+   "ask": 57.9,
+   "spread_pct": 0.086,
+   "est_nav": 57.83,
+   "prev_nav": 57.42,
    "premium_pct": 0.03,
-   "nav_date": "20261228",
-   "nav_time": "13:31:00",
+   "nav_date": "20261229",
+   "nav_time": "13:30:30",
    "units_outstanding": 1707512000.0,
    "unit_change": 1000000.0,
-   "aum_yi": 980.6,
-   "creation_unit_amount": 28715000,
-   "sbl_available_shares": 52798.0,
+   "aum_yi": 987.5,
+   "creation_unit_amount": 28915000,
+   "sbl_available_shares": 53306.0,
    "next_ex_date": null,
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
@@ -686,51 +738,25 @@
    "signal": "合理區間"
   },
   {
-   "code": "009816",
-   "name": "凱基台灣TOP50",
-   "category": "台股大盤",
-   "price": 12.96,
-   "change_pct": -0.69,
-   "volume_lots": 69764.0,
-   "bid": 12.95,
-   "ask": 12.96,
-   "spread_pct": 0.077,
-   "est_nav": 12.96,
-   "prev_nav": 13.03,
+   "code": "00929",
+   "name": "復華台灣科技優息",
+   "category": "高股息",
+   "price": 23.45,
+   "change_pct": 2.22,
+   "volume_lots": 18869.0,
+   "bid": 23.44,
+   "ask": 23.45,
+   "spread_pct": 0.043,
+   "est_nav": 23.45,
+   "prev_nav": 22.94,
    "premium_pct": 0.0,
-   "nav_date": "20261228",
-   "nav_time": "17:00:02",
-   "units_outstanding": 16415844000.0,
-   "unit_change": 6000000.0,
-   "aum_yi": 2127.5,
-   "creation_unit_amount": 6480000,
-   "sbl_available_shares": 1712470.0,
-   "next_ex_date": null,
-   "next_cash_dividend": null,
-   "dividend_yield_pct": null,
-   "net_edge_pct": -0.321,
-   "signal": "合理區間"
-  },
-  {
-   "code": "00881",
-   "name": "國泰台灣科技龍頭",
-   "category": "科技",
-   "price": 37.12,
-   "change_pct": -0.19,
-   "volume_lots": 8748.0,
-   "bid": 37.11,
-   "ask": 37.12,
-   "spread_pct": 0.027,
-   "est_nav": 37.12,
-   "prev_nav": 37.09,
-   "premium_pct": 0.0,
-   "nav_date": "20261228",
-   "nav_time": "16:59:55",
-   "units_outstanding": 3134903000.0,
-   "unit_change": 0.0,
-   "aum_yi": 1163.7,
-   "creation_unit_amount": 18560000,
-   "sbl_available_shares": 179859.0,
+   "nav_date": "20261229",
+   "nav_time": "15:09:27",
+   "units_outstanding": 6511139000.0,
+   "unit_change": 4500000.0,
+   "aum_yi": 1526.9,
+   "creation_unit_amount": 11725000,
+   "sbl_available_shares": 417139.0,
    "next_ex_date": null,
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
@@ -741,48 +767,22 @@
    "code": "00686R",
    "name": "群益臺灣加權反1",
    "category": "反向",
-   "price": 1.14,
-   "change_pct": 0.0,
-   "volume_lots": 14803.0,
-   "bid": 1.14,
-   "ask": 1.15,
-   "spread_pct": 0.877,
-   "est_nav": 1.14,
-   "prev_nav": 1.13,
+   "price": 1.11,
+   "change_pct": -2.63,
+   "volume_lots": 18329.0,
+   "bid": 1.1,
+   "ask": 1.11,
+   "spread_pct": 0.901,
+   "est_nav": 1.11,
+   "prev_nav": 1.14,
    "premium_pct": 0.0,
-   "nav_date": "20261228",
+   "nav_date": "20261229",
    "nav_time": "15:00:00",
    "units_outstanding": 238776000.0,
    "unit_change": 0.0,
    "aum_yi": 2.7,
-   "creation_unit_amount": 570000,
-   "sbl_available_shares": 236977.0,
-   "next_ex_date": null,
-   "next_cash_dividend": null,
-   "dividend_yield_pct": null,
-   "net_edge_pct": -0.321,
-   "signal": "合理區間"
-  },
-  {
-   "code": "00992A",
-   "name": "主動群益科技創新",
-   "category": "主動式",
-   "price": 11.02,
-   "change_pct": -0.72,
-   "volume_lots": 36915.0,
-   "bid": 11.01,
-   "ask": 11.02,
-   "spread_pct": 0.091,
-   "est_nav": 11.02,
-   "prev_nav": 11.09,
-   "premium_pct": 0.0,
-   "nav_date": "20261228",
-   "nav_time": "15:00:00",
-   "units_outstanding": 3240455000.0,
-   "unit_change": 2500000.0,
-   "aum_yi": 357.1,
-   "creation_unit_amount": 5510000,
-   "sbl_available_shares": 783408.0,
+   "creation_unit_amount": 555000,
+   "sbl_available_shares": 235200.0,
    "next_ex_date": null,
    "next_cash_dividend": null,
    "dividend_yield_pct": null,
@@ -794,41 +794,41 @@
   {
    "a": "0050",
    "b": "006208",
-   "a_premium_pct": 0.05,
-   "b_premium_pct": 0.05,
+   "a_premium_pct": 0.08,
+   "b_premium_pct": 0.08,
    "spread_pp": 0.0,
    "note": "同追蹤臺灣50指數，折溢價差最乾淨"
   },
   {
    "a": "0056",
    "b": "00878",
-   "a_premium_pct": 0.25,
+   "a_premium_pct": -0.15,
    "b_premium_pct": 0.07,
-   "spread_pp": 0.18,
+   "spread_pp": -0.22,
    "note": "高股息但指數不同，僅供相對貴賤參考"
   },
   {
    "a": "00919",
    "b": "00878",
-   "a_premium_pct": -0.35,
+   "a_premium_pct": -0.3,
    "b_premium_pct": 0.07,
-   "spread_pp": -0.42,
+   "spread_pp": -0.37,
    "note": "高股息但指數不同，僅供相對貴賤參考"
   },
   {
    "a": "00679B",
    "b": "00687B",
-   "a_premium_pct": 0.16,
-   "b_premium_pct": 0.2,
-   "spread_pp": -0.04,
+   "a_premium_pct": 0.21,
+   "b_premium_pct": 0.19,
+   "spread_pp": 0.02,
    "note": "同為20年期美債，折溢價差可比"
   },
   {
    "a": "00631L",
    "b": "00685L",
-   "a_premium_pct": 0.17,
+   "a_premium_pct": -0.04,
    "b_premium_pct": -0.13,
-   "spread_pp": 0.3,
+   "spread_pp": 0.09,
    "note": "同為加權指數正2，折溢價差可比"
   }
  ],
@@ -838,63 +838,63 @@
    "name": "主動統一台股增長",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 2349.8,
-   "premium_pct": -0.36
+   "aum_yi": 2461.5,
+   "premium_pct": 0.2
   },
   {
    "code": "00406A",
    "name": "主動中信台灣收益",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 1922.8,
-   "premium_pct": 0.17
+   "aum_yi": 2019.8,
+   "premium_pct": 0.16
   },
   {
    "code": "00403A",
    "name": "主動統一升級50",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 1054.9,
-   "premium_pct": -0.55
+   "aum_yi": 1096.5,
+   "premium_pct": 0.13
   },
   {
    "code": "00991A",
    "name": "主動復華未來50",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 493.4,
-   "premium_pct": -0.28
+   "aum_yi": 520.7,
+   "premium_pct": 0.53
   },
   {
    "code": "00982A",
    "name": "主動群益台灣強棒",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 377.1,
-   "premium_pct": -0.39
-  },
-  {
-   "code": "00988A",
-   "name": "主動統一全球創新",
-   "fund_type": "國外成分證券主動式交易所交易基金(股票)",
-   "market": "twse",
-   "aum_yi": 367.8,
-   "premium_pct": 0.22
+   "aum_yi": 392.5,
+   "premium_pct": 0.13
   },
   {
    "code": "00992A",
    "name": "主動群益科技創新",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 357.1,
-   "premium_pct": 0.0
+   "aum_yi": 375.9,
+   "premium_pct": 0.52
+  },
+  {
+   "code": "00988A",
+   "name": "主動統一全球創新",
+   "fund_type": "國外成分證券主動式交易所交易基金(股票)",
+   "market": "twse",
+   "aum_yi": 371.3,
+   "premium_pct": -0.44
   },
   {
    "code": "00990A",
    "name": "主動元大AI新經濟",
    "fund_type": "國外成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 267.1,
+   "aum_yi": 269.3,
    "premium_pct": -0.15
   },
   {
@@ -902,144 +902,144 @@
    "name": "主動國泰動能高息",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 256.9,
-   "premium_pct": -0.48
+   "aum_yi": 266.9,
+   "premium_pct": -0.28
   },
   {
    "code": "00985A",
    "name": "主動野村台灣50",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 238.9,
-   "premium_pct": -0.31
+   "aum_yi": 248.6,
+   "premium_pct": -0.12
   },
   {
    "code": "00407A",
    "name": "主動凱基台灣",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 173.0,
-   "premium_pct": 0.15
+   "aum_yi": 180.9,
+   "premium_pct": -0.15
   },
   {
    "code": "00405A",
    "name": "主動富邦台灣龍耀",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 166.5,
-   "premium_pct": -0.34
+   "aum_yi": 173.0,
+   "premium_pct": 0.16
   },
   {
    "code": "00980A",
    "name": "主動野村臺灣優選",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 139.6,
-   "premium_pct": -0.31
+   "aum_yi": 146.5,
+   "premium_pct": -0.18
   },
   {
    "code": "00984D",
    "name": "主動聯博全球非投",
    "fund_type": "國外成分證券主動式交易所交易基金(債券)",
    "market": "twse",
-   "aum_yi": 113.1,
-   "premium_pct": 0.66
+   "aum_yi": 113.6,
+   "premium_pct": 0.52
   },
   {
    "code": "00409A",
    "name": "主動復華全球50",
    "fund_type": "國外成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 104.6,
-   "premium_pct": 0.14
+   "aum_yi": 105.1,
+   "premium_pct": -0.27
   },
   {
    "code": "00415A",
    "name": "主動群益核心50",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 99.5,
-   "premium_pct": -0.48
+   "aum_yi": 104.6,
+   "premium_pct": -0.3
   },
   {
    "code": "00997A",
    "name": "主動群益美國增長",
    "fund_type": "國外成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 91.0,
-   "premium_pct": -0.21
+   "aum_yi": 91.4,
+   "premium_pct": -0.32
   },
   {
    "code": "00999A",
    "name": "主動野村臺灣高息",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 83.7,
-   "premium_pct": -0.38
+   "aum_yi": 86.6,
+   "premium_pct": -0.25
   },
   {
    "code": "00984A",
    "name": "主動安聯台灣高息",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 82.8,
-   "premium_pct": -0.17
+   "aum_yi": 85.9,
+   "premium_pct": -0.25
   },
   {
    "code": "00418A",
    "name": "主動復華台灣新星",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 70.3,
-   "premium_pct": -0.67
+   "aum_yi": 74.0,
+   "premium_pct": 0.38
   },
   {
    "code": "00993A",
    "name": "主動安聯台灣",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 66.4,
-   "premium_pct": -0.23
+   "aum_yi": 70.2,
+   "premium_pct": 0.45
   },
   {
    "code": "00998A",
    "name": "主動復華金融股息",
    "fund_type": "",
    "market": "tpex",
-   "aum_yi": 65.2,
-   "premium_pct": 0.52
+   "aum_yi": 65.0,
+   "premium_pct": 0.06
   },
   {
    "code": "00412A",
    "name": "主動安聯亞半導體",
    "fund_type": "國外成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 62.7,
-   "premium_pct": -0.45
+   "aum_yi": 64.6,
+   "premium_pct": -0.43
   },
   {
    "code": "00416A",
    "name": "主動台新臺灣中小",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 57.0,
-   "premium_pct": -0.29
+   "aum_yi": 59.6,
+   "premium_pct": -0.14
   },
   {
    "code": "00402A",
    "name": "主動安聯美國科技",
    "fund_type": "國外成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 51.8,
-   "premium_pct": -1.0
+   "aum_yi": 51.7,
+   "premium_pct": 0.11
   },
   {
    "code": "00411A",
    "name": "主動統一前沿科技",
    "fund_type": "",
    "market": "tpex",
-   "aum_yi": 46.7,
-   "premium_pct": 0.41
+   "aum_yi": 47.1,
+   "premium_pct": 0.51
   },
   {
    "code": "00981D",
@@ -1047,55 +1047,63 @@
    "fund_type": "",
    "market": "tpex",
    "aum_yi": 46.3,
-   "premium_pct": 0.06
+   "premium_pct": -0.05
   },
   {
    "code": "00401A",
    "name": "主動摩根台灣鑫收",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 41.9,
-   "premium_pct": 0.58
+   "aum_yi": 43.2,
+   "premium_pct": -0.42
+  },
+  {
+   "code": "00996A",
+   "name": "主動兆豐台灣豐收",
+   "fund_type": "國內成分證券主動式交易所交易基金(股票)",
+   "market": "twse",
+   "aum_yi": 43.2,
+   "premium_pct": 0.23
   },
   {
    "code": "00404A",
    "name": "主動聯博動能50",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 34.6,
-   "premium_pct": -0.53
+   "aum_yi": 35.6,
+   "premium_pct": -0.26
   },
   {
    "code": "00995A",
    "name": "主動中信台灣卓越",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 32.6,
-   "premium_pct": -0.18
+   "aum_yi": 33.9,
+   "premium_pct": -0.09
   },
   {
    "code": "00994A",
    "name": "主動第一金台股優",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 24.0,
-   "premium_pct": -0.46
-  },
-  {
-   "code": "00980D",
-   "name": "主動聯博投等入息",
-   "fund_type": "",
-   "market": "tpex",
-   "aum_yi": 19.1,
-   "premium_pct": 0.1
+   "aum_yi": 25.0,
+   "premium_pct": -0.09
   },
   {
    "code": "00410A",
    "name": "主動永豐科技趨勢",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
+   "aum_yi": 19.8,
+   "premium_pct": 0.21
+  },
+  {
+   "code": "00980D",
+   "name": "主動聯博投等入息",
+   "fund_type": "",
+   "market": "tpex",
    "aum_yi": 19.0,
-   "premium_pct": 0.0
+   "premium_pct": 0.18
   },
   {
    "code": "00986D",
@@ -1103,23 +1111,31 @@
    "fund_type": "",
    "market": "tpex",
    "aum_yi": 18.5,
-   "premium_pct": 0.14
+   "premium_pct": -0.07
   },
   {
    "code": "00987A",
    "name": "主動台新優勢成長",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 15.5,
-   "premium_pct": -0.29
+   "aum_yi": 16.3,
+   "premium_pct": 0.0
   },
   {
    "code": "00413A",
    "name": "主動玉山關鍵科技",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 11.2,
-   "premium_pct": -0.24
+   "aum_yi": 11.8,
+   "premium_pct": 0.34
+  },
+  {
+   "code": "00408A",
+   "name": "主動第一金優股息",
+   "fund_type": "國內成分證券主動式交易所交易基金(股票)",
+   "market": "twse",
+   "aum_yi": 11.3,
+   "premium_pct": -0.28
   },
   {
    "code": "00985D",
@@ -1127,15 +1143,7 @@
    "fund_type": "",
    "market": "tpex",
    "aum_yi": 11.1,
-   "premium_pct": 0.29
-  },
-  {
-   "code": "00408A",
-   "name": "主動第一金優股息",
-   "fund_type": "國內成分證券主動式交易所交易基金(股票)",
-   "market": "twse",
-   "aum_yi": 11.0,
-   "premium_pct": -0.59
+   "premium_pct": 0.4
   },
   {
    "code": "00989A",
@@ -1143,7 +1151,7 @@
    "fund_type": "國外成分證券主動式交易所交易基金(股票)",
    "market": "twse",
    "aum_yi": 9.5,
-   "premium_pct": 0.09
+   "premium_pct": 0.13
   },
   {
    "code": "00983D",
@@ -1151,7 +1159,7 @@
    "fund_type": "國外成分證券主動式交易所交易基金(債券)",
    "market": "twse",
    "aum_yi": 8.7,
-   "premium_pct": 0.31
+   "premium_pct": 0.08
   },
   {
    "code": "00983A",
@@ -1159,7 +1167,7 @@
    "fund_type": "國外成分證券主動式交易所交易基金(股票)",
    "market": "twse",
    "aum_yi": 7.8,
-   "premium_pct": 0.09
+   "premium_pct": -0.17
   },
   {
    "code": "00982D",
@@ -1167,7 +1175,7 @@
    "fund_type": "國外成分證券主動式交易所交易基金(債券)",
    "market": "twse",
    "aum_yi": 6.1,
-   "premium_pct": 0.05
+   "premium_pct": -0.2
   },
   {
    "code": "00987D",
@@ -1175,23 +1183,23 @@
    "fund_type": "",
    "market": "tpex",
    "aum_yi": 5.5,
-   "premium_pct": 0.2
+   "premium_pct": 0.1
   },
   {
    "code": "00420A",
    "name": "主動野村亞洲科技",
    "fund_type": "國外成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 4.7,
-   "premium_pct": -0.11
+   "aum_yi": 4.8,
+   "premium_pct": -0.1
   },
   {
    "code": "00986A",
    "name": "主動台新龍頭成長",
    "fund_type": "國外成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 4.6,
-   "premium_pct": 0.51
+   "aum_yi": 4.7,
+   "premium_pct": -0.16
   },
   {
    "code": "00422A",
@@ -1199,7 +1207,15 @@
    "fund_type": "國外成分證券主動式交易所交易基金(股票)",
    "market": "twse",
    "aum_yi": 3.4,
-   "premium_pct": -0.12
+   "premium_pct": -0.21
+  },
+  {
+   "code": "00421A",
+   "name": "主動摩根日本鑫收",
+   "fund_type": "國外成分證券主動式交易所交易基金(股票)",
+   "market": "twse",
+   "aum_yi": 3.3,
+   "premium_pct": -0.17
   },
   {
    "code": "00423A",
@@ -1207,15 +1223,7 @@
    "fund_type": "國外成分證券主動式交易所交易基金(股票)",
    "market": "twse",
    "aum_yi": 3.3,
-   "premium_pct": 0.05
-  },
-  {
-   "code": "00421A",
-   "name": "主動摩根日本鑫收",
-   "fund_type": "國外成分證券主動式交易所交易基金(股票)",
-   "market": "twse",
-   "aum_yi": 3.2,
-   "premium_pct": -0.13
+   "premium_pct": -0.36
   },
   {
    "code": "00425A",
@@ -1223,23 +1231,15 @@
    "fund_type": "國外成分證券主動式交易所交易基金(股票)",
    "market": "twse",
    "aum_yi": 2.9,
-   "premium_pct": -0.27
+   "premium_pct": -0.37
   },
   {
    "code": "00419A",
    "name": "主動施羅德AI台股",
    "fund_type": "國內成分證券主動式交易所交易基金(股票)",
    "market": "twse",
-   "aum_yi": 2.2,
-   "premium_pct": 0.0
-  },
-  {
-   "code": "00996A",
-   "name": "主動兆豐台灣豐收",
-   "fund_type": "國內成分證券主動式交易所交易基金(股票)",
-   "market": "twse",
-   "aum_yi": null,
-   "premium_pct": null
+   "aum_yi": 2.4,
+   "premium_pct": 0.21
   }
  ],
  "passive_top_holdings": [
@@ -1661,15 +1661,15 @@
   }
  ],
  "active_holdings": {
-  "snapshot_date": "2026-12-28",
-  "previous_snapshot_date": "2026-12-25",
+  "snapshot_date": "2026-12-29",
+  "previous_snapshot_date": "2026-12-28",
   "covered_etfs": [
    "00981A",
    "00403A",
    "00991A",
    "00982A",
-   "00988A",
    "00992A",
+   "00988A",
    "00990A",
    "00985A",
    "00407A",
@@ -2006,7 +2006,7 @@
      }
     ],
     "name": "主動統一台股增長",
-    "aum_yi": 2349.8
+    "aum_yi": 2461.5
    },
    {
     "code": "00403A",
@@ -2317,7 +2317,7 @@
      }
     ],
     "name": "主動統一升級50",
-    "aum_yi": 1054.9
+    "aum_yi": 1096.5
    },
    {
     "code": "00991A",
@@ -2375,7 +2375,7 @@
      ]
     },
     "name": "主動復華未來50",
-    "aum_yi": 493.4
+    "aum_yi": 520.7
    },
    {
     "code": "00982A",
@@ -2717,210 +2717,7 @@
      }
     ],
     "name": "主動群益台灣強棒",
-    "aum_yi": 377.1
-   },
-   {
-    "code": "00988A",
-    "source": "統一投信 ezmoney 每日持股",
-    "holdings_date": "2026-12-24",
-    "units_outstanding": 2742437000.0,
-    "nav": 13.53,
-    "holdings": [
-     {
-      "stock_code": "SPCX US",
-      "stock_name": "SPACE EXPLORATION TECHN-CL A",
-      "shares": 665000.0,
-      "weight_pct": 9.19
-     },
-     {
-      "stock_code": "ANT US",
-      "stock_name": "ANTHROPIC PBC-CL A",
-      "shares": 585157.0,
-      "weight_pct": 8.19
-     },
-     {
-      "stock_code": "PLTR US",
-      "stock_name": "PALANTIR TECHNOLOGIES INC-A",
-      "shares": 410000.0,
-      "weight_pct": 7.6
-     },
-     {
-      "stock_code": "PANW US",
-      "stock_name": "PALO ALTO NETWORKS INC",
-      "shares": 160000.0,
-      "weight_pct": 7.14
-     },
-     {
-      "stock_code": "NTSK US",
-      "stock_name": "NETSKOPE INC-CL A",
-      "shares": 1700000.0,
-      "weight_pct": 6.06
-     },
-     {
-      "stock_code": "NET US",
-      "stock_name": "CLOUDFLARE INC - CLASS A",
-      "shares": 120000.0,
-      "weight_pct": 4.24
-     },
-     {
-      "stock_code": "3443",
-      "stock_name": "創意",
-      "shares": 240000.0,
-      "weight_pct": 4.17
-     },
-     {
-      "stock_code": "BE US",
-      "stock_name": "BLOOM ENERGY CORP- A",
-      "shares": 210000.0,
-      "weight_pct": 3.97
-     },
-     {
-      "stock_code": "APP US",
-      "stock_name": "APPLOVIN CORP-CLASS A",
-      "shares": 88000.0,
-      "weight_pct": 3.96
-     },
-     {
-      "stock_code": "OKTA US",
-      "stock_name": "OKTA INC",
-      "shares": 190000.0,
-      "weight_pct": 3.9
-     },
-     {
-      "stock_code": "CRWD US",
-      "stock_name": "CROWDSTRIKE HOLDINGS INC - A",
-      "shares": 130000.0,
-      "weight_pct": 3.01
-     },
-     {
-      "stock_code": "3697 JP",
-      "stock_name": "SHIFT INC",
-      "shares": 4000000.0,
-      "weight_pct": 2.86
-     },
-     {
-      "stock_code": "ZS US",
-      "stock_name": "ZSCALER INC",
-      "shares": 100145.0,
-      "weight_pct": 2.58
-     },
-     {
-      "stock_code": "AMZN US",
-      "stock_name": "AMAZON.COM INC(亞馬遜公司)",
-      "shares": 100000.0,
-      "weight_pct": 2.44
-     },
-     {
-      "stock_code": "MRNA US",
-      "stock_name": "MODERNA INC",
-      "shares": 100000.0,
-      "weight_pct": 2.24
-     },
-     {
-      "stock_code": "SNOW US",
-      "stock_name": "SNOWFLAKE INC-CLASS A(Snowflake公司)",
-      "shares": 80000.0,
-      "weight_pct": 2.13
-     },
-     {
-      "stock_code": "3711",
-      "stock_name": "日月光投控",
-      "shares": 1500000.0,
-      "weight_pct": 2.05
-     },
-     {
-      "stock_code": "META US",
-      "stock_name": "META PLATFORMS INC(Meta平台公司)",
-      "shares": 30000.0,
-      "weight_pct": 1.97
-     },
-     {
-      "stock_code": "3017",
-      "stock_name": "奇鋐",
-      "shares": 310000.0,
-      "weight_pct": 1.94
-     },
-     {
-      "stock_code": "SAIL US",
-      "stock_name": "SAILPOINT INC",
-      "shares": 750000.0,
-      "weight_pct": 1.87
-     },
-     {
-      "stock_code": "2454",
-      "stock_name": "聯發科",
-      "shares": 157000.0,
-      "weight_pct": 1.49
-     },
-     {
-      "stock_code": "COHR US",
-      "stock_name": "COHERENT INC",
-      "shares": 64569.0,
-      "weight_pct": 1.48
-     },
-     {
-      "stock_code": "MSFT US",
-      "stock_name": "MICROSOFT CORP(微軟公司)",
-      "shares": 30000.0,
-      "weight_pct": 1.25
-     },
-     {
-      "stock_code": "AMD US",
-      "stock_name": "ADVANCED MICRO DEVICES.amd us(超微半導體公司)",
-      "shares": 27000.0,
-      "weight_pct": 1.16
-     },
-     {
-      "stock_code": "GOOGL US",
-      "stock_name": "ALPHABET INC-CL A(Alphabet公司)",
-      "shares": 44000.0,
-      "weight_pct": 1.15
-     },
-     {
-      "stock_code": "009150 KS",
-      "stock_name": "Samsung Electro-Mechanics co(009150 ks)",
-      "shares": 18000.0,
-      "weight_pct": 1.13
-     },
-     {
-      "stock_code": "6324 JP",
-      "stock_name": "HARMONIC DRIVE SYSTEMS INC.6324jp",
-      "shares": 274100.0,
-      "weight_pct": 1.04
-     },
-     {
-      "stock_code": "CBRS US",
-      "stock_name": "CEREBRAS SYSTEMS INC - A",
-      "shares": 60000.0,
-      "weight_pct": 0.7
-     },
-     {
-      "stock_code": "ATEN US",
-      "stock_name": "A10 NETWORKS INC",
-      "shares": 160000.0,
-      "weight_pct": 0.66
-     },
-     {
-      "stock_code": "2383",
-      "stock_name": "台光電",
-      "shares": 70000.0,
-      "weight_pct": 0.61
-     },
-     {
-      "stock_code": "3037",
-      "stock_name": "欣興",
-      "shares": 353000.0,
-      "weight_pct": 0.53
-     },
-     {
-      "stock_code": "6532 JP",
-      "stock_name": "BAYCURRENT CONSULTING INC",
-      "shares": 60000.0,
-      "weight_pct": 0.51
-     }
-    ],
-    "name": "主動統一全球創新",
-    "aum_yi": 367.8
+    "aum_yi": 392.5
    },
    {
     "code": "00992A",
@@ -3184,129 +2981,332 @@
      }
     ],
     "name": "主動群益科技創新",
-    "aum_yi": 357.1
+    "aum_yi": 375.9
+   },
+   {
+    "code": "00988A",
+    "source": "統一投信 ezmoney 每日持股",
+    "holdings_date": "2026-12-24",
+    "units_outstanding": 2742437000.0,
+    "nav": 13.53,
+    "holdings": [
+     {
+      "stock_code": "SPCX US",
+      "stock_name": "SPACE EXPLORATION TECHN-CL A",
+      "shares": 665000.0,
+      "weight_pct": 9.19
+     },
+     {
+      "stock_code": "ANT US",
+      "stock_name": "ANTHROPIC PBC-CL A",
+      "shares": 585157.0,
+      "weight_pct": 8.19
+     },
+     {
+      "stock_code": "PLTR US",
+      "stock_name": "PALANTIR TECHNOLOGIES INC-A",
+      "shares": 410000.0,
+      "weight_pct": 7.6
+     },
+     {
+      "stock_code": "PANW US",
+      "stock_name": "PALO ALTO NETWORKS INC",
+      "shares": 160000.0,
+      "weight_pct": 7.14
+     },
+     {
+      "stock_code": "NTSK US",
+      "stock_name": "NETSKOPE INC-CL A",
+      "shares": 1700000.0,
+      "weight_pct": 6.06
+     },
+     {
+      "stock_code": "NET US",
+      "stock_name": "CLOUDFLARE INC - CLASS A",
+      "shares": 120000.0,
+      "weight_pct": 4.24
+     },
+     {
+      "stock_code": "3443",
+      "stock_name": "創意",
+      "shares": 240000.0,
+      "weight_pct": 4.17
+     },
+     {
+      "stock_code": "BE US",
+      "stock_name": "BLOOM ENERGY CORP- A",
+      "shares": 210000.0,
+      "weight_pct": 3.97
+     },
+     {
+      "stock_code": "APP US",
+      "stock_name": "APPLOVIN CORP-CLASS A",
+      "shares": 88000.0,
+      "weight_pct": 3.96
+     },
+     {
+      "stock_code": "OKTA US",
+      "stock_name": "OKTA INC",
+      "shares": 190000.0,
+      "weight_pct": 3.9
+     },
+     {
+      "stock_code": "CRWD US",
+      "stock_name": "CROWDSTRIKE HOLDINGS INC - A",
+      "shares": 130000.0,
+      "weight_pct": 3.01
+     },
+     {
+      "stock_code": "3697 JP",
+      "stock_name": "SHIFT INC",
+      "shares": 4000000.0,
+      "weight_pct": 2.86
+     },
+     {
+      "stock_code": "ZS US",
+      "stock_name": "ZSCALER INC",
+      "shares": 100145.0,
+      "weight_pct": 2.58
+     },
+     {
+      "stock_code": "AMZN US",
+      "stock_name": "AMAZON.COM INC(亞馬遜公司)",
+      "shares": 100000.0,
+      "weight_pct": 2.44
+     },
+     {
+      "stock_code": "MRNA US",
+      "stock_name": "MODERNA INC",
+      "shares": 100000.0,
+      "weight_pct": 2.24
+     },
+     {
+      "stock_code": "SNOW US",
+      "stock_name": "SNOWFLAKE INC-CLASS A(Snowflake公司)",
+      "shares": 80000.0,
+      "weight_pct": 2.13
+     },
+     {
+      "stock_code": "3711",
+      "stock_name": "日月光投控",
+      "shares": 1500000.0,
+      "weight_pct": 2.05
+     },
+     {
+      "stock_code": "META US",
+      "stock_name": "META PLATFORMS INC(Meta平台公司)",
+      "shares": 30000.0,
+      "weight_pct": 1.97
+     },
+     {
+      "stock_code": "3017",
+      "stock_name": "奇鋐",
+      "shares": 310000.0,
+      "weight_pct": 1.94
+     },
+     {
+      "stock_code": "SAIL US",
+      "stock_name": "SAILPOINT INC",
+      "shares": 750000.0,
+      "weight_pct": 1.87
+     },
+     {
+      "stock_code": "2454",
+      "stock_name": "聯發科",
+      "shares": 157000.0,
+      "weight_pct": 1.49
+     },
+     {
+      "stock_code": "COHR US",
+      "stock_name": "COHERENT INC",
+      "shares": 64569.0,
+      "weight_pct": 1.48
+     },
+     {
+      "stock_code": "MSFT US",
+      "stock_name": "MICROSOFT CORP(微軟公司)",
+      "shares": 30000.0,
+      "weight_pct": 1.25
+     },
+     {
+      "stock_code": "AMD US",
+      "stock_name": "ADVANCED MICRO DEVICES.amd us(超微半導體公司)",
+      "shares": 27000.0,
+      "weight_pct": 1.16
+     },
+     {
+      "stock_code": "GOOGL US",
+      "stock_name": "ALPHABET INC-CL A(Alphabet公司)",
+      "shares": 44000.0,
+      "weight_pct": 1.15
+     },
+     {
+      "stock_code": "009150 KS",
+      "stock_name": "Samsung Electro-Mechanics co(009150 ks)",
+      "shares": 18000.0,
+      "weight_pct": 1.13
+     },
+     {
+      "stock_code": "6324 JP",
+      "stock_name": "HARMONIC DRIVE SYSTEMS INC.6324jp",
+      "shares": 274100.0,
+      "weight_pct": 1.04
+     },
+     {
+      "stock_code": "CBRS US",
+      "stock_name": "CEREBRAS SYSTEMS INC - A",
+      "shares": 60000.0,
+      "weight_pct": 0.7
+     },
+     {
+      "stock_code": "ATEN US",
+      "stock_name": "A10 NETWORKS INC",
+      "shares": 160000.0,
+      "weight_pct": 0.66
+     },
+     {
+      "stock_code": "2383",
+      "stock_name": "台光電",
+      "shares": 70000.0,
+      "weight_pct": 0.61
+     },
+     {
+      "stock_code": "3037",
+      "stock_name": "欣興",
+      "shares": 353000.0,
+      "weight_pct": 0.53
+     },
+     {
+      "stock_code": "6532 JP",
+      "stock_name": "BAYCURRENT CONSULTING INC",
+      "shares": 60000.0,
+      "weight_pct": 0.51
+     }
+    ],
+    "name": "主動統一全球創新",
+    "aum_yi": 371.3
    },
    {
     "code": "00990A",
     "source": "元大投信 PCF",
-    "pcf_date": "2026-12-29",
-    "holdings_date": "2026-12-24",
-    "units_outstanding": 1970522000.0,
-    "nav": 13.72,
+    "pcf_date": "2026-12-30",
+    "holdings_date": "2026-12-28",
+    "units_outstanding": 1966522000.0,
+    "nav": 13.64,
     "holdings": [
      {
       "stock_code": "ANT US",
       "stock_name": "ANTHROPIC PBC-CL A",
       "shares": 387800.0,
-      "weight_pct": 7.45
+      "weight_pct": 7.37
      },
      {
       "stock_code": "META US",
       "stock_name": "META PLATFORMS INC-CLASS A",
       "shares": 77800.0,
-      "weight_pct": 7.01
+      "weight_pct": 6.99
      },
      {
       "stock_code": "PLTR US",
       "stock_name": "PALANTIR TECHNOLOGIES INC-A",
       "shares": 230642.0,
-      "weight_pct": 5.87
+      "weight_pct": 5.88
      },
      {
       "stock_code": "NET US",
       "stock_name": "CLOUDFLARE INC - CLASS A",
       "shares": 119820.0,
-      "weight_pct": 5.81
+      "weight_pct": 5.82
      },
      {
       "stock_code": "PANW US",
       "stock_name": "PALO ALTO NETWORKS INC",
       "shares": 94440.0,
-      "weight_pct": 5.78
+      "weight_pct": 5.82
      },
      {
       "stock_code": "GOOGL US",
       "stock_name": "ALPHABET INC-CL A",
       "shares": 159480.0,
-      "weight_pct": 5.71
+      "weight_pct": 5.7
      },
      {
       "stock_code": "APP US",
       "stock_name": "APPLOVIN CORP-CLASS A",
       "shares": 81120.0,
-      "weight_pct": 5.01
+      "weight_pct": 4.99
      },
      {
       "stock_code": "CRWD US",
       "stock_name": "CROWDSTRIKE HOLDINGS INC - A",
       "shares": 147063.0,
-      "weight_pct": 4.67
+      "weight_pct": 4.7
      },
      {
       "stock_code": "BE US",
       "stock_name": "BLOOM ENERGY CORP- A",
       "shares": 177407.0,
-      "weight_pct": 4.61
-     },
-     {
-      "stock_code": "ANET US",
-      "stock_name": "ARISTA NETWORKS INC",
-      "shares": 154100.0,
-      "weight_pct": 4.42
+      "weight_pct": 4.68
      },
      {
       "stock_code": "AVGO US",
       "stock_name": "BROADCOM INC",
       "shares": 84680.0,
-      "weight_pct": 4.12
+      "weight_pct": 4.22
      },
      {
       "stock_code": "AMZN US",
       "stock_name": "AMAZON.COM INC",
       "shares": 118980.0,
-      "weight_pct": 3.99
+      "weight_pct": 4.02
+     },
+     {
+      "stock_code": "ANET US",
+      "stock_name": "ARISTA NETWORKS INC",
+      "shares": 119300.0,
+      "weight_pct": 3.45
      },
      {
       "stock_code": "2330",
       "stock_name": "台積電",
-      "shares": 451000.0,
-      "weight_pct": 3.54
-     },
-     {
-      "stock_code": "SHOP US",
-      "stock_name": "SHOPIFY INC - CLASS A",
-      "shares": 123600.0,
-      "weight_pct": 2.72
+      "shares": 385000.0,
+      "weight_pct": 3.04
      },
      {
       "stock_code": "RBLX US",
       "stock_name": "ROBLOX CORP -CLASS A",
       "shares": 279100.0,
-      "weight_pct": 2.65
+      "weight_pct": 2.7
+     },
+     {
+      "stock_code": "SHOP US",
+      "stock_name": "SHOPIFY INC - CLASS A",
+      "shares": 123600.0,
+      "weight_pct": 2.67
      },
      {
       "stock_code": "NTSK US",
       "stock_name": "NETSKOPE INC-CL A",
       "shares": 521700.0,
-      "weight_pct": 2.55
+      "weight_pct": 2.6
      },
      {
       "stock_code": "OKTA US",
       "stock_name": "OKTA INC",
       "shares": 88844.0,
-      "weight_pct": 2.5
+      "weight_pct": 2.53
      },
      {
       "stock_code": "FROG US",
       "stock_name": "JFROG LTD",
       "shares": 170308.0,
-      "weight_pct": 2.45
+      "weight_pct": 2.44
      },
      {
       "stock_code": "MSFT US",
       "stock_name": "MICROSOFT CORP",
       "shares": 36160.0,
-      "weight_pct": 2.06
+      "weight_pct": 2.07
      },
      {
       "stock_code": "CSCO US",
@@ -3315,34 +3315,22 @@
       "weight_pct": 1.92
      },
      {
-      "stock_code": "AMD US",
-      "stock_name": "ADVANCED MICRO DEVICES",
-      "shares": 29979.0,
-      "weight_pct": 1.76
-     },
-     {
       "stock_code": "FFIV US",
       "stock_name": "F5 INC",
       "shares": 31640.0,
-      "weight_pct": 1.74
+      "weight_pct": 1.75
      },
      {
       "stock_code": "SNOW US",
       "stock_name": "SNOWFLAKE INC",
       "shares": 42600.0,
-      "weight_pct": 1.55
+      "weight_pct": 1.59
      },
      {
-      "stock_code": "8996",
-      "stock_name": "高力",
-      "shares": 306000.0,
-      "weight_pct": 1.38
-     },
-     {
-      "stock_code": "3443",
-      "stock_name": "創意",
-      "shares": 45000.0,
-      "weight_pct": 1.07
+      "stock_code": "AMD US",
+      "stock_name": "ADVANCED MICRO DEVICES",
+      "shares": 18099.0,
+      "weight_pct": 1.08
      },
      {
       "stock_code": "2454",
@@ -3351,34 +3339,40 @@
       "weight_pct": 1.05
      },
      {
+      "stock_code": "U US",
+      "stock_name": "UNITY SOFTWARE INC",
+      "shares": 154400.0,
+      "weight_pct": 1.02
+     },
+     {
       "stock_code": "ZS US",
       "stock_name": "ZSCALER INC",
       "shares": 28400.0,
-      "weight_pct": 1.0
-     },
-     {
-      "stock_code": "U US",
-      "stock_name": "UNITY SOFTWARE INC",
-      "shares": 151100.0,
-      "weight_pct": 0.99
-     },
-     {
-      "stock_code": "SMTC US",
-      "stock_name": "SEMTECH CORP",
-      "shares": 65800.0,
-      "weight_pct": 0.9
+      "weight_pct": 1.01
      },
      {
       "stock_code": "6324 JP",
       "stock_name": "HARMONIC DRIVE SYSTEMS INC",
       "shares": 163600.0,
-      "weight_pct": 0.85
+      "weight_pct": 0.84
+     },
+     {
+      "stock_code": "8996",
+      "stock_name": "高力",
+      "shares": 184000.0,
+      "weight_pct": 0.78
      },
      {
       "stock_code": "6787 JP",
       "stock_name": "MEIKO ELECTRONICS CO LTD",
       "shares": 69400.0,
-      "weight_pct": 0.56
+      "weight_pct": 0.55
+     },
+     {
+      "stock_code": "3443",
+      "stock_name": "創意",
+      "shares": 22000.0,
+      "weight_pct": 0.49
      },
      {
       "stock_code": "LITE US",
@@ -3388,7 +3382,7 @@
      }
     ],
     "name": "主動元大AI新經濟",
-    "aum_yi": 267.1
+    "aum_yi": 269.3
    },
    {
     "code": "00985A",
@@ -3700,7 +3694,7 @@
      }
     ],
     "name": "主動野村台灣50",
-    "aum_yi": 238.9
+    "aum_yi": 248.6
    },
    {
     "code": "00407A",
@@ -4012,7 +4006,7 @@
      }
     ],
     "name": "主動凱基台灣",
-    "aum_yi": 173.0
+    "aum_yi": 180.9
    },
    {
     "code": "00405A",
@@ -4233,7 +4227,7 @@
      }
     ],
     "name": "主動富邦台灣龍耀",
-    "aum_yi": 166.5
+    "aum_yi": 173.0
    },
    {
     "code": "00980A",
@@ -4527,7 +4521,7 @@
      }
     ],
     "name": "主動野村臺灣優選",
-    "aum_yi": 139.6
+    "aum_yi": 146.5
    },
    {
     "code": "00409A",
@@ -4585,7 +4579,7 @@
      ]
     },
     "name": "主動復華全球50",
-    "aum_yi": 104.6
+    "aum_yi": 105.1
    },
    {
     "code": "00415A",
@@ -4897,265 +4891,265 @@
      }
     ],
     "name": "主動群益核心50",
-    "aum_yi": 99.5
+    "aum_yi": 104.6
    },
    {
     "code": "00997A",
     "source": "群益投信 PCF",
-    "pcf_date": "2026-12-29",
-    "holdings_date": "2026-12-24",
-    "units_outstanding": 967377000.0,
-    "nav": 9.51,
+    "pcf_date": "2026-12-30",
+    "holdings_date": "2026-12-28",
+    "units_outstanding": 961877000.0,
+    "nav": 9.48,
     "holdings": [
      {
       "stock_code": "META US",
       "stock_name": "Meta平台公司",
       "shares": 21757.0,
-      "weight_pct": 5.7618
+      "weight_pct": 5.7477
+     },
+     {
+      "stock_code": "PLTR US",
+      "stock_name": "帕蘭提爾科技公司",
+      "shares": 75335.0,
+      "weight_pct": 5.6454
      },
      {
       "stock_code": "PANW US",
       "stock_name": "Palo Alto Networks Inc",
       "shares": 28909.0,
-      "weight_pct": 5.2046
+      "weight_pct": 5.2384
      },
      {
       "stock_code": "AAPL US",
       "stock_name": "蘋果公司",
       "shares": 41772.0,
-      "weight_pct": 5.1893
-     },
-     {
-      "stock_code": "PLTR US",
-      "stock_name": "帕蘭提爾科技公司",
-      "shares": 69089.0,
-      "weight_pct": 5.1685
+      "weight_pct": 5.2029
      },
      {
       "stock_code": "FTNT US",
       "stock_name": "防特網公司",
       "shares": 64663.0,
-      "weight_pct": 4.6975
+      "weight_pct": 4.7512
      },
      {
       "stock_code": "CRWD US",
       "stock_name": "Crowdstrike控股公司",
       "shares": 45209.0,
-      "weight_pct": 4.2185
+      "weight_pct": 4.2471
      },
      {
       "stock_code": "APP US",
       "stock_name": "AppLovin公司",
       "shares": 20061.0,
-      "weight_pct": 3.6455
+      "weight_pct": 3.6275
      },
      {
       "stock_code": "ANET US",
       "stock_name": "Arista網路公司",
       "shares": 41873.0,
-      "weight_pct": 3.5295
-     },
-     {
-      "stock_code": "WDC US",
-      "stock_name": "WESTERN DIGITAL CORP",
-      "shares": 26746.0,
-      "weight_pct": 3.4581
+      "weight_pct": 3.5606
      },
      {
       "stock_code": "MSFT US",
       "stock_name": "微軟公司",
       "shares": 19946.0,
-      "weight_pct": 3.3449
+      "weight_pct": 3.3514
      },
      {
       "stock_code": "2330",
       "stock_name": "台積電",
       "shares": 132000.0,
-      "weight_pct": 3.042
+      "weight_pct": 3.0695
      },
      {
       "stock_code": "NVDA US",
       "stock_name": "輝達公司",
       "shares": 58576.0,
-      "weight_pct": 2.9857
+      "weight_pct": 3.0106
      },
      {
       "stock_code": "AVGO US",
       "stock_name": "博通公司",
       "shares": 20468.0,
-      "weight_pct": 2.9304
+      "weight_pct": 2.997
      },
      {
       "stock_code": "GOOGL US",
       "stock_name": "ALPHABET INC-CL A",
       "shares": 26903.0,
-      "weight_pct": 2.832
+      "weight_pct": 2.8284
+     },
+     {
+      "stock_code": "WDC US",
+      "stock_name": "WESTERN DIGITAL CORP",
+      "shares": 21282.0,
+      "weight_pct": 2.7642
      },
      {
       "stock_code": "CSCO US",
       "stock_name": "CISCO SYSTEMS INC",
       "shares": 55328.0,
-      "weight_pct": 2.6491
-     },
-     {
-      "stock_code": "STX US",
-      "stock_name": "希捷科技控股公開有限公司",
-      "shares": 10105.0,
-      "weight_pct": 2.1827
+      "weight_pct": 2.6502
      },
      {
       "stock_code": "SPCX US",
       "stock_name": "太空探索科技公司",
       "shares": 38822.0,
-      "weight_pct": 2.1646
+      "weight_pct": 2.1728
      },
      {
       "stock_code": "SN US",
       "stock_name": "SharkNinja公司",
       "shares": 22618.0,
-      "weight_pct": 1.999
+      "weight_pct": 2.0367
      },
      {
       "stock_code": "NET US",
       "stock_name": "Cloudflare公司",
       "shares": 14000.0,
-      "weight_pct": 1.997
+      "weight_pct": 1.9977
      },
      {
       "stock_code": "AMD US",
       "stock_name": "ADVANCED MICRO DEVICES",
       "shares": 11102.0,
-      "weight_pct": 1.9195
+      "weight_pct": 1.9474
      },
      {
       "stock_code": "MPWR US",
       "stock_name": "芯源系統有限公司",
       "shares": 3666.0,
-      "weight_pct": 1.8909
+      "weight_pct": 1.9189
+     },
+     {
+      "stock_code": "STX US",
+      "stock_name": "希捷科技控股公開有限公司",
+      "shares": 8652.0,
+      "weight_pct": 1.9013
      },
      {
       "stock_code": "TXN US",
       "stock_name": "德州儀器公司",
       "shares": 17765.0,
-      "weight_pct": 1.875
+      "weight_pct": 1.9
      },
      {
       "stock_code": "MU US",
       "stock_name": "美光科技公司",
       "shares": 6522.0,
-      "weight_pct": 1.7818
+      "weight_pct": 1.7635
      },
      {
       "stock_code": "CRL US",
       "stock_name": "查爾斯河實驗室國際公司",
       "shares": 12230.0,
-      "weight_pct": 1.5835
+      "weight_pct": 1.6014
      },
      {
       "stock_code": "APH US",
       "stock_name": "安費諾",
       "shares": 52516.0,
-      "weight_pct": 1.481
+      "weight_pct": 1.5032
      },
      {
       "stock_code": "GE US",
       "stock_name": "奇異公司",
       "shares": 10935.0,
-      "weight_pct": 1.4152
-     },
-     {
-      "stock_code": "DELL US",
-      "stock_name": "戴爾科技公司",
-      "shares": 9945.0,
-      "weight_pct": 1.3213
+      "weight_pct": 1.4233
      },
      {
       "stock_code": "U US",
       "stock_name": "UNITY",
       "shares": 66793.0,
-      "weight_pct": 1.284
+      "weight_pct": 1.3017
+     },
+     {
+      "stock_code": "DELL US",
+      "stock_name": "戴爾科技公司",
+      "shares": 9945.0,
+      "weight_pct": 1.2886
      },
      {
       "stock_code": "KLAC US",
       "stock_name": "KLA CORP",
       "shares": 24570.0,
-      "weight_pct": 1.2238
+      "weight_pct": 1.262
      },
      {
       "stock_code": "PH US",
       "stock_name": "派克漢尼汾公司",
       "shares": 3321.0,
-      "weight_pct": 1.1406
-     },
-     {
-      "stock_code": "009150 KS",
-      "stock_name": "三星電機",
-      "shares": 4500.0,
-      "weight_pct": 1.1369
+      "weight_pct": 1.1529
      },
      {
       "stock_code": "JCI US",
       "stock_name": "江森自控國際公司",
       "shares": 21950.0,
-      "weight_pct": 1.123
+      "weight_pct": 1.1295
+     },
+     {
+      "stock_code": "009150 KS",
+      "stock_name": "三星電機",
+      "shares": 4500.0,
+      "weight_pct": 1.1194
      },
      {
       "stock_code": "FROG US",
       "stock_name": "JFrog有限公司",
       "shares": 26000.0,
-      "weight_pct": 1.0975
+      "weight_pct": 1.0955
      },
      {
       "stock_code": "SNDK US",
       "stock_name": "晟碟公司（德拉瓦州）",
       "shares": 31945.0,
-      "weight_pct": 1.004
+      "weight_pct": 1.015
      },
      {
       "stock_code": "ZETA US",
       "stock_name": "Zeta Global Holdings Corp",
       "shares": 72413.0,
-      "weight_pct": 0.9694
+      "weight_pct": 0.9589
      },
      {
       "stock_code": "VRT US",
       "stock_name": "維諦控股公司",
       "shares": 12136.0,
-      "weight_pct": 0.8092
+      "weight_pct": 0.8248
      },
      {
       "stock_code": "CDNS US",
       "stock_name": "Cadence設計系統公司",
       "shares": 7874.0,
-      "weight_pct": 0.7912
+      "weight_pct": 0.7943
      },
      {
       "stock_code": "SHOP US",
       "stock_name": "SHOPIFY INC - CLASS A",
       "shares": 11000.0,
-      "weight_pct": 0.7115
+      "weight_pct": 0.6977
      },
      {
       "stock_code": "MRVL US",
       "stock_name": "Marvell Technology Inc",
       "shares": 10939.0,
-      "weight_pct": 0.6314
+      "weight_pct": 0.6417
      },
      {
       "stock_code": "LRCX US",
       "stock_name": "科林研發股份有限公司",
-      "shares": 9719.0,
-      "weight_pct": 0.6254
+      "shares": 8744.0,
+      "weight_pct": 0.589
      },
      {
       "stock_code": "QCOM US",
       "stock_name": "高通公司",
       "shares": 8346.0,
-      "weight_pct": 0.4944
+      "weight_pct": 0.4971
      }
     ],
     "name": "主動群益美國增長",
-    "aum_yi": 91.0
+    "aum_yi": 91.4
    },
    {
     "code": "00999A",
@@ -5521,7 +5515,7 @@
      }
     ],
     "name": "主動野村臺灣高息",
-    "aum_yi": 83.7
+    "aum_yi": 86.6
    },
    {
     "code": "00984A",
@@ -6055,7 +6049,7 @@
      }
     ],
     "name": "主動安聯台灣高息",
-    "aum_yi": 82.8
+    "aum_yi": 85.9
    },
    {
     "code": "00418A",
@@ -6113,7 +6107,7 @@
      ]
     },
     "name": "主動復華台灣新星",
-    "aum_yi": 70.3
+    "aum_yi": 74.0
    },
    {
     "code": "00993A",
@@ -6425,7 +6419,7 @@
      }
     ],
     "name": "主動安聯台灣",
-    "aum_yi": 66.4
+    "aum_yi": 70.2
    },
    {
     "code": "00998A",
@@ -6483,189 +6477,195 @@
      ]
     },
     "name": "主動復華金融股息",
-    "aum_yi": 65.2
+    "aum_yi": 65.0
    },
    {
     "code": "00412A",
     "source": "安聯投信 PCF",
-    "pcf_date": "2026-12-29",
-    "holdings_date": "2026-12-24",
+    "pcf_date": "2026-12-30",
+    "holdings_date": "2026-12-28",
     "units_outstanding": 935988000.0,
-    "nav": 6.76,
+    "nav": 6.7,
     "holdings": [
      {
       "stock_code": "2330",
       "stock_name": "台積電",
       "shares": 290000.0,
-      "weight_pct": 9.72
+      "weight_pct": 9.8
+     },
+     {
+      "stock_code": "3653",
+      "stock_name": "健策",
+      "shares": 54236.0,
+      "weight_pct": 4.43
      },
      {
       "stock_code": "6857 JP",
       "stock_name": "Advantest Corp",
       "shares": 50000.0,
-      "weight_pct": 4.39
+      "weight_pct": 4.26
      },
      {
       "stock_code": "3443",
       "stock_name": "創意電子",
       "shares": 43000.0,
-      "weight_pct": 4.38
-     },
-     {
-      "stock_code": "3653",
-      "stock_name": "健策",
-      "shares": 49236.0,
-      "weight_pct": 3.83
-     },
-     {
-      "stock_code": "2454",
-      "stock_name": "聯發科",
-      "shares": 55000.0,
-      "weight_pct": 3.06
+      "weight_pct": 4.13
      },
      {
       "stock_code": "3017",
       "stock_name": "奇鋐",
       "shares": 81000.0,
-      "weight_pct": 2.98
+      "weight_pct": 3.14
      },
      {
-      "stock_code": "3436 JP",
-      "stock_name": "SUMCO Corp",
-      "shares": 360100.0,
-      "weight_pct": 2.73
+      "stock_code": "2454",
+      "stock_name": "聯發科",
+      "shares": 55000.0,
+      "weight_pct": 3.05
+     },
+     {
+      "stock_code": "3529",
+      "stock_name": "力旺",
+      "shares": 50000.0,
+      "weight_pct": 3.05
      },
      {
       "stock_code": "AVGO US",
       "stock_name": "Broadcom Inc",
       "shares": 13000.0,
-      "weight_pct": 2.7
+      "weight_pct": 2.77
      },
      {
-      "stock_code": "000660 KS",
-      "stock_name": "SK Hynix Inc",
-      "shares": 5683.0,
-      "weight_pct": 2.62
+      "stock_code": "3436 JP",
+      "stock_name": "SUMCO Corp",
+      "shares": 360100.0,
+      "weight_pct": 2.68
      },
      {
       "stock_code": "002463 C2",
       "stock_name": "WUS Printed Circuit Kunshan Co Ltd",
       "shares": 484700.0,
-      "weight_pct": 2.6
+      "weight_pct": 2.58
      },
      {
-      "stock_code": "3529",
-      "stock_name": "力旺",
-      "shares": 43000.0,
-      "weight_pct": 2.49
+      "stock_code": "000660 KS",
+      "stock_name": "SK Hynix Inc",
+      "shares": 5683.0,
+      "weight_pct": 2.53
      },
      {
       "stock_code": "3008",
       "stock_name": "大立光電",
       "shares": 39000.0,
-      "weight_pct": 2.39
+      "weight_pct": 2.52
      },
      {
       "stock_code": "005930 KS",
       "stock_name": "Samsung Electronics Co Ltd",
       "shares": 31047.0,
-      "weight_pct": 2.23
-     },
-     {
-      "stock_code": "3661",
-      "stock_name": "世芯-KY",
-      "shares": 32890.0,
-      "weight_pct": 2.14
+      "weight_pct": 2.18
      },
      {
       "stock_code": "AMD US",
       "stock_name": "Advanced Micro Devices Inc",
       "shares": 8380.0,
-      "weight_pct": 2.11
+      "weight_pct": 2.14
      },
      {
       "stock_code": "INTC US",
       "stock_name": "Intel Corp",
       "shares": 67800.0,
-      "weight_pct": 2.02
+      "weight_pct": 2.09
      },
      {
       "stock_code": "2345",
       "stock_name": "智邦",
       "shares": 78000.0,
-      "weight_pct": 1.96
+      "weight_pct": 2.03
      },
      {
-      "stock_code": "8996",
-      "stock_name": "高力",
-      "shares": 97000.0,
-      "weight_pct": 1.86
+      "stock_code": "3661",
+      "stock_name": "世芯-KY",
+      "shares": 32890.0,
+      "weight_pct": 2.0
      },
      {
       "stock_code": "2308",
       "stock_name": "台達電子",
       "shares": 109000.0,
-      "weight_pct": 1.78
+      "weight_pct": 1.82
      },
      {
-      "stock_code": "3711",
-      "stock_name": "日月光投控",
-      "shares": 220000.0,
-      "weight_pct": 1.77
-     },
-     {
-      "stock_code": "1347 HK",
-      "stock_name": "Hua Hong Semiconductor Ltd",
-      "shares": 377000.0,
-      "weight_pct": 1.7
+      "stock_code": "8996",
+      "stock_name": "高力",
+      "shares": 97000.0,
+      "weight_pct": 1.76
      },
      {
       "stock_code": "LITE US",
       "stock_name": "Lumentum Holdings Inc",
       "shares": 4900.0,
-      "weight_pct": 1.62
+      "weight_pct": 1.63
      },
      {
       "stock_code": "MRVL US",
       "stock_name": "Marvell Technology Inc",
       "shares": 19000.0,
+      "weight_pct": 1.62
+     },
+     {
+      "stock_code": "1347 HK",
+      "stock_name": "Hua Hong Semiconductor Ltd",
+      "shares": 377000.0,
+      "weight_pct": 1.61
+     },
+     {
+      "stock_code": "3711",
+      "stock_name": "日月光投控",
+      "shares": 200000.0,
       "weight_pct": 1.59
      },
      {
       "stock_code": "3406",
       "stock_name": "玉晶光",
       "shares": 150000.0,
-      "weight_pct": 1.54
+      "weight_pct": 1.58
+     },
+     {
+      "stock_code": "CSCO US",
+      "stock_name": "Cisco Systems Inc",
+      "shares": 20600.0,
+      "weight_pct": 1.43
      },
      {
       "stock_code": "6285",
       "stock_name": "啟碁科技",
       "shares": 341000.0,
-      "weight_pct": 1.5
+      "weight_pct": 1.42
      },
      {
       "stock_code": "4062 JP",
       "stock_name": "Ibiden Co Ltd",
       "shares": 67000.0,
-      "weight_pct": 1.21
+      "weight_pct": 1.18
      },
      {
       "stock_code": "6723 JP",
       "stock_name": "Renesas Electronics Corp",
       "shares": 144800.0,
-      "weight_pct": 1.19
-     },
-     {
-      "stock_code": "CSCO US",
-      "stock_name": "Cisco Systems Inc",
-      "shares": 16300.0,
-      "weight_pct": 1.13
+      "weight_pct": 1.16
      },
      {
       "stock_code": "NVDA US",
       "stock_name": "NVIDIA Corp",
       "shares": 14800.0,
-      "weight_pct": 1.1
+      "weight_pct": 1.11
+     },
+     {
+      "stock_code": "SPCX US",
+      "stock_name": "Space Exploration Technologies Corp",
+      "shares": 13400.0,
+      "weight_pct": 1.09
      },
      {
       "stock_code": "5274",
@@ -6683,67 +6683,67 @@
       "stock_code": "TXN US",
       "stock_name": "Texas Instruments Inc",
       "shares": 6400.0,
-      "weight_pct": 0.98
+      "weight_pct": 0.99
      },
      {
       "stock_code": "3231",
       "stock_name": "緯創",
       "shares": 411000.0,
-      "weight_pct": 0.95
+      "weight_pct": 0.96
      },
      {
       "stock_code": "8035 JP",
       "stock_name": "Tokyo Electron Ltd",
       "shares": 34400.0,
-      "weight_pct": 0.91
+      "weight_pct": 0.89
      },
      {
       "stock_code": "4004 JP",
       "stock_name": "Resonac Holdings Corp",
       "shares": 19000.0,
-      "weight_pct": 0.9
-     },
-     {
-      "stock_code": "6981 JP",
-      "stock_name": "Murata Manufacturing Co Ltd",
-      "shares": 50000.0,
-      "weight_pct": 0.86
+      "weight_pct": 0.88
      },
      {
       "stock_code": "SMTC US",
       "stock_name": "Semtech Corp",
       "shares": 14700.0,
-      "weight_pct": 0.86
+      "weight_pct": 0.85
      },
      {
-      "stock_code": "6223",
-      "stock_name": "旺矽",
-      "shares": 18000.0,
+      "stock_code": "6981 JP",
+      "stock_name": "Murata Manufacturing Co Ltd",
+      "shares": 50000.0,
       "weight_pct": 0.84
-     },
-     {
-      "stock_code": "6415",
-      "stock_name": "矽力*-KY",
-      "shares": 164000.0,
-      "weight_pct": 0.83
      },
      {
       "stock_code": "SITM US",
       "stock_name": "SiTime Corp",
       "shares": 9840.0,
-      "weight_pct": 0.81
+      "weight_pct": 0.82
+     },
+     {
+      "stock_code": "6223",
+      "stock_name": "旺矽",
+      "shares": 17000.0,
+      "weight_pct": 0.8
+     },
+     {
+      "stock_code": "6415",
+      "stock_name": "矽力*-KY",
+      "shares": 143000.0,
+      "weight_pct": 0.7
      },
      {
       "stock_code": "2059",
       "stock_name": "川湖",
-      "shares": 7275.0,
-      "weight_pct": 0.64
+      "shares": 7000.0,
+      "weight_pct": 0.66
      },
      {
       "stock_code": "6669",
       "stock_name": "緯穎",
-      "shares": 24000.0,
-      "weight_pct": 0.64
+      "shares": 23000.0,
+      "weight_pct": 0.58
      },
      {
       "stock_code": "ANT US",
@@ -6755,37 +6755,25 @@
       "stock_code": "LSCC US",
       "stock_name": "Lattice Semiconductor Corp",
       "shares": 5100.0,
-      "weight_pct": 0.49
+      "weight_pct": 0.48
      },
      {
       "stock_code": "3105",
       "stock_name": "穩懋",
       "shares": 56000.0,
-      "weight_pct": 0.48
+      "weight_pct": 0.47
+     },
+     {
+      "stock_code": "2313",
+      "stock_name": "華通",
+      "shares": 165000.0,
+      "weight_pct": 0.46
      },
      {
       "stock_code": "5801 JP",
       "stock_name": "Furukawa Electric Co Ltd",
       "shares": 67000.0,
-      "weight_pct": 0.44
-     },
-     {
-      "stock_code": "SPCX US",
-      "stock_name": "Space Exploration Technologies Corp",
-      "shares": 4800.0,
-      "weight_pct": 0.39
-     },
-     {
-      "stock_code": "2360",
-      "stock_name": "致茂",
-      "shares": 27000.0,
-      "weight_pct": 0.38
-     },
-     {
-      "stock_code": "2313",
-      "stock_name": "華通",
-      "shares": 101000.0,
-      "weight_pct": 0.28
+      "weight_pct": 0.43
      },
      {
       "stock_code": "6187",
@@ -6795,12 +6783,12 @@
      }
     ],
     "name": "主動安聯亞半導體",
-    "aum_yi": 62.7
+    "aum_yi": 64.6
    },
    {
     "code": "00416A",
     "source": "台新投信 PCF",
-    "pcf_date": "2026-12-29",
+    "pcf_date": "2026-12-30",
     "holdings_date": null,
     "holdings_note": "PCF公告日為DataDate，持股基準為前一營業日收盤（頁面未明標）",
     "units_outstanding": 812597000.0,
@@ -6964,99 +6952,99 @@
      }
     ],
     "name": "主動台新臺灣中小",
-    "aum_yi": 57.0
+    "aum_yi": 59.6
    },
    {
     "code": "00402A",
     "source": "安聯投信 PCF",
-    "pcf_date": "2026-12-29",
-    "holdings_date": "2026-12-24",
-    "units_outstanding": 576627000.0,
-    "nav": 9.0,
+    "pcf_date": "2026-12-30",
+    "holdings_date": "2026-12-28",
+    "units_outstanding": 575127000.0,
+    "nav": 8.99,
     "holdings": [
      {
       "stock_code": "AAPL US",
       "stock_name": "Apple Inc",
       "shares": 39000.0,
-      "weight_pct": 8.58
+      "weight_pct": 8.57
      },
      {
       "stock_code": "MSFT US",
       "stock_name": "Microsoft Corp",
       "shares": 18800.0,
-      "weight_pct": 5.59
+      "weight_pct": 5.57
      },
      {
       "stock_code": "AMZN US",
       "stock_name": "Amazon.com Inc",
       "shares": 31100.0,
-      "weight_pct": 5.43
+      "weight_pct": 5.45
      },
      {
       "stock_code": "META US",
       "stock_name": "Meta Platforms Inc",
       "shares": 11300.0,
-      "weight_pct": 5.3
-     },
-     {
-      "stock_code": "MU US",
-      "stock_name": "Micron Technology Inc",
-      "shares": 10500.0,
-      "weight_pct": 5.08
+      "weight_pct": 5.27
      },
      {
       "stock_code": "AMD US",
       "stock_name": "Advanced Micro Devices Inc",
       "shares": 16520.0,
-      "weight_pct": 5.06
+      "weight_pct": 5.11
+     },
+     {
+      "stock_code": "MU US",
+      "stock_name": "Micron Technology Inc",
+      "shares": 10500.0,
+      "weight_pct": 5.01
      },
      {
       "stock_code": "AVGO US",
       "stock_name": "Broadcom Inc",
       "shares": 19200.0,
-      "weight_pct": 4.87
+      "weight_pct": 4.96
      },
      {
       "stock_code": "NVDA US",
       "stock_name": "NVIDIA Corp",
       "shares": 42600.0,
-      "weight_pct": 3.85
+      "weight_pct": 3.86
      },
      {
       "stock_code": "PANW US",
       "stock_name": "Palo Alto Networks Inc",
       "shares": 11200.0,
-      "weight_pct": 3.57
+      "weight_pct": 3.58
      },
      {
       "stock_code": "GOOGL US",
       "stock_name": "Alphabet Inc",
       "shares": 18100.0,
-      "weight_pct": 3.38
+      "weight_pct": 3.36
      },
      {
       "stock_code": "GOOG US",
       "stock_name": "Alphabet Inc",
       "shares": 17100.0,
-      "weight_pct": 3.15
+      "weight_pct": 3.12
      },
      {
       "stock_code": "TXN US",
       "stock_name": "Texas Instruments Inc",
       "shares": 14600.0,
-      "weight_pct": 2.73
+      "weight_pct": 2.75
      },
      {
       "stock_code": "PLTR US",
       "stock_name": "Palantir Technologies Inc",
       "shares": 20200.0,
-      "weight_pct": 2.68
+      "weight_pct": 2.67
      },
      {
       "stock_code": "LRCX US",
       "stock_name": "Lam Research Corp",
       "shares": 19800.0,
-      "weight_pct": 2.26
+      "weight_pct": 2.35
      },
      {
       "stock_code": "V US",
@@ -7068,19 +7056,19 @@
       "stock_code": "CRWD US",
       "stock_name": "Crowdstrike Holdings Inc",
       "shares": 12100.0,
-      "weight_pct": 2.0
+      "weight_pct": 2.01
      },
      {
       "stock_code": "STX US",
       "stock_name": "Seagate Technology Holdings PLC",
       "shares": 5100.0,
-      "weight_pct": 1.95
+      "weight_pct": 1.98
      },
      {
       "stock_code": "ADI US",
       "stock_name": "Analog Devices Inc",
       "shares": 8300.0,
-      "weight_pct": 1.9
+      "weight_pct": 1.92
      },
      {
       "stock_code": "TTWO US",
@@ -7092,25 +7080,25 @@
       "stock_code": "SHOP US",
       "stock_name": "Shopify Inc",
       "shares": 14700.0,
-      "weight_pct": 1.68
+      "weight_pct": 1.65
      },
      {
       "stock_code": "MCHP US",
       "stock_name": "Microchip Technology Inc",
       "shares": 36000.0,
-      "weight_pct": 1.54
-     },
-     {
-      "stock_code": "COHR US",
-      "stock_name": "Coherent Corp",
-      "shares": 8900.0,
-      "weight_pct": 1.46
+      "weight_pct": 1.57
      },
      {
       "stock_code": "SNOW US",
       "stock_name": "Snowflake Inc",
       "shares": 7600.0,
-      "weight_pct": 1.44
+      "weight_pct": 1.47
+     },
+     {
+      "stock_code": "COHR US",
+      "stock_name": "Coherent Corp",
+      "shares": 8900.0,
+      "weight_pct": 1.43
      },
      {
       "stock_code": "CDNS US",
@@ -7122,13 +7110,13 @@
       "stock_code": "LITE US",
       "stock_name": "Lumentum Holdings Inc",
       "shares": 3400.0,
-      "weight_pct": 1.37
+      "weight_pct": 1.38
      },
      {
       "stock_code": "NFLX US",
       "stock_name": "Netflix Inc",
       "shares": 32400.0,
-      "weight_pct": 1.35
+      "weight_pct": 1.34
      },
      {
       "stock_code": "TSM US",
@@ -7140,31 +7128,31 @@
       "stock_code": "KLAC US",
       "stock_name": "KLA Corp",
       "shares": 14000.0,
-      "weight_pct": 1.24
+      "weight_pct": 1.27
      },
      {
       "stock_code": "ANET US",
       "stock_name": "Arista Networks Inc",
       "shares": 7300.0,
-      "weight_pct": 1.09
+      "weight_pct": 1.1
      },
      {
       "stock_code": "ASML US",
       "stock_name": "ASML Holding NV",
       "shares": 1200.0,
-      "weight_pct": 1.03
-     },
-     {
-      "stock_code": "AXON US",
-      "stock_name": "Axon Enterprise Inc",
-      "shares": 3300.0,
-      "weight_pct": 0.93
+      "weight_pct": 1.08
      },
      {
       "stock_code": "TER US",
       "stock_name": "Teradyne Inc",
       "shares": 6400.0,
-      "weight_pct": 0.9
+      "weight_pct": 0.93
+     },
+     {
+      "stock_code": "AXON US",
+      "stock_name": "Axon Enterprise Inc",
+      "shares": 3300.0,
+      "weight_pct": 0.91
      },
      {
       "stock_code": "UBER US",
@@ -7173,22 +7161,22 @@
       "weight_pct": 0.86
      },
      {
-      "stock_code": "BKNG US",
-      "stock_name": "Booking Holdings Inc",
-      "shares": 8600.0,
-      "weight_pct": 0.84
-     },
-     {
       "stock_code": "SPCX US",
       "stock_name": "Space Exploration Technologies Corp",
       "shares": 8500.0,
       "weight_pct": 0.84
      },
      {
+      "stock_code": "BKNG US",
+      "stock_name": "Booking Holdings Inc",
+      "shares": 8600.0,
+      "weight_pct": 0.83
+     },
+     {
       "stock_code": "IOT US",
       "stock_name": "Samsara Inc",
       "shares": 27800.0,
-      "weight_pct": 0.76
+      "weight_pct": 0.77
      },
      {
       "stock_code": "MDB US",
@@ -7197,15 +7185,15 @@
       "weight_pct": 0.74
      },
      {
-      "stock_code": "SKHY US",
-      "stock_name": "SK hynix Inc",
-      "shares": 9200.0,
-      "weight_pct": 0.73
-     },
-     {
       "stock_code": "ARM US",
       "stock_name": "ARM Holdings PLC",
       "shares": 6000.0,
+      "weight_pct": 0.72
+     },
+     {
+      "stock_code": "SKHY US",
+      "stock_name": "SK hynix Inc",
+      "shares": 9200.0,
       "weight_pct": 0.71
      },
      {
@@ -7240,7 +7228,7 @@
      }
     ],
     "name": "主動安聯美國科技",
-    "aum_yi": 51.8
+    "aum_yi": 51.7
    },
    {
     "code": "00411A",
@@ -7431,7 +7419,7 @@
      }
     ],
     "name": "主動統一前沿科技",
-    "aum_yi": 46.7
+    "aum_yi": 47.1
    },
    {
     "code": "00994A",
@@ -7610,15 +7598,15 @@
       "weight_pct": 0.4
      },
      {
-      "stock_code": "6691",
-      "stock_name": "洋基工程",
-      "shares": 15000.0,
-      "weight_pct": 0.35
-     },
-     {
       "stock_code": "3264",
       "stock_name": "欣銓",
       "shares": 60000.0,
+      "weight_pct": 0.35
+     },
+     {
+      "stock_code": "6691",
+      "stock_name": "洋基工程",
+      "shares": 15000.0,
       "weight_pct": 0.35
      },
      {
@@ -7635,7 +7623,7 @@
      }
     ],
     "name": "主動第一金台股優",
-    "aum_yi": 24.0
+    "aum_yi": 25.0
    },
    {
     "code": "00410A",
@@ -7742,7 +7730,7 @@
      }
     ],
     "name": "主動永豐科技趨勢",
-    "aum_yi": 19.0
+    "aum_yi": 19.8
    },
    {
     "code": "00986D",
@@ -7805,7 +7793,7 @@
    {
     "code": "00987A",
     "source": "台新投信 PCF",
-    "pcf_date": "2026-12-29",
+    "pcf_date": "2026-12-30",
     "holdings_date": null,
     "holdings_note": "PCF公告日為DataDate，持股基準為前一營業日收盤（頁面未明標）",
     "units_outstanding": 148643000.0,
@@ -7921,7 +7909,7 @@
      }
     ],
     "name": "主動台新優勢成長",
-    "aum_yi": 15.5
+    "aum_yi": 16.3
    },
    {
     "code": "00408A",
@@ -8161,7 +8149,7 @@
      }
     ],
     "name": "主動第一金優股息",
-    "aum_yi": 11.0
+    "aum_yi": 11.3
    },
    {
     "code": "00987D",
@@ -8364,12 +8352,12 @@
      }
     ],
     "name": "主動野村亞洲科技",
-    "aum_yi": 4.7
+    "aum_yi": 4.8
    },
    {
     "code": "00986A",
     "source": "台新投信 PCF",
-    "pcf_date": "2026-12-29",
+    "pcf_date": "2026-12-30",
     "holdings_date": null,
     "holdings_note": "PCF公告日為DataDate，持股基準為前一營業日收盤（頁面未明標）",
     "units_outstanding": 35327000.0,
@@ -8587,7 +8575,7 @@
      }
     ],
     "name": "主動台新龍頭成長",
-    "aum_yi": 4.6
+    "aum_yi": 4.7
    }
   ],
   "diff": {
@@ -10065,14 +10053,14 @@
   },
   "diff_from_date": "2026-12-25",
   "diff_to_date": "2026-12-28",
-  "diff_stale": false,
-  "diff_note": null,
+  "diff_stale": true,
+  "diff_note": "新一日僅 7 檔揭露（未達 15 檔門檻），以下為最近一次有效進出（2026-12-25 → 2026-12-28），多數揭露後自動更新",
   "daily_share_codes": [
    "00981A",
    "00403A",
    "00982A",
-   "00988A",
    "00992A",
+   "00988A",
    "00990A",
    "00985A",
    "00407A",
@@ -10099,19 +10087,19 @@
    {
     "code": "00406A",
     "name": "主動中信台灣收益",
-    "aum_yi": 1922.8,
+    "aum_yi": 2019.8,
     "reason": "投信官網每日持股尚未接通"
    },
    {
     "code": "00400A",
     "name": "主動國泰動能高息",
-    "aum_yi": 256.9,
+    "aum_yi": 266.9,
     "reason": "國泰投信 API 主機（cwapi）被 Akamai 擋機房 IP，endpoint 已定位待台灣 IP 驗證"
    },
    {
     "code": "00984D",
     "name": "主動聯博全球非投",
-    "aum_yi": 113.1,
+    "aum_yi": 113.6,
     "reason": "聯博投信官網持股 endpoint 尚未接通"
    },
    {
@@ -10123,31 +10111,37 @@
    {
     "code": "00401A",
     "name": "主動摩根台灣鑫收",
-    "aum_yi": 41.9,
+    "aum_yi": 43.2,
     "reason": "摩根投信 PCF 為前端 JS 載入，API 尚未挖出"
+   },
+   {
+    "code": "00996A",
+    "name": "主動兆豐台灣豐收",
+    "aum_yi": 43.2,
+    "reason": "兆豐投信官網被 Akamai 403 擋"
    },
    {
     "code": "00404A",
     "name": "主動聯博動能50",
-    "aum_yi": 34.6,
+    "aum_yi": 35.6,
     "reason": "聯博投信官網持股 endpoint 尚未接通"
    },
    {
     "code": "00995A",
     "name": "主動中信台灣卓越",
-    "aum_yi": 32.6,
+    "aum_yi": 33.9,
     "reason": "投信官網每日持股尚未接通"
    },
    {
     "code": "00980D",
     "name": "主動聯博投等入息",
-    "aum_yi": 19.1,
+    "aum_yi": 19.0,
     "reason": "聯博投信官網持股 endpoint 尚未接通"
    },
    {
     "code": "00413A",
     "name": "主動玉山關鍵科技",
-    "aum_yi": 11.2,
+    "aum_yi": 11.8,
     "reason": "玉山投信官網為 SPA，持股 API 尚未挖出"
    },
    {
@@ -10187,16 +10181,16 @@
     "reason": "摩根投信 PCF 為前端 JS 載入，API 尚未挖出"
    },
    {
+    "code": "00421A",
+    "name": "主動摩根日本鑫收",
+    "aum_yi": 3.3,
+    "reason": "摩根投信 PCF 為前端 JS 載入，API 尚未挖出"
+   },
+   {
     "code": "00423A",
     "name": "主動聯博全球高息",
     "aum_yi": 3.3,
     "reason": "聯博投信官網持股 endpoint 尚未接通"
-   },
-   {
-    "code": "00421A",
-    "name": "主動摩根日本鑫收",
-    "aum_yi": 3.2,
-    "reason": "摩根投信 PCF 為前端 JS 載入，API 尚未挖出"
    },
    {
     "code": "00425A",
@@ -10207,17 +10201,11 @@
    {
     "code": "00419A",
     "name": "主動施羅德AI台股",
-    "aum_yi": 2.2,
+    "aum_yi": 2.4,
     "reason": "施羅德投信申購買回清單 endpoint 尚未接通"
-   },
-   {
-    "code": "00996A",
-    "name": "主動兆豐台灣豐收",
-    "aum_yi": null,
-    "reason": "兆豐投信官網被 Akamai 403 擋"
    }
   ],
-  "coverage_note": "每日股數已接通 26 檔（00981A、00403A、00982A、00988A、00992A、00990A、00985A、00407A、00405A、00980A、00415A、00997A、00999A、00984A、00993A、00412A、00416A、00402A、00411A、00994A、00410A、00987A、00408A、00987D、00420A、00986A）；復華為PCF摘要＋月報前十大（無每日股數）；其餘 20 檔投信官網尚未接通，清單與原因見下方，不編造"
+  "coverage_note": "每日股數已接通 26 檔（00981A、00403A、00982A、00992A、00988A、00990A、00985A、00407A、00405A、00980A、00415A、00997A、00999A、00984A、00993A、00412A、00416A、00402A、00411A、00994A、00410A、00987A、00408A、00987D、00420A、00986A）；復華為PCF摘要＋月報前十大（無每日股數）；其餘 20 檔投信官網尚未接通，清單與原因見下方，不編造"
  },
  "sources": {
   "premium": "TWSE MIS all_etf.txt 投信預估淨值（盤中更新，收盤後定版時間各家不同）",
