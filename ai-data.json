@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T15:11:07+08:00",
+  "updated_at": "2026-12-29T19:32:57+08:00",
   "stocks": [
     {
       "code": "NVDA",
@@ -577,145 +577,145 @@
     }
   ],
   "institutional": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "unit": "張",
     "source": "證交所三大法人買賣超日報（T86）",
     "rows": [
       {
         "code": "2330",
         "name": "台積電",
-        "foreign_lots": -805.7,
-        "trust_lots": 919.1,
-        "dealer_lots": 75.2,
-        "total_lots": 188.6
+        "foreign_lots": -654.5,
+        "trust_lots": 693.8,
+        "dealer_lots": 953.0,
+        "total_lots": 992.2
       },
       {
         "code": "2317",
         "name": "鴻海",
-        "foreign_lots": 2318.4,
-        "trust_lots": -1898.5,
-        "dealer_lots": 254.1,
-        "total_lots": 674.1
+        "foreign_lots": 11736.8,
+        "trust_lots": 1190.0,
+        "dealer_lots": 1109.6,
+        "total_lots": 14036.4
       },
       {
         "code": "2382",
         "name": "廣達",
-        "foreign_lots": -1226.8,
-        "trust_lots": 2726.1,
-        "dealer_lots": 116.3,
-        "total_lots": 1615.6
+        "foreign_lots": -197.9,
+        "trust_lots": 280.4,
+        "dealer_lots": -400.7,
+        "total_lots": -318.1
       },
       {
         "code": "3231",
         "name": "緯創",
-        "foreign_lots": 3600.4,
-        "trust_lots": -2252.8,
-        "dealer_lots": -2141.9,
-        "total_lots": -794.2
+        "foreign_lots": 5770.5,
+        "trust_lots": -2290.7,
+        "dealer_lots": 505.6,
+        "total_lots": 3985.4
       },
       {
         "code": "6669",
         "name": "緯穎",
-        "foreign_lots": -453.0,
-        "trust_lots": 447.4,
-        "dealer_lots": -251.4,
-        "total_lots": -256.9
+        "foreign_lots": -280.5,
+        "trust_lots": 687.4,
+        "dealer_lots": -51.9,
+        "total_lots": 355.0
       },
       {
         "code": "2376",
         "name": "技嘉",
-        "foreign_lots": -3796.5,
-        "trust_lots": 6915.7,
-        "dealer_lots": -48.7,
-        "total_lots": 3070.5
+        "foreign_lots": 70.7,
+        "trust_lots": 1692.0,
+        "dealer_lots": -14.8,
+        "total_lots": 1747.9
       },
       {
         "code": "2356",
         "name": "英業達",
-        "foreign_lots": -6756.6,
-        "trust_lots": 7691.1,
-        "dealer_lots": 177.1,
-        "total_lots": 1111.7
+        "foreign_lots": -2832.6,
+        "trust_lots": 3151.0,
+        "dealer_lots": 252.4,
+        "total_lots": 570.7
       },
       {
         "code": "2345",
         "name": "智邦",
-        "foreign_lots": -177.5,
-        "trust_lots": 82.4,
-        "dealer_lots": 71.5,
-        "total_lots": -23.6
+        "foreign_lots": -301.6,
+        "trust_lots": 705.6,
+        "dealer_lots": 64.0,
+        "total_lots": 468.1
       },
       {
         "code": "2308",
         "name": "台達電",
-        "foreign_lots": -898.8,
-        "trust_lots": -95.0,
-        "dealer_lots": 20.5,
-        "total_lots": -973.3
+        "foreign_lots": 452.5,
+        "trust_lots": 441.8,
+        "dealer_lots": 306.2,
+        "total_lots": 1200.5
       },
       {
         "code": "3017",
         "name": "奇鋐",
-        "foreign_lots": 120.9,
-        "trust_lots": 75.8,
-        "dealer_lots": -39.2,
-        "total_lots": 157.5
+        "foreign_lots": -166.7,
+        "trust_lots": 284.6,
+        "dealer_lots": 22.0,
+        "total_lots": 139.9
       },
       {
         "code": "3661",
         "name": "世芯-KY",
-        "foreign_lots": 423.2,
-        "trust_lots": -271.4,
-        "dealer_lots": -82.2,
-        "total_lots": 69.5
+        "foreign_lots": -237.6,
+        "trust_lots": -134.9,
+        "dealer_lots": 44.6,
+        "total_lots": -327.9
       },
       {
         "code": "3443",
         "name": "創意",
-        "foreign_lots": 99.0,
-        "trust_lots": -7.7,
-        "dealer_lots": -0.0,
-        "total_lots": 91.3
+        "foreign_lots": 51.2,
+        "trust_lots": 48.6,
+        "dealer_lots": 11.3,
+        "total_lots": 111.2
       },
       {
         "code": "3037",
         "name": "欣興",
-        "foreign_lots": 626.9,
-        "trust_lots": 1064.9,
-        "dealer_lots": -40.9,
-        "total_lots": 1650.9
+        "foreign_lots": 3094.7,
+        "trust_lots": -63.0,
+        "dealer_lots": 189.5,
+        "total_lots": 3221.3
       },
       {
         "code": "2368",
         "name": "金像電",
-        "foreign_lots": 1023.5,
-        "trust_lots": -73.1,
-        "dealer_lots": 225.4,
-        "total_lots": 1175.8
+        "foreign_lots": -301.8,
+        "trust_lots": -107.3,
+        "dealer_lots": 112.0,
+        "total_lots": -297.1
       },
       {
         "code": "2383",
         "name": "台光電",
-        "foreign_lots": 689.5,
-        "trust_lots": -92.9,
-        "dealer_lots": 30.7,
-        "total_lots": 627.3
+        "foreign_lots": -389.6,
+        "trust_lots": 209.3,
+        "dealer_lots": 90.7,
+        "total_lots": -89.6
       },
       {
         "code": "3711",
         "name": "日月光投控",
-        "foreign_lots": -3713.6,
-        "trust_lots": 717.3,
-        "dealer_lots": -17.2,
-        "total_lots": -3013.5
+        "foreign_lots": 1444.0,
+        "trust_lots": 308.1,
+        "dealer_lots": 229.5,
+        "total_lots": 1981.6
       }
     ]
   },
   "news": [
     {
-      "title": "2026年AI概念股有哪些公司？還值得投資嗎？4圖表帶你看懂上中下游產業趨勢！｜豐雲學堂2026 年 12 月 - 永豐金證券",
-      "link": "https://news.google.com/rss/articles/CBMi5gNBVV95cUxOcUthX1kzUlFCQzNwS1dQX09Ba2k0UThscXdtb1pUTDhMNml1ZTlhQzdMS202dS04S1g2VGNmd0hOcmdIWmcwYXBZWGdHQ0pOc2F0YzhPb1dUYjAtR1BfQ3Y4X2phMVUxelBCaW5oVFZOLWhmb2ZIY19yUy0xMGRKM21QQ2lrVjJXN2I1ZnJxM2xXcUFDWGZUWVQtNUVEVl83ZzdjekdkYkFBdF9qR1hKRFZkYnk1b2NtNnl6WFFHdXpUT0ExbDk0a1BDY2dDNl9mTVdydUgyUUUzM2VyM0pPenNMQW5sNVJscTVoR3Y1OExINjBmVjlwTE9ZclpCazZOMlh0N25rOW8xVVRKWldUejl6eEQ4TEJXckZjYjZaRVh6WFdRNF93cUl4ZV8tZUJhSXIyMHNBYjZROUdiRXA5dVdZclZ2MngzbjVpSWlNZzF6TEV6UUF6VXhGaHg5WlJGdTRWWTRuSXM2LWlJcG9oMlNWTUFKelNlYy11TTdvTFlDQUcwSlBHWVpNNERHOURibkUzM0NUTUlnS1VmVk1xdWhhVDdyTGJGb19MeFh0U1YxOHplWFhVVjRmbHBOVWRKdERXTXJqcnRwSEpBamRIakdQa0JhazJwYWhuaTZhY1JadzNHbVE?oc=5",
-      "time": "2026-10-02 19:38",
+      "title": "2027 年AI概念股有哪些公司？還值得投資嗎？4圖表帶你看懂上中下游產業趨勢！｜豐雲學堂2026 年 12 月 - 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMi5wNBVV95cUxNbEdiZGxoNUVwNkxZdVNQeENsLW5rSU9xOVRsZjZKdm5TQ0pQUUNRNmZCMnFMUUhfX3JqdmtjTkkyYnkzNlRudHpvdWs0cTlFZ3RfQ1FEc0hSb0MwR1k5UXpObzhOWFJUczNwLXhmM2hYVGE4bW5fckJGNTQ2aFdEcUlTNnE1NDJKZDZLU3N6eEstdFV0d05nSkd4eGxyRzYzYTlXWTJXSFRqc3dXZXY1bWZnSU12OEFYMWlxd3lXWHBHWFdZYzN4QVJCSmN3MUktdEJsZnd6RGFmYlBnSmg1S1VZekxMYlZHQks5ZDdlRGxNUXRBZy1mTDF3MnJyQk9RTzk3WjMwRXNlN0x2MjdwdEJkZXR2bHRDNno5NFI0X3hZZmhwbENxc2Y3SUZ3elNGTF9SU3JnekJmRDFDWkpOOWhMUmtpS1JwMHhmd0JNUlpHRmN0TWxQOUxhQ051RGlLcjlVbmVuLXVLU2J4cTB0ZW9sUXByOXk2amVVY1dDUWlzaWIta2ZxZGx4czFFcmhqUVdoZXNiX25xbDN3WEdaMzFHOC1yUjVUVUZ2MUNucDg3UmxPbDdIS2JIeVZ2OE1kWWpHWkNUVFdzMmFaQlllZXBFLW8zVVhsc2ZqM0YxWEZFbWpJelY0?oc=5",
+      "time": "2026-12-29 17:14",
       "source": "永豐金證券"
     },
     {
@@ -785,12 +785,6 @@
       "source": "風傳媒"
     },
     {
-      "title": "AI需求有多強？台積電獲利拚連6季創新高，CoWoS產能與資本支出成法說焦點 - 鉅亨網",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9MbjB6QkVyVlVpbFF4bTQ1ZkpNdXhRaHU4SmhKX1dDdVZDaldMYm1XYnlnZTJ4YjNsT21GcHFXa1NMZDh2SGN6d2Jua2ZRQnM?oc=5",
-      "time": "2026-10-15 15:00",
-      "source": "鉅亨網"
-    },
-    {
       "title": "每週五分鐘看懂一個產業｜AI 伺服器——算力軍備競賽背後的金礦與護城河｜粉色花海女孩 - 方格子 - vocus.cc",
       "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE15V3g2bnVpSE5YOThJdlhObjlpRnZWRzZYQTNwX0lxdktCSHlEUXhGa2xHSV9XVXBXNExPSzNGOEhna0pIRUxMZkNQRS1ZUmhxWnNvNnA4SnZscjhzVHfSAWNBVV95cUxNZW1VUnVrbWt6T0NHV2pNMWVHLWYtTVpSeVFPbmxIREFQTXREZWhmMDk2emRrN1JmT2xmcVBiWnR4MG1zNFZFSUd4VEczcjRiWFg5NkVwUmNwN1BhejJOaEs0cUE?oc=5",
       "time": "2026-11-07 16:00",
@@ -831,6 +825,18 @@
       "link": "https://news.google.com/rss/articles/CBMi-gRBVV95cUxOdDFrUWJZWjU0bW5xeWJWMnVLX19sZHNoalFGV0NsZFA4VWRrMlQ4bUliNVE0enB2TWg1VXBnYlNkOVpqekk5cE1RaHB5VUxoMGJhSnVZeGVjVnRIZTNJNTU5YVZTcFlTcm44Q1F4blgxZnREaXVDdzZmaFYzS2EwM2FoVzhINU5RRkJsSDFCREFqUnkyUVhvOGJZcVZNb1NEQVBkeXlMR3dmR295RTBCRHM3NXZRUV83S2lKMGZZTjBMU0NKMkMwYTRucE5KSW1JcV95LU1yc1poeHFlVkVoRUZlZDJGVk8yQ2dmMkhURlFsbG9vVzBQU2FfdXJNdWRhNVRHbGIxME1DM0h2LWRwSnFGd3BhQlFnOEdyQTNadW5ZMTF4VUhwNmptSmtIbHZtdmNpQklxTTFmY1dxVWgwZmp0M3BkY1prclFkT0FzODJreDBQbDNRell4bWdteWRnTUJsRjRxYzFDdDF0MzJRci03ZTEtM3NIU2dzdEdWcjJlMmNiRlZUOERRVVozVW1ZcGxNNjcxOGI3WWxPQXFhRTFnc3hNS0YwN1JhRjBONENmX1pIRWNfbV9JenlHQ1hJei1ybEZ1S3pIVV9RUG5ra1QzcXBQTFJmcU9MWktCUVEtemJ1RFQ5bUJTVjJDNWpaYXBuLW5oUGVicDBkTnZycW93OThnV3l3M3VaYkI0cEhMQ2hkdzFMNlNwc2ZVcjBabEFTNC0xSzZvcXpHWWp5elU1bVVNX09vQk5VYzJsQ3RxTk1YaXJFVTI3OElremtMU3RLWkxpakNkdUw4SXVGZFhJMmVhU2FjcVlQejJhMHh1UGlOZ2VaVlVB?oc=5",
       "time": "2026-07-30 15:00",
       "source": "台灣好新聞"
+    },
+    {
+      "title": "川普、黃仁勳聯手反擊「AI末日論」 AI放慢爭議升級美中科技戰 台股資安、伺服器雙主線浮現 - 理財周刊",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE53MTlFamM0V3ZSVjdUQ0lPazhsY3ltdHNWSkZRMHpSaVFZSzloS0J4Y1Z2c0NiUU9IbU85cnRNX3BIZ3R4SzRNRjBUeVd4YXRHUHd0OUNuWUFuVklrTk1zY0pXVi1RQWdWV1dGcHdicw?oc=5",
+      "time": "2026-09-15 15:00",
+      "source": "理財周刊"
+    },
+    {
+      "title": "The Memory War - by Nick Nemeth and Liam Dalton Jr. - Mispriced Assets | Nick Nemeth",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5kT2VabGppRS1QdTJkZ3ZxbDZGb29sUV80SzBkSmVqc1FTY25JUmlrNFY4bGlhbXBfT0FUa1BHZ0dKS3g3U1FjeFRNMG1Sc2hYRjliOHY2RFdJSVR4c1FsQzYzTQ?oc=5",
+      "time": "2026-09-09 15:00",
+      "source": "Mispriced Assets | Nick Nemeth"
     }
   ],
   "notes": [
