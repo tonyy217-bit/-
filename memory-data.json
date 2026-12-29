@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T19:29:58+08:00",
+  "updated_at": "2026-12-29T09:12:18+08:00",
   "spot": [
     {
       "code": "DDR5_16Gb",
@@ -89,10 +89,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "USD",
-      "price": 760.19,
-      "change": -10.84,
-      "change_pct": -1.41,
-      "time": "2026-12-25 02:00",
+      "price": 746.26,
+      "change": -13.93,
+      "change_pct": -1.83,
+      "time": "2026-12-29 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -101,10 +101,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 178700.0,
-      "change": -5000.0,
-      "change_pct": -2.72,
-      "time": "2026-12-28 14:30",
+      "price": 180900.0,
+      "change": 2200.0,
+      "change_pct": 1.23,
+      "time": "2026-12-29 08:52",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -113,10 +113,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 1134000.0,
-      "change": -44000.0,
-      "change_pct": -3.74,
-      "time": "2026-12-28 14:30",
+      "price": 1173000.0,
+      "change": 39000.0,
+      "change_pct": 3.44,
+      "time": "2026-12-29 08:52",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -125,10 +125,10 @@
       "group": "NAND",
       "market": "全球",
       "currency": "JPY",
-      "price": 8560.0,
-      "change": -287.0,
-      "change_pct": -3.24,
-      "time": "2026-12-28 14:30",
+      "price": 8568.0,
+      "change": 8.0,
+      "change_pct": 0.09,
+      "time": "2026-12-29 08:57",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -137,10 +137,10 @@
       "group": "NAND",
       "market": "全球",
       "currency": "USD",
-      "price": 87.46,
-      "change": 0.14,
-      "change_pct": 0.17,
-      "time": "2026-12-25 02:00",
+      "price": 87.7,
+      "change": 0.24,
+      "change_pct": 0.27,
+      "time": "2026-12-29 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -149,10 +149,10 @@
       "group": "NAND/HDD",
       "market": "全球",
       "currency": "USD",
-      "price": 359.77,
-      "change": -2.85,
-      "change_pct": -0.79,
-      "time": "2026-12-25 02:00",
+      "price": 358.47,
+      "change": -1.3,
+      "change_pct": -0.36,
+      "time": "2026-12-29 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -389,16 +389,16 @@
       "source": "Counterpoint Research"
     },
     {
-      "title": "Western Digital vs. Micron: Which Data Storage Stock Offers Better Upside? - TradingView",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSXROdjgxQy1Ycm1LclR3QjN1Y3lHb3RkNGZxN0NrWl95R0FfcTJraVFqRzJzNTMzYzFMQUJLRVFHVlpER3hWZFRWN1JDaGZBbnlUdUdNWkpKS2ZXb2RtLUxTdlk5RWxFbmpRV0Y2X0dXeTRmaWhOcW5mSHZaNnZaMFB5azNOakc3SG51TGdwRWxHajBpUGJKamplcGtOTDNCZ1NjVDlLd1RkWTEyMFRWS3NhM2VkNHJaYU5wM182TlRCV1lxR1E?oc=5",
-      "time": "2026-12-24 21:48",
-      "source": "TradingView"
-    },
-    {
       "title": "Have memory chips hit their peak? - 36Kr",
       "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9QS0lTTzlDMFdza1lmT0pzYm1HWWk5SFMwRW9FSkJ0eWw0YlhJTExPSE5kLXJtMlVLQnVnTnBmbzh5d2l2UVlmMlFkeURLVWhDdUow?oc=5",
       "time": "2026-12-08 16:00",
       "source": "36Kr"
+    },
+    {
+      "title": "Western Digital vs. Micron: Which Data Storage Stock Offers Better Upside? - TradingView",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSXROdjgxQy1Ycm1LclR3QjN1Y3lHb3RkNGZxN0NrWl95R0FfcTJraVFqRzJzNTMzYzFMQUJLRVFHVlpER3hWZFRWN1JDaGZBbnlUdUdNWkpKS2ZXb2RtLUxTdlk5RWxFbmpRV0Y2X0dXeTRmaWhOcW5mSHZaNnZaMFB5azNOakc3SG51TGdwRWxHajBpUGJKamplcGtOTDNCZ1NjVDlLd1RkWTEyMFRWS3NhM2VkNHJaYU5wM182TlRCV1lxR1E?oc=5",
+      "time": "2026-12-24 21:48",
+      "source": "TradingView"
     },
     {
       "title": "Cracks Emerge in Memory Supercycle After Threats to AI Demand - Bloomberg.com",
@@ -461,6 +461,12 @@
       "source": "BigGo Finance"
     },
     {
+      "title": "DRAM price surge lifts Samsung and Micron as SK Hynix loses share - digitimes",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOVHhqdWZjRmVuc1N1RzJwcUhiQzVzTVJCb2Z4QjdzdXE5OVBLTXhZaGg5OFQxR2Y2R2s2WnN5c0FiUGREamtIbnkyY3lmajMtWFR3WU50dXZ3cEFiZF9rR09xRmtvdWdVSDZLeFIxc3pDSjVCNm1JdWFJRjVPVkg3N3d1RHRkMFY5R1hRWHdn?oc=5",
+      "time": "2026-08-06 15:00",
+      "source": "digitimes"
+    },
+    {
       "title": "Samsung's reported 20% DRAM price hike lands as Bernstein's Micron downgrade rattles memory stocks - Startup Fortune",
       "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNaUZFU2hSNkdESVJabjhveG54eEFFbFk4Vnc2bS1FalV2YXF6ek80SnR1c2VxZnFzU2w2X19qYkxLNWI0XzFZR1hWTDFoX20tNXBYSFZwMTVkekwyZXV0emhTbTFEa0dTNUNpcm15ajd1RVY3M3dac0Rfc19oeC1CMkJObVJnMW0zTXdpV1V3NjBFUW5JR2NaRUVPNm84WXNEdHU1R1hRaVhoVy1xd0xVRjJvRHdtZ3ZwM3l0NDlrS0w?oc=5",
       "time": "2026-12-08 16:00",
@@ -479,21 +485,15 @@
       "source": "24/7 Wall St."
     },
     {
-      "title": "Goldman Sachs Slashes Samsung, SK Hynix Price Targets; Memory Prices Seen Falling 20% Across the Board in 2028 - BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9rRU10cHl3Ukd0MXljRDZCRGdacWY1LUhMVjFFbzdCaHA1aG9MVHhKZ1huZmwwaGdVemhvVDhNR29RbWE4bWItNXhlaHMzZl90UTNYZFpwSFBEUEVyNEVyZnFVNWtLd1RrVlpFRWZzTjNmRlIwVVE?oc=5",
-      "time": "2026-11-23 16:00",
-      "source": "BigGo Finance"
+      "title": "SanDisk and Micron Fall 4% as GF Securities Cuts NAND Price Forecast and Warns of a Glut; SK Hynix Dips - 24/7 Wall St.",
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNTjhxMWdCdlBPVzZFcllkOUFvaWtIeWpQSE4wQjdfOHhpMkN2bW5hUmZYcmc4SzhaNVdpQ2tmcEZ1eGp6SlcxZ29uVzRwaFlJNVZDTlVuMHp3dF9SSC15SldENkZLZmZnZnJkUks5Qk5oaGZLN21TSVlZX1B0WExiVlVEcEdVekljakpWUXBhMVhXVFBCQnRrVHRrYnk0QzVUZ3lNa1kzRUpzbGV3MkgzYktQOXliVWZSM05qQ2JIM2xKQV9oQXA4clJzTVBoRk56OTRvNWg4b2pRbkVudlE?oc=5",
+      "time": "2026-11-17 16:00",
+      "source": "24/7 Wall St."
     },
     {
       "title": "The Memory Bottleneck Divide: SK Hynix Sells out to Tier-1s, Micron Absorbs the Spills - 24/7 Wall St.",
       "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNRGQ3ZGk0YUlTcXhNWHBPMkJWbDJROVQzdUM4MnZCd080S3BDeC14NVp2YjhCdXI5NTdqY3d3VV9EaWFyeDdXYl90bjVBWWlDZGRPbWFEWl9YdjBYUEw4Q082aTN2Zk1pZWRGSGtnQ05wdW1ETnVpNmNQdjhxdzV3azk1UG5FdFhHdW5IZnY0NUxqam0wYzBCQUhKV2IyX1NOOU96WUUxeUZVVHBPajdmYVFrWVU4RndIckphekdDc0JFTFhHdjRj?oc=5",
       "time": "2026-10-27 15:00",
-      "source": "24/7 Wall St."
-    },
-    {
-      "title": "'You Could Do Worse Than Paying 4 Times Next Year's Earnings,' Says Jim Cramer. Micron Has Jumped 12% in a Week, but Omdia Now Sees DRAM Prices Falling in 2028 - 24/7 Wall St.",
-      "link": "https://news.google.com/rss/articles/CBMiogJBVV95cUxNekZ3ak1xUzRLTm85MHg4VUNTN0N4VFQyb0RyQS16U0FNSENOMm5PNFhGRWNXYXJVZ1c2VVNTRE5fdkg4VjBUX08wUFNOcXNvYmhzc0tKWlZwWU5ob19vYk4wQ0tMTk83d24zTVl3VFFXbGxRUThkbmE5VmM1ZDNydFRNUUVZUnhjMVNkZ1owbTRQQzAyWXgxeTVTbzRmeEJRS0hXTVJDU2NVbld1dHBoaUxJaHZUM2hRODkxNnkzMC12S05LYXNTdnJZOHNGV08zRjBjTVVMR1RUdlc0U3R4WU1oZ3hXczFxMzhyenhEM0lnSzVwTXlrOWUwVGpJcFUyTWFwV0JPZXp5M1pCS1JVM1hUQnEzSVJwaXlkYmJ6X3NCQQ?oc=5",
-      "time": "2026-12-15 16:00",
       "source": "24/7 Wall St."
     }
   ],
