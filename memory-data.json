@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T08:43:56+08:00",
+  "updated_at": "2026-12-30T14:40:56+08:00",
   "spot": [
     {
       "code": "DDR5_16Gb",
@@ -101,10 +101,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 175500.0,
-      "change": -5600.0,
-      "change_pct": -3.09,
-      "time": "2026-12-30 08:23",
+      "price": 176900.0,
+      "change": -4200.0,
+      "change_pct": -2.32,
+      "time": "2026-12-30 14:19",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -113,10 +113,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "KRW",
-      "price": 1115000.0,
-      "change": -42000.0,
-      "change_pct": -3.63,
-      "time": "2026-12-30 08:23",
+      "price": 1131000.0,
+      "change": -26000.0,
+      "change_pct": -2.25,
+      "time": "2026-12-30 14:20",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -125,10 +125,10 @@
       "group": "NAND",
       "market": "全球",
       "currency": "JPY",
-      "price": 8526.0,
-      "change": -198.0,
-      "change_pct": -2.27,
-      "time": "2026-12-30 08:28",
+      "price": 9110.0,
+      "change": 386.0,
+      "change_pct": 4.42,
+      "time": "2026-12-30 14:24",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -161,10 +161,10 @@
       "group": "DRAM",
       "market": "台股",
       "currency": "TWD",
-      "price": 287.5,
-      "change": 17.5,
-      "change_pct": 6.48,
-      "time": "2026-12-29 13:30",
+      "price": 283.5,
+      "change": -4.0,
+      "change_pct": -1.39,
+      "time": "2026-12-30 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -174,9 +174,9 @@
       "market": "台股",
       "currency": "TWD",
       "price": 101.5,
-      "change": 5.0,
-      "change_pct": 5.18,
-      "time": "2026-12-29 13:30",
+      "change": 0.0,
+      "change_pct": 0.0,
+      "time": "2026-12-30 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -185,10 +185,10 @@
       "group": "NOR/NAND",
       "market": "台股",
       "currency": "TWD",
-      "price": 60.6,
-      "change": 2.4,
-      "change_pct": 4.12,
-      "time": "2026-12-29 13:30",
+      "price": 61.3,
+      "change": 0.7,
+      "change_pct": 1.16,
+      "time": "2026-12-30 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -197,10 +197,10 @@
       "group": "NAND 控制/模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 1785.0,
-      "change": 135.0,
-      "change_pct": 8.18,
-      "time": "2026-12-29 13:30",
+      "price": 1805.0,
+      "change": 20.0,
+      "change_pct": 1.12,
+      "time": "2026-12-30 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -209,10 +209,10 @@
       "group": "模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 313.0,
-      "change": -15.0,
-      "change_pct": -4.57,
-      "time": "2026-12-29 13:30",
+      "price": 302.0,
+      "change": -11.0,
+      "change_pct": -3.51,
+      "time": "2026-12-30 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -221,10 +221,10 @@
       "group": "模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 301.5,
-      "change": 3.5,
-      "change_pct": 1.17,
-      "time": "2026-12-29 13:30",
+      "price": 301.0,
+      "change": -0.5,
+      "change_pct": -0.17,
+      "time": "2026-12-30 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -233,10 +233,10 @@
       "group": "模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 210.5,
-      "change": 3.5,
-      "change_pct": 1.69,
-      "time": "2026-12-29 13:30",
+      "price": 209.5,
+      "change": -1.0,
+      "change_pct": -0.48,
+      "time": "2026-12-30 13:30",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -245,10 +245,10 @@
       "group": "模組",
       "market": "台股",
       "currency": "TWD",
-      "price": 147.0,
-      "change": 5.5,
-      "change_pct": 3.89,
-      "time": "2026-12-29 13:30",
+      "price": 151.0,
+      "change": 4.0,
+      "change_pct": 2.72,
+      "time": "2026-12-30 13:30",
       "source": "Yahoo Finance（可能延遲）"
     }
   ],
@@ -401,16 +401,10 @@
       "source": "旺得富理財網"
     },
     {
-      "title": "潘健成領息加碼自家股！群聯、威剛、南亞科11 月營收亮眼，記憶體景氣還能多久？｜股市話題｜豐雲學堂2026 年 12 月 - 永豐金證券",
-      "link": "https://news.google.com/rss/articles/CBMirgRBVV95cUxOV0Y0MzBnSVpkMGNZWTB2SWs5LXdhSHEzcEw2aHRhV040S1Y5dzI0QmhZTmc5N2ZSdHZGQjNwYllKUjBXWVMwSzRCZEoya05YaTdzbHgwa2dVY3BsR0J2VWhKWWdUTWNQYm1STnJ5VDQ2YjZENHI2OHBNa05TOVBtUnpCZHZXdjN1TllDbXFDTXlhUVlUNHFEYzVnYWU0YTdTdEotT1QxdGZDa3dDVTc2QkQ4Zkl6U0hRMEh0RWxNQ2p5TzNxdXdwX3VxR1hhV0g4bE5DOFJuaFJGYUhPMVctS0VnaTR0aUZGdl9iU1VUXzFSbW55MjI1STNxYkRCdGZ4d0Z5MW9Udmo1bEowTmdHOWxxV3B4Ymo1Z0Y5RHBZMm5admFwRmxJN0M5V2NhZDNncHF3MkltVktVWjVuOFdNVnJzX2swcEYxeks2UUFqMlpwSVlHcEwteDU5NlgyUkpDLUJDZjd6WkhCMVBTd3g3dDV1WUNHbk9NR3ZkMm5VbnVmTVdlQmMxZVpLaW1xM3d6RDlubEg1NDl2bEE4NTFCbENpN0QyTThQRk5TQ3dtV2ppdHJvZFBiQWRXaTUzZDhsM0JRRTRUQzdUWXh2eTRSN3dlVUhZa0FpZmJiZVhCeWZsLWVTMDlqbkhHUmtfLWxnODBYckRVRVZMdGNUR0M1Z000cUFWLTFTa1huR1JQSk9HeFgyNjhxeFprTW9zNUVURE5KaDZiVWJrV1NiVWc?oc=5",
-      "time": "2026-12-08 16:00",
-      "source": "永豐金證券"
-    },
-    {
-      "title": "記憶體族群強攻！南亞科漲停 華邦電、旺宏、群聯等多檔強漲 - TVBS新聞",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE53YXFVVzhzMzZvQW83MUVmTG45VTh4MlZKRmt1bFV2MUQ2NkR5TmNRcmdaWndvM1AzaUFqN3E5d0RWQXJNdlExN0YyS2cxeGc?oc=5",
-      "time": "2026-12-01 16:00",
-      "source": "TVBS新聞"
+      "title": "2026 記憶體大變局：美光 HBM 供不應求帶動規格升級！南亞科、群聯獲利邏輯深度拆解 - 口袋證券",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9mSm8zZUtQNjMyWG1FQ3VOYUV6NUU2WDlkWXNISDRfZ3JKbE1FTmVlcjRyenlobTRkc3ZmTnBicHVKV3Q1bHRuU3o5NHoxb2NTOHNPd21R?oc=5",
+      "time": "2026-04-22 15:00",
+      "source": "口袋證券"
     },
     {
       "title": "記憶體族群全面重挫！南亞科跌破500元、華邦電跌逾8%，中國長鑫存儲新技術為何引發市場恐慌？ - 風傳媒",
@@ -419,16 +413,16 @@
       "source": "風傳媒"
     },
     {
-      "title": "記憶體概念股有哪些？記憶體原廠、控制IC、模組、封測四層台股一次看 - 數位時代",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNNjN3R2hLa2xDaE9aUEhtRnl1R2hqUTFfdi1XeXBDTGNWbmFoOW1yTHIycWN1SVBKN21XVWNiam50RllYN0tISE5aQTBwZGR5dWtEZlAwYUlfb21jYXgtM2hPWlZjcGliMC1aczdVOEFubkFIUXFjZzNTTXB1M3ViYjI2MEt0dzZidkE?oc=5",
-      "time": "2026-11-24 16:00",
-      "source": "數位時代"
-    },
-    {
       "title": "中國記憶體加速出海 台股誰受惠、誰受傷？南亞科短多長空 群聯成關鍵橋樑 - 理財周刊",
       "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5PN0hLdURTMVpzbG5wVHk0Z0o2MXJRVThxbHdqZnJkaXcyV3pOYXRsTndabHZHMGF5X1pjTE5jYzhvWDcxRWh5ZGZqWVdrbVFvR1dtSUdCOTNmeGdCU2w1Vmt6QnhabHkwSFdqTzB0SQ?oc=5",
       "time": "2026-08-26 15:00",
       "source": "理財周刊"
+    },
+    {
+      "title": "記憶體族群強攻！南亞科漲停 華邦電、旺宏、群聯等多檔強漲 - TVBS新聞",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE53YXFVVzhzMzZvQW83MUVmTG45VTh4MlZKRmt1bFV2MUQ2NkR5TmNRcmdaWndvM1AzaUFqN3E5d0RWQXJNdlExN0YyS2cxeGc?oc=5",
+      "time": "2026-12-01 16:00",
+      "source": "TVBS新聞"
     },
     {
       "title": "記憶體缺貨潮燒到2027年！官股投顧喊買「這4檔」：南亞科目標價800元 - 三立新聞",
@@ -437,10 +431,16 @@
       "source": "三立新聞"
     },
     {
-      "title": "記憶體陷利空風暴！南亞科跌到2字頭、華邦電一度失守百元 概念股一片綠油油 - FTNN 新聞網",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBQb2ZHdWF1WXpzaEVBY0FZVmxlODdWcU8tTE81d2paNWl0dEY2OWt3cFFvUWx2bDZqYkVRR1JiQnhFX2NRNlVOS21vUQ?oc=5",
-      "time": "2026-11-19 16:00",
-      "source": "FTNN 新聞網"
+      "title": "記憶體概念股有哪些？記憶體原廠、控制IC、模組、封測四層台股一次看 - 數位時代",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNNjN3R2hLa2xDaE9aUEhtRnl1R2hqUTFfdi1XeXBDTGNWbmFoOW1yTHIycWN1SVBKN21XVWNiam50RllYN0tISE5aQTBwZGR5dWtEZlAwYUlfb21jYXgtM2hPWlZjcGliMC1aczdVOEFubkFIUXFjZzNTTXB1M3ViYjI2MEt0dzZidkE?oc=5",
+      "time": "2026-11-24 16:00",
+      "source": "數位時代"
+    },
+    {
+      "title": "紅色風暴來襲！長鑫存儲2770億IPO砸盤，SK海力士、台記憶體全翻黑－科技新報TechNews - 商周",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1McGZKd3owcGJMMVBaMzkyZEs0VE9RNTdRdC1EbkxVN29veDlYU1UyTFZ4a2ZXdzhzN1pDRUY3M3p0dkp5M0ZZazBjNnVCUW41N3JVeUNkcHdPVndJUnVMUy1TbmlaZw?oc=5",
+      "time": "2026-07-17 15:00",
+      "source": "商周"
     },
     {
       "title": "記憶體價格天險到，散戶成群聯、威剛接盤俠！為何低本益比卻不漲 - 玩股網",
@@ -449,28 +449,16 @@
       "source": "玩股網"
     },
     {
-      "title": "馬斯克譙記憶體「趁火打劫」嗆給我記住！獨讚美光定價合理 - 台灣好新聞",
-      "link": "https://news.google.com/rss/articles/CBMilANBVV95cUxQTjNjXy0xbml5cWNwT0l2ek1ISDNfYzYtWjRKaHVxMnprWmRCWk9rOFVybExnOG1nb2lEM1BqRkkxdDhtT2d6UWxFQlNPTThvX0tMWkRBTHhtemtERmVqRTdQQnF1aDhKQlpyRXJhaXM4TXEzZUVPd1FVSHNxd1hGcXRHTkJzWEZYT3FKMTM2YnhMX3Nja1RMRFdVWnZxU0tmRG1LTHBHejNjYWFQUExaUkc4MHlqRWpqTGQwTEEtc0p4NkFwLTNwMlpDQ2NtVkdBTVJUXzJjbE1icmRKTG1WbnVxcnI2VjVuMEZtdW90NGZpLVJGeFlYRFNqY09uTEtNcVRncWtWVl84d0dNdmkxY2hwSFlKYkJNVDlZcWVVVEdEX21QdGhiZkktc0dOdFU5THdVOUVubGZHZmRQVXB0OXdOMzVhNWY5V2doYWlWVTdzdDVxdWd5bU5ldGVHYmdzVDIycGVLZ24yQ0lFSG9PYjRZbjVVRlBLRUtxd0czOTdXbXBIZ2UzRDlzVGRtSlNPS2laZA?oc=5",
-      "time": "2026-10-14 15:00",
-      "source": "台灣好新聞"
-    },
-    {
-      "title": "馬斯克認證機器人最缺「它」！記憶體殺到跌無可跌？鄭廳宜：南亞科、華邦電浮現「超甜本益比」，這族群搶先反彈！ - 優分析 UAnalyze",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5MYmt5V1JDbVNOY1FRNE9BT0Z5ZlNHeEVWVE5TTk0tX2c0RGd2SW9WblhjTWVfV1dvOUgya19ydDVuc1dnMzNFRHJXbExwanBueUkwd0NR?oc=5",
-      "time": "2026-10-31 15:00",
-      "source": "優分析 UAnalyze"
+      "title": "潘健成領息加碼自家股！群聯、威剛、南亞科11 月營收亮眼，記憶體景氣還能多久？｜股市話題｜豐雲學堂2026 年 12 月 - 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMirgRBVV95cUxOV0Y0MzBnSVpkMGNZWTB2SWs5LXdhSHEzcEw2aHRhV040S1Y5dzI0QmhZTmc5N2ZSdHZGQjNwYllKUjBXWVMwSzRCZEoya05YaTdzbHgwa2dVY3BsR0J2VWhKWWdUTWNQYm1STnJ5VDQ2YjZENHI2OHBNa05TOVBtUnpCZHZXdjN1TllDbXFDTXlhUVlUNHFEYzVnYWU0YTdTdEotT1QxdGZDa3dDVTc2QkQ4Zkl6U0hRMEh0RWxNQ2p5TzNxdXdwX3VxR1hhV0g4bE5DOFJuaFJGYUhPMVctS0VnaTR0aUZGdl9iU1VUXzFSbW55MjI1STNxYkRCdGZ4d0Z5MW9Udmo1bEowTmdHOWxxV3B4Ymo1Z0Y5RHBZMm5admFwRmxJN0M5V2NhZDNncHF3MkltVktVWjVuOFdNVnJzX2swcEYxeks2UUFqMlpwSVlHcEwteDU5NlgyUkpDLUJDZjd6WkhCMVBTd3g3dDV1WUNHbk9NR3ZkMm5VbnVmTVdlQmMxZVpLaW1xM3d6RDlubEg1NDl2bEE4NTFCbENpN0QyTThQRk5TQ3dtV2ppdHJvZFBiQWRXaTUzZDhsM0JRRTRUQzdUWXh2eTRSN3dlVUhZa0FpZmJiZVhCeWZsLWVTMDlqbkhHUmtfLWxnODBYckRVRVZMdGNUR0M1Z000cUFWLTFTa1huR1JQSk9HeFgyNjhxeFprTW9zNUVURE5KaDZiVWJrV1NiVWc?oc=5",
+      "time": "2026-12-08 16:00",
+      "source": "永豐金證券"
     },
     {
       "title": "美光財報超預期！記憶體股卻走弱 專家示警「這變化」 - 經濟日報",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5qcUlsT1czSFZhdlNrc2RZWUplcU1iNnVmZzY1WmVpZFdtbWFUWW1tWHkyam5wMVVySTA2VUZ6UW0xWkxIdEhvQ1phMUVhRVR2aE1UcG96UUc2d9IBX0FVX3lxTE5jcWh0Tm94VEpNd1NBQzRXNjlWSTFWMmRQMXN2bUtUalNpTlRsM1MweFFnSDUxME5GbW4xYWcxdVgyaTk4VnM5Z2VCRjdFdXhVNjZMV216NHhFbXA2MGRB?oc=5",
       "time": "2026-10-01 15:00",
       "source": "經濟日報"
-    },
-    {
-      "title": "南亞科EPS挑戰百元還能追？市場更看好2檔記憶體黑馬「它EPS衝69.9元」 目標價喊上218元 - FTNN 新聞網",
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE95U1BpWE9sdTFfdW1kUExEUFdJLWpqNGlaQldLaFA0VTNyT0lPaUJCRTcweHBGbkFGNHFYOUUzdUkyai1NT1hXQ0V3NA?oc=5",
-      "time": "2026-10-11 15:00",
-      "source": "FTNN 新聞網"
     },
     {
       "title": "1表看》DRAM太貴手機賣不動？伺服器撐起需求記憶體缺貨潮燒到2027年！官股投顧喊買4檔南亞科、群聯…最新EPS、目標價全說了- 上市櫃 - 旺得富理財網",
@@ -491,9 +479,21 @@
       "source": "旺得富理財網"
     },
     {
+      "title": "記憶體股集體創高—從美股財報爆發到台股南亞科、華邦電的超級循環驗證，哪些ETF有布局？｜股市話題 - 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMi8gRBVV95cUxNYVFHaDJRaEpWV1pHRHhVNjhNX1JrYmFud3hSQVZZMjBEMHdHaUhHR0VseFQ2TUE5NWRiZktPREljZ0VFelBYSkR0V0dmd3Jsa0plY0VreEw4VTNlTnh0R2FZOTZXRmgteXJZS0ZPNERldXByMXBJd3lOWWk0OGNwVU41ZlBtSzB2aHJrTy1raTFYN3U2ZVY1Q2QzY0h4cEFqNElYRy1IX3F0ZG1sWVZWcG9wcEpIVm4zdEItaERIcTZrS25qUUowQU81eHlFOGR1eDVKRFlJZ2QwNGNRNWlGdGJSNnd2TzVPc25WQzBQMW5BazJ0S2pjQl9ad0JjZ2VlY2RJcHBLeVNIdmZUODROWVNVTGdRTU11ZUdYYVhtQXJQeURQNDg2SFo2OWV1TjFWblp1MUFHd1RKOTZ1Sk43a05abk9zX2g4UWtPcVdEWnhPMTlZVzQ4ajdkZDRTTnktZ1dzVV9JOHBKd3Nwd1BqcERqVEE0MU8zSjg4TmF4eFBkZ0prMjBFQUwzVm94VWJDc2J3OUk4MjJWNEFWVzBacUtMTDg2ZmEySnZfUVVvSG9TM1NfTm1nVEtFQjVvX0pXbldfUEpDblQtbXRmZzdkRFd6VVhGNzhyaWp1bUFJeXlQcVBkTU9uMmpyS2pRUnZtMkN5YW1fX2tVMW1lbExmODdtbEYzREwySHF2X2JPQ01qR2tvZlZRNEFxaW4ybV9iQTZjaHVMQVNpZ2o0QnVlM0FIeUNKUHZiMlF3N2Q1Nk5WVlRWZ2U2eFpoTzhGWThtVklicE4wVUpKTlNybTBkWVVDaTc2d2NEeGRqN2RQR2tpUQ?oc=5",
+      "time": "2026-05-05 15:00",
+      "source": "永豐金證券"
+    },
+    {
       "title": "南亞科法說前被喊上8字頭..外資單日血拼2萬張「另有2檔低基期黑馬衝勁更恐怖」 - 上市櫃 - 旺得富理財網",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9SYzFjdmhuX1hHaXR6NC1tZFJlaVV4TlpQUTBEaDhKYktvSGJkTnlfT0N3QjZPNWdNcVVHenMyWFU4dzZFRXdDSFZDNTQ2c0lSaktkN0pjVGFRSDVheXFkRkwyU2pXTmwtUHc?oc=5",
       "time": "2026-10-11 15:00",
+      "source": "旺得富理財網"
+    },
+    {
+      "title": "別被三星、SK海力士800兆韓元大擴產嚇到了！大咖法人精算 衝擊幅度曝光：點名「這3家」彎腰撿 - 旺得富理財網",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBQcjhxOG1SOHZ5R2hJM2ZwSGVxWTI1aHNWdFFia0hQVF83OVEzekhCeVZKbjV3NE14bmQzQkJiUUZYbk5BRFNRaXViSklmeGtqMEZ3Ylh0R2M3clpZNWZvQ1VBdUpPTmRXWXc?oc=5",
+      "time": "2026-06-30 15:00",
       "source": "旺得富理財網"
     },
     {
