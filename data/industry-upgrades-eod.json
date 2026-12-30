@@ -8,32 +8,32 @@
   "shipping": {
     "ec_scfi_ratio": null,
     "divergence_signal": "待接通：既有航運 JSON 未找到可對齊的 EC/SCFI 欄位，需人工對齊欄位名稱後啟用",
-    "bdry_price": 14.41,
-    "bdry_chg_pct": -3.03,
+    "bdry_price": 15.4,
+    "bdry_chg_pct": 6.87,
     "tankers": [
       {
         "symbol": "FRO",
         "name": "Frontline (油輪 VLCC)",
-        "price": 52.09,
-        "change_pct": 1.5
+        "price": 54.23,
+        "change_pct": 4.11
       },
       {
         "symbol": "STNG",
         "name": "Scorpio Tankers (成品油輪)",
-        "price": 82.53,
-        "change_pct": 1.53
+        "price": 84.79,
+        "change_pct": 2.74
       },
       {
         "symbol": "NAT",
         "name": "Nordic American Tankers",
-        "price": 7.79,
-        "change_pct": 2.37
+        "price": 8.18,
+        "change_pct": 5.01
       }
     ]
   },
   "memory": {
-    "hynix_vs_samsung_20d_pp": -0.94,
-    "mu_vs_sox_20d_pp": 8.42,
+    "hynix_vs_samsung_20d_pp": -1.94,
+    "mu_vs_sox_20d_pp": 1.11,
     "hbm_regime": "相對分歧/整理（20日報酬差代理）"
   },
   "ai_chain": {
@@ -42,91 +42,91 @@
         "symbol": "3163",
         "name": "波若威",
         "subsector": "矽光子 CPO",
-        "price": 355.0,
-        "change_pct": 9.91,
-        "ret_20d_pct": -9.21,
-        "date": "2026-12-29"
+        "price": 390.5,
+        "change_pct": 10.0,
+        "ret_20d_pct": -4.87,
+        "date": "2026-12-30"
       },
       {
         "symbol": "3450",
         "name": "聯鈞",
         "subsector": "矽光子 CPO",
-        "price": 273.0,
-        "change_pct": 9.86,
-        "ret_20d_pct": -9.75,
-        "date": "2026-12-29"
+        "price": 274.5,
+        "change_pct": 0.55,
+        "ret_20d_pct": -14.49,
+        "date": "2026-12-30"
       },
       {
         "symbol": "3363",
         "name": "上詮",
         "subsector": "矽光子 CPO",
-        "price": 244.0,
-        "change_pct": 9.91,
-        "ret_20d_pct": -14.83,
-        "date": "2026-12-29"
+        "price": 268.0,
+        "change_pct": 9.84,
+        "ret_20d_pct": -14.92,
+        "date": "2026-12-30"
       },
       {
         "symbol": "6442",
         "name": "光聖",
         "subsector": "光通訊/CPO",
-        "price": 995.0,
-        "change_pct": 7.68,
-        "ret_20d_pct": -4.33,
-        "date": "2026-12-29"
+        "price": 996.0,
+        "change_pct": 0.1,
+        "ret_20d_pct": -12.63,
+        "date": "2026-12-30"
       },
       {
         "symbol": "3131",
         "name": "弘塑",
         "subsector": "CoWoS 濕製程設備",
-        "price": 1160.0,
-        "change_pct": 6.91,
-        "ret_20d_pct": -27.73,
-        "date": "2026-12-29"
+        "price": 1135.0,
+        "change_pct": -2.16,
+        "ret_20d_pct": -34.01,
+        "date": "2026-12-30"
       },
       {
         "symbol": "3583",
         "name": "辛耘",
         "subsector": "CoWoS 濕製程設備",
-        "price": 356.0,
-        "change_pct": 5.01,
-        "ret_20d_pct": -17.59,
-        "date": "2026-12-29"
+        "price": 360.5,
+        "change_pct": 1.26,
+        "ret_20d_pct": -21.29,
+        "date": "2026-12-30"
       },
       {
         "symbol": "6187",
         "name": "萬潤",
         "subsector": "先進封裝設備",
-        "price": 639.0,
-        "change_pct": 6.86,
-        "ret_20d_pct": -16.14,
-        "date": "2026-12-29"
+        "price": 624.0,
+        "change_pct": -2.35,
+        "ret_20d_pct": -25.54,
+        "date": "2026-12-30"
       },
       {
         "symbol": "6515",
         "name": "穎崴",
         "subsector": "AI 測試座",
-        "price": 2750.0,
-        "change_pct": 3.77,
-        "ret_20d_pct": -23.93,
-        "date": "2026-12-29"
+        "price": 2645.0,
+        "change_pct": -3.82,
+        "ret_20d_pct": -33.46,
+        "date": "2026-12-30"
       },
       {
         "symbol": "6223",
         "name": "旺矽",
         "subsector": "探針卡",
-        "price": 3130.0,
-        "change_pct": 6.1,
-        "ret_20d_pct": -27.55,
-        "date": "2026-12-29"
+        "price": 3060.0,
+        "change_pct": -2.24,
+        "ret_20d_pct": -35.58,
+        "date": "2026-12-30"
       },
       {
         "symbol": "6510",
         "name": "精測",
         "subsector": "測試介面",
-        "price": 1745.0,
-        "change_pct": 4.18,
-        "ret_20d_pct": -33.01,
-        "date": "2026-12-29"
+        "price": 1740.0,
+        "change_pct": -0.29,
+        "ret_20d_pct": -39.27,
+        "date": "2026-12-30"
       }
     ]
   },
@@ -135,15 +135,15 @@
       {
         "symbol": "2881",
         "name": "富邦金",
-        "current_pb": 1.34,
+        "current_pb": 1.35,
         "pb_min_5y": 0.39,
         "pb_max_5y": 1.71,
-        "pb_pct_rank": 91.5
+        "pb_pct_rank": 92.2
       },
       {
         "symbol": "2882",
         "name": "國泰金",
-        "current_pb": 1.23,
+        "current_pb": 1.24,
         "pb_min_5y": 0.41,
         "pb_max_5y": 1.52,
         "pb_pct_rank": 89.8
@@ -151,7 +151,7 @@
       {
         "symbol": "2891",
         "name": "中信金",
-        "current_pb": 1.61,
+        "current_pb": 1.64,
         "pb_min_5y": 0.46,
         "pb_max_5y": 2.21,
         "pb_pct_rank": 88.9
@@ -159,18 +159,18 @@
       {
         "symbol": "2886",
         "name": "兆豐金",
-        "current_pb": 1.55,
+        "current_pb": 1.57,
         "pb_min_5y": 0.88,
         "pb_max_5y": 2.01,
-        "pb_pct_rank": 89.2
+        "pb_pct_rank": 89.6
       },
       {
         "symbol": "2884",
         "name": "玉山金",
-        "current_pb": 1.84,
+        "current_pb": 1.87,
         "pb_min_5y": 0.93,
         "pb_max_5y": 2.53,
-        "pb_pct_rank": 91.2
+        "pb_pct_rank": 91.7
       },
       {
         "symbol": "2892",
@@ -178,28 +178,28 @@
         "current_pb": 1.5,
         "pb_min_5y": 0.86,
         "pb_max_5y": 2.07,
-        "pb_pct_rank": 90.4
+        "pb_pct_rank": 90.5
       },
       {
         "symbol": "2880",
         "name": "華南金",
-        "current_pb": 2.02,
+        "current_pb": 2.01,
         "pb_min_5y": 0.92,
         "pb_max_5y": 2.9,
-        "pb_pct_rank": 90.0
+        "pb_pct_rank": 89.6
       },
       {
         "symbol": "2885",
         "name": "元大金",
-        "current_pb": 2.0,
+        "current_pb": 2.02,
         "pb_min_5y": 0.48,
         "pb_max_5y": 2.49,
-        "pb_pct_rank": 89.3
+        "pb_pct_rank": 89.7
       },
       {
         "symbol": "2890",
         "name": "永豐金",
-        "current_pb": 1.7,
+        "current_pb": 1.71,
         "pb_min_5y": 0.6,
         "pb_max_5y": 2.45,
         "pb_pct_rank": 88.9
@@ -207,10 +207,10 @@
       {
         "symbol": "2887",
         "name": "台新新光金",
-        "current_pb": 1.13,
+        "current_pb": 1.12,
         "pb_min_5y": 0.36,
         "pb_max_5y": 1.58,
-        "pb_pct_rank": 90.4
+        "pb_pct_rank": 90.3
       }
     ],
     "pb_method_note": "近5年股價／目前每股淨值之位階代理，非歷史 PB"
@@ -227,6 +227,6 @@
     "iv_percentile": null,
     "skew_percentile": null
   },
-  "updated_at": "2026/12/29 19:30:02 (Asia/Taipei)",
+  "updated_at": "2026/12/30 19:24:29 (Asia/Taipei)",
   "status": "OK"
 }
