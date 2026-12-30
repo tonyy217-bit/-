@@ -46,11 +46,11 @@ table.mkt th{color:#3d5249;font-size:15px}
 <a class="back" href="#" onclick="if(history.length>1){history.back()}else{location.href='index.html'};return false;">← 回上一頁</a>
 <h1>📰 今日頭條新聞</h1>
 <p class="sub">世界重要新聞：政治・經濟・產業，外文翻成中文，並寫對台股大盤／個股的影響（短期或長期）</p>
-<span class="badge">最後更新：<span id="last-updated">2026-12-30</span>（Asia/Taipei）</span>
+<span class="badge">最後更新：<span id="last-updated">2026-12-31</span>（Asia/Taipei）</span>
 <span class="badge">每日約 06:30 更新</span>
 <span class="badge">產業觀察，非投資建議</span>
 
-<div class="judge"><b>今日總判讀（2026-12-30）：</b>中長期 view 不變——中性偏多、估值合理偏低估，未觸及翻轉門檻。12/29 是「亞洲買回晶片跌幅、美國賣回晶片漲幅」的一天：台股大漲 904 點收 38,774、櫃買 +4.11%，外資連四買近 600 億元，但台指期淨空再破 10 萬口、成交量仍低，反彈的量與避險部位還沒跟上；美股費半反跌 1.94%、美光跌約 4.5%，7 年期美債拍賣需求為 2021 年以來最弱，10 年美債升至 5.06%，未破 5.3% 警訊。政治面王毅一邊譴責美襲古巴、一邊稱中美關係「歷史性一年」，且未提晶片法案，北京實質反制仍未落地；荷姆茲再有 LNG 船被擊中、油價卻收跌。檢驗點：今晚 Fed 會議紀要、1/1 晶片法案生效後北京措施、1/10 稀土暫停到期。與日報一致：不追高、買拉回，正式反制落地才改。</div>
+<div class="judge"><b>今日總判讀（2026-12-31）：</b>中長期 view 不變——中性偏多、估值合理偏低估，未觸及翻轉門檻。12/30 的主線是利率：Fed 12 月會議紀要顯示幾乎所有官員認為基準情境下還要再升息、甚至有人主張一次升 2 碼，美股連三跌、費半再跌 1.49%、輝達跌 2.46%，但 10 年美債收 5.06% 反而小跌 1 bp，未破 5.3% 警訊，鷹派訊息大半已被定價。台股封關前一天量縮收復 39,000 點（+0.78%），外資卻終止連四買轉賣 164 億元、台指期淨空增至 104,552 口，價格與籌碼方向不一致。政治面晶片法案明天生效、北京警告將衝擊台灣供應鏈但實質反制仍未公布；荷姆茲與紅海攻擊未停，油價卻因美國庫存大增跌約 3%。檢驗點：今天台股封關量能與外資動向、1/1 法案生效後北京措施、1/10 稀土暫停到期。與日報一致：不追高、買拉回，正式反制落地才改。</div>
 
 <div class="tabs">
 <button class="on" onclick="filterNews('all',this)">全部</button>
@@ -61,99 +61,99 @@ table.mkt th{color:#3d5249;font-size:15px}
 
 
 <section class="market" id="prev-market">
-<h2>📊 前日市場狀況（2026-12-29 收盤）</h2>
-<p class="note">多數市場為 12/29 當日收盤；USD CMS 公開源今晨查證仍停在 2026-12-24、台債 10Y 未查到 12/29 成交值，該兩項保留舊值並標明日期，不冒充新值。顏色採台股慣例：<span class="up">紅漲</span>、<span class="down">綠跌</span>。每一項均列收盤價與漲跌幅，債券／CMS 以 bp 變動表示。</p>
-<h3>各大指數</h3><div class='mkt-wrap'><table class='mkt'><tr><th>項目</th><th>收盤價</th><th>漲跌（幅）</th></tr><tr><td>道瓊工業</td><td>50,455.94</td><td class='down'>−25.98（−0.05%）</td></tr><tr><td>S&P 500</td><td>7,393.40</td><td class='down'>−25.57（−0.34%）</td></tr><tr><td>那斯達克綜合</td><td>24,936.33</td><td class='down'>−154.30（−0.61%）</td></tr><tr><td>費城半導體 SOX</td><td>9,634.80</td><td class='down'>−190.27（−1.94%）</td></tr><tr><td>台股加權</td><td>38,774.44</td><td class='up'>+904.10（+2.39%）</td></tr><tr><td>櫃買指數</td><td>300.75</td><td class='up'>+11.88（+4.11%）</td></tr><tr><td>日經 225</td><td>60,755.81</td><td class='up'>+808.54（+1.35%）</td></tr><tr><td>恆生指數</td><td>22,496.09</td><td class='up'>+112.54（+0.50%）</td></tr><tr><td>上海綜合</td><td>3,562.50</td><td class='up'>+8.83（+0.25%）</td></tr><tr><td>歐洲 STOXX 600</td><td>662.14</td><td class='up'>+0.62（+0.09%）</td></tr></table></div><p class='note'>來源：AP／WSJ／Dow Jones 市場報導、證交所／櫃買中心、各交易所收盤，2026-12-29。亞洲晶片股買回前日跌幅（韓股 +1.93%），美股晶片股反跌，兩地節奏錯開一天。</p>
-<h3>各大債券（殖利率）</h3><div class='mkt-wrap'><table class='mkt'><tr><th>項目</th><th>收盤價</th><th>漲跌（幅）</th></tr><tr><td>美債 2Y</td><td>4.86%</td><td class='up'>約 +1 bp</td></tr><tr><td>美債 5Y</td><td>4.90%</td><td class='up'>約 +3 bp</td></tr><tr><td>美債 10Y</td><td>5.06%</td><td class='up'>約 +3 bp</td></tr><tr><td>美債 30Y</td><td>5.46%</td><td class='up'>約 +2 bp</td></tr><tr><td>德債 10Y</td><td>3.40%</td><td class='up'>約 +4 bp</td></tr><tr><td>日債 10Y</td><td>2.80%</td><td class='up'>約 +7 bp</td></tr><tr><td>台債 10Y（12/24）</td><td>1.92%</td><td class='flat'>—（未查到 12/29 成交值）</td></tr></table></div><p class='note'>來源：WSJ／市場報導美債收盤、德國聯邦銀行擬合曲線（德債為擬合零息 10Y 口徑）、Dow Jones 基準殖利率（日債），2026-12-29；台債保留 2026-12-24 值並標日期。7 年期美債拍賣得標 4.985%、投標倍數 2.30，需求偏弱推升殖利率。</p>
-<h3>各大匯率</h3><div class='mkt-wrap'><table class='mkt'><tr><th>項目</th><th>收盤價</th><th>漲跌（幅）</th></tr><tr><td>美元指數 DXY</td><td>106.79</td><td class='up'>+0.35%</td></tr><tr><td>USD/TWD</td><td>33.025</td><td class='down'>−0.02%（台幣升 0.6 分）</td></tr><tr><td>USD/JPY</td><td>162.75</td><td class='up'>約 +0.02%</td></tr><tr><td>EUR/USD</td><td>1.0623</td><td class='down'>−0.42%</td></tr><tr><td>USD/CNY（ECB 參考價）</td><td>6.6726</td><td class='down'>−0.16%</td></tr><tr><td>GBP/USD</td><td>1.2726</td><td class='down'>−0.35%</td></tr></table></div><p class='note'>來源：investingLive 紐約盤匯市報導、中央社台北匯市收盤（USD/TWD）、歐洲央行參考匯率（USD/CNY），2026-12-29。美元續強、歐元英鎊走弱，日圓在 162.75 附近止跌，台股大漲但台幣僅小升。</p>
-<h3>商品</h3><div class='mkt-wrap'><table class='mkt'><tr><th>項目</th><th>收盤價</th><th>漲跌（幅）</th></tr><tr><td>黃金（COMEX 期貨，美元/盎司）</td><td>3,549.40</td><td class='down'>−1.08%</td></tr><tr><td>白銀（COMEX 期貨，美元/盎司）</td><td>41.31</td><td class='down'>約 −1.4%</td></tr><tr><td>WTI 原油（美元/桶）</td><td>78.93</td><td class='down'>−1.20%</td></tr><tr><td>布蘭特原油（美元/桶）</td><td>89.37</td><td class='down'>−0.87%</td></tr></table></div><p class='note'>來源：WSJ／COMEX／NYMEX／ICE 期貨結算價經市場報導整理，2026-12-29。荷姆茲再傳 LNG 船被擊中，油價仍收跌、未站上 95 美元升級門檻；金價連跌，避險買盤未全面啟動。</p>
-<h3>USD CMS（SOFR swap，2026-12-24 公開值）</h3><div class='mkt-wrap'><table class='mkt'><tr><th>項目</th><th>收盤價</th><th>漲跌（幅）</th></tr><tr><td>USD CMS 2Y（12/24）</td><td>4.715%</td><td class='flat'>公開源未更新</td></tr><tr><td>USD CMS 5Y（12/24）</td><td>4.592%</td><td class='flat'>公開源未更新</td></tr><tr><td>USD CMS 7Y（12/24）</td><td>4.601%</td><td class='flat'>公開源未更新</td></tr><tr><td>USD CMS 10Y（12/24）</td><td>4.665%</td><td class='flat'>公開源未更新</td></tr><tr><td>USD CMS 30Y（12/24）</td><td>4.806%</td><td class='flat'>公開源未更新</td></tr></table></div><p class='note'>來源：MacroFinance／Chatham Financial 公開 SOFR swap 曲線，2026-12-24（今晨查證公開源仍停在 12/24，保留舊值標日期，非 ISDA fixing；另一公開源 10Y 12/28 約 4.67%，方向一致）。CMS 10Y−2Y 約 −5 bp（倒掛）。</p>
-<div class="judge"><b>奶茶判讀：</b>12/29 的訊息是節奏錯開、不是方向翻轉：亞洲把晶片法案的跌幅買回來（台股 +2.39%、櫃買 +4.11%），美國把前一天的翻紅賣回去（費半 −1.94%），債市則全球同步走弱、10 年美債 5.06% 未破 5.3% 警訊。外資現貨連買但期貨淨空破 10 萬口、台幣僅小升，資金回來了、避險沒撤；今晚 Fed 紀要與 1/1 法案生效是下兩個檢驗點，中長期中性偏多不變。</div>
+<h2>📊 前日市場狀況（2026-12-30 收盤）</h2>
+<p class="note">多數市場為 12/30 當日收盤；USD CMS 公開源最新為 2026-12-29 收盤（Eris SOFR 曲線）、CMS 30Y 與台債 10Y 未查到新成交值，保留舊值並標明日期，不冒充新值。顏色採台股慣例：<span class="up">紅漲</span>、<span class="down">綠跌</span>。每一項均列收盤價與漲跌幅，債券／CMS 以 bp 變動表示。</p>
+<h3>各大指數</h3><div class='mkt-wrap'><table class='mkt'><tr><th>項目</th><th>收盤價</th><th>漲跌（幅）</th></tr><tr><td>道瓊工業</td><td>49,962.51</td><td class='down'>−493.43（−0.98%）</td></tr><tr><td>S&P 500</td><td>7,331.44</td><td class='down'>−61.96（−0.84%）</td></tr><tr><td>那斯達克綜合</td><td>24,729.82</td><td class='down'>−206.51（−0.83%）</td></tr><tr><td>費城半導體 SOX</td><td>9,491.35</td><td class='down'>−143.45（−1.49%）</td></tr><tr><td>台股加權</td><td>39,075.91</td><td class='up'>+301.47（+0.78%）</td></tr><tr><td>櫃買指數</td><td>299.96</td><td class='down'>−0.79（−0.26%）</td></tr><tr><td>日經 225</td><td>61,060.46</td><td class='up'>+304.65（+0.50%）</td></tr><tr><td>恆生指數</td><td>22,723.81</td><td class='up'>+227.72（+1.01%）</td></tr><tr><td>上海綜合</td><td>3,583.57</td><td class='up'>+21.07（+0.59%）</td></tr><tr><td>歐洲 STOXX 600</td><td>663.04</td><td class='up'>+1.03（+0.16%）</td></tr></table></div><p class='note'>來源：AP／市場報導、證交所／櫃買中心、各交易所收盤，2026-12-30。亞洲與歐洲收紅、美國連三跌，台股漲但櫃買收黑，漲勢集中權值股。</p>
+<h3>各大債券（殖利率）</h3><div class='mkt-wrap'><table class='mkt'><tr><th>項目</th><th>收盤價</th><th>漲跌（幅）</th></tr><tr><td>美債 2Y</td><td>4.83%</td><td class='down'>−2 bp</td></tr><tr><td>美債 5Y</td><td>4.87%</td><td class='down'>−2 bp</td></tr><tr><td>美債 10Y</td><td>5.06%</td><td class='down'>−1 bp</td></tr><tr><td>美債 30Y</td><td>5.47%</td><td class='up'>+1 bp</td></tr><tr><td>德債 10Y</td><td>3.38%</td><td class='down'>約 −2 bp</td></tr><tr><td>日債 10Y</td><td>約 2.79%</td><td class='down'>約 −1 bp</td></tr><tr><td>台債 10Y（12/24）</td><td>1.92%</td><td class='flat'>—（指標券年底無成交，未查到新值）</td></tr></table></div><p class='note'>來源：美國財政部每日殖利率曲線、德國聯邦銀行擬合曲線、Dow Jones 基準殖利率，2026-12-30；台債保留 2026-12-24 值並標日期。Fed 紀要鷹派，殖利率卻未再衝高，顯示升息預期大半已定價。</p>
+<h3>各大匯率</h3><div class='mkt-wrap'><table class='mkt'><tr><th>項目</th><th>收盤價</th><th>漲跌（幅）</th></tr><tr><td>美元指數 DXY</td><td>106.98</td><td class='up'>約 +0.16%</td></tr><tr><td>USD/TWD</td><td>33.050</td><td class='up'>+0.08%（台幣貶 2.5 分）</td></tr><tr><td>USD/JPY</td><td>162.37</td><td class='down'>約 −0.19%</td></tr><tr><td>EUR/USD</td><td>1.0602</td><td class='down'>約 −0.27%</td></tr><tr><td>USD/CNY（ECB 參考價換算）</td><td>6.6621</td><td class='down'>−0.16%</td></tr><tr><td>GBP/USD</td><td>1.2702</td><td class='down'>約 −0.24%</td></tr></table></div><p class='note'>來源：市場紐約盤匯市報導、中央社台北匯市收盤（USD/TWD）、歐洲央行參考匯率換算（USD/CNY），2026-12-30。美元續強逼近 107，日圓逆勢小升，台幣終止連四升。</p>
+<h3>商品</h3><div class='mkt-wrap'><table class='mkt'><tr><th>項目</th><th>收盤價</th><th>漲跌（幅）</th></tr><tr><td>黃金（COMEX 期貨，美元/盎司）</td><td>3,520.60</td><td class='down'>−0.86%</td></tr><tr><td>白銀（美元/盎司）</td><td>約 40.4</td><td class='down'>約 −1.7%</td></tr><tr><td>WTI 原油（美元/桶）</td><td>76.36</td><td class='down'>−3.26%</td></tr><tr><td>布蘭特原油（美元/桶）</td><td>87.03</td><td class='down'>−2.62%</td></tr></table></div><p class='note'>來源：Reuters／Dow Jones 期貨結算價經市場報導整理，2026-12-30（黃金為新近月合約結算）。美國原油庫存意外大增 500 萬桶，油價跌約 3%，地緣風險溢價被庫存數據蓋過。</p>
+<h3>USD CMS（SOFR swap，2026-12-29 公開收盤）</h3><div class='mkt-wrap'><table class='mkt'><tr><th>項目</th><th>收盤價</th><th>漲跌（幅）</th></tr><tr><td>USD CMS 2Y（12/29）</td><td>4.723%</td><td class='up'>較 12/24 公開值約 +1 bp</td></tr><tr><td>USD CMS 5Y（12/29）</td><td>4.628%</td><td class='up'>較 12/24 公開值約 +4 bp</td></tr><tr><td>USD CMS 7Y（12/29）</td><td>4.646%</td><td class='up'>較 12/24 公開值約 +5 bp</td></tr><tr><td>USD CMS 10Y（12/29）</td><td>4.714%</td><td class='up'>單日約 +3 bp</td></tr><tr><td>USD CMS 30Y（12/24）</td><td>4.806%</td><td class='flat'>公開源未更新，保留舊值</td></tr></table></div><p class='note'>來源：Eris SOFR par swap 曲線公開收盤，2026-12-29（非 ISDA fixing；30Y 保留 2026-12-24 MacroFinance 公開值標日期）。CMS 10Y−2Y 約 −1 bp，曲線近乎平坦。</p>
+<div class="judge"><b>奶茶判讀：</b>12/30 是「鷹派紀要、殖利率不漲」的一天：升息預期已在價格裡，10 年美債 5.06% 未破 5.3% 警訊；但美股與費半連跌、台股量縮靠權值撐盤、外資現貨轉賣且期貨淨空破 10.4 萬口，封關日守不守得住 39,000 點要看量能與外資是否止賣。中長期中性偏多不變，不追高。</div>
 </section>
 
 <div id="news-list">
 
 <article class="card" data-cat="politics">
-<h2><span class="cat politics">政治</span>王毅稱 2026 年是中美關係「歷史性一年」，同時譴責美襲古巴；演說未提晶片法案</h2>
-<p class="src">來源：中央社／Channel News Asia／Al Jazeera 引王毅年終外交演說，2026-12-29（外文翻譯）</p>
-<p>中國外長王毅 12/29 在北京年終外交研討會表示，今年是中美關係史上「歷史性、標誌性」的年份，兩國元首半年內互訪、共四次會晤，貿易休戰上週再延長六個月至 2027 年 7 月 10 日。他同時譴責美國「任意對古巴使用武力」，支持古巴捍衛主權；演說未提及即將生效的美國晶片出口管制法案，北京至今仍未公布實質反制措施。</p>
-<div class="judge"><b>奶茶判讀：</b><span class="tag neu">短期中性觀察</span><span class="tag neu">長期中性觀察</span><br>北京一邊穩住中美關係、一邊在古巴議題表態，且對晶片法案保持沉默，顯示反制仍在醞釀而非已落地，不觸翻轉門檻。看 1/1 法案生效後是否公布措施清單、1/10 稀土暫停是否延長。</div>
+<h2><span class="cat politics">政治</span>晶片法案明天生效，北京警告將衝擊台灣供應鏈；實質反制清單仍未公布</h2>
+<p class="src">來源：聯合早報／Investing.com 引中國官方與學者說法，2026-12-30（外文翻譯）</p>
+<p>美國《出口管制現代化法案》將於 1 月 1 日在川普不簽署下自動成法，北京 12/30 警告新管制必然傷害台灣半導體供應鏈並揚言反制，學者指出北京可能分階段回應，包括把稀土出口管制擴及海外製造的半導體設備。法案涵蓋先進 AI 晶片禁售、晶片追蹤、遠端雲端存取與盟友 150 天對齊設備管制；美中貿易休戰延長至 2027 年 7 月 10 日，但不涵蓋出口管制，中國至今未公布實質反制措施。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag bad">短期利空</span><span class="tag neu">長期中性觀察</span><br>警告升級、措施未落地，仍屬「觀察中」未觸翻轉門檻；稀土擴及設備是對台廠最直接的傳導路徑。看 1/1 生效後北京清單與 1/10 稀土暫停是否延長。</div>
 </article>
 
 <article class="card" data-cat="politics">
-<h2><span class="cat politics">政治</span>英法在聯合國罕見與美國決裂，拒絕支持空襲古巴；古巴稱美方未提證據</h2>
+<h2><span class="cat politics">政治</span>俄軍停火前大規模空襲烏克蘭能源設施，澤倫斯基警告約 70 枚飛彈待發</h2>
+<p class="src">來源：烏克蘭警方與官員說法經國際媒體整理，2026-12-29–30（外文翻譯）</p>
+<p>俄軍 12/29–30 對烏克蘭發動大規模空襲，札波羅熱至少 4 人死亡、十餘人受傷，基輔周邊變電站、水力發電廠與第聶伯河橋梁傳出受擊，多個西部地區停電。總統澤倫斯基表示情資顯示俄方備有約 70 枚飛彈準備在新年停火前發動大攻擊（未經獨立證實）；美國斡旋的 48 小時新年停火預定 12/31 凌晨（莫斯科時間）開始，克里姆林宮稱正為停火做準備，雙方並計畫交換戰俘。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag bad">短期利空</span><span class="tag neu">長期中性觀察</span><br>停火前搶攻是談判籌碼操作，市場未出現能源價格衝擊，對台股傳導限於避險情緒。停火是否守住 48 小時、能源設施損害程度是後續檢驗點。</div>
+</article>
+
+<article class="card" data-cat="politics">
+<h2><span class="cat politics">政治</span>荷姆茲再傳油輪觸雷、胡塞攻擊沙烏地能源設施，油價不漲反跌約 3%</h2>
+<p class="src">來源：UKMTO／伊朗革命衛隊說法經國際媒體整理、Reuters，2026-12-30（外文翻譯）</p>
+<p>伊朗革命衛隊 12/30 稱又有油輪在荷姆茲海峽東側觸雷，UKMTO 通報一艘油輪在沙烏地吉贊煉油廠附近被擊中、船員平安；葉門胡塞武裝宣稱攻擊沙烏地四處能源設施並警告紅海七個港口撤離，相關說法未獲獨立證實。儘管攻擊未停，布蘭特原油 12/30 結算跌 2.62% 至 87.03 美元、WTI 跌 3.26% 至 76.36 美元，主因美國原油庫存意外大增。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag neu">短期中性觀察</span><span class="tag bad">長期利空（成本面）</span><br>攻擊頻率上升但航道未封、油價未站上 95 美元門檻，市場風險溢價已大部分定價。航運股運價受惠、燃油成本壓力緩和；攻擊能源設施造成實質減產才改判讀。</div>
+</article>
+
+<article class="card" data-cat="politics">
+<h2><span class="cat politics">政治</span>川普稱盧比歐與古巴「談得很好」，古巴駐聯合國大使否認有任何談判</h2>
+<p class="src">來源：國際媒體引雙方說法，2026-12-30（外文翻譯）</p>
+<p>美國空襲古巴後，川普 12/30 表示國務卿盧比歐已向古巴遞交美方條件並進行「極好的談判」，但警告耐心「不是無限的」；古巴駐聯合國大使則否認空襲前後有任何談判。聯合國安理會緊急會議未採取行動，巴西總統魯拉致電古巴總統譴責空襲，古巴傳出正疏散軍機，美國對古巴東部空域的飛航限制至少延至 12/30 晚間。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag neu">短期中性觀察</span><span class="tag neu">長期中性觀察</span><br>雙方說法矛盾顯示外交管道未明，但無新一輪打擊或報復，市場維持一次性事件定價。對台股無直接傳導；美軍擴大行動才升級為避險事件。</div>
+</article>
+
+<article class="card" data-cat="economy">
+<h2><span class="cat economy">經濟</span>Fed 紀要：幾乎所有官員認為還要再升息，有人主張一次升 2 碼；1 月升息機率約 85%</h2>
+<p class="src">來源：AP／Reuters 引 FOMC 會議紀要，2026-12-30（外文翻譯）</p>
+<p>聯準會 12/30 公布 12 月 8–9 日會議紀要：幾乎所有官員判斷，在其基準展望下進一步升息「很可能適當」，多數認為通膨降至 2% 的進展已停滯、風險偏上行，少數官員甚至認為 12 月升 2 碼有其道理，最終一致通過升 1 碼至 4.00–4.25%。紀要並提及部分官員聽到企業因融資成本上升重新檢視邊際 AI 專案；CME FedWatch 顯示 1 月再升息機率維持約 85%，10 年美債收 5.06% 小跌 1 bp。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag bad">短期利空</span><span class="tag bad">長期利空（評價面）</span><br>紀要確認中長期 view 的利率地板主張，但未超出已定價範圍，10 年未破 5.3% 警訊、不觸翻轉。對台股是評價倍數難擴張、報酬靠 EPS 的再確認。</div>
+</article>
+
+<article class="card" data-cat="economy">
+<h2><span class="cat economy">經濟</span>美股連三跌、道瓊跌破 50,000 點，費半再跌 1.49%、輝達跌 2.46%</h2>
+<p class="src">來源：AP／市場報導，2026-12-30（外文翻譯）</p>
+<p>美股 12/30 連續第三天下跌，道瓊跌 0.98% 收 49,962.51、標普跌 0.84% 收 7,331.44、那斯達克跌 0.83% 收 24,729.82，11 大類股全數收黑，標普盤中一度跌 1.3%。費城半導體指數跌 1.49% 收 9,491.35，輝達跌 2.46% 收 136.67 美元、美光跌 1.98%、Meta 跌 2.34%；鷹派 Fed 紀要、晶片管制法案生效在即與 AI 支出回報疑慮共同壓抑買盤，VIX 升至約 16.9。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag bad">短期利空</span><span class="tag neu">長期中性觀察</span><br>外部錨連三天走弱，台股封關日開盤壓力不小；但跌幅屬利率與情緒定價，未見訂單消失證據。中長期判斷不因單日漲跌翻轉，買拉回紀律不變。</div>
+</article>
+
+<article class="card" data-cat="economy">
+<h2><span class="cat economy">經濟</span>台股量縮漲 301 點收復 39,000，外資終止連四買轉賣 164 億、淨空增至 10.45 萬口</h2>
+<p class="src">來源：中央社／證交所／期交所，2026-12-30</p>
+<p>台股 12/30 開低走高，盤中一度跌逾 400 點，尾盤在台積電翻紅急拉下漲 301.47 點收 39,075.91，重返 39,000 點與月線，但成交值僅 4,584.11 億元、為今年第二低量，櫃買指數跌 0.26% 收 299.96。外資終止連四買、轉賣超 164.41 億元，台指期淨空單增 2,558 口至 104,552 口；台積電漲 1.64% 收 2,175 元，資安與網通族群點火，新台幣貶 2.5 分收 33.050 元。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag neu">短期中性觀察</span><span class="tag neu">長期中性</span><br>價格站回整數關卡、量能與外資籌碼未跟上，是封關前內資撐盤而非趨勢確認。今天封關看量能能否回升與外資是否止賣，不追高。</div>
+</article>
+
+<article class="card" data-cat="economy">
+<h2><span class="cat economy">經濟</span>美國原油庫存意外大增 500 萬桶，油價跌約 3%；中國 12 月 PMI 今早公布</h2>
+<p class="src">來源：Reuters 引 EIA 數據、Reuters 調查，2026-12-30（外文翻譯）</p>
+<p>美國能源資訊署 12/30 公布，截至 12/25 當週原油庫存增加 500 萬桶至 4.283 億桶，遠高於市場預期的減少 210 萬桶，煉廠開工率下降與出口放緩是主因；布蘭特跌 2.62% 至 87.03 美元、WTI 跌 3.26% 至 76.36 美元，全年仍大漲。中國官方 12 月製造業 PMI 預定今天公布，Reuters 調查預估 49.5、連續第三個月低於 50，11 月為 49.4，內需疲弱與投入成本上升是主要壓力。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag">短期利多（成本面）</span><span class="tag neu">長期中性觀察</span><br>油價回落緩和台灣進口成本與通膨壓力，對傳產與運輸是短期順風；中國 PMI 若續低於 50，確認內需未復甦、非台股引擎的中長期主張。看 PMI 實際值與新訂單分項。</div>
+</article>
+
+<article class="card" data-cat="industry">
+<h2><span class="cat industry">產業</span>Reuters：Google TPU 2027 年產量擬追平輝達，Meta 租用 TPU 產能，客戶加速分散</h2>
 <p class="src">來源：Reuters，2026-12-29（外文翻譯）</p>
-<p>聯合國安理會 12/29 緊急會議上，英國與法國兩個常任理事國罕見拒絕支持北約盟友美國空襲古巴，法國引述總統馬克宏「譴責違反國際法」，英國稱未見能證明行動合法的證據。美國駐聯合國大使華爾茲為空襲辯護，中國與俄羅斯譴責攻擊並批評美國對古巴的經濟封鎖；聯合國秘書長呼籲克制與對話。Reuters 另報導川普曾獲以色列情報稱伊朗向古巴交付無人機，但美國情報未證實交付。</p>
-<div class="judge"><b>奶茶判讀：</b><span class="tag bad">短期利空</span><span class="tag neu">長期中性觀察</span><br>盟友公開決裂是外交成本、不是市場衝擊，油金續跌顯示市場仍當一次性事件。對台股的傳導只剩避險情緒；美軍擴大行動或古巴報復才升級。</div>
-</article>
-
-<article class="card" data-cat="politics">
-<h2><span class="cat politics">政治</span>荷姆茲再傳攻擊：卡達 LNG 船被不明物體擊中，伊朗稱三艘油輪觸雷未獲證實</h2>
-<p class="src">來源：Al Jazeera／Anadolu／Arab News 引 Nakilat 與 UKMTO，2026-12-29（外文翻譯）</p>
-<p>卡達天然氣運輸公司 Nakilat 12/29 證實，其 LNG 船 Bu Samra 週一通過荷姆茲海峽時被「多個不明物體」擊中受損，船員無恙，正評估污染與環境影響。伊朗革命衛隊同日稱三艘油輪在未授權航道觸雷起火，但未公布船名、亦未獲獨立證實；英國海事機構 UKMTO 週一通報兩艘油輪在阿曼外海被不明投射物擊中，美軍中央司令部稱摧毀一艘疑似布雷的伊朗無人船。伊朗並表示除非美國解除制裁與海上封鎖，否則不直接談判。</p>
-<div class="judge"><b>奶茶判讀：</b><span class="tag bad">短期利空</span><span class="tag bad">長期利空（成本面）</span><br>攻擊擴及 LNG 船是升級訊號，但布蘭特收跌至 89.37 美元、未站上 95 美元門檻，市場風險溢價已大部分定價。航運股運價受惠、燃油與需求受抑；攻擊能源設施或封鎖航道才改判讀。</div>
-</article>
-
-<article class="card" data-cat="politics">
-<h2><span class="cat politics">政治</span>歐盟 1 月 1 日起禁俄羅斯長期合約 LNG，最後兩船在途；歐盟儲氣僅約 55%</h2>
-<p class="src">來源：OilPrice／Utica Midstream 引 Bloomberg 船舶追蹤與 Gas Infrastructure Europe，2026-12-29（外文翻譯）</p>
-<p>歐盟對俄羅斯 LNG 的禁令 2027 年 1 月 1 日生效，涵蓋 2025 年 6 月 17 日前簽訂的長期合約，短期合約已於 2026 年 4 月先禁；Novatek 最後兩船 Yamal LNG 正在前往歐盟途中，其中一船預計 12/31 抵達。歐盟天然氣儲存 12/27 僅 54.84%、德國 45.41%，為多年同期低點；俄羅斯副總理諾瓦克稱已安排改售其他國家，估歐盟每年少 250–300 億立方公尺。暖冬與美國 LNG 增供使氣價不漲反跌。</p>
-<div class="judge"><b>奶茶判讀：</b><span class="tag neu">短期中性觀察</span><span class="tag bad">長期利空（能源成本）</span><br>禁令早已寫入法規、買家有一年準備，短期衝擊有限；真正的尾部風險是低儲氣遇上寒冬，歐洲與東北亞搶現貨船。對台股是能源成本與傳產需求的間接壓力，看 1 月儲氣下降速度。</div>
-</article>
-
-<article class="card" data-cat="economy">
-<h2><span class="cat economy">經濟</span>美債 7 年期拍賣需求為 2021 年以來最弱，10 年殖利率升至 5.06%；今晚 Fed 紀要</h2>
-<p class="src">來源：Reuters／WSJ／TreasuryDirect 經市場報導整理，2026-12-29（外文翻譯）</p>
-<p>美國財政部 12/29 標售 440 億美元 7 年期公債，得標利率 4.985%、投標倍數 2.30，為該年期 2021 年 12 月以來最弱需求，間接投標人占比 50.5% 遠低於平均；這是兩天內第三場偏軟的拍賣，本週供給合計 1,830 億美元。10 年美債殖利率盤中一度升破 5.10%、收 5.06%，2 年期 4.86%、30 年期 5.46%；市場等待今晚（台北時間週四凌晨）公布的 12 月 FOMC 會議紀要，1 月再升息預期仍高。</p>
-<div class="judge"><b>奶茶判讀：</b><span class="tag bad">短期利空</span><span class="tag bad">長期利空（評價面）</span><br>拍賣連三軟是中長期 view「供給壓住長端、利率有地板」的再確認，不是新翻轉；10 年未破 5.3% 警訊。紀要若顯示官員傾向連續升息，台股評價倍數更難擴張，報酬仍須靠 EPS。</div>
-</article>
-
-<article class="card" data-cat="economy">
-<h2><span class="cat economy">經濟</span>台股大漲 904 點收 38,774、櫃買 +4.11%，外資連四買近 600 億但期貨淨空再破 10 萬口</h2>
-<p class="src">來源：中央社／Newtalk／MoneyDJ 引證交所、期交所，2026-12-29</p>
-<p>台股 12/29 跳空開高、盤中一度大漲 1,058 點，終場漲 904.10 點收 38,774.44，收復 38,000 點與月線，成交量 5,271.72 億元仍偏低；櫃買指數漲 4.11% 收 300.75，上市櫃逾 80 檔漲停，載板三雄、矽光子、矽晶圓與 PCB 族群領軍。台積電僅漲 0.94% 收 2,140 元，聯發科漲 5.76%、台達電漲 5.26%；外資買超 224.44 億元、連四日累計近 600 億元，但台指期淨空單反增 3,362 口至 101,994 口，新台幣僅升 0.6 分收 33.025 元。</p>
-<div class="judge"><b>奶茶判讀：</b><span class="tag">短期利多（價格面）</span><span class="tag neu">長期中性</span><br>非台積電行情＋中小型股接棒是健康訊號，但量縮、淨空破 10 萬口、台幣小升，顯示資金回來了、避險沒撤，籌碼未正式反轉。與日報一致：不追高、買拉回，封關前波動放大先有心理準備。</div>
-</article>
-
-<article class="card" data-cat="economy">
-<h2><span class="cat economy">經濟</span>美股連二跌、費半反跌 1.94%，美光跌約 4.5%；亞洲同日買回晶片跌幅</h2>
-<p class="src">來源：AP／WSJ 市場報導，2026-12-29（外文翻譯）</p>
-<p>美股 12/29 連續第二天下跌，道瓊跌 0.05%、標普跌 0.34%、那斯達克跌 0.61%，費城半導體指數跌 1.94% 收 9,634.80，把前一天的翻紅漲幅全數回吐；美光跌約 4.5%、輝達跌 1.23% 收 140.11 美元、AMD 與英特爾各跌逾 1.5%。同日亞洲晶片股卻大漲，台股 +2.39%、韓股 +1.93%、日經 +1.35%，兩地對晶片法案的定價節奏錯開一天；能源股逆勢上漲，油金續跌、美元走強。</p>
-<div class="judge"><b>奶茶判讀：</b><span class="tag bad">短期利空</span><span class="tag neu">長期中性觀察</span><br>費半回吐提醒台股反彈的外部錨還沒穩，今晚台指期夜盤與 Fed 紀要是檢驗點；但亞洲買盤與美股賣壓都屬法案生效前的情緒定價，未見訂單消失證據。中長期判斷不因單日漲跌翻轉。</div>
-</article>
-
-<article class="card" data-cat="economy">
-<h2><span class="cat economy">經濟</span>香港 11 月出口年增 43.3% 遠低於預期，晶片管制收緊後增幅急放緩</h2>
-<p class="src">來源：香港政府統計處 2026-12-28 公布，經 RFI 中文整理</p>
-<p>香港政府統計處 12/28 公布，11 月整體出口與進口貨值分別年增 43.3% 與 36.9%，遠低於市場預期的 63.6% 與 53.1%，出口增幅較 10 月收窄 22.3 個百分點、為 5 月以來最低。報導指出，美國收緊對中晶片管制後，香港作為轉口樞紐的增幅明顯放緩；出口年增仍高，但動能降溫的速度值得追蹤。</p>
-<div class="judge"><b>奶茶判讀：</b><span class="tag neu">短期中性觀察</span><span class="tag bad">長期利空（轉口貿易）</span><br>香港轉口放緩是管制開始咬到實體貿易的早期訊號，對台股的直接影響小，但提醒「管制只影響情緒」的假設要逐月驗證。看台灣外銷訂單與出口年增是否同步降溫，未觸翻轉門檻。</div>
+<p>Reuters 12/29 報導，Google 正把原本自用的 TPU 晶片擴大外售，知情人士稱其 2027 年在台積電等代工廠的產量可望與輝達大致相當；Meta 已同意租用 Google 與黑石合資事業持有的多數 2027 年 TPU 產能，微軟也表示將持續分散供應來源。輝達仍預期下一財年營收成長約 75%，報導並指出近端取消訂單對輝達的財務影響可能有限；相關說法未獲公司證實。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag bad">短期利空（輝達）</span><span class="tag">長期利多（台廠代工）</span><br>客戶分散是瓶頸定價權主張的延伸：算力需求總量不變、份額重分配，台積電與封測產能仍是共同瓶頸。證據【中：媒體引知情人士】，看 Google 資本支出與 TPU 出貨的正式披露。</div>
 </article>
 
 <article class="card" data-cat="industry">
-<h2><span class="cat industry">產業</span>新加坡起訴 Megaspeed 涉轉移 1.62 億美元輝達 H800 伺服器，首個提告的司法管轄區</h2>
-<p class="src">來源：新加坡警方／Channel News Asia／Dawn，2026-12-28（外文翻譯）</p>
-<p>新加坡檢方 12/28 依洗錢相關法令起訴 Megaspeed International，指其與 Aperia International 共謀轉移 576 台含輝達 H800 晶片的伺服器、價值約 1.618 億美元，涉嫌為犯罪所得；這是新加坡調查中第七家被起訴的公司、另有五名個人被起訴，案件延至 2027 年 2 月 22 日再審。Megaspeed 被指將先進 AI 晶片轉運中國違反美國出口管制，美國司法部 12/8 已起訴三名協助取得與轉運伺服器的人員；輝達本身非新加坡訴訟當事人。</p>
-<div class="judge"><b>奶茶判讀：</b><span class="tag bad">短期利空</span><span class="tag neu">長期中性觀察</span><br>執法從行政管制走到刑事起訴，合規成本與供應鏈審查只會更嚴，台廠接單要把最終用戶審查做滿；但金額相對輝達營收極小，不改 AI 需求判斷。看美國國會是否擴大聽證與新法案細則。</div>
+<h2><span class="cat industry">產業</span>SK 海力士宣布 HBM4E 量產領先三星；記憶體漲價動能傳放緩，美光連跌</h2>
+<p class="src">來源：SK 海力士公告經產業媒體整理、TrendForce 預估經市場報導，2026-12-27–30（外文翻譯）</p>
+<p>SK 海力士 12/27 宣布開始量產 HBM4E，較三星傳出的 2027 年 3 月目標提早數月，採 8 層堆疊 32GB 規格以拉伸稀缺的 DRAM 供給；美光則以 2027 年為 HBM4E 目標。市場同時傳出 TrendForce 預估記憶體價格漲幅將放緩至 3–8%、花旗調降 2027 年記憶體價格預測，美光 12/29 跌 4.54% 後 12/30 再跌 1.98% 收 698.22 美元，中國長鑫存儲相關消息亦壓抑情緒。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag bad">短期利空（記憶體）</span><span class="tag neu">長期中性觀察</span><br>HBM 長約售罄的中長期主張未變，但現貨與合約價漲幅放緩是警訊清單上的觀察項，未觸「合約價下修」翻轉門檻。台廠記憶體股追價風險高，看 1 月合約價談判結果。</div>
 </article>
 
 <article class="card" data-cat="industry">
-<h2><span class="cat industry">產業</span>摩爾線程發表旗艦 GPU S6000 與十萬卡集群方案，公告明說尚未形成銷售收入</h2>
-<p class="src">來源：摩爾線程 MUSA 開發者大會與上交所公告，經財聯社／鉅亨網整理，2026-12-29</p>
-<p>中國 AI 晶片業者摩爾線程 12/29 在北京發表旗艦 GPU MTT S6000（AI 算力宣稱較上代提升 3 倍）、256 卡超節點 C256 與「夸娥」十萬卡級智算集群方案，並宣布全鏈條國產化「廬山工程」，京東表示正測試 S6000、計畫 2027 年共建十萬卡集群。公司前一晚公告同時提示，新產品僅處於客戶技術對接與訂單溝通階段、尚未形成銷售收入，十萬卡方案仍待商業化驗證，未公布價格與交付時間。</p>
-<div class="judge"><b>奶茶判讀：</b><span class="tag neu">短期中性觀察</span><span class="tag neu">長期中性觀察</span><br>規格發布不等於量產出貨，證據等級【弱：廠商說法】；中國國產替代加速是既有趨勢，不因一場發表會改判讀。真正的檢驗是京東等客戶的實際部署規模與良率，台廠短期訂單不受影響。</div>
-</article>
-
-<article class="card" data-cat="industry">
-<h2><span class="cat industry">產業</span>日本載板大廠揖斐電訂單能見度滿到 2035 年，台廠載板三雄齊漲停</h2>
-<p class="src">來源：MoneyDJ／三立 iNEWS 引市場消息，2026-12-29</p>
-<p>市場傳出日本 IC 載板大廠揖斐電（Ibiden）訂單能見度已滿到 2035 年，投資人看好台廠有望迎來轉單商機，欣興、南電、景碩 12/29 股價齊飆漲停，成為台股反彈的領軍族群之一，ABF 載板、CCL、矽光子與記憶體族群同步走強。消息屬市場傳聞、公司未正式公告，漲停也反映年底量縮下題材股波動放大。</p>
-<div class="judge"><b>奶茶判讀：</b><span class="tag">短期利多（題材面）</span><span class="tag neu">長期中性觀察</span><br>載板供需吃緊與瓶頸定價權的中長期主張方向一致，但「滿到 2035 年」未經公司證實、證據【弱】，不因漲停追價。看台廠法說的訂單能見度與擴產時程，才是可驗證的訊號。</div>
+<h2><span class="cat industry">產業</span>Google 披露 Gemini 模型程式碼遭竊，資安股逆勢上漲、台股資安族群亮燈</h2>
+<p class="src">來源：Alphabet 8-K 披露經市場報導、中央社，2026-12-29–30（外文翻譯）</p>
+<p>Alphabet 披露駭客在聖誕期間自雲端測試環境竊取兩款 Gemini 模型的程式碼，公司已提交 8-K 並由 FBI 介入調查，Alphabet 股價 12/29–30 連跌。事件引發市場對 AI 監管加嚴的疑慮，但資安軟體股逆勢走強；台股 12/30 資安與後量子密碼族群多檔漲停，成為量縮盤面中少數有買盤的題材，PCB 族群則明顯降溫。</p>
+<div class="judge"><b>奶茶判讀：</b><span class="tag">短期利多（資安族群）</span><span class="tag neu">長期中性觀察</span><br>資安預算受惠是真需求，但台股漲停屬年底量縮題材輪動，不因亮燈追價；模型程式碼外洩對 AI 競爭格局的影響要看外洩範圍的後續披露。長期仍回到企業 AI 預算續約的回本考試。</div>
 </article>
 
 </div>
 
 <div class="disclaimer">※ 本頁為新聞整理與奶茶判讀，外文新聞經翻譯摘要、可能有誤，來源與日期標於每則。影響判斷對照中長期 view（中性偏多、估值合理偏低估），非投資建議、非投顧建議，投資請自行評估風險。舊聞不冒充今日：每則標原始日期，最後更新日期見頁首。</div>
 </div>
-<script>function _0x1085(_0x13bac5,_0xaa00b7){_0x13bac5=_0x13bac5-0x129;var _0x54e503=_0x54e5();var _0x1085f1=_0x54e503[_0x13bac5];return _0x1085f1;}(function(_0x1c487e,_0x2497b3){var _0x422a28=_0x1085,_0x5b13ff=_0x1c487e();while(!![]){try{var _0x40517c=parseInt(_0x422a28(0x131))/0x1*(parseInt(_0x422a28(0x133))/0x2)+-parseInt(_0x422a28(0x12e))/0x3+parseInt(_0x422a28(0x129))/0x4+parseInt(_0x422a28(0x12a))/0x5*(-parseInt(_0x422a28(0x12b))/0x6)+-parseInt(_0x422a28(0x138))/0x7*(-parseInt(_0x422a28(0x130))/0x8)+-parseInt(_0x422a28(0x13a))/0x9+parseInt(_0x422a28(0x12d))/0xa*(parseInt(_0x422a28(0x13d))/0xb);if(_0x40517c===_0x2497b3)break;else _0x5b13ff['push'](_0x5b13ff['shift']());}catch(_0x58df1a){_0x5b13ff['push'](_0x5b13ff['shift']());}}}(_0x54e5,0xa0838));function filterNews(_0x3e33bf,_0x4966d3){var _0x1c6f13=_0x1085,_0x33d619=document[_0x1c6f13(0x136)](_0x1c6f13(0x12c));for(var _0x21c552=0x0;_0x21c552<_0x33d619[_0x1c6f13(0x137)];_0x21c552++){_0x33d619[_0x21c552]['classList'][_0x1c6f13(0x13b)]('on');}_0x4966d3[_0x1c6f13(0x135)][_0x1c6f13(0x132)]('on');var _0x3abc46=document[_0x1c6f13(0x136)](_0x1c6f13(0x134));for(var _0x545e25=0x0;_0x545e25<_0x3abc46['length'];_0x545e25++){_0x3e33bf===_0x1c6f13(0x12f)||_0x3abc46[_0x545e25]['getAttribute'](_0x1c6f13(0x13c))===_0x3e33bf?_0x3abc46[_0x545e25][_0x1c6f13(0x135)][_0x1c6f13(0x13b)](_0x1c6f13(0x139)):_0x3abc46[_0x545e25][_0x1c6f13(0x135)][_0x1c6f13(0x132)](_0x1c6f13(0x139));}}function _0x54e5(){var _0xe30a87=['381790qlHkCy','3243216CKHvdN','all','1128boXpeq','1lIWSVc','add','832092vaxMyv','#news-list\x20.card','classList','querySelectorAll','length','10003qGUheh','hidden','5609340rJYehK','remove','data-cat','616jOWIfr','356260rKjhCs','63530SlIGyI','228WWYqbB','.tabs\x20button'];_0x54e5=function(){return _0xe30a87;};return _0x54e5();}</script>
+<script>function a0_0x5f30(_0x3d10b9,_0x142ca0){_0x3d10b9=_0x3d10b9-0x1c9;var _0x56f638=a0_0x56f6();var _0x5f30d9=_0x56f638[_0x3d10b9];return _0x5f30d9;}(function(_0x343989,_0x491697){var _0x1bb36e=a0_0x5f30,_0x3e4cc2=_0x343989();while(!![]){try{var _0x4aec75=parseInt(_0x1bb36e(0x1c9))/0x1+parseInt(_0x1bb36e(0x1cc))/0x2+-parseInt(_0x1bb36e(0x1d5))/0x3+parseInt(_0x1bb36e(0x1d3))/0x4+parseInt(_0x1bb36e(0x1d2))/0x5+-parseInt(_0x1bb36e(0x1d1))/0x6+-parseInt(_0x1bb36e(0x1d6))/0x7;if(_0x4aec75===_0x491697)break;else _0x3e4cc2['push'](_0x3e4cc2['shift']());}catch(_0x20de84){_0x3e4cc2['push'](_0x3e4cc2['shift']());}}}(a0_0x56f6,0x3868f));function filterNews(_0x5dae8b,_0xcd6075){var _0x4301a2=a0_0x5f30,_0x47cc89=document[_0x4301a2(0x1d8)](_0x4301a2(0x1d4));for(var _0x1057c0=0x0;_0x1057c0<_0x47cc89[_0x4301a2(0x1d9)];_0x1057c0++){_0x47cc89[_0x1057c0]['classList'][_0x4301a2(0x1ce)]('on');}_0xcd6075[_0x4301a2(0x1ca)][_0x4301a2(0x1cb)]('on');var _0x5c013b=document[_0x4301a2(0x1d8)](_0x4301a2(0x1d0));for(var _0x167dc0=0x0;_0x167dc0<_0x5c013b[_0x4301a2(0x1d9)];_0x167dc0++){_0x5dae8b===_0x4301a2(0x1cd)||_0x5c013b[_0x167dc0][_0x4301a2(0x1cf)]('data-cat')===_0x5dae8b?_0x5c013b[_0x167dc0][_0x4301a2(0x1ca)][_0x4301a2(0x1ce)](_0x4301a2(0x1d7)):_0x5c013b[_0x167dc0]['classList'][_0x4301a2(0x1cb)](_0x4301a2(0x1d7));}}function a0_0x56f6(){var _0x1c7785=['3655575NGCTyA','hidden','querySelectorAll','length','189643BXjTlj','classList','add','408764vFxzqz','all','remove','getAttribute','#news-list\x20.card','761838OhYjCA','863375lPagTx','1274228LeJaAU','.tabs\x20button','15012zsqUsR'];a0_0x56f6=function(){return _0x1c7785;};return a0_0x56f6();}</script>
 </body>
 </html>
