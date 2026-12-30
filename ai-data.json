@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T14:57:04+08:00",
+  "updated_at": "2026-12-30T19:27:09+08:00",
   "stocks": [
     {
       "code": "NVDA",
@@ -577,137 +577,137 @@
     }
   ],
   "institutional": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "unit": "張",
     "source": "證交所三大法人買賣超日報（T86）",
     "rows": [
       {
         "code": "2330",
         "name": "台積電",
-        "foreign_lots": -654.5,
-        "trust_lots": 693.8,
-        "dealer_lots": 953.0,
-        "total_lots": 992.2
+        "foreign_lots": 127.1,
+        "trust_lots": 275.6,
+        "dealer_lots": 1219.5,
+        "total_lots": 1622.2
       },
       {
         "code": "2317",
         "name": "鴻海",
-        "foreign_lots": 11736.8,
-        "trust_lots": 1190.0,
-        "dealer_lots": 1109.6,
-        "total_lots": 14036.4
+        "foreign_lots": -3404.1,
+        "trust_lots": -718.0,
+        "dealer_lots": 526.8,
+        "total_lots": -3595.4
       },
       {
         "code": "2382",
         "name": "廣達",
-        "foreign_lots": -197.9,
-        "trust_lots": 280.4,
-        "dealer_lots": -400.7,
-        "total_lots": -318.1
+        "foreign_lots": -27.1,
+        "trust_lots": 344.8,
+        "dealer_lots": -68.4,
+        "total_lots": 249.2
       },
       {
         "code": "3231",
         "name": "緯創",
-        "foreign_lots": 5770.5,
-        "trust_lots": -2290.7,
-        "dealer_lots": 505.6,
-        "total_lots": 3985.4
+        "foreign_lots": -900.2,
+        "trust_lots": -3071.4,
+        "dealer_lots": 234.5,
+        "total_lots": -3737.0
       },
       {
         "code": "6669",
         "name": "緯穎",
-        "foreign_lots": -280.5,
-        "trust_lots": 687.4,
-        "dealer_lots": -51.9,
-        "total_lots": 355.0
+        "foreign_lots": -172.9,
+        "trust_lots": 541.7,
+        "dealer_lots": -58.0,
+        "total_lots": 310.8
       },
       {
         "code": "2376",
         "name": "技嘉",
-        "foreign_lots": 70.7,
-        "trust_lots": 1692.0,
-        "dealer_lots": -14.8,
-        "total_lots": 1747.9
+        "foreign_lots": -1036.3,
+        "trust_lots": 1520.0,
+        "dealer_lots": 23.1,
+        "total_lots": 506.9
       },
       {
         "code": "2356",
         "name": "英業達",
-        "foreign_lots": -2832.6,
-        "trust_lots": 3151.0,
-        "dealer_lots": 252.4,
-        "total_lots": 570.7
+        "foreign_lots": -4050.9,
+        "trust_lots": 2832.0,
+        "dealer_lots": 313.7,
+        "total_lots": -905.2
       },
       {
         "code": "2345",
         "name": "智邦",
-        "foreign_lots": -301.6,
-        "trust_lots": 705.6,
-        "dealer_lots": 64.0,
-        "total_lots": 468.1
+        "foreign_lots": -73.9,
+        "trust_lots": 152.8,
+        "dealer_lots": 11.5,
+        "total_lots": 90.4
       },
       {
         "code": "2308",
         "name": "台達電",
-        "foreign_lots": 452.5,
-        "trust_lots": 441.8,
-        "dealer_lots": 306.2,
-        "total_lots": 1200.5
+        "foreign_lots": -779.6,
+        "trust_lots": 104.5,
+        "dealer_lots": 99.6,
+        "total_lots": -575.5
       },
       {
         "code": "3017",
         "name": "奇鋐",
-        "foreign_lots": -166.7,
-        "trust_lots": 284.6,
-        "dealer_lots": 22.0,
-        "total_lots": 139.9
+        "foreign_lots": 92.2,
+        "trust_lots": -114.6,
+        "dealer_lots": 22.1,
+        "total_lots": -0.3
       },
       {
         "code": "3661",
         "name": "世芯-KY",
-        "foreign_lots": -237.6,
-        "trust_lots": -134.9,
-        "dealer_lots": 44.6,
-        "total_lots": -327.9
+        "foreign_lots": -130.8,
+        "trust_lots": 120.6,
+        "dealer_lots": 25.1,
+        "total_lots": 14.9
       },
       {
         "code": "3443",
         "name": "創意",
-        "foreign_lots": 51.2,
-        "trust_lots": 48.6,
-        "dealer_lots": 11.3,
-        "total_lots": 111.2
+        "foreign_lots": -151.3,
+        "trust_lots": 81.5,
+        "dealer_lots": 28.2,
+        "total_lots": -41.6
       },
       {
         "code": "3037",
         "name": "欣興",
-        "foreign_lots": 3094.7,
-        "trust_lots": -63.0,
-        "dealer_lots": 189.5,
-        "total_lots": 3221.3
+        "foreign_lots": -4532.3,
+        "trust_lots": 2831.4,
+        "dealer_lots": 129.4,
+        "total_lots": -1571.5
       },
       {
         "code": "2368",
         "name": "金像電",
-        "foreign_lots": -301.8,
-        "trust_lots": -107.3,
-        "dealer_lots": 112.0,
-        "total_lots": -297.1
+        "foreign_lots": -480.6,
+        "trust_lots": -283.1,
+        "dealer_lots": 100.2,
+        "total_lots": -663.6
       },
       {
         "code": "2383",
         "name": "台光電",
-        "foreign_lots": -389.6,
-        "trust_lots": 209.3,
-        "dealer_lots": 90.7,
-        "total_lots": -89.6
+        "foreign_lots": -179.2,
+        "trust_lots": 98.7,
+        "dealer_lots": 3.0,
+        "total_lots": -77.4
       },
       {
         "code": "3711",
         "name": "日月光投控",
-        "foreign_lots": 1444.0,
-        "trust_lots": 308.1,
-        "dealer_lots": 229.5,
-        "total_lots": 1981.6
+        "foreign_lots": -301.5,
+        "trust_lots": -521.8,
+        "dealer_lots": 641.6,
+        "total_lots": -181.7
       }
     ]
   },
@@ -721,7 +721,7 @@
     {
       "title": "[產業族群] AI 伺服器供應鏈 : 從晶片到整機櫃｜每天都想蛙財 - 方格子 - vocus",
       "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5fLTFCTGRrN3FObzVQYlktZnE1ZWhHaUVfbDJpdm1WUDR5bE9tS1NhdVpEV2JJcDliWUFMRkVzcmFMTjNsYlN6M1dvTkN0N0dNZXZzd2drQjNId1djMEHSAWNBVV95cUxPLVVfaGxQRThVTXZ5dzNsZ3pTWkI2V1haUTlJQnZnVElwRnVSN1JXRUR5ZG9rUzJldllaM0dWVmlqMFJTOWxiam1VYUhGeElTRXNyR3I4VEo4M1J0M1NPbXQzMU0?oc=5",
-      "time": "2026-12-21 10:31",
+      "time": "2026-12-21 16:00",
       "source": "vocus"
     },
     {
@@ -791,6 +791,12 @@
       "source": "鉅亨網"
     },
     {
+      "title": "NVIDIA 與台商回流效應：AI 供應鏈集中台灣，哪些廠商真正吃到肉？ - vocus.cc",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5GMVY4Y01SSUVfeTV2LXNqNFJCRE9GSENKSllGaU0wcF9FYm52Vkkyd1dha2NCa0tYbm14TWFaekFVaTgtZE04N1pQTmU0bzhzVEFQMTU3WlR6R2pTZUHSAWNBVV95cUxQOUYzcVVaS2xVQ0FWSHFGckpNZVd1UDk3Tk85RUhUVlQ4ZHFUOGVWd2N5OHZhSlFFelFCbTVqNjFlREk2VXR2bHNRb1pPYmRHNEllWEJZWjNtTXlrd0l6SnBPR3M?oc=5",
+      "time": "2026-06-08 15:00",
+      "source": "vocus.cc"
+    },
+    {
       "title": "每週五分鐘看懂一個產業｜AI 伺服器——算力軍備競賽背後的金礦與護城河｜粉色花海女孩 - 方格子 - vocus.cc",
       "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE15V3g2bnVpSE5YOThJdlhObjlpRnZWRzZYQTNwX0lxdktCSHlEUXhGa2xHSV9XVXBXNExPSzNGOEhna0pIRUxMZkNQRS1ZUmhxWnNvNnA4SnZscjhzVHfSAWNBVV95cUxNZW1VUnVrbWt6T0NHV2pNMWVHLWYtTVpSeVFPbmxIREFQTXREZWhmMDk2emRrN1JmT2xmcVBiWnR4MG1zNFZFSUd4VEczcjRiWFg5NkVwUmNwN1BhejJOaEs0cUE?oc=5",
       "time": "2026-11-07 16:00",
@@ -803,21 +809,9 @@
       "source": "vocus.cc"
     },
     {
-      "title": "黃仁勳回歸輝達，對台灣的影響為何？｜馬弘樹 - 方格子 - vocus.cc",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE8wY0w3aS1xbTJMaDNGeHRlbkh1c3UySi1CMkpVMWtZLWhVR2hiaUFzWjBmeXkwUWtJbDhHbkxTLW5nTThDaVhfY2ZKQ1ctNVFuOVBRMVZDQ1JyRDQ0QkHSAWNBVV95cUxON3dzOTd3STFoSEpYY0cxN1RsWFRMMWhqaEs2Sl9zbndJNmFmbm5yYUxYNFE2M2VLRFFSNV9zdktuWEphOE9uTjhoN0ZXWlNtdHhxRkIzVGNMM0MtLWdxQlEzWms?oc=5",
-      "time": "2026-11-24 16:00",
-      "source": "vocus.cc"
-    },
-    {
       "title": "鴻海、緯創、雙鴻、奇鋐強攻！記憶體缺貨，輝達降規換量，機櫃出貨數不減反增 - vocus.cc",
       "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE43bHEtQm4tSTBQb2l3dFZCSGV6SWZMMWJzZ2FnUW5rRzZBUWw1c28yNUVNeVlvVkVHcld6cFNQMk4zbVU2RkxMS1pYQWhGNXlOV1JTamZoczFYUnB4aEHSAWNBVV95cUxNenlMLTI1WUYwMWFkN0VfOGgzSGZGWW4ydVhVZFZCVXZQbmdlMzFIQ29qaTBFX09sd1ZCU0MzMV9TdzMySjlSOVh2UTFlSjdHcmtsWG5GTk5XTnZhaW4ySjB1bXM?oc=5",
       "time": "2026-09-04 15:00",
-      "source": "vocus.cc"
-    },
-    {
-      "title": "NVIDIA 與台商回流效應：AI 供應鏈集中台灣，哪些廠商真正吃到肉？ - vocus.cc",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5GMVY4Y01SSUVfeTV2LXNqNFJCRE9GSENKSllGaU0wcF9FYm52Vkkyd1dha2NCa0tYbm14TWFaekFVaTgtZE04N1pQTmU0bzhzVEFQMTU3WlR6R2pTZUHSAWNBVV95cUxQOUYzcVVaS2xVQ0FWSHFGckpNZVd1UDk3Tk85RUhUVlQ4ZHFUOGVWd2N5OHZhSlFFelFCbTVqNjFlREk2VXR2bHNRb1pPYmRHNEllWEJZWjNtTXlrd0l6SnBPR3M?oc=5",
-      "time": "2026-06-08 15:00",
       "source": "vocus.cc"
     },
     {
@@ -831,6 +825,12 @@
       "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9RdlNxNzFHYzEzUUFvX3VYeHZ4NW9CcWttUDctdVVTUlRlSnFXQVEwVkp2VEhNOV9ITWlwUGxvZGV6Si1HLTFHa2ZJMmlvaUluSzAzYXVBQUV3bDFHN0HSAWNBVV95cUxQd2lUcTlFRmtwWFVFSi1zMldyWkRlTGNzTlNXTlR1TXRsLVZETHR2OGlZUWItUm5mVXEzTnJ6VTZsV0duMk01LWp2V0FoOVRkUG5yLWxRNWdXbG9ON0xpN3Q0dW8?oc=5",
       "time": "2026-10-31 15:00",
       "source": "vocus.cc"
+    },
+    {
+      "title": "微軟單季砸410億美元瘋搶算力！Q1 CapEx直衝500億：Azure缺貨掀台廠暴賺狂潮，台積電、廣達等受惠天花板名單全公開 - 台灣好新聞",
+      "link": "https://news.google.com/rss/articles/CBMi-gRBVV95cUxOdDFrUWJZWjU0bW5xeWJWMnVLX19sZHNoalFGV0NsZFA4VWRrMlQ4bUliNVE0enB2TWg1VXBnYlNkOVpqekk5cE1RaHB5VUxoMGJhSnVZeGVjVnRIZTNJNTU5YVZTcFlTcm44Q1F4blgxZnREaXVDdzZmaFYzS2EwM2FoVzhINU5RRkJsSDFCREFqUnkyUVhvOGJZcVZNb1NEQVBkeXlMR3dmR295RTBCRHM3NXZRUV83S2lKMGZZTjBMU0NKMkMwYTRucE5KSW1JcV95LU1yc1poeHFlVkVoRUZlZDJGVk8yQ2dmMkhURlFsbG9vVzBQU2FfdXJNdWRhNVRHbGIxME1DM0h2LWRwSnFGd3BhQlFnOEdyQTNadW5ZMTF4VUhwNmptSmtIbHZtdmNpQklxTTFmY1dxVWgwZmp0M3BkY1prclFkT0FzODJreDBQbDNRell4bWdteWRnTUJsRjRxYzFDdDF0MzJRci03ZTEtM3NIU2dzdEdWcjJlMmNiRlZUOERRVVozVW1ZcGxNNjcxOGI3WWxPQXFhRTFnc3hNS0YwN1JhRjBONENmX1pIRWNfbV9JenlHQ1hJei1ybEZ1S3pIVV9RUG5ra1QzcXBQTFJmcU9MWktCUVEtemJ1RFQ5bUJTVjJDNWpaYXBuLW5oUGVicDBkTnZycW93OThnV3l3M3VaYkI0cEhMQ2hkdzFMNlNwc2ZVcjBabEFTNC0xSzZvcXpHWWp5elU1bVVNX09vQk5VYzJsQ3RxTk1YaXJFVTI3OElremtMU3RLWkxpakNkdUw4SXVGZFhJMmVhU2FjcVlQejJhMHh1UGlOZ2VaVlVB?oc=5",
+      "time": "2026-07-30 15:00",
+      "source": "台灣好新聞"
     },
     {
       "title": "The Memory War - by Nick Nemeth and Liam Dalton Jr. - Mispriced Assets | Nick Nemeth",
