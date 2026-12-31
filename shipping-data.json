@@ -2,49 +2,49 @@
   "ec_futures": [
     {
       "contract": "EC 主連",
-      "price": 2325.5,
-      "change": 77.5,
-      "change_pct": 3.45,
+      "price": 2300.0,
+      "change": 52.0,
+      "change_pct": 2.31,
       "date": "2026-12-31",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2703",
-      "price": 2325.5,
-      "change": 77.5,
-      "change_pct": 3.45,
+      "price": 2300.0,
+      "change": 52.0,
+      "change_pct": 2.31,
       "date": "2026-12-31",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2704",
-      "price": 1976.0,
-      "change": 92.0,
-      "change_pct": 4.88,
+      "price": 1958.0,
+      "change": 74.0,
+      "change_pct": 3.93,
       "date": "2026-12-31",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2705",
-      "price": 2160.0,
-      "change": 69.5,
-      "change_pct": 3.32,
+      "price": 2158.0,
+      "change": 67.5,
+      "change_pct": 3.23,
       "date": "2026-12-31",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2706",
-      "price": 2513.0,
-      "change": 91.0,
-      "change_pct": 3.76,
+      "price": 2508.5,
+      "change": 86.5,
+      "change_pct": 3.57,
       "date": "2026-12-31",
       "source": "新浪財經 EC 期貨行情"
     },
     {
       "contract": "EC2709",
-      "price": 1994.5,
-      "change": 78.5,
-      "change_pct": 4.1,
+      "price": 1993.5,
+      "change": 77.5,
+      "change_pct": 4.04,
       "date": "2026-12-31",
       "source": "新浪財經 EC 期貨行情"
     }
@@ -91,24 +91,24 @@
       "value": 1815.0
     },
     {
-      "change": 68.29,
-      "change_pct": 1.79,
+      "change": 166.79,
+      "change_pct": 4.3,
       "code": "SCFI",
-      "date": "2026-12-25",
+      "date": "2026-12-31",
       "frequency": "每週",
       "name": "上海出口貨櫃",
       "source": "上海航運交易所公開頁自動抓取（週）",
-      "value": 3881.2
+      "value": 4047.99
     },
     {
-      "change": 71.71,
-      "change_pct": 3.8,
+      "change": 16.89,
+      "change_pct": 0.86,
       "code": "CCFI",
-      "date": "2026-12-25",
+      "date": "2026-12-31",
       "frequency": "每週",
       "name": "中國出口貨櫃",
       "source": "上海航運交易所公開頁自動抓取（週）",
-      "value": 1960.81
+      "value": 1977.7
     },
     {
       "change": null,
@@ -121,14 +121,14 @@
       "value": 3775.0
     },
     {
-      "change": 260.89,
-      "change_pct": 6.0,
+      "change": 322.13,
+      "change_pct": 7.0,
       "code": "WCI",
-      "date": "2026-12-17",
+      "date": "2026-12-31",
       "frequency": "每週",
       "name": "Drewry 世界貨櫃",
       "source": "Drewry WCI 公開頁自動抓取（週）",
-      "value": 4609.0
+      "value": 4924.0
     }
   ],
   "ism": {
@@ -238,10 +238,10 @@
     {
       "code": "2603",
       "name": "長榮",
-      "price": 268.5,
-      "change": -1.0,
-      "change_pct": -0.37,
-      "time": "2026-12-31 11:57",
+      "price": 271.0,
+      "change": 1.5,
+      "change_pct": 0.56,
+      "time": "2026-12-31 13:30",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 0.96,
       "pe_ttm": 7.34,
@@ -252,10 +252,10 @@
     {
       "code": "2609",
       "name": "陽明",
-      "price": 62.5,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "time": "2026-12-31 11:56",
+      "price": 62.7,
+      "change": 0.2,
+      "change_pct": 0.32,
+      "time": "2026-12-31 13:30",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 0.63,
       "pe_ttm": 7.79,
@@ -266,10 +266,10 @@
     {
       "code": "2615",
       "name": "萬海",
-      "price": 106.5,
-      "change": -2.0,
-      "change_pct": -1.83,
-      "time": "2026-12-31 11:56",
+      "price": 107.5,
+      "change": -1.0,
+      "change_pct": -0.92,
+      "time": "2026-12-31 13:30",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 0.98,
       "pe_ttm": 5.97,
@@ -280,10 +280,10 @@
     {
       "code": "2637",
       "name": "慧洋",
-      "price": 92.1,
-      "change": -0.5,
-      "change_pct": -0.54,
-      "time": "2026-12-31 11:56",
+      "price": 92.6,
+      "change": 0.0,
+      "change_pct": 0.0,
+      "time": "2026-12-31 13:30",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 1.32,
       "pe_ttm": 7.98,
@@ -294,10 +294,10 @@
     {
       "code": "2606",
       "name": "裕民",
-      "price": 71.0,
-      "change": 0.0,
-      "change_pct": 0.0,
-      "time": "2026-12-31 11:57",
+      "price": 71.4,
+      "change": 0.4,
+      "change_pct": 0.56,
+      "time": "2026-12-31 13:30",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 1.41,
       "pe_ttm": 9.66,
@@ -308,10 +308,10 @@
     {
       "code": "2617",
       "name": "台航",
-      "price": 29.3,
-      "change": -0.1,
-      "change_pct": -0.34,
-      "time": "2026-12-31 11:56",
+      "price": 29.15,
+      "change": -0.25,
+      "change_pct": -0.85,
+      "time": "2026-12-31 13:30",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 0.66,
       "pe_ttm": 8.33,
@@ -322,10 +322,10 @@
     {
       "code": "2612",
       "name": "中航",
-      "price": 55.3,
-      "change": 0.3,
-      "change_pct": 0.55,
-      "time": "2026-12-31 11:54",
+      "price": 55.1,
+      "change": 0.1,
+      "change_pct": 0.18,
+      "time": "2026-12-31 13:30",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 0.76,
       "pe_ttm": 8.96,
@@ -336,10 +336,10 @@
     {
       "code": "2605",
       "name": "新興",
-      "price": 32.5,
-      "change": -0.3,
-      "change_pct": -0.92,
-      "time": "2026-12-31 11:57",
+      "price": 32.45,
+      "change": -0.35,
+      "change_pct": -1.07,
+      "time": "2026-12-31 13:30",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 0.96,
       "pe_ttm": 5.65,
@@ -348,112 +348,112 @@
       "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
     }
   ],
-  "updated_at": "2026-12-31T12:17:13+08:00",
+  "updated_at": "2026-12-31T21:34:45+08:00",
   "institutional": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "unit": "張",
     "source": "證交所三大法人買賣超日報（T86）",
     "rows": [
       {
         "code": "2603",
         "name": "長榮",
-        "foreign_lots": 5547.8,
-        "trust_lots": 1165.1,
-        "dealer_lots": 770.5,
-        "total_lots": 7483.4,
-        "foreign_shares": 5547780,
-        "trust_shares": 1165128,
-        "dealer_shares": 770452,
-        "total_shares": 7483360
+        "foreign_lots": 10901.4,
+        "trust_lots": -10742.6,
+        "dealer_lots": 523.0,
+        "total_lots": 681.8,
+        "foreign_shares": 10901426,
+        "trust_shares": -10742567,
+        "dealer_shares": 522976,
+        "total_shares": 681835
       },
       {
         "code": "2609",
         "name": "陽明",
-        "foreign_lots": 6995.0,
-        "trust_lots": 1629.0,
-        "dealer_lots": 1186.2,
-        "total_lots": 9810.2,
-        "foreign_shares": 6994966,
-        "trust_shares": 1629000,
-        "dealer_shares": 1186230,
-        "total_shares": 9810196
+        "foreign_lots": 1396.9,
+        "trust_lots": 2078.0,
+        "dealer_lots": -33.5,
+        "total_lots": 3441.4,
+        "foreign_shares": 1396935,
+        "trust_shares": 2078000,
+        "dealer_shares": -33534,
+        "total_shares": 3441401
       },
       {
         "code": "2615",
         "name": "萬海",
-        "foreign_lots": 1569.0,
-        "trust_lots": -4.0,
-        "dealer_lots": 513.4,
-        "total_lots": 2078.4,
-        "foreign_shares": 1569025,
-        "trust_shares": -4000,
-        "dealer_shares": 513371,
-        "total_shares": 2078396
+        "foreign_lots": -401.2,
+        "trust_lots": -41.0,
+        "dealer_lots": 35.9,
+        "total_lots": -406.3,
+        "foreign_shares": -401244,
+        "trust_shares": -41000,
+        "dealer_shares": 35946,
+        "total_shares": -406298
       },
       {
         "code": "2637",
         "name": "慧洋",
-        "foreign_lots": 1068.9,
-        "trust_lots": 11.0,
-        "dealer_lots": 36.0,
-        "total_lots": 1115.9,
-        "foreign_shares": 1068904,
-        "trust_shares": 11000,
-        "dealer_shares": 35993,
-        "total_shares": 1115897
+        "foreign_lots": -331.7,
+        "trust_lots": 400.0,
+        "dealer_lots": -3.3,
+        "total_lots": 65.0,
+        "foreign_shares": -331692,
+        "trust_shares": 400000,
+        "dealer_shares": -3315,
+        "total_shares": 64993
       },
       {
         "code": "2606",
         "name": "裕民",
-        "foreign_lots": 1252.4,
-        "trust_lots": 613.0,
-        "dealer_lots": 157.4,
-        "total_lots": 2022.8,
-        "foreign_shares": 1252410,
-        "trust_shares": 613000,
-        "dealer_shares": 157437,
-        "total_shares": 2022847
+        "foreign_lots": -542.0,
+        "trust_lots": 952.0,
+        "dealer_lots": 92.3,
+        "total_lots": 502.3,
+        "foreign_shares": -542000,
+        "trust_shares": 952000,
+        "dealer_shares": 92251,
+        "total_shares": 502251
       },
       {
         "code": "2617",
         "name": "台航",
-        "foreign_lots": 415.0,
+        "foreign_lots": -255.5,
         "trust_lots": 0.0,
-        "dealer_lots": 0.0,
-        "total_lots": 415.0,
-        "foreign_shares": 415000,
+        "dealer_lots": 22.3,
+        "total_lots": -233.2,
+        "foreign_shares": -255500,
         "trust_shares": 0,
-        "dealer_shares": 0,
-        "total_shares": 415000
+        "dealer_shares": 22322,
+        "total_shares": -233178
       },
       {
         "code": "2612",
         "name": "中航",
-        "foreign_lots": 57.3,
+        "foreign_lots": -28.2,
         "trust_lots": 0.0,
-        "dealer_lots": 1.1,
-        "total_lots": 58.4,
-        "foreign_shares": 57323,
+        "dealer_lots": 0.1,
+        "total_lots": -28.1,
+        "foreign_shares": -28185,
         "trust_shares": 0,
-        "dealer_shares": 1085,
-        "total_shares": 58408
+        "dealer_shares": 90,
+        "total_shares": -28095
       },
       {
         "code": "2605",
         "name": "新興",
-        "foreign_lots": 987.0,
+        "foreign_lots": -325.0,
         "trust_lots": 0.0,
-        "dealer_lots": 219.5,
-        "total_lots": 1206.5,
-        "foreign_shares": 987000,
+        "dealer_lots": -7.5,
+        "total_lots": -332.5,
+        "foreign_shares": -325000,
         "trust_shares": 0,
-        "dealer_shares": 219495,
-        "total_shares": 1206495
+        "dealer_shares": -7475,
+        "total_shares": -332475
       }
     ]
   },
   "indices_meta": {
     "last_fetch": "2026-12-25",
-    "note": "BDI=3248.0 @2026-12-24; BCI=5411.0 @2026-12-24; BPI=2251.0 @2026-12-24; BSI=1815.0 @2026-12-24; WCI=4609.0 @2026-12-17; SCFI=3881.2 @2026-12-25; CCFI=1960.81 @2026-12-25"
+    "note": "BDI=3248.0 @2026-12-24; BCI=5411.0 @2026-12-24; BPI=2251.0 @2026-12-24; BSI=1815.0 @2026-12-24; WCI=4924.0 @2026-12-31; SCFI=4047.99 @2026-12-31; CCFI=1977.7 @2026-12-31"
   }
 }
