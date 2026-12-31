@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-31T22:05:18.756705+08:00",
- "date": "2026-12-31",
+ "updated_at": "2027-01-01T02:15:24.915064+08:00",
+ "date": "2027-01-01",
  "cost_model": {
   "round_trip_cost_pct": 0.321,
   "assumption": "手續費六折買賣各0.0855%＋證交稅0.1%＋滑價0.05%",
@@ -1601,8 +1601,8 @@
   }
  ],
  "active_holdings": {
-  "snapshot_date": "2026-12-31",
-  "previous_snapshot_date": "2026-12-30",
+  "snapshot_date": "2027-01-01",
+  "previous_snapshot_date": "2026-12-31",
   "covered_etfs": [
    "00981A",
    "00403A",
@@ -6506,7 +6506,7 @@
    {
     "code": "00416A",
     "source": "台新投信 PCF",
-    "pcf_date": "2026-12-31",
+    "pcf_date": "2027-01-02",
     "holdings_date": null,
     "holdings_note": "PCF公告日為DataDate，持股基準為前一營業日收盤（頁面未明標）",
     "units_outstanding": 811097000.0,
@@ -7565,7 +7565,7 @@
    {
     "code": "00987A",
     "source": "台新投信 PCF",
-    "pcf_date": "2026-12-31",
+    "pcf_date": "2027-01-02",
     "holdings_date": null,
     "holdings_note": "PCF公告日為DataDate，持股基準為前一營業日收盤（頁面未明標）",
     "units_outstanding": 156143000.0,
@@ -8147,7 +8147,7 @@
    {
     "code": "00986A",
     "source": "台新投信 PCF",
-    "pcf_date": "2026-12-31",
+    "pcf_date": "2027-01-02",
     "holdings_date": null,
     "holdings_note": "PCF公告日為DataDate，持股基準為前一營業日收盤（頁面未明標）",
     "units_outstanding": 34827000.0,
@@ -9136,8 +9136,8 @@
   },
   "diff_from_date": "2026-12-30",
   "diff_to_date": "2026-12-31",
-  "diff_stale": false,
-  "diff_note": "本次比較 17/25 檔已揭露新一日持股的主動 ETF，其餘尚未揭露，揭露後自動補入",
+  "diff_stale": true,
+  "diff_note": "新一日僅 3 檔揭露（未達 15 檔門檻），以下為最近一次有效進出（2026-12-30 → 2026-12-31），多數揭露後自動更新",
   "daily_share_codes": [
    "00981A",
    "00403A",
