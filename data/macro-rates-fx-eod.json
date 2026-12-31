@@ -1,9 +1,9 @@
 {
-  "data_date": "2026-12-29",
+  "data_date": "2026-12-31",
   "us10y": {
-    "value": 5.064,
-    "date": "2026-12-29",
-    "change_val": 0.028
+    "value": 5.197,
+    "date": "2026-12-31",
+    "change_val": 0.141
   },
   "data_notes": [
     "美債殖利率與匯率為前一美股交易日收盤（排程 18:45 台北時間）。",
@@ -14,30 +14,30 @@
   "kpis": [
     {
       "label": "美債 10Y 殖利率",
-      "value": 5.064,
+      "value": 5.197,
       "unit": "%",
       "decimals": 2,
-      "change_val": 0.028,
-      "change_label": "+0.028 pp"
+      "change_val": 0.141,
+      "change_label": "+0.141 pp"
     },
     {
       "label": "10Y − 2Y 利差（2Y 為內插代理）",
-      "value": 0.482,
+      "value": 0.564,
       "unit": "pp",
       "decimals": 2,
-      "change_val": 0.482,
+      "change_val": 0.564,
       "change_label": "正斜率"
     },
     {
       "label": "USD/TWD",
-      "value": 33.08,
+      "value": 33.111,
       "unit": "",
       "decimals": 3,
-      "change_val": 0.06
+      "change_val": 0.32
     },
     {
       "label": "避險成本粗略代理 (US3M-TW)",
-      "value": 2.33,
+      "value": 2.31,
       "unit": "%",
       "decimals": 2,
       "change_val": null,
@@ -47,35 +47,27 @@
   "yield_curve": [
     {
       "tenor": "3M",
-      "yield_pct": 4.325
+      "yield_pct": 4.307
     },
     {
       "tenor": "2Y",
-      "yield_pct": 4.582,
+      "yield_pct": 4.633,
       "is_proxy": true
     },
     {
       "tenor": "5Y",
-      "yield_pct": 4.896
+      "yield_pct": 5.031
     },
     {
       "tenor": "10Y",
-      "yield_pct": 5.064
+      "yield_pct": 5.197
     },
     {
       "tenor": "30Y",
-      "yield_pct": 5.46
+      "yield_pct": 5.579
     }
   ],
   "us10y_history": [
-    {
-      "date": "2026-10-05",
-      "yield_pct": 5.311
-    },
-    {
-      "date": "2026-10-06",
-      "yield_pct": 5.269
-    },
     {
       "date": "2026-10-07",
       "yield_pct": 5.277
@@ -307,40 +299,48 @@
     {
       "date": "2026-12-29",
       "yield_pct": 5.064
+    },
+    {
+      "date": "2026-12-30",
+      "yield_pct": 5.056
+    },
+    {
+      "date": "2026-12-31",
+      "yield_pct": 5.197
     }
   ],
   "fx_and_hedge": [
     {
       "symbol": "TWD=X",
       "name": "USD/TWD 美元兌台幣",
-      "value": 33.08,
+      "value": 33.111,
       "decimals": 3,
-      "change_pct": 0.06,
-      "pct_rank_60d": 91.7,
+      "change_pct": 0.32,
+      "pct_rank_60d": 98.3,
       "note": "台幣貶值有利壽險未避險匯兌收益，升值則增匯損壓力"
     },
     {
       "symbol": "JPY=X",
       "name": "USD/JPY 美元兌日圓",
-      "value": 162.45,
+      "value": 162.86,
       "decimals": 2,
-      "change_pct": -0.08,
-      "pct_rank_60d": 98.3,
+      "change_pct": 0.07,
+      "pct_rank_60d": 100.0,
       "note": "亞幣風險偏好與 Carry Trade 指標"
     },
     {
       "symbol": "DX-Y.NYB",
       "name": "DXY 美元指數",
-      "value": 106.9,
+      "value": 107.4,
       "decimals": 2,
-      "change_pct": 0.09,
+      "change_pct": 0.37,
       "pct_rank_60d": 100.0,
       "note": "強勢美元通常壓抑新興市場外資流入"
     },
     {
       "symbol": "US3M-TW",
       "name": "台美短率利差（避險成本粗略代理）",
-      "value": 2.33,
+      "value": 2.31,
       "decimals": 2,
       "change_pct": null,
       "change_text": "台灣基準 2.00%（2026-12-26 硬編碼參考值，央行決議後需人工更新此常數）",
@@ -352,36 +352,36 @@
     {
       "symbol": "GC=F",
       "name": "COMEX 黃金",
-      "price": 3553.6,
-      "change_pct": -0.3,
-      "ret_20d_pct": -2.04
+      "price": 3593.7,
+      "change_pct": 1.7,
+      "ret_20d_pct": -2.33
     },
     {
       "symbol": "SI=F",
       "name": "COMEX 白銀",
-      "price": 41.05,
-      "change_pct": -0.2,
-      "ret_20d_pct": -4.08
+      "price": 42.77,
+      "change_pct": 6.2,
+      "ret_20d_pct": -3.32
     },
     {
       "symbol": "HG=F",
       "name": "COMEX 銅",
-      "price": 5.5,
-      "change_pct": 2.32,
-      "ret_20d_pct": -0.02
+      "price": 6.05,
+      "change_pct": 11.33,
+      "ret_20d_pct": 8.21
     },
     {
       "symbol": "CL=F",
       "name": "WTI 原油",
-      "price": 76.94,
-      "change_pct": -2.52,
-      "ret_20d_pct": -10.96
+      "price": 80.94,
+      "change_pct": 6.0,
+      "ret_20d_pct": -6.95
     }
   ],
   "daily_summary": [
-    "美債 10Y 殖利率收 5.064%，10Y-2Y 利差 0.482 pp（2Y 為內插代理）。",
-    "USD/TWD 收 33.08（日變動 0.06%），台美短率利差粗略代理約 2.33%。"
+    "美債 10Y 殖利率收 5.197%，10Y-2Y 利差 0.564 pp（2Y 為內插代理）。",
+    "USD/TWD 收 33.111（日變動 0.32%），台美短率利差粗略代理約 2.31%。"
   ],
-  "updated_at": "2026/12/30 19:24:06 (Asia/Taipei)",
+  "updated_at": "2027/01/01 02:13:25 (Asia/Taipei)",
   "status": "OK"
 }

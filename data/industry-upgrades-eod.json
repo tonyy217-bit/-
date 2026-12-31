@@ -8,32 +8,32 @@
   "shipping": {
     "ec_scfi_ratio": null,
     "divergence_signal": "待接通：既有航運 JSON 未找到可對齊的 EC/SCFI 欄位，需人工對齊欄位名稱後啟用",
-    "bdry_price": 15.4,
-    "bdry_chg_pct": 6.87,
+    "bdry_price": 15.61,
+    "bdry_chg_pct": 0.7,
     "tankers": [
       {
         "symbol": "FRO",
         "name": "Frontline (油輪 VLCC)",
-        "price": 54.23,
-        "change_pct": 4.11
+        "price": 54.97,
+        "change_pct": 1.74
       },
       {
         "symbol": "STNG",
         "name": "Scorpio Tankers (成品油輪)",
-        "price": 84.79,
-        "change_pct": 2.74
+        "price": 83.82,
+        "change_pct": -0.04
       },
       {
         "symbol": "NAT",
         "name": "Nordic American Tankers",
-        "price": 8.18,
-        "change_pct": 5.01
+        "price": 8.21,
+        "change_pct": 0.49
       }
     ]
   },
   "memory": {
     "hynix_vs_samsung_20d_pp": -1.94,
-    "mu_vs_sox_20d_pp": 1.11,
+    "mu_vs_sox_20d_pp": -1.97,
     "hbm_regime": "相對分歧/整理（20日報酬差代理）"
   },
   "ai_chain": {
@@ -227,6 +227,6 @@
     "iv_percentile": null,
     "skew_percentile": null
   },
-  "updated_at": "2026/12/30 19:24:29 (Asia/Taipei)",
+  "updated_at": "2027/01/01 02:13:42 (Asia/Taipei)",
   "status": "OK"
 }
