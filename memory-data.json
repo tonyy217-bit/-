@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T02:15:23+08:00",
+  "updated_at": "2027-01-01T13:49:26+08:00",
   "spot": [
     {
       "code": "DDR5_16Gb",
@@ -89,10 +89,10 @@
       "group": "DRAM/HBM/NAND",
       "market": "全球",
       "currency": "USD",
-      "price": 678.645,
-      "change": -19.57,
-      "change_pct": -2.8,
-      "time": "2027-01-01 02:15",
+      "price": 680.03,
+      "change": -18.19,
+      "change_pct": -2.61,
+      "time": "2027-01-01 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -137,10 +137,10 @@
       "group": "NAND",
       "market": "全球",
       "currency": "USD",
-      "price": 83.205,
-      "change": -2.35,
-      "change_pct": -2.74,
-      "time": "2027-01-01 02:15",
+      "price": 83.77,
+      "change": -1.78,
+      "change_pct": -2.08,
+      "time": "2027-01-01 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -149,10 +149,10 @@
       "group": "NAND/HDD",
       "market": "全球",
       "currency": "USD",
-      "price": 346.13,
-      "change": -6.69,
-      "change_pct": -1.9,
-      "time": "2027-01-01 02:15",
+      "price": 346.05,
+      "change": -6.77,
+      "change_pct": -1.92,
+      "time": "2027-01-01 05:00",
       "source": "Yahoo Finance（可能延遲）"
     },
     {
@@ -395,6 +395,12 @@
       "source": "經濟日報"
     },
     {
+      "title": "記憶體概念股有哪些？台股 14 檔分 5 層，11 月營收年增一次看 - Growin Blog",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBrVF85eldXVG1PM1A3MDhudTN1NzdFNGxNUXVWOC1VeS1MOXNBTDBaR1JMb3Foa1BlTTRvQldId0ZKbGg5bVhGVmpTNzVpNFE?oc=5",
+      "time": "2026-12-16 16:00",
+      "source": "Growin Blog"
+    },
+    {
       "title": "2026 記憶體大變局：美光 HBM 供不應求帶動規格升級！南亞科、群聯獲利邏輯深度拆解 - 口袋證券",
       "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9mSm8zZUtQNjMyWG1FQ3VOYUV6NUU2WDlkWXNISDRfZ3JKbE1FTmVlcjRyenlobTRkc3ZmTnBicHVKV3Q1bHRuU3o5NHoxb2NTOHNPd21R?oc=5",
       "time": "2026-04-22 15:00",
@@ -419,28 +425,28 @@
       "source": "數位時代"
     },
     {
-      "title": "NAND現貨價重挫20%！美銀示警2027年首季恐跌價、DRAM漲勢延續 - 鉅亨網",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE90bU9iZTBUOE1fbWtYaHpMalU3YVJMWXRPTWVVX0xfRmdqMGpBSVk2eDNnRjFPRlFZLTJtS3JFb3JyMkQ5a2toOWtoY2FwVzQ?oc=5",
-      "time": "2026-11-17 16:00",
-      "source": "鉅亨網"
-    },
-    {
       "title": "記憶體缺貨潮燒到2027年！官股投顧喊買「這4檔」：南亞科目標價800元 - 三立新聞",
       "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE40N3VvMkxGVzl3ZjVyNEdWV3JSTUQwQ1pldjQ3dTVTRmZXRV90NHBVN0pScEY1eUlfdF9VUUhfbk50eUZHazhnaWduVQ?oc=5",
       "time": "2026-10-29 15:00",
       "source": "三立新聞"
     },
     {
-      "title": "記憶體族群強攻！南亞科漲停 華邦電、旺宏、群聯等多檔強漲 - TVBS新聞",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE53YXFVVzhzMzZvQW83MUVmTG45VTh4MlZKRmt1bFV2MUQ2NkR5TmNRcmdaWndvM1AzaUFqN3E5d0RWQXJNdlExN0YyS2cxeGc?oc=5",
-      "time": "2026-12-01 16:00",
-      "source": "TVBS新聞"
+      "title": "NAND現貨價重挫20%！美銀示警2027年首季恐跌價、DRAM漲勢延續 - 鉅亨網",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE90bU9iZTBUOE1fbWtYaHpMalU3YVJMWXRPTWVVX0xfRmdqMGpBSVk2eDNnRjFPRlFZLTJtS3JFb3JyMkQ5a2toOWtoY2FwVzQ?oc=5",
+      "time": "2026-11-17 16:00",
+      "source": "鉅亨網"
     },
     {
       "title": "紅色風暴來襲！長鑫存儲2770億IPO砸盤，SK海力士、台記憶體全翻黑－科技新報TechNews - 商周",
       "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1McGZKd3owcGJMMVBaMzkyZEs0VE9RNTdRdC1EbkxVN29veDlYU1UyTFZ4a2ZXdzhzN1pDRUY3M3p0dkp5M0ZZazBjNnVCUW41N3JVeUNkcHdPVndJUnVMUy1TbmlaZw?oc=5",
       "time": "2026-07-17 15:00",
       "source": "商周"
+    },
+    {
+      "title": "記憶體族群強攻！南亞科漲停 華邦電、旺宏、群聯等多檔強漲 - TVBS新聞",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE53YXFVVzhzMzZvQW83MUVmTG45VTh4MlZKRmt1bFV2MUQ2NkR5TmNRcmdaWndvM1AzaUFqN3E5d0RWQXJNdlExN0YyS2cxeGc?oc=5",
+      "time": "2026-12-01 16:00",
+      "source": "TVBS新聞"
     },
     {
       "title": "記憶體價格天險到，散戶成群聯、威剛接盤俠！為何低本益比卻不漲 - 玩股網",
@@ -473,9 +479,9 @@
       "source": "旺得富理財網"
     },
     {
-      "title": "鎧俠喊「記憶體漲夠了」牽動全球市場，專訪重點、美光財報倒數、韓美股同步觀察｜股市話題｜豐雲學堂2026 年 12 月 - 永豐金證券",
-      "link": "https://news.google.com/rss/articles/CBMitARBVV95cUxQRGZOTnpQQ3NuVkVUMEtUcmJRRGJIUmt0eGpsc3dCNW9sT1gxcHIzalJ4bmo5bkpOQjNfSkcyclBDS1dKNko0U0REd3plWGE5THhkOS1OZm92WF9TV1lqUU50b3Z0MGluOU5rbmJzOUFoQUg3OEx5ckhGdENrOHpHR0k5eGhXZ1Qza3VNWkJWQW13ZjdNa2FnVEFYV3pTX1NkanVEc0N0bVk1OHdtcGhfNVpJb2s5eXY4ZkFHNHo2MUtpSVAyR1NGRUFEelhkMDJhMThKdFQ3TFdaczJ2Qk1sWFJRQ1NaUnVkYmtPdWxVeEI4WUNqMXVXWERsZDdwZG42eDF1MXRCdEkzaGx6cHNYanVpc1A4VHU5NjFFQ3hlSTJIRm1rblYwQllwVTZuOU1fOWtSVTFkeG5CeDk4MEN1bGZYVFVEbE1BdkRJcTBvNkR3Q3drVVE4cUs4TWJkUHVmdThsd01PT25zVV9qb0NUWlVvS2Y2VUoyMjNMcmhFYXRIM3drWmVDN2FjSVZHUW9wbEVJemg2c3pzNWp4b2VmN1JWSUlnNDVyT1Nfay1VcW5NVHVLMUhVSVRtd01oWkY4bV9pREpJams4SWVtMUIyQ2pVSU1DTXFPaEJNM0J3WXJPRzZ1eEszZURGVHpkSkJxVFpJQXBMYmJaVHdtVWlicDEwTng0Z1RGaWpJVTFJbzcwbTJWNEh3cUxDWnB6Tmxpd2hpZnlFNEFWV3pNcUdzb2NqLVQ?oc=5",
-      "time": "2026-09-10 15:00",
+      "title": "記憶體股集體創高—從美股財報爆發到台股南亞科、華邦電的超級循環驗證，哪些ETF有布局？｜股市話題 - 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMi8gRBVV95cUxNYVFHaDJRaEpWV1pHRHhVNjhNX1JrYmFud3hSQVZZMjBEMHdHaUhHR0VseFQ2TUE5NWRiZktPREljZ0VFelBYSkR0V0dmd3Jsa0plY0VreEw4VTNlTnh0R2FZOTZXRmgteXJZS0ZPNERldXByMXBJd3lOWWk0OGNwVU41ZlBtSzB2aHJrTy1raTFYN3U2ZVY1Q2QzY0h4cEFqNElYRy1IX3F0ZG1sWVZWcG9wcEpIVm4zdEItaERIcTZrS25qUUowQU81eHlFOGR1eDVKRFlJZ2QwNGNRNWlGdGJSNnd2TzVPc25WQzBQMW5BazJ0S2pjQl9ad0JjZ2VlY2RJcHBLeVNIdmZUODROWVNVTGdRTU11ZUdYYVhtQXJQeURQNDg2SFo2OWV1TjFWblp1MUFHd1RKOTZ1Sk43a05abk9zX2g4UWtPcVdEWnhPMTlZVzQ4ajdkZDRTTnktZ1dzVV9JOHBKd3Nwd1BqcERqVEE0MU8zSjg4TmF4eFBkZ0prMjBFQUwzVm94VWJDc2J3OUk4MjJWNEFWVzBacUtMTDg2ZmEySnZfUVVvSG9TM1NfTm1nVEtFQjVvX0pXbldfUEpDblQtbXRmZzdkRFd6VVhGNzhyaWp1bUFJeXlQcVBkTU9uMmpyS2pRUnZtMkN5YW1fX2tVMW1lbExmODdtbEYzREwySHF2X2JPQ01qR2tvZlZRNEFxaW4ybV9iQTZjaHVMQVNpZ2o0QnVlM0FIeUNKUHZiMlF3N2Q1Nk5WVlRWZ2U2eFpoTzhGWThtVklicE4wVUpKTlNybTBkWVVDaTc2d2NEeGRqN2RQR2tpUQ?oc=5",
+      "time": "2026-05-05 15:00",
       "source": "永豐金證券"
     },
     {
@@ -485,22 +491,16 @@
       "source": "旺得富理財網"
     },
     {
-      "title": "記憶體股集體創高—從美股財報爆發到台股南亞科、華邦電的超級循環驗證，哪些ETF有布局？｜股市話題 - 永豐金證券",
-      "link": "https://news.google.com/rss/articles/CBMi8gRBVV95cUxNYVFHaDJRaEpWV1pHRHhVNjhNX1JrYmFud3hSQVZZMjBEMHdHaUhHR0VseFQ2TUE5NWRiZktPREljZ0VFelBYSkR0V0dmd3Jsa0plY0VreEw4VTNlTnh0R2FZOTZXRmgteXJZS0ZPNERldXByMXBJd3lOWWk0OGNwVU41ZlBtSzB2aHJrTy1raTFYN3U2ZVY1Q2QzY0h4cEFqNElYRy1IX3F0ZG1sWVZWcG9wcEpIVm4zdEItaERIcTZrS25qUUowQU81eHlFOGR1eDVKRFlJZ2QwNGNRNWlGdGJSNnd2TzVPc25WQzBQMW5BazJ0S2pjQl9ad0JjZ2VlY2RJcHBLeVNIdmZUODROWVNVTGdRTU11ZUdYYVhtQXJQeURQNDg2SFo2OWV1TjFWblp1MUFHd1RKOTZ1Sk43a05abk9zX2g4UWtPcVdEWnhPMTlZVzQ4ajdkZDRTTnktZ1dzVV9JOHBKd3Nwd1BqcERqVEE0MU8zSjg4TmF4eFBkZ0prMjBFQUwzVm94VWJDc2J3OUk4MjJWNEFWVzBacUtMTDg2ZmEySnZfUVVvSG9TM1NfTm1nVEtFQjVvX0pXbldfUEpDblQtbXRmZzdkRFd6VVhGNzhyaWp1bUFJeXlQcVBkTU9uMmpyS2pRUnZtMkN5YW1fX2tVMW1lbExmODdtbEYzREwySHF2X2JPQ01qR2tvZlZRNEFxaW4ybV9iQTZjaHVMQVNpZ2o0QnVlM0FIeUNKUHZiMlF3N2Q1Nk5WVlRWZ2U2eFpoTzhGWThtVklicE4wVUpKTlNybTBkWVVDaTc2d2NEeGRqN2RQR2tpUQ?oc=5",
-      "time": "2026-05-05 15:00",
-      "source": "永豐金證券"
-    },
-    {
       "title": "別被三星、SK海力士800兆韓元大擴產嚇到了！大咖法人精算 衝擊幅度曝光：點名「這3家」彎腰撿 - 旺得富理財網",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBQcjhxOG1SOHZ5R2hJM2ZwSGVxWTI1aHNWdFFia0hQVF83OVEzekhCeVZKbjV3NE14bmQzQkJiUUZYbk5BRFNRaXViSklmeGtqMEZ3Ylh0R2M3clpZNWZvQ1VBdUpPTmRXWXc?oc=5",
       "time": "2026-06-30 15:00",
       "source": "旺得富理財網"
     },
     {
-      "title": "Samsung, SK Hynix, Micron Shed $960B as NAND Prices Fall - AI Weekly",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOLTZ4OUR2SXhVdk5yb0hiLVRMeE9aODJYWnlfZm00X2l1TFZGZ01wVnJfNDVHbHA5M3JzYWV1RnhCUjZlZXk3RnZoalVZSVlWQUY1R2gwZ2FCRlNLYW5PYnB1Y0xMS0oycEV0cjV1NHNNQ1RfSnAzQXRfTnEzcF9seWlQTVpnX1k?oc=5",
-      "time": "2026-12-09 16:00",
-      "source": "AI Weekly"
+      "title": "Chamath Palihapitiya Says Micron CEO Sanjay Mehrotra Made Investors Almost $600 Billion. Shares Are Down 11% in a Week as TrendForce Warns of Weaker Gadget Demand - 24/7 Wall St.",
+      "link": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxQaXB3RkJJX1NVSkQ0M0lPRjg3cU05NURHRTVzeDZnVUNKUnpPMlBFSXdzaVNZblREZWowem1pdTdad1NndjhDd29qVkJpbUhwTDJlaXlkeUx0TFd6OFdGbU12OGJ2OVdIbEs2NlF6UVNBbjZRRm1hQlc3UjkwYm5Xbm1NdlN1S1U5by1XSmZiZF9vb1JmbTIxT3Njcnpnei1ReWc3NFhxZXVrbXR5bkh5aERpekpJNFJtMDBqUWQ4WkVYd0daVG9rZHZUVGVVNjhvRUdYR0w3ZkxsMk01d3ZTS3JRdGg2c2lMRUNmMEVxQ0VJZmxTNFJzMkxhOEpXM19xUk1hREs4bng4U0JKR1diQU9uUlBMZlNzQV9ReFI1V1ozUmYtNVZZOE1tNA?oc=5",
+      "time": "2026-12-31 22:18",
+      "source": "24/7 Wall St."
     }
   ],
   "notes": [
