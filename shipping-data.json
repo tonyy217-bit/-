@@ -244,9 +244,9 @@
       "time": "2026-12-31 13:30",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 0.96,
-      "pe_ttm": 7.34,
-      "dividend_yield_pct": 5.94,
-      "valuation_date": "20261230",
+      "pe_ttm": 7.38,
+      "dividend_yield_pct": 5.9,
+      "valuation_date": "20261231",
       "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
     },
     {
@@ -258,9 +258,9 @@
       "time": "2026-12-31 13:30",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 0.63,
-      "pe_ttm": 7.79,
-      "dividend_yield_pct": 3.2,
-      "valuation_date": "20261230",
+      "pe_ttm": 7.82,
+      "dividend_yield_pct": 3.19,
+      "valuation_date": "20261231",
       "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
     },
     {
@@ -271,10 +271,10 @@
       "change_pct": -0.92,
       "time": "2026-12-31 13:30",
       "source": "Yahoo Finance（可能延遲）",
-      "pb": 0.98,
-      "pe_ttm": 5.97,
-      "dividend_yield_pct": 2.76,
-      "valuation_date": "20261230",
+      "pb": 0.97,
+      "pe_ttm": 5.91,
+      "dividend_yield_pct": 2.79,
+      "valuation_date": "20261231",
       "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
     },
     {
@@ -288,7 +288,7 @@
       "pb": 1.32,
       "pe_ttm": 7.98,
       "dividend_yield_pct": 3.78,
-      "valuation_date": "20261230",
+      "valuation_date": "20261231",
       "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
     },
     {
@@ -299,10 +299,10 @@
       "change_pct": 0.56,
       "time": "2026-12-31 13:30",
       "source": "Yahoo Finance（可能延遲）",
-      "pb": 1.41,
-      "pe_ttm": 9.66,
-      "dividend_yield_pct": 3.94,
-      "valuation_date": "20261230",
+      "pb": 1.42,
+      "pe_ttm": 9.71,
+      "dividend_yield_pct": 3.92,
+      "valuation_date": "20261231",
       "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
     },
     {
@@ -313,10 +313,10 @@
       "change_pct": -0.85,
       "time": "2026-12-31 13:30",
       "source": "Yahoo Finance（可能延遲）",
-      "pb": 0.66,
-      "pe_ttm": 8.33,
-      "dividend_yield_pct": 5.1,
-      "valuation_date": "20261230",
+      "pb": 0.65,
+      "pe_ttm": 8.26,
+      "dividend_yield_pct": 5.15,
+      "valuation_date": "20261231",
       "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
     },
     {
@@ -328,9 +328,9 @@
       "time": "2026-12-31 13:30",
       "source": "Yahoo Finance（可能延遲）",
       "pb": 0.76,
-      "pe_ttm": 8.96,
-      "dividend_yield_pct": 4.0,
-      "valuation_date": "20261230",
+      "pe_ttm": 8.97,
+      "dividend_yield_pct": 3.99,
+      "valuation_date": "20261231",
       "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
     },
     {
@@ -341,14 +341,14 @@
       "change_pct": -1.07,
       "time": "2026-12-31 13:30",
       "source": "Yahoo Finance（可能延遲）",
-      "pb": 0.96,
-      "pe_ttm": 5.65,
-      "dividend_yield_pct": 3.05,
-      "valuation_date": "20261230",
+      "pb": 0.95,
+      "pe_ttm": 5.59,
+      "dividend_yield_pct": 3.08,
+      "valuation_date": "20261231",
       "valuation_source": "證交所 BWIBBU（上市股本益比/股價淨值比/殖利率）"
     }
   ],
-  "updated_at": "2027-01-01T05:29:19+08:00",
+  "updated_at": "2027-01-01T12:36:24+08:00",
   "institutional": {
     "date": "2026-12-31",
     "unit": "張",
