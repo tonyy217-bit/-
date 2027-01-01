@@ -9,27 +9,27 @@
   "kpis": [
     {
       "label": "美股電力等權日漲跌（前一美股交易日）",
-      "value": -2.19,
+      "value": -1.5,
       "unit": "%",
-      "change_pct": -2.19
+      "change_pct": -1.5
     },
     {
       "label": "台股重電等權日漲跌",
-      "value": -0.48,
+      "value": 1.89,
       "unit": "%",
-      "change_pct": -0.48
+      "change_pct": 1.89
     },
     {
       "label": "COMEX 銅期貨",
-      "value": 6.05,
+      "value": 5.98,
       "unit": "USD/lb",
-      "change_pct": 11.33
+      "change_pct": 10.11
     },
     {
       "label": "華城 (1519)",
-      "value": 650.0,
+      "value": 642.0,
       "unit": "TWD",
-      "change_pct": -3.13
+      "change_pct": -1.23
     }
   ],
   "us_power": [
@@ -37,65 +37,65 @@
       "symbol": "CEG",
       "name": "Constellation Energy",
       "subsector": "核電/基載電力",
-      "price": 266.52,
-      "change_pct": -1.65,
-      "ret_20d_pct": 2.06
+      "price": 267.2,
+      "change_pct": -1.4,
+      "ret_20d_pct": 2.32
     },
     {
       "symbol": "VST",
       "name": "Vistra Corp",
       "subsector": "獨立發電/核電",
-      "price": 138.85,
-      "change_pct": -2.54,
-      "ret_20d_pct": 3.68
+      "price": 138.68,
+      "change_pct": -2.67,
+      "ret_20d_pct": 3.55
     },
     {
       "symbol": "GEV",
       "name": "GE Vernova",
       "subsector": "燃氣渦輪/電網設備",
-      "price": 790.71,
-      "change_pct": -2.03,
-      "ret_20d_pct": -3.49
+      "price": 796.68,
+      "change_pct": -1.28,
+      "ret_20d_pct": -2.76
     },
     {
       "symbol": "ETN",
       "name": "Eaton Corp",
       "subsector": "資料中心配電",
-      "price": 322.96,
-      "change_pct": -2.47,
-      "ret_20d_pct": -8.28
+      "price": 324.49,
+      "change_pct": -2.01,
+      "ret_20d_pct": -7.84
     },
     {
       "symbol": "VRT",
       "name": "Vertiv Holdings",
       "subsector": "資料中心電源/液冷",
-      "price": 175.41,
-      "change_pct": -2.86,
-      "ret_20d_pct": -13.58
+      "price": 176.13,
+      "change_pct": -2.46,
+      "ret_20d_pct": -13.22
     },
     {
       "symbol": "PWR",
       "name": "Quanta Services",
       "subsector": "電網工程建設",
-      "price": 657.58,
-      "change_pct": -1.74,
-      "ret_20d_pct": -3.26
+      "price": 659.3,
+      "change_pct": -1.49,
+      "ret_20d_pct": -3.01
     },
     {
       "symbol": "NEE",
       "name": "NextEra Energy",
       "subsector": "公用事業/再生能源",
-      "price": 82.11,
-      "change_pct": -1.22,
-      "ret_20d_pct": -6.13
+      "price": 82.25,
+      "change_pct": -1.05,
+      "ret_20d_pct": -5.97
     },
     {
       "symbol": "SMR",
       "name": "NuScale Power",
       "subsector": "小型模組化核電",
-      "price": 2.77,
-      "change_pct": -2.98,
-      "ret_20d_pct": -27.99
+      "price": 2.86,
+      "change_pct": 0.35,
+      "ret_20d_pct": -25.52
     }
   ],
   "tw_grid": [
@@ -103,90 +103,90 @@
       "symbol": "1519",
       "name": "華城",
       "subsector": "重電變壓器",
-      "price": 650.0,
-      "change_pct": -3.13,
-      "ret_20d_pct": 16.7,
+      "price": 642.0,
+      "change_pct": -1.23,
+      "ret_20d_pct": 22.29,
       "inst_net_lots": -259.3
     },
     {
       "symbol": "1513",
       "name": "中興電",
       "subsector": "GIS 氣體絕緣開關",
-      "price": 145.0,
-      "change_pct": -0.34,
-      "ret_20d_pct": 0.69,
+      "price": 148.0,
+      "change_pct": 2.07,
+      "ret_20d_pct": 6.86,
       "inst_net_lots": 893.7
     },
     {
       "symbol": "1503",
       "name": "士電",
       "subsector": "重電設備",
-      "price": 177.5,
-      "change_pct": -0.84,
-      "ret_20d_pct": 5.03,
+      "price": 181.0,
+      "change_pct": 1.97,
+      "ret_20d_pct": 9.37,
       "inst_net_lots": 519.9
     },
     {
       "symbol": "1514",
       "name": "亞力",
       "subsector": "配電盤/半導體電力",
-      "price": 78.8,
-      "change_pct": -0.25,
-      "ret_20d_pct": -3.79,
+      "price": 80.1,
+      "change_pct": 1.65,
+      "ret_20d_pct": 1.39,
       "inst_net_lots": 134.7
     },
     {
       "symbol": "1504",
       "name": "東元",
       "subsector": "馬達/機電工程",
-      "price": 61.1,
-      "change_pct": 0.16,
-      "ret_20d_pct": -1.45,
+      "price": 61.5,
+      "change_pct": 0.65,
+      "ret_20d_pct": 3.19,
       "inst_net_lots": 1611.4
     },
     {
       "symbol": "2371",
       "name": "大同",
       "subsector": "重電/電力事業",
-      "price": 25.65,
-      "change_pct": 0.2,
-      "ret_20d_pct": 0.59,
+      "price": 26.0,
+      "change_pct": 1.36,
+      "ret_20d_pct": 5.05,
       "inst_net_lots": 2077.7
     },
     {
       "symbol": "2308",
       "name": "台達電",
       "subsector": "AI 電源/儲能",
-      "price": 1090.0,
-      "change_pct": -0.91,
-      "ret_20d_pct": -6.44,
+      "price": 1115.0,
+      "change_pct": 2.29,
+      "ret_20d_pct": -0.89,
       "inst_net_lots": -864.2
     },
     {
       "symbol": "2301",
       "name": "光寶科",
       "subsector": "資料中心電源",
-      "price": 226.0,
-      "change_pct": -1.74,
-      "ret_20d_pct": 5.12,
+      "price": 229.5,
+      "change_pct": 1.55,
+      "ret_20d_pct": 9.55,
       "inst_net_lots": 7.9
     },
     {
       "symbol": "1609",
       "name": "大亞",
       "subsector": "電線電纜/儲能",
-      "price": 28.05,
-      "change_pct": 0.72,
-      "ret_20d_pct": -2.26,
+      "price": 29.5,
+      "change_pct": 5.17,
+      "ret_20d_pct": 6.69,
       "inst_net_lots": 290.2
     },
     {
       "symbol": "1605",
       "name": "華新",
       "subsector": "電線電纜/不鏽鋼",
-      "price": 29.6,
-      "change_pct": 1.37,
-      "ret_20d_pct": -3.27,
+      "price": 30.6,
+      "change_pct": 3.38,
+      "ret_20d_pct": 2.68,
       "inst_net_lots": 1306.7
     },
     {
@@ -204,40 +204,40 @@
       "symbol": "HG=F",
       "name": "COMEX 銅期貨",
       "link": "電網/變壓器/線纜核心金屬",
-      "price": 6.05,
-      "change_pct": 11.33,
-      "ret_20d_pct": 8.21
+      "price": 5.98,
+      "change_pct": 10.11,
+      "ret_20d_pct": 7.02
     },
     {
       "symbol": "NG=F",
       "name": "Henry Hub 天然氣",
       "link": "燃氣發電燃料成本",
-      "price": 2.67,
-      "change_pct": -2.69,
-      "ret_20d_pct": -24.72
+      "price": 2.69,
+      "change_pct": -2.15,
+      "ret_20d_pct": -24.3
     },
     {
       "symbol": "CL=F",
       "name": "WTI 原油",
       "link": "能源基準",
-      "price": 80.94,
-      "change_pct": 6.0,
-      "ret_20d_pct": -6.95
+      "price": 80.87,
+      "change_pct": 5.91,
+      "ret_20d_pct": -7.04
     },
     {
       "symbol": "URA",
       "name": "Global X 鈾礦 ETF",
       "link": "核電上游燃料景氣",
-      "price": 29.55,
-      "change_pct": 0.05,
-      "ret_20d_pct": -3.64
+      "price": 29.76,
+      "change_pct": 0.78,
+      "ret_20d_pct": -2.94
     }
   ],
   "daily_summary": [
-    "美股 AI 電力／核電族群（前一美股交易日）等權平均日漲跌 -2.19%，CEG 收 266.52 USD（-1.65%）。",
-    "台股重電／線纜／儲能等權平均日漲跌 -0.48%，華城 (1519) 收 650.0 TWD（-3.13%）。",
-    "COMEX 銅收 6.05（日變動 11.33%，20日 8.21%）。"
+    "美股 AI 電力／核電族群（前一美股交易日）等權平均日漲跌 -1.5%，CEG 收 267.2 USD（-1.4%）。",
+    "台股重電／線纜／儲能等權平均日漲跌 1.89%，華城 (1519) 收 642.0 TWD（-1.23%）。",
+    "COMEX 銅收 5.98（日變動 10.11%，20日 7.02%）。"
   ],
-  "updated_at": "2027/01/01 02:13:19 (Asia/Taipei)",
+  "updated_at": "2027/01/02 02:32:59 (Asia/Taipei)",
   "status": "PARTIAL"
 }
