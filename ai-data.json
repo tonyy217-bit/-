@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T02:35:19+08:00",
+  "updated_at": "2027-01-02T13:17:00+08:00",
   "stocks": [
     {
       "code": "NVDA",
@@ -719,12 +719,6 @@
       "source": "永豐金證券"
     },
     {
-      "title": "[產業族群] AI 伺服器供應鏈 : 從晶片到整機櫃｜每天都想蛙財 - 方格子 - vocus.cc",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5fLTFCTGRrN3FObzVQYlktZnE1ZWhHaUVfbDJpdm1WUDR5bE9tS1NhdVpEV2JJcDliWUFMRkVzcmFMTjNsYlN6M1dvTkN0N0dNZXZzd2drQjNId1djMEHSAWNBVV95cUxPLVVfaGxQRThVTXZ5dzNsZ3pTWkI2V1haUTlJQnZnVElwRnVSN1JXRUR5ZG9rUzJldllaM0dWVmlqMFJTOWxiam1VYUhGeElTRXNyR3I4VEo4M1J0M1NPbXQzMU0?oc=5",
-      "time": "2026-12-21 16:00",
-      "source": "vocus.cc"
-    },
-    {
       "title": "輝達AI伺服器喊漲15%！台廠供應鏈吃補　6檔成焦點 - ETtoday財經雲",
       "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9UTTMyN2tLOXozSzNWMWp3dy11SWRNb2VKRnRCVXBuZ0h2VVQ3andReFJPdkJSZzFORTM1aHE0UUZBbDVnSDExTjFfRWJGdVdFTkHSAVBBVV95cUxOdGhiZjZvM0hpekZFbk5ucko2Ml93TUVDWEQ0YzEwZjJiWFJCMGhaVFF5N0JwQXlPOF9ZcTM0bElfTllnRzJKN1EzVGN1aUdWZg?oc=5",
       "time": "2026-08-23 15:00",
@@ -767,6 +761,12 @@
       "source": "電子工程專輯"
     },
     {
+      "title": "輝達宣示擴大供應鏈合作！台積電、鴻海等6家台廠入列，AI軍備競賽從晶片延伸到整條供應鏈 - vocus.cc",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9MMlEtZ1pBcE9oSkM5eGU2VGV1Rzl2NTV6SFFoYzFLWHJQSHU0NHFPRmZOUDBuR3NIYUVoM0lTUlV6b1V5cjluN3c3YTZ6aXlIQ1RkVVQ2clV5aXpXYXfSAWNBVV95cUxNeV9KNzVOQjlQOFNrOXJNeEtteUJkVlFiR2EwYmdLamtSaEhVck0xSWxfOVlWdXFwbFJLOHQyc2VyOHdac0FMTWt0QzNxNHk4RE5nRXRZbDg1VjFWdXRtTUxpMWM?oc=5",
+      "time": "2026-11-18 16:00",
+      "source": "vocus.cc"
+    },
+    {
       "title": "黃仁勳下台，台積電會失去什麼？台灣AI供應鏈最怕的不是訂單消失！ | 張瀞文 | 新聞 - 風傳媒",
       "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSamxHeTRLcnRiYWxCdHVkbTB0T25XaHFyQ3JFRHg2eTJyUHRLbjhaQjNWa0FEdm1RTDdFc1JxVURPMC0wT04wTjZGXzJEZw?oc=5",
       "time": "2026-11-16 16:00",
@@ -779,21 +779,15 @@
       "source": "台灣好新聞"
     },
     {
-      "title": "把握拉回甜甜價、鴻海、強茂⊕、華邦電、千如、茂達 - 鉅亨網",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1YSzZ0V3RuNWtHOU9ieXBqeTN4Mi0ydjZRYWdBaDAzcnZuZ0ZKQmh2R1BIdHNudmFTLTZrOWVSZkIzb1JNd1NXOWZCbHA0MEk?oc=5",
-      "time": "2026-05-18 15:00",
-      "source": "鉅亨網"
-    },
-    {
-      "title": "輝達宣示擴大供應鏈合作！台積電、鴻海等6家台廠入列，AI軍備競賽從晶片延伸到整條供應鏈｜粉色花海女孩 - 方格子 - vocus.cc",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9MMlEtZ1pBcE9oSkM5eGU2VGV1Rzl2NTV6SFFoYzFLWHJQSHU0NHFPRmZOUDBuR3NIYUVoM0lTUlV6b1V5cjluN3c3YTZ6aXlIQ1RkVVQ2clV5aXpXYXfSAWNBVV95cUxNeV9KNzVOQjlQOFNrOXJNeEtteUJkVlFiR2EwYmdLamtSaEhVck0xSWxfOVlWdXFwbFJLOHQyc2VyOHdac0FMTWt0QzNxNHk4RE5nRXRZbDg1VjFWdXRtTUxpMWM?oc=5",
-      "time": "2026-11-18 16:00",
-      "source": "vocus.cc"
-    },
-    {
       "title": "每週五分鐘看懂一個產業｜AI 伺服器——算力軍備競賽背後的金礦與護城河 - vocus.cc",
       "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE15V3g2bnVpSE5YOThJdlhObjlpRnZWRzZYQTNwX0lxdktCSHlEUXhGa2xHSV9XVXBXNExPSzNGOEhna0pIRUxMZkNQRS1ZUmhxWnNvNnA4SnZscjhzVHfSAWNBVV95cUxNZW1VUnVrbWt6T0NHV2pNMWVHLWYtTVpSeVFPbmxIREFQTXREZWhmMDk2emRrN1JmT2xmcVBiWnR4MG1zNFZFSUd4VEczcjRiWFg5NkVwUmNwN1BhejJOaEs0cUE?oc=5",
       "time": "2026-11-07 16:00",
+      "source": "vocus.cc"
+    },
+    {
+      "title": "[產業族群] AI 伺服器供應鏈 : 從晶片到整機櫃｜每天都想蛙財 - 方格子 - vocus.cc",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5fLTFCTGRrN3FObzVQYlktZnE1ZWhHaUVfbDJpdm1WUDR5bE9tS1NhdVpEV2JJcDliWUFMRkVzcmFMTjNsYlN6M1dvTkN0N0dNZXZzd2drQjNId1djMEHSAWNBVV95cUxPLVVfaGxQRThVTXZ5dzNsZ3pTWkI2V1haUTlJQnZnVElwRnVSN1JXRUR5ZG9rUzJldllaM0dWVmlqMFJTOWxiam1VYUhGeElTRXNyR3I4VEo4M1J0M1NPbXQzMU0?oc=5",
+      "time": "2026-12-21 16:00",
       "source": "vocus.cc"
     },
     {
@@ -831,6 +825,12 @@
       "link": "https://news.google.com/rss/articles/CBMirARBVV95cUxOVjlBR3o2VDY4TlpvWWliQzVPSHVpdVZ0Q3JiUTlhUlptaHhXbW1OYzdVVUlfT1RXVURFaUxqZ25oQ3RvbHdBb0xZRGFuOEdXaEFiaUtZVFNiNGtOUXhXamR2TzNLbFFyZFA2al9vRmktNjEtT3FhTVJHczJ2d1M1Y1NsVE1GbUdKZTNUS25mRUlVZEhpaHNZTGI4c0hSZDdrcVd1b0dKcXZ4VmRRRmVCaHpKUjRmUFNsbkdNcGNkNmM4cW9tdzJhaTVtQmFjVURSR1pNd3F5OWtuSTgtY29Da2lPdE5uc0hhZHRUSmlvY1E4Vmg3TzF2cTlSdW03b0hSRURQWU9XdzFFck5OcElsNnFlY0FxeHhBcmJsZVRXNWY1bnNaTDRaSVJXdFpiakZVMVZVRklmdkFXaVR6MkVjOXdLSzFoMTR0RlZRTW84TElQdEtXdGsySV9SN05mNjRobzk3WkNlYW1qdTRhcmN3eE11X0U3RDZoM1A0UDhQOGk2OWw3TVIwV0V5eENNREFlN2JrTnlJTDE1OV9xeUVjZXBnaEQxd2hBSlFUU3ozX1pnaHpvZXo0SmhJVlpPS3JtUG9Fa0RHVFdwNXdWam03NXdPT3pJWVJ5SGFJQzFnbGJMdktqZWdXNU1EbGIzbXBxNkhweGxtcXpzY1NsaGlwTG55TXRNRkN4NUY0YVQwU18zLU5QOVRlSGJpMXdaNHBzb0FzeUVEcjItcm9C?oc=5",
       "time": "2026-09-15 15:00",
       "source": "台灣好新聞"
+    },
+    {
+      "title": "2025 HPC概念股有哪些？高效運算：投資商機、用途應用，台廠供應鏈最大受惠股 - 股股學院",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1wWFpwaTBzcUR4ZzYtb2xaSkZYVmRNQlpVZU0tUFlKeWxoOGRHRjZJdXZjUUhOMEN4YkUyM1dGZXdwTTBVaWV5TFp6ZkxvaGN4eXVmdDNBRGw2X1c3NVpqdEctVXVEdw?oc=5",
+      "time": "2025-07-30 15:00",
+      "source": "股股學院"
     },
     {
       "title": "The Memory War - by Nick Nemeth and Liam Dalton Jr. - Mispriced Assets | Nick Nemeth",
